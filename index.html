@@ -14678,13 +14678,528 @@ html.homepage145-open { overflow: hidden; }
   .homepage145-plus-label { fill: CanvasText; }
   .homepage145-mat-label, .homepage145-op-label { fill: CanvasText; }
 }
+/* homepage-round146：課堂積分 */
+html.homepage146-open { overflow: hidden; }
+.homepage146-overlay {
+  position: fixed; inset: 0; z-index: 2147483000;
+  display: flex; align-items: center; justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: rgba(3, 6, 14, 0.72);
+}
+.homepage146-overlay[hidden] { display: none; }
+.homepage146-panel {
+  width: min(860px, 100%); max-height: calc(100dvh - 32px); overflow: auto;
+  padding: 20px 22px 18px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 20px; background: var(--panel, #0b1220);
+  color: var(--ink, #e8eef8); box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+.homepage146-panel:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage146-head { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; color: var(--cyan, #22d3ee); text-align: left; }
+.homepage146-big {
+  margin: 0 0 14px; min-height: 1.3em;
+  font-size: clamp(1.55rem, 6.5vmin, 2.6rem); font-weight: 800; line-height: 1.25;
+  color: var(--cyan, #22d3ee); font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.homepage146-stage {
+  margin: 0 auto 8px; padding: 18px 14px 12px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 14px; background: var(--glass, rgba(16, 22, 38, 0.62));
+}
+.homepage146-svg { display: block; width: min(520px, 100%); height: auto; margin: 0 auto; }
+.homepage146-unit-label { fill: var(--cyan, #22d3ee); font-size: 16px; font-weight: 800; text-anchor: middle; }
+.homepage146-road-label { fill: var(--ink, #e8eef8); font-size: 17px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage146-unknown-label { fill: var(--amber, #fbbf24); font-size: 34px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage146-eq-check { fill: var(--muted, #94a3c4); font-size: 15px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage146-term-box { fill: var(--glass, rgba(16, 22, 38, 0.62)); stroke: var(--line-strong, rgba(148, 163, 196, 0.55)); stroke-width: 2; }
+.homepage146-term-box-first { stroke: var(--cyan, #22d3ee); stroke-width: 3; }
+.homepage146-term-box-last { stroke: var(--pink, #f472b6); stroke-width: 3; }
+.homepage146-term-box-unknown { stroke: var(--amber, #fbbf24); stroke-width: 3; stroke-dasharray: 8 6; }
+.homepage146-term-value { fill: var(--ink, #e8eef8); font-size: 17px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage146-term-index { fill: var(--muted, #94a3c4); font-size: 12px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage146-plus-label { fill: var(--pink, #f472b6); font-size: 13px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage146-mat-label { fill: var(--cyan, #22d3ee); font-size: 17px; font-weight: 800; text-anchor: middle; }
+.homepage146-op-label { fill: var(--pink, #f472b6); font-size: 30px; font-weight: 800; text-anchor: middle; }
+.homepage146-unit { margin: 0 auto 14px; font-size: 1rem; line-height: 1.5; color: var(--muted, #94a3c4); overflow-wrap: anywhere; }
+.homepage146-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 auto 16px; }
+.homepage146-grid-empty { display: none; }
+.homepage146-cell {
+  min-height: 56px; padding: 10px 4px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 10px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--ink, #e8eef8); font: inherit; font-size: 1.1rem; font-weight: 800;
+  line-height: 1.3; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.homepage146-cell-answer { border: 2px dashed var(--pink, #f472b6); color: var(--pink, #f472b6); }
+.homepage146-cell:hover, .homepage146-cell:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage146-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 12px; }
+.homepage146-tool {
+  min-height: 48px; padding: 10px 16px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 14px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--cyan, #22d3ee); font: inherit; font-size: 1.05rem; font-weight: 800;
+  line-height: 1.3; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.homepage146-tool:hover, .homepage146-tool:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage146-info { margin: 0 0 12px; font-size: 1.1rem; line-height: 1.65; overflow-wrap: anywhere; }
+.homepage146-quiz { margin: 0 0 10px; min-height: 1.3em; font-size: clamp(1.3rem, 5vmin, 1.9rem); font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.homepage146-score { margin: 0 0 10px; font-size: 1.1rem; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+.homepage146-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.homepage146-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.homepage146-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 64px; padding: 10px 16px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 999px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--ink, #e8eef8); font: inherit; font-size: 0.95rem; line-height: 1.3; cursor: pointer;
+}
+.homepage146-btn:hover:not(:disabled), .homepage146-btn:focus-visible { border-color: var(--cyan, #22d3ee); outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage146-btn:disabled { opacity: 0.45; cursor: default; }
+.homepage146-notice { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .homepage146-panel { padding: 14px 12px 12px; }
+  .homepage146-stage { padding: 12px 6px 10px; }
+  .homepage146-grid { gap: 4px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .homepage146-cell { min-height: 48px; font-size: 1rem; }
+  .homepage146-term-value { font-size: 18px; }
+  .homepage146-eq-check { font-size: 13px; }
+}
+@media (max-height: 640px) {
+  .homepage146-panel { padding: 12px 14px 10px; }
+  .homepage146-big { font-size: clamp(1.6rem, 7vh, 2.4rem); }
+  .homepage146-svg { width: min(320px, 100%); }
+  .homepage146-cell { min-height: 44px; }
+  .homepage146-quiz { font-size: clamp(1.15rem, 4.5vh, 1.6rem); }
+}
+@media print { .homepage146-overlay, .homepage146-notice { display: none !important; } }
+@media (forced-colors: active) {
+  .homepage146-panel, .homepage146-stage, .homepage146-cell, .homepage146-tool, .homepage146-btn { border-color: CanvasText; }
+  .homepage146-head, .homepage146-big, .homepage146-tool, .homepage146-cell { color: CanvasText; }
+  .homepage146-unit-label, .homepage146-road-label, .homepage146-unknown-label, .homepage146-eq-check, .homepage146-term-value, .homepage146-term-index { fill: CanvasText; }
+  .homepage146-term-box { fill: none; stroke: CanvasText; }
+  .homepage146-plus-label { fill: CanvasText; }
+  .homepage146-mat-label, .homepage146-op-label { fill: CanvasText; }
+}
+/* homepage-round147：課堂複數 */
+html.homepage147-open { overflow: hidden; }
+.homepage147-overlay {
+  position: fixed; inset: 0; z-index: 2147483000;
+  display: flex; align-items: center; justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: rgba(3, 6, 14, 0.72);
+}
+.homepage147-overlay[hidden] { display: none; }
+.homepage147-panel {
+  width: min(860px, 100%); max-height: calc(100dvh - 32px); overflow: auto;
+  padding: 20px 22px 18px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 20px; background: var(--panel, #0b1220);
+  color: var(--ink, #e8eef8); box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+.homepage147-panel:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage147-head { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; color: var(--cyan, #22d3ee); text-align: left; }
+.homepage147-big {
+  margin: 0 0 14px; min-height: 1.3em;
+  font-size: clamp(1.55rem, 6.5vmin, 2.6rem); font-weight: 800; line-height: 1.25;
+  color: var(--cyan, #22d3ee); font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.homepage147-stage {
+  margin: 0 auto 8px; padding: 18px 14px 12px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 14px; background: var(--glass, rgba(16, 22, 38, 0.62));
+}
+.homepage147-svg { display: block; width: min(520px, 100%); height: auto; margin: 0 auto; }
+.homepage147-unit-label { fill: var(--cyan, #22d3ee); font-size: 16px; font-weight: 800; text-anchor: middle; }
+.homepage147-road-label { fill: var(--ink, #e8eef8); font-size: 17px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage147-unknown-label { fill: var(--amber, #fbbf24); font-size: 34px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage147-eq-check { fill: var(--muted, #94a3c4); font-size: 15px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage147-term-box { fill: var(--glass, rgba(16, 22, 38, 0.62)); stroke: var(--line-strong, rgba(148, 163, 196, 0.55)); stroke-width: 2; }
+.homepage147-term-box-first { stroke: var(--cyan, #22d3ee); stroke-width: 3; }
+.homepage147-term-box-last { stroke: var(--pink, #f472b6); stroke-width: 3; }
+.homepage147-term-box-unknown { stroke: var(--amber, #fbbf24); stroke-width: 3; stroke-dasharray: 8 6; }
+.homepage147-term-value { fill: var(--ink, #e8eef8); font-size: 17px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage147-term-index { fill: var(--muted, #94a3c4); font-size: 12px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage147-plus-label { fill: var(--pink, #f472b6); font-size: 13px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage147-mat-label { fill: var(--cyan, #22d3ee); font-size: 17px; font-weight: 800; text-anchor: middle; }
+.homepage147-op-label { fill: var(--pink, #f472b6); font-size: 30px; font-weight: 800; text-anchor: middle; }
+.homepage147-unit { margin: 0 auto 14px; font-size: 1rem; line-height: 1.5; color: var(--muted, #94a3c4); overflow-wrap: anywhere; }
+.homepage147-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 auto 16px; }
+.homepage147-grid-empty { display: none; }
+.homepage147-cell {
+  min-height: 56px; padding: 10px 4px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 10px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--ink, #e8eef8); font: inherit; font-size: 1.1rem; font-weight: 800;
+  line-height: 1.3; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.homepage147-cell-answer { border: 2px dashed var(--pink, #f472b6); color: var(--pink, #f472b6); }
+.homepage147-cell:hover, .homepage147-cell:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage147-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 12px; }
+.homepage147-tool {
+  min-height: 48px; padding: 10px 16px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 14px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--cyan, #22d3ee); font: inherit; font-size: 1.05rem; font-weight: 800;
+  line-height: 1.3; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.homepage147-tool:hover, .homepage147-tool:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage147-info { margin: 0 0 12px; font-size: 1.1rem; line-height: 1.65; overflow-wrap: anywhere; }
+.homepage147-quiz { margin: 0 0 10px; min-height: 1.3em; font-size: clamp(1.3rem, 5vmin, 1.9rem); font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.homepage147-score { margin: 0 0 10px; font-size: 1.1rem; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+.homepage147-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.homepage147-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.homepage147-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 64px; padding: 10px 16px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 999px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--ink, #e8eef8); font: inherit; font-size: 0.95rem; line-height: 1.3; cursor: pointer;
+}
+.homepage147-btn:hover:not(:disabled), .homepage147-btn:focus-visible { border-color: var(--cyan, #22d3ee); outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage147-btn:disabled { opacity: 0.45; cursor: default; }
+.homepage147-notice { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .homepage147-panel { padding: 14px 12px 12px; }
+  .homepage147-stage { padding: 12px 6px 10px; }
+  .homepage147-grid { gap: 4px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .homepage147-cell { min-height: 48px; font-size: 1rem; }
+  .homepage147-term-value { font-size: 18px; }
+  .homepage147-eq-check { font-size: 13px; }
+}
+@media (max-height: 640px) {
+  .homepage147-panel { padding: 12px 14px 10px; }
+  .homepage147-big { font-size: clamp(1.6rem, 7vh, 2.4rem); }
+  .homepage147-svg { width: min(320px, 100%); }
+  .homepage147-cell { min-height: 44px; }
+  .homepage147-quiz { font-size: clamp(1.15rem, 4.5vh, 1.6rem); }
+}
+@media print { .homepage147-overlay, .homepage147-notice { display: none !important; } }
+@media (forced-colors: active) {
+  .homepage147-panel, .homepage147-stage, .homepage147-cell, .homepage147-tool, .homepage147-btn { border-color: CanvasText; }
+  .homepage147-head, .homepage147-big, .homepage147-tool, .homepage147-cell { color: CanvasText; }
+  .homepage147-unit-label, .homepage147-road-label, .homepage147-unknown-label, .homepage147-eq-check, .homepage147-term-value, .homepage147-term-index { fill: CanvasText; }
+  .homepage147-term-box { fill: none; stroke: CanvasText; }
+  .homepage147-plus-label { fill: CanvasText; }
+  .homepage147-mat-label, .homepage147-op-label { fill: CanvasText; }
+}
+/* homepage-round148：課堂集合 */
+html.homepage148-open { overflow: hidden; }
+.homepage148-overlay {
+  position: fixed; inset: 0; z-index: 2147483000;
+  display: flex; align-items: center; justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: rgba(3, 6, 14, 0.72);
+}
+.homepage148-overlay[hidden] { display: none; }
+.homepage148-panel {
+  width: min(860px, 100%); max-height: calc(100dvh - 32px); overflow: auto;
+  padding: 20px 22px 18px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 20px; background: var(--panel, #0b1220);
+  color: var(--ink, #e8eef8); box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+.homepage148-panel:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage148-head { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; color: var(--cyan, #22d3ee); text-align: left; }
+.homepage148-big {
+  margin: 0 0 14px; min-height: 1.3em;
+  font-size: clamp(1.55rem, 6.5vmin, 2.6rem); font-weight: 800; line-height: 1.25;
+  color: var(--cyan, #22d3ee); font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.homepage148-stage {
+  margin: 0 auto 8px; padding: 18px 14px 12px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 14px; background: var(--glass, rgba(16, 22, 38, 0.62));
+}
+.homepage148-svg { display: block; width: min(520px, 100%); height: auto; margin: 0 auto; }
+.homepage148-unit-label { fill: var(--cyan, #22d3ee); font-size: 16px; font-weight: 800; text-anchor: middle; }
+.homepage148-road-label { fill: var(--ink, #e8eef8); font-size: 17px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage148-unknown-label { fill: var(--amber, #fbbf24); font-size: 34px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage148-eq-check { fill: var(--muted, #94a3c4); font-size: 15px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage148-term-box { fill: var(--glass, rgba(16, 22, 38, 0.62)); stroke: var(--line-strong, rgba(148, 163, 196, 0.55)); stroke-width: 2; }
+.homepage148-term-box-first { stroke: var(--cyan, #22d3ee); stroke-width: 3; }
+.homepage148-term-box-last { stroke: var(--pink, #f472b6); stroke-width: 3; }
+.homepage148-term-box-unknown { stroke: var(--amber, #fbbf24); stroke-width: 3; stroke-dasharray: 8 6; }
+.homepage148-term-value { fill: var(--ink, #e8eef8); font-size: 17px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage148-term-index { fill: var(--muted, #94a3c4); font-size: 12px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage148-plus-label { fill: var(--pink, #f472b6); font-size: 13px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage148-mat-label { fill: var(--cyan, #22d3ee); font-size: 17px; font-weight: 800; text-anchor: middle; }
+.homepage148-op-label { fill: var(--pink, #f472b6); font-size: 30px; font-weight: 800; text-anchor: middle; }
+.homepage148-unit { margin: 0 auto 14px; font-size: 1rem; line-height: 1.5; color: var(--muted, #94a3c4); overflow-wrap: anywhere; }
+.homepage148-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 auto 16px; }
+.homepage148-grid-empty { display: none; }
+.homepage148-cell {
+  min-height: 56px; padding: 10px 4px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 10px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--ink, #e8eef8); font: inherit; font-size: 1.1rem; font-weight: 800;
+  line-height: 1.3; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.homepage148-cell-answer { border: 2px dashed var(--pink, #f472b6); color: var(--pink, #f472b6); }
+.homepage148-cell:hover, .homepage148-cell:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage148-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 12px; }
+.homepage148-tool {
+  min-height: 48px; padding: 10px 16px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 14px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--cyan, #22d3ee); font: inherit; font-size: 1.05rem; font-weight: 800;
+  line-height: 1.3; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.homepage148-tool:hover, .homepage148-tool:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage148-info { margin: 0 0 12px; font-size: 1.1rem; line-height: 1.65; overflow-wrap: anywhere; }
+.homepage148-quiz { margin: 0 0 10px; min-height: 1.3em; font-size: clamp(1.3rem, 5vmin, 1.9rem); font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.homepage148-score { margin: 0 0 10px; font-size: 1.1rem; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+.homepage148-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.homepage148-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.homepage148-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 64px; padding: 10px 16px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 999px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--ink, #e8eef8); font: inherit; font-size: 0.95rem; line-height: 1.3; cursor: pointer;
+}
+.homepage148-btn:hover:not(:disabled), .homepage148-btn:focus-visible { border-color: var(--cyan, #22d3ee); outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage148-btn:disabled { opacity: 0.45; cursor: default; }
+.homepage148-notice { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .homepage148-panel { padding: 14px 12px 12px; }
+  .homepage148-stage { padding: 12px 6px 10px; }
+  .homepage148-grid { gap: 4px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .homepage148-cell { min-height: 48px; font-size: 1rem; }
+  .homepage148-term-value { font-size: 18px; }
+  .homepage148-eq-check { font-size: 13px; }
+}
+@media (max-height: 640px) {
+  .homepage148-panel { padding: 12px 14px 10px; }
+  .homepage148-big { font-size: clamp(1.6rem, 7vh, 2.4rem); }
+  .homepage148-svg { width: min(320px, 100%); }
+  .homepage148-cell { min-height: 44px; }
+  .homepage148-quiz { font-size: clamp(1.15rem, 4.5vh, 1.6rem); }
+}
+@media print { .homepage148-overlay, .homepage148-notice { display: none !important; } }
+@media (forced-colors: active) {
+  .homepage148-panel, .homepage148-stage, .homepage148-cell, .homepage148-tool, .homepage148-btn { border-color: CanvasText; }
+  .homepage148-head, .homepage148-big, .homepage148-tool, .homepage148-cell { color: CanvasText; }
+  .homepage148-unit-label, .homepage148-road-label, .homepage148-unknown-label, .homepage148-eq-check, .homepage148-term-value, .homepage148-term-index { fill: CanvasText; }
+  .homepage148-term-box { fill: none; stroke: CanvasText; }
+  .homepage148-plus-label { fill: CanvasText; }
+  .homepage148-mat-label, .homepage148-op-label { fill: CanvasText; }
+}
+/* homepage-round149：課堂不等式 */
+html.homepage149-open { overflow: hidden; }
+.homepage149-overlay {
+  position: fixed; inset: 0; z-index: 2147483000;
+  display: flex; align-items: center; justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: rgba(3, 6, 14, 0.72);
+}
+.homepage149-overlay[hidden] { display: none; }
+.homepage149-panel {
+  width: min(860px, 100%); max-height: calc(100dvh - 32px); overflow: auto;
+  padding: 20px 22px 18px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 20px; background: var(--panel, #0b1220);
+  color: var(--ink, #e8eef8); box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+.homepage149-panel:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage149-head { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; color: var(--cyan, #22d3ee); text-align: left; }
+.homepage149-big {
+  margin: 0 0 14px; min-height: 1.3em;
+  font-size: clamp(1.55rem, 6.5vmin, 2.6rem); font-weight: 800; line-height: 1.25;
+  color: var(--cyan, #22d3ee); font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.homepage149-stage {
+  margin: 0 auto 8px; padding: 18px 14px 12px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 14px; background: var(--glass, rgba(16, 22, 38, 0.62));
+}
+.homepage149-svg { display: block; width: min(520px, 100%); height: auto; margin: 0 auto; }
+.homepage149-unit-label { fill: var(--cyan, #22d3ee); font-size: 16px; font-weight: 800; text-anchor: middle; }
+.homepage149-road-label { fill: var(--ink, #e8eef8); font-size: 17px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage149-unknown-label { fill: var(--amber, #fbbf24); font-size: 34px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage149-eq-check { fill: var(--muted, #94a3c4); font-size: 15px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage149-term-box { fill: var(--glass, rgba(16, 22, 38, 0.62)); stroke: var(--line-strong, rgba(148, 163, 196, 0.55)); stroke-width: 2; }
+.homepage149-term-box-first { stroke: var(--cyan, #22d3ee); stroke-width: 3; }
+.homepage149-term-box-last { stroke: var(--pink, #f472b6); stroke-width: 3; }
+.homepage149-term-box-unknown { stroke: var(--amber, #fbbf24); stroke-width: 3; stroke-dasharray: 8 6; }
+.homepage149-term-value { fill: var(--ink, #e8eef8); font-size: 17px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage149-term-index { fill: var(--muted, #94a3c4); font-size: 12px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage149-plus-label { fill: var(--pink, #f472b6); font-size: 13px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage149-mat-label { fill: var(--cyan, #22d3ee); font-size: 17px; font-weight: 800; text-anchor: middle; }
+.homepage149-op-label { fill: var(--pink, #f472b6); font-size: 30px; font-weight: 800; text-anchor: middle; }
+.homepage149-unit { margin: 0 auto 14px; font-size: 1rem; line-height: 1.5; color: var(--muted, #94a3c4); overflow-wrap: anywhere; }
+.homepage149-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 auto 16px; }
+.homepage149-grid-empty { display: none; }
+.homepage149-cell {
+  min-height: 56px; padding: 10px 4px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 10px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--ink, #e8eef8); font: inherit; font-size: 1.1rem; font-weight: 800;
+  line-height: 1.3; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.homepage149-cell-answer { border: 2px dashed var(--pink, #f472b6); color: var(--pink, #f472b6); }
+.homepage149-cell:hover, .homepage149-cell:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage149-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 12px; }
+.homepage149-tool {
+  min-height: 48px; padding: 10px 16px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 14px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--cyan, #22d3ee); font: inherit; font-size: 1.05rem; font-weight: 800;
+  line-height: 1.3; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.homepage149-tool:hover, .homepage149-tool:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage149-info { margin: 0 0 12px; font-size: 1.1rem; line-height: 1.65; overflow-wrap: anywhere; }
+.homepage149-quiz { margin: 0 0 10px; min-height: 1.3em; font-size: clamp(1.3rem, 5vmin, 1.9rem); font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.homepage149-score { margin: 0 0 10px; font-size: 1.1rem; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+.homepage149-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.homepage149-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.homepage149-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 64px; padding: 10px 16px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 999px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--ink, #e8eef8); font: inherit; font-size: 0.95rem; line-height: 1.3; cursor: pointer;
+}
+.homepage149-btn:hover:not(:disabled), .homepage149-btn:focus-visible { border-color: var(--cyan, #22d3ee); outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage149-btn:disabled { opacity: 0.45; cursor: default; }
+.homepage149-notice { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .homepage149-panel { padding: 14px 12px 12px; }
+  .homepage149-stage { padding: 12px 6px 10px; }
+  .homepage149-grid { gap: 4px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .homepage149-cell { min-height: 48px; font-size: 1rem; }
+  .homepage149-term-value { font-size: 18px; }
+  .homepage149-eq-check { font-size: 13px; }
+}
+@media (max-height: 640px) {
+  .homepage149-panel { padding: 12px 14px 10px; }
+  .homepage149-big { font-size: clamp(1.6rem, 7vh, 2.4rem); }
+  .homepage149-svg { width: min(320px, 100%); }
+  .homepage149-cell { min-height: 44px; }
+  .homepage149-quiz { font-size: clamp(1.15rem, 4.5vh, 1.6rem); }
+}
+@media print { .homepage149-overlay, .homepage149-notice { display: none !important; } }
+@media (forced-colors: active) {
+  .homepage149-panel, .homepage149-stage, .homepage149-cell, .homepage149-tool, .homepage149-btn { border-color: CanvasText; }
+  .homepage149-head, .homepage149-big, .homepage149-tool, .homepage149-cell { color: CanvasText; }
+  .homepage149-unit-label, .homepage149-road-label, .homepage149-unknown-label, .homepage149-eq-check, .homepage149-term-value, .homepage149-term-index { fill: CanvasText; }
+  .homepage149-term-box { fill: none; stroke: CanvasText; }
+  .homepage149-plus-label { fill: CanvasText; }
+  .homepage149-mat-label, .homepage149-op-label { fill: CanvasText; }
+}
+/* homepage-round150：課堂中位數與眾數 */
+html.homepage150-open { overflow: hidden; }
+.homepage150-overlay {
+  position: fixed; inset: 0; z-index: 2147483000;
+  display: flex; align-items: center; justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: rgba(3, 6, 14, 0.72);
+}
+.homepage150-overlay[hidden] { display: none; }
+.homepage150-panel {
+  width: min(860px, 100%); max-height: calc(100dvh - 32px); overflow: auto;
+  padding: 20px 22px 18px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 20px; background: var(--panel, #0b1220);
+  color: var(--ink, #e8eef8); box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+.homepage150-panel:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage150-head { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; color: var(--cyan, #22d3ee); text-align: left; }
+.homepage150-big {
+  margin: 0 0 14px; min-height: 1.3em;
+  font-size: clamp(1.55rem, 6.5vmin, 2.6rem); font-weight: 800; line-height: 1.25;
+  color: var(--cyan, #22d3ee); font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.homepage150-stage {
+  margin: 0 auto 8px; padding: 18px 14px 12px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 14px; background: var(--glass, rgba(16, 22, 38, 0.62));
+}
+.homepage150-svg { display: block; width: min(520px, 100%); height: auto; margin: 0 auto; }
+.homepage150-unit-label { fill: var(--cyan, #22d3ee); font-size: 16px; font-weight: 800; text-anchor: middle; }
+.homepage150-road-label { fill: var(--ink, #e8eef8); font-size: 17px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage150-unknown-label { fill: var(--amber, #fbbf24); font-size: 34px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage150-eq-check { fill: var(--muted, #94a3c4); font-size: 15px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage150-term-box { fill: var(--glass, rgba(16, 22, 38, 0.62)); stroke: var(--line-strong, rgba(148, 163, 196, 0.55)); stroke-width: 2; }
+.homepage150-term-box-first { stroke: var(--cyan, #22d3ee); stroke-width: 3; }
+.homepage150-term-box-last { stroke: var(--pink, #f472b6); stroke-width: 3; }
+.homepage150-term-box-unknown { stroke: var(--amber, #fbbf24); stroke-width: 3; stroke-dasharray: 8 6; }
+.homepage150-term-value { fill: var(--ink, #e8eef8); font-size: 17px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage150-term-index { fill: var(--muted, #94a3c4); font-size: 12px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage150-plus-label { fill: var(--pink, #f472b6); font-size: 13px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage150-mat-label { fill: var(--cyan, #22d3ee); font-size: 17px; font-weight: 800; text-anchor: middle; }
+.homepage150-op-label { fill: var(--pink, #f472b6); font-size: 30px; font-weight: 800; text-anchor: middle; }
+.homepage150-unit { margin: 0 auto 14px; font-size: 1rem; line-height: 1.5; color: var(--muted, #94a3c4); overflow-wrap: anywhere; }
+.homepage150-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 auto 16px; }
+.homepage150-grid-empty { display: none; }
+.homepage150-cell {
+  min-height: 56px; padding: 10px 4px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 10px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--ink, #e8eef8); font: inherit; font-size: 1.1rem; font-weight: 800;
+  line-height: 1.3; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.homepage150-cell-answer { border: 2px dashed var(--pink, #f472b6); color: var(--pink, #f472b6); }
+.homepage150-cell:hover, .homepage150-cell:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage150-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 12px; }
+.homepage150-tool {
+  min-height: 48px; padding: 10px 16px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 14px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--cyan, #22d3ee); font: inherit; font-size: 1.05rem; font-weight: 800;
+  line-height: 1.3; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.homepage150-tool:hover, .homepage150-tool:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage150-info { margin: 0 0 12px; font-size: 1.1rem; line-height: 1.65; overflow-wrap: anywhere; }
+.homepage150-quiz { margin: 0 0 10px; min-height: 1.3em; font-size: clamp(1.3rem, 5vmin, 1.9rem); font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.homepage150-score { margin: 0 0 10px; font-size: 1.1rem; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+.homepage150-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.homepage150-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.homepage150-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 64px; padding: 10px 16px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 999px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--ink, #e8eef8); font: inherit; font-size: 0.95rem; line-height: 1.3; cursor: pointer;
+}
+.homepage150-btn:hover:not(:disabled), .homepage150-btn:focus-visible { border-color: var(--cyan, #22d3ee); outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage150-btn:disabled { opacity: 0.45; cursor: default; }
+.homepage150-notice { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .homepage150-panel { padding: 14px 12px 12px; }
+  .homepage150-stage { padding: 12px 6px 10px; }
+  .homepage150-grid { gap: 4px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .homepage150-cell { min-height: 48px; font-size: 1rem; }
+  .homepage150-term-value { font-size: 18px; }
+  .homepage150-eq-check { font-size: 13px; }
+}
+@media (max-height: 640px) {
+  .homepage150-panel { padding: 12px 14px 10px; }
+  .homepage150-big { font-size: clamp(1.6rem, 7vh, 2.4rem); }
+  .homepage150-svg { width: min(320px, 100%); }
+  .homepage150-cell { min-height: 44px; }
+  .homepage150-quiz { font-size: clamp(1.15rem, 4.5vh, 1.6rem); }
+}
+@media print { .homepage150-overlay, .homepage150-notice { display: none !important; } }
+@media (forced-colors: active) {
+  .homepage150-panel, .homepage150-stage, .homepage150-cell, .homepage150-tool, .homepage150-btn { border-color: CanvasText; }
+  .homepage150-head, .homepage150-big, .homepage150-tool, .homepage150-cell { color: CanvasText; }
+  .homepage150-unit-label, .homepage150-road-label, .homepage150-unknown-label, .homepage150-eq-check, .homepage150-term-value, .homepage150-term-index { fill: CanvasText; }
+  .homepage150-term-box { fill: none; stroke: CanvasText; }
+  .homepage150-plus-label { fill: CanvasText; }
+  .homepage150-mat-label, .homepage150-op-label { fill: CanvasText; }
+}
 
 </style>
   <script>/* homepage-round42：樣式表是全站唯一排版來源，網路抖一下載入失敗
      整頁就沒排版；失敗時自動重試一次（加參數避開壞快取），再失敗就
      標記 class，靠上方首繪底色維持可讀。離線單檔樣式已內嵌、無此連結，
      本 script 直接略過。 */
-  (function(){var l=document.getElementById("homepage-css");if(!l)return;var retried=false;l.addEventListener("error",function(){if(retried){document.documentElement.classList.add("homepage-css-failed");return}retried=true;l.setAttribute("href","assets/portfolio.css?v=20270101de&r=1")})})();</script>
+  (function(){var l=document.getElementById("homepage-css");if(!l)return;var retried=false;l.addEventListener("error",function(){if(retried){document.documentElement.classList.add("homepage-css-failed");return}retried=true;l.setAttribute("href","assets/portfolio.css?v=20270101dj&r=1")})})();</script>
   <noscript><style>.home-live-stats,.live-band,.bento-filter,.project-view{display:none!important}</style></noscript>
   <title>Polik 專案展示｜教學、創作與系統工具總覽</title>
   <meta property="og:type" content="website">
@@ -20094,6 +20609,101 @@ html.homepage145-open { overflow: hidden; }
         hay: "微分 清除 成績 練習 derivative clear score shift+ctrl+alt+d"
       });
     }
+    /* homepage-round146：課堂積分也搜得到（動作由第 146 輪 script 提供） */
+    if (window.__homepage146IntegralState) {
+      var integral146 = window.__homepage146IntegralState();
+      items.push({
+        title: integral146.open
+          ? "關閉課堂積分（目前 " + integral146.numberText + "）"
+          : "開啟課堂積分（大圖看反導函數、定積分與積分常數 C，目前 " +
+            integral146.numberText + "，" + integral146.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "integral-toggle",
+        hay: "積分 反導函數 定積分 不定積分 面積 常數 數學 integral antiderivative ctrl+alt+i"
+      });
+      items.push({
+        title: "清除積分練習成績（" + integral146.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "integral-clear",
+        hay: "積分 清除 成績 練習 integral clear score shift+ctrl+alt+i"
+      });
+    }
+    /* homepage-round147：課堂複數也搜得到（動作由第 147 輪 script 提供） */
+    if (window.__homepage147ComplexState) {
+      var complex147 = window.__homepage147ComplexState();
+      items.push({
+        title: complex147.open
+          ? "關閉課堂複數（目前 " + complex147.numberText + "）"
+          : "開啟課堂複數（大圖看實部、虛部、共軛與模長，目前 " +
+            complex147.numberText + "，" + complex147.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "complex-toggle",
+        hay: "複數 實部 虛部 共軛 模長 i 數學 complex conjugate modulus ctrl+alt+z"
+      });
+      items.push({
+        title: "清除複數練習成績（" + complex147.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "complex-clear",
+        hay: "複數 清除 成績 練習 complex clear score shift+ctrl+alt+z"
+      });
+    }
+    /* homepage-round148：課堂集合也搜得到（動作由第 148 輪 script 提供） */
+    if (window.__homepage148SetsState) {
+      var sets148 = window.__homepage148SetsState();
+      items.push({
+        title: sets148.open
+          ? "關閉課堂集合（目前 " + sets148.numberText + "）"
+          : "開啟課堂集合（大圖看聯集、交集、差集與元素個數，目前 " +
+            sets148.numberText + "，" + sets148.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "sets-toggle",
+        hay: "集合 聯集 交集 差集 元素 個數 數學 sets union intersection ctrl+alt+u"
+      });
+      items.push({
+        title: "清除集合練習成績（" + sets148.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "sets-clear",
+        hay: "集合 清除 成績 練習 sets clear score shift+ctrl+alt+u"
+      });
+    }
+    /* homepage-round149：課堂不等式也搜得到（動作由第 149 輪 script 提供） */
+    if (window.__homepage149InequalityState) {
+      var ineq149 = window.__homepage149InequalityState();
+      items.push({
+        title: ineq149.open
+          ? "關閉課堂不等式（目前 " + ineq149.numberText + "）"
+          : "開啟課堂不等式（大圖看移項、除以負數變號與整數解，目前 " +
+            ineq149.numberText + "，" + ineq149.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "inequality-toggle",
+        hay: "不等式 移項 變號 整數解 大於 小於 數學 inequality ctrl+alt+k"
+      });
+      items.push({
+        title: "清除不等式練習成績（" + ineq149.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "inequality-clear",
+        hay: "不等式 清除 成績 練習 inequality clear score shift+ctrl+alt+k"
+      });
+    }
+    /* homepage-round150：課堂中位數與眾數也搜得到（動作由第 150 輪 script 提供） */
+    if (window.__homepage150StatsState) {
+      var stats150 = window.__homepage150StatsState();
+      items.push({
+        title: stats150.open
+          ? "關閉課堂中位數與眾數（目前 " + stats150.numberText + "）"
+          : "開啟課堂中位數與眾數（大圖看先排序、偶數個取中間兩數平均與出現最多次，目前 " +
+            stats150.numberText + "，" + stats150.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "stats-toggle",
+        hay: "中位數 眾數 平均數 全距 統計 排序 數學 median mode ctrl+alt+o"
+      });
+      items.push({
+        title: "清除中位數與眾數練習成績（" + stats150.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "stats-clear",
+        hay: "中位數 眾數 清除 成績 練習 stats clear score shift+ctrl+alt+o"
+      });
+    }
     /* homepage-round58：快捷鍵總覽也搜得到（動作由第 58 輪 script 提供） */
     if (window.__homepage58OpenShortcuts) {
       items.push({
@@ -21055,6 +21665,56 @@ html.homepage145-open { overflow: hidden; }
       if (window.__homepage145Derivative) {
         window.__homepage145Derivative(true);
       }
+    } else if (action === "integral-toggle") {
+      /* homepage-round146：面板已關閉，開關課堂積分 */
+      if (window.__homepage146Integral) {
+        window.__homepage146Integral(false);
+      }
+    } else if (action === "integral-clear") {
+      /* homepage-round146：面板已關閉，清除積分練習成績 */
+      if (window.__homepage146Integral) {
+        window.__homepage146Integral(true);
+      }
+    } else if (action === "complex-toggle") {
+      /* homepage-round147：面板已關閉，開關課堂複數 */
+      if (window.__homepage147Complex) {
+        window.__homepage147Complex(false);
+      }
+    } else if (action === "complex-clear") {
+      /* homepage-round147：面板已關閉，清除複數練習成績 */
+      if (window.__homepage147Complex) {
+        window.__homepage147Complex(true);
+      }
+    } else if (action === "sets-toggle") {
+      /* homepage-round148：面板已關閉，開關課堂集合 */
+      if (window.__homepage148Sets) {
+        window.__homepage148Sets(false);
+      }
+    } else if (action === "sets-clear") {
+      /* homepage-round148：面板已關閉，清除集合練習成績 */
+      if (window.__homepage148Sets) {
+        window.__homepage148Sets(true);
+      }
+    } else if (action === "inequality-toggle") {
+      /* homepage-round149：面板已關閉，開關課堂不等式 */
+      if (window.__homepage149Inequality) {
+        window.__homepage149Inequality(false);
+      }
+    } else if (action === "inequality-clear") {
+      /* homepage-round149：面板已關閉，清除不等式練習成績 */
+      if (window.__homepage149Inequality) {
+        window.__homepage149Inequality(true);
+      }
+    } else if (action === "stats-toggle") {
+      /* homepage-round150：面板已關閉，開關課堂中位數與眾數 */
+      if (window.__homepage150Stats) {
+        window.__homepage150Stats(false);
+      }
+    } else if (action === "stats-clear") {
+      /* homepage-round150：面板已關閉，清除中位數與眾數練習成績 */
+      if (window.__homepage150Stats) {
+        window.__homepage150Stats(true);
+      }
     } else if (action === "shortcuts") {
       /* homepage-round58：面板已關閉，打開快捷鍵總覽 */
       if (window.__homepage58OpenShortcuts) {
@@ -21943,7 +22603,22 @@ html.homepage145-open { overflow: hidden; }
       ["Shift+Ctrl+Alt+M", "清除矩陣練習成績（按兩次確認，Esc 關閉）"],
       /* homepage-round145：微分快捷鍵列入總覽 */
       ["Ctrl+Alt+D", "開關課堂微分（大圖看冪次法則指數乘下來減一、切線斜率與二階導函數，可加減、出題練習；也可從指令面板搜「微分」）"],
-      ["Shift+Ctrl+Alt+D", "清除微分練習成績（按兩次確認，Esc 關閉）"]
+      ["Shift+Ctrl+Alt+D", "清除微分練習成績（按兩次確認，Esc 關閉）"],
+      /* homepage-round146：積分快捷鍵列入總覽 */
+      ["Ctrl+Alt+I", "開關課堂積分（大圖看反導函數指數加一除以新指數、定積分與積分常數 C，可加減、出題練習；也可從指令面板搜「積分」）"],
+      ["Shift+Ctrl+Alt+I", "清除積分練習成績（按兩次確認，Esc 關閉）"],
+      /* homepage-round147：複數快捷鍵列入總覽 */
+      ["Ctrl+Alt+Z", "開關課堂複數（大圖看實部虛部分開算、i² = -1、共軛與模長，可加減、出題練習；也可從指令面板搜「複數」）"],
+      ["Shift+Ctrl+Alt+Z", "清除複數練習成績（按兩次確認，Esc 關閉）"],
+      /* homepage-round148：集合快捷鍵列入總覽 */
+      ["Ctrl+Alt+U", "開關課堂集合（大圖看聯集重複只寫一次、交集、差集與元素個數，可加減、出題練習；也可從指令面板搜「集合」）"],
+      ["Shift+Ctrl+Alt+U", "清除集合練習成績（按兩次確認，Esc 關閉）"],
+      /* homepage-round149：不等式快捷鍵列入總覽 */
+      ["Ctrl+Alt+K", "開關課堂不等式（大圖看移項變號、除以負數不等號要反過來與整數解，可加減、出題練習；也可從指令面板搜「不等式」）"],
+      ["Shift+Ctrl+Alt+K", "清除不等式練習成績（按兩次確認，Esc 關閉）"],
+      /* homepage-round150：中位數與眾數快捷鍵列入總覽 */
+      ["Ctrl+Alt+O", "開關課堂中位數與眾數（大圖看先排序、偶數個取中間兩數平均、眾數是出現最多次，可改數字、出題練習；也可從指令面板搜「中位數」）"],
+      ["Shift+Ctrl+Alt+O", "清除中位數與眾數練習成績（按兩次確認，Esc 關閉）"]
     ]],
     ["說明", [
       ["? 或 Alt+/", "打開／關閉這份快捷鍵總覽"]
@@ -69058,6 +69733,4176 @@ html.homepage145-open { overflow: hidden; }
     var hint = document.createElement("span");
     hint.setAttribute("data-homepage145", "1");
     hint.textContent = "Ctrl+Alt+D 看微分";
+    foot.appendChild(hint);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(patchFoot).observe(document.documentElement, {
+      childList: true, subtree: true
+    });
+  }
+  patchFoot();
+})();
+</script>
+
+<script>/* homepage-round146：課堂積分
+   首頁已有微分
+   （Ctrl+Alt+D）、矩陣
+   （Ctrl+Alt+M）與向量
+   （Ctrl+Alt+V），但數學課教
+   積分：反導函數、定積分與
+   積分常數 C，還要另外在
+   黑板一項一項算。
+   本輪用 Ctrl+Alt+I
+   （I 是 Integral，也可從
+   指令面板搜「積分」開啟；
+   只按 Alt+I 仍是下載截圖、
+   不衝突）：大圖看 ∫f(x)dx，
+   可加減換 a、n、b、c，
+   隨機出題練習，
+   Shift+Ctrl+Alt+I 清除
+   練習成績（按兩次確認），Esc
+   或再按 Ctrl+Alt+I 關閉。
+   成績記在本機、跨分頁同步；
+   不要追蹤訊號（DNT／GPC）時
+   不讀不存。 */
+(function () {
+  "use strict";
+  var notice = null, noticeTimer = 0;
+  var overlay = null, panel = null, bigEl = null, stageEl = null;
+  var gridEl = null, infoEl = null, quizEl = null, scoreEl = null;
+  var liveEl = null, clearBtn = null, lastFocus = null;
+  var STORE_KEY = "homepage146-integral";
+  var clearArmUntil = 0;
+  var KINDS = ["anti", "def1", "def2", "constant"];
+  function dnt() {
+    try {
+      return navigator.globalPrivacyControl === true ||
+        navigator.doNotTrack === "1" || window.doNotTrack === "1";
+    } catch (e) { return false; }
+  }
+  function clampInt(v, lo, hi, def) {
+    v = Math.floor(Number(v));
+    if (!isFinite(v)) return def;
+    return Math.max(lo, Math.min(hi, v));
+  }
+  function cleanKind(k) { return KINDS.indexOf(k) >= 0 ? k : "anti"; }
+  function cleanParams(raw, def) {
+    raw = raw && typeof raw === "object" ? raw : {};
+    var p = { a: clampInt(raw.a, -6, 6, def.a),
+      n: clampInt(raw.n, 1, 4, def.n),
+      b: clampInt(raw.b, -6, 6, def.b),
+      c: clampInt(raw.c, -6, 6, def.c) };
+    if (p.a === 0) p.a = def.a || 6;
+    return p;
+  }
+  function termText(coef, power) {
+    if (coef === 0) return "0";
+    if (power === 0) return String(coef);
+    var base = power === 1 ? "x" : "x^" + power;
+    if (coef === 1) return base;
+    if (coef === -1) return "-" + base;
+    return coef + base;
+  }
+  function polyText(terms) {
+    var out = "";
+    terms.forEach(function (t) {
+      if (t[0] === 0) return;
+      var s = termText(t[0], t[1]);
+      if (!out) out = s;
+      else if (s.charAt(0) === "-") out += " - " + s.slice(1);
+      else out += " + " + s;
+    });
+    return out || "0";
+  }
+  function gcd(a, b) {
+    a = Math.abs(a); b = Math.abs(b);
+    while (b) { var t = a % b; a = b; b = t; }
+    return a || 1;
+  }
+  function fracTerm(num, den, power) {
+    if (num === 0) return "0";
+    var g = gcd(num, den); num = num / g; den = den / g;
+    if (den === 1) return termText(num, power);
+    var coef = "(" + Math.abs(num) + "/" + den + ")";
+    var base = power === 0 ? "" : power === 1 ? "x" : "x^" + power;
+    return (num < 0 ? "-" : "") + coef + base;
+  }
+  function polyFrac(terms) {
+    var out = "";
+    terms.forEach(function (t) {
+      if (t[0] === 0) return;
+      var str = fracTerm(t[0], t[1], t[2]);
+      if (!out) out = str;
+      else if (str.charAt(0) === "-") out += " - " + str.slice(1);
+      else out += " + " + str;
+    });
+    return out || "0";
+  }
+  function fracStr(num, den) {
+    if (num === 0) return "0";
+    var g = gcd(num, den); num = num / g; den = den / g;
+    return den === 1 ? String(num) : num + "/" + den;
+  }
+  function fText(p) {
+    return polyText([[p.a, p.n], [p.b, 1], [p.c, 0]]);
+  }
+  function antiText(p, withC) {
+    var body = polyFrac([[p.a, p.n + 1, p.n + 1],
+      [p.b, 2, 2], [p.c, 1, 1]]);
+    return withC === false ? body : body + " + C";
+  }
+  function defFrac(p, k) {
+    var den = 2 * (p.n + 1);
+    var num = 2 * p.a * Math.pow(k, p.n + 1) +
+      p.b * k * k * (p.n + 1) + 2 * p.c * k * (p.n + 1);
+    var g = gcd(num, den);
+    return [num / g, den / g];
+  }
+  function defText(p, k) {
+    var f = defFrac(p, k);
+    return fracStr(f[0], f[1]);
+  }
+  function fVal(p, k) { return p.a * Math.pow(k, p.n) + p.b * k + p.c; }
+  function mainText(p) { return "∫f(x)dx = " + antiText(p); }
+  function fullText(p) {
+    return "f(x) = " + fText(p) +
+      "，∫f(x)dx = " + antiText(p) +
+      "，∫₀¹f(x)dx = " + defText(p, 1) +
+      "，∫₀²f(x)dx = " + defText(p, 2) +
+      "，∫" + p.c + "dx = " + termText(p.c, 1) + " + C";
+  }
+  function kindAnswer(kind, p) {
+    if (kind === "def1") return defText(p, 1);
+    if (kind === "def2") return defText(p, 2);
+    if (kind === "constant") return termText(p.c, 1) + " + C";
+    return antiText(p);
+  }
+  function validQuiz(kind, p) {
+    return p.a !== 0 && Math.abs(p.a) <= 6 &&
+      p.n >= 1 && p.n <= 4 &&
+      Math.abs(p.b) <= 6 && Math.abs(p.c) <= 6;
+  }
+  function validOption(str) {
+    var term = "(\\(\\d+/\\d+\\)|\\d+/\\d+|\\d+)(x(\\^\\d+)?)?|x(\\^\\d+)?|C";
+    return new RegExp("^-?(" + term + ")( [+-] (" + term + "))*$").test(str);
+  }
+  function cleanOptions(raw, ans) {
+    if (!raw || typeof raw.length !== "number" ||
+        raw.length !== 4) return [];
+    var out = [], i;
+    for (i = 0; i < 4; i++) {
+      var str = String(raw[i]);
+      if (!validOption(str)) return [];
+      if (out.indexOf(str) >= 0) return [];
+      out.push(str);
+    }
+    return out.indexOf(String(ans)) >= 0 ? out : [];
+  }
+  function clean(raw) {
+    var out = { a: 6, n: 2, b: 4, c: 5,
+      quizKind: null, quizA: null, quizN: null, quizB: null, quizC: null,
+      quizOptions: [], quizDone: false, quizRight: false,
+      total: 0, correct: 0, streak: 0, best: 0 };
+    if (!raw || typeof raw !== "object") return out;
+    var p = cleanParams(raw, out);
+    out.a = p.a; out.n = p.n; out.b = p.b; out.c = p.c;
+    if (raw.quizKind != null && raw.quizA != null) {
+      var kind = cleanKind(raw.quizKind);
+      var qp = cleanParams({ a: raw.quizA, n: raw.quizN,
+        b: raw.quizB, c: raw.quizC }, out);
+      var opts = cleanOptions(raw.quizOptions, kindAnswer(kind, qp));
+      if (opts.length === 4 && validQuiz(kind, qp)) {
+        out.quizKind = kind;
+        out.quizA = qp.a; out.quizN = qp.n;
+        out.quizB = qp.b; out.quizC = qp.c;
+        out.quizOptions = opts;
+      }
+    }
+    out.quizDone = raw.quizDone === true && out.quizKind != null;
+    out.quizRight = raw.quizRight === true && out.quizDone;
+    out.total = clampInt(raw.total, 0, 9999, 0);
+    out.correct = Math.min(out.total, clampInt(raw.correct, 0, 9999, 0));
+    out.streak = Math.min(out.correct, clampInt(raw.streak, 0, 9999, 0));
+    out.best = Math.max(out.streak,
+      Math.min(out.correct, clampInt(raw.best, 0, 9999, 0)));
+    return out;
+  }
+  var state = load();
+  function load() {
+    if (dnt()) return clean(null);
+    try {
+      return clean(JSON.parse(window.localStorage.getItem(STORE_KEY)));
+    } catch (e) { return clean(null); }
+  }
+  function save() {
+    if (dnt()) return;
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch (e) { /* 存不了只在本次有效 */ }
+  }
+  function show(msg) {
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.className = "homepage48-notice homepage146-notice";
+      notice.setAttribute("role", "status");
+      notice.setAttribute("aria-live", "polite");
+      document.body.appendChild(notice);
+    }
+    notice.textContent = msg;
+    notice.hidden = false;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(function () { notice.hidden = true; }, 4600);
+  }
+  function isOpen() { return !!(overlay && !overlay.hidden); }
+  function quizActive() { return state.quizKind != null && !state.quizDone; }
+  function shownParams() {
+    if (state.quizKind != null) {
+      return { a: state.quizA, n: state.quizN,
+        b: state.quizB, c: state.quizC };
+    }
+    return { a: state.a, n: state.n, b: state.b, c: state.c };
+  }
+  function detailText(p) {
+    if (!p) p = shownParams();
+    return fullText(p) + "。" +
+      "積分是微分的反過來：x^" + p.n + " 積分是指數加 1 變 " +
+      (p.n + 1) + "，再除以新指數 " + (p.n + 1) + "，所以 " +
+      termText(p.a, p.n) + " 積分是 " +
+      fracTerm(p.a, p.n + 1, p.n + 1) + "。" +
+      termText(p.b, 1) + " 積分是 " + fracTerm(p.b, 2, 2) +
+      "，常數 " + p.c + " 積分是 " + termText(p.c, 1) + "。" +
+      "最後要加積分常數 C，因為常數微分是 0，反推回去不知道原本的常數。" +
+      "定積分 ∫₀¹ 是把反導函數 F(1) 減 F(0)，等於 " +
+      defText(p, 1) + "，可以想成曲線下方的面積。" +
+      "不要搞混：積分是指數加 1 再除，不是微分的乘下來減 1；" +
+      "不定積分忘記加 C 也不完整。";
+  }
+  function hintText(kind, p) {
+    if (kind === "def1" || kind === "def2") {
+      var k = kind === "def1" ? 1 : 2;
+      return "先求反導函數 F(x) = " + antiText(p, false) +
+        "，再算 F(" + k + ") - F(0)。";
+    }
+    if (kind === "constant") {
+      return "常數 " + p.c + " 積分是 " + termText(p.c, 1) +
+        "，記得加 C。";
+    }
+    return "逐項積分：" + termText(p.a, p.n) + " 指數加 1、除以 " +
+      (p.n + 1) + "；" + termText(p.b, 1) + " 變 " +
+      fracTerm(p.b, 2, 2) + "；常數 " + p.c + " 變 " +
+      termText(p.c, 1) + "；最後加 C。";
+  }
+  function quizQuestion() {
+    var p = shownParams();
+    var head = "f(x) = " + fText(p) + "，";
+    if (state.quizKind === "def1") return head + "∫₀¹f(x)dx = ？";
+    if (state.quizKind === "def2") return head + "∫₀²f(x)dx = ？";
+    if (state.quizKind === "constant") {
+      return "∫" + p.c + "dx = ？";
+    }
+    return head + "∫f(x)dx = ？";
+  }
+  function quizText() {
+    if (state.quizKind == null) {
+      return "還沒有題目，按「出一題」開始練習。";
+    }
+    var q = "練習題：" + quizQuestion();
+    if (!state.quizDone) return q + "點下面的答案作答。";
+    var ans = kindAnswer(state.quizKind, shownParams());
+    return q + "答案是 " + ans +
+      (state.quizRight ? "，答對了！" : "，這一題答錯了。");
+  }
+  function scoreText() {
+    if (!state.total) return "練習成績：還沒有作答。";
+    return "練習成績：答對 " + state.correct + "／" + state.total +
+      " 題，連續答對 " + state.streak + " 題，最佳連續 " +
+      state.best + " 題。";
+  }
+  function fnBox(parts, x, y, w, label, value, cls, hide) {
+    parts.push('<rect class="homepage146-term-box ' + cls +
+      '" x="' + x + '" y="' + y + '" width="' + w +
+      '" height="76" rx="12"></rect>');
+    parts.push('<text class="homepage146-mat-label" x="' + (x + w / 2) +
+      '" y="' + (y - 10) + '">' + label + "</text>");
+    parts.push('<text class="homepage146-term-value" x="' + (x + w / 2) +
+      '" y="' + (y + 48) + '">' + (hide ? "?" : value) + "</text>");
+  }
+  function stageSvg(p, hideKind) {
+    var parts = [];
+    parts.push('<svg class="homepage146-svg" viewBox="0 0 480 360" ' +
+      'aria-hidden="true" focusable="false">');
+    parts.push('<text class="homepage146-unit-label" x="240" y="28">' +
+      "積分：指數加 1、除以新指數，最後加 C</text>");
+    parts.push('<text class="homepage146-road-label" x="240" y="60">' +
+      (hideKind ? "先在心裡算一算，再點下面的答案" :
+        "∫f(x)dx = " + antiText(p)) + "</text>");
+    fnBox(parts, 20, 104, 200, "f(x)", fText(p),
+      "homepage146-term-box-first", false);
+    parts.push('<text class="homepage146-op-label" x="240" y="152">→</text>');
+    fnBox(parts, 260, 104, 200, "∫f(x)dx", antiText(p),
+      hideKind === "anti" ? "homepage146-term-box-unknown" :
+        "homepage146-term-box-last",
+      hideKind === "anti");
+    fnBox(parts, 20, 226, 200, "∫₀¹f(x)dx", defText(p, 1),
+      hideKind === "def1" ? "homepage146-term-box-unknown" : "",
+      hideKind === "def1");
+    fnBox(parts, 260, 226, 200, "∫₀²f(x)dx",
+      defText(p, 2),
+      hideKind === "def2" ? "homepage146-term-box-unknown" : "",
+      hideKind === "def2");
+    parts.push('<text class="homepage146-eq-check" x="240" y="338">' +
+      "∫" + p.c + "dx = " +
+      (hideKind === "constant" ? "?" : termText(p.c, 1) + " + C") +
+      "；定積分是 F(上限) - F(下限)</text>");
+    parts.push("</svg>");
+    return parts.join("");
+  }
+  function render() {
+    if (!overlay) return;
+    var active = quizActive();
+    var p = shownParams();
+    bigEl.textContent = active ? quizQuestion() : mainText(p);
+    stageEl.innerHTML = stageSvg(p, active ? state.quizKind : null);
+    stageEl.setAttribute("aria-label", active
+      ? "練習題的積分圖，" + quizText()
+      : "積分圖，" + detailText(p));
+    gridEl.textContent = "";
+    gridEl.className = "homepage146-grid" +
+      (state.quizKind == null ? " homepage146-grid-empty" : "");
+    var ans = state.quizKind == null ? null :
+      String(kindAnswer(state.quizKind, p));
+    state.quizOptions.forEach(function (option) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "homepage146-cell" +
+        (state.quizDone && option === ans
+          ? " homepage146-cell-answer" : "");
+      btn.textContent = option;
+      btn.setAttribute("aria-label", "答案選項：" + option);
+      btn.addEventListener("click", function () { pick(option); });
+      gridEl.appendChild(btn);
+    });
+    infoEl.textContent = active
+      ? hintText(state.quizKind, p)
+      : detailText(p);
+    quizEl.textContent = quizText();
+    scoreEl.textContent = scoreText();
+    clearBtn.disabled = !state.total && state.quizKind == null;
+    liveEl.textContent = bigEl.textContent + "。" +
+      infoEl.textContent + quizText() + scoreText();
+  }
+  function clearQuiz() {
+    state.quizKind = null;
+    state.quizA = null; state.quizN = null;
+    state.quizB = null; state.quizC = null;
+    state.quizOptions = [];
+    state.quizDone = false; state.quizRight = false;
+  }
+  function adoptQuiz() {
+    if (state.quizDone) {
+      state.a = state.quizA; state.n = state.quizN;
+      state.b = state.quizB; state.c = state.quizC;
+    }
+  }
+  function setParams(next) {
+    if (quizActive()) { show("練習中先作答：" + quizText()); return false; }
+    var p = cleanParams(next, state);
+    if (p.a === state.a && p.n === state.n &&
+        p.b === state.b && p.c === state.c &&
+        state.quizKind == null) {
+      show("已經是 " + detailText());
+      return false;
+    }
+    state.a = p.a; state.n = p.n; state.b = p.b; state.c = p.c;
+    clearQuiz();
+    save(); render();
+    show("積分：" + detailText());
+    return true;
+  }
+  function adjust(field, delta) {
+    delta = Math.floor(Number(delta));
+    if (["a", "n", "b", "c"].indexOf(field) < 0 ||
+        [1, -1].indexOf(delta) < 0) {
+      show("請用 a、n、b、c 的加減按鈕。");
+      return false;
+    }
+    if (quizActive()) { show("練習中先作答：" + quizText()); return false; }
+    var next = { a: state.a, n: state.n, b: state.b, c: state.c };
+    next[field] += delta;
+    var names = { a: "係數 a", n: "指數 n", b: "一次項係數 b",
+      c: "常數 c" };
+    var ranges = { a: [-6, 6], n: [1, 4], b: [-6, 6], c: [-6, 6] };
+    if (next[field] < ranges[field][0] ||
+        next[field] > ranges[field][1]) {
+      show("現在是 " + fullText(shownParams()) + "；" + names[field] +
+        "只能 " + ranges[field][0] + " 到 " + ranges[field][1] +
+        "，先換一個加減。");
+      return false;
+    }
+    if (next.a === 0) {
+      show("係數 a 不能是 0，那就沒有 x^" + state.n +
+        " 這一項了，先換另一個加減。");
+      return false;
+    }
+    return setParams(next);
+  }
+  function freeView() {
+    if (state.quizKind == null) {
+      show("現在就是自由看積分，用加減按鈕換 a、n、b、c。");
+      return false;
+    }
+    adoptQuiz(); clearQuiz();
+    save(); render();
+    show("回到自由看積分：" + detailText());
+    return true;
+  }
+  function shuffle(list) {
+    var i, j, tmp;
+    for (i = list.length - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1));
+      tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+    }
+    return list;
+  }
+  function makeOptions(kind, p) {
+    var ans = String(kindAnswer(kind, p)), cand;
+    if (kind === "anti") {
+      cand = [
+        antiText(p, false),
+        polyFrac([[p.a, p.n + 1, p.n], [p.b, 2, 2], [p.c, 1, 1]]) + " + C",
+        polyFrac([[p.a, p.n, p.n + 1], [p.b, 2, 2], [p.c, 1, 1]]) + " + C",
+        polyFrac([[p.a, p.n + 1, p.n + 1], [p.b, 1, 2], [p.c, 1, 1]]) + " + C",
+        polyFrac([[p.a, p.n + 1, p.n + 1], [p.b, 2, 2], [p.c, 1, 0]]) + " + C",
+        polyFrac([[p.a * (p.n + 1), 1, p.n + 1], [p.b, 2, 2],
+          [p.c, 1, 1]]) + " + C",
+        polyText([[p.a * p.n, p.n - 1], [p.b, 0]])
+      ];
+    } else if (kind === "def1" || kind === "def2") {
+      var k = kind === "def1" ? 1 : 2;
+      var f = defFrac(p, k);
+      cand = [String(fVal(p, k)), String(p.c),
+        fracStr(f[0] + f[1], f[1]), fracStr(f[0] - f[1], f[1]),
+        defText(p, k === 1 ? 2 : 1), String(p.a + p.b + p.c),
+        String(fVal(p, 0))];
+    } else {
+      cand = [String(p.c) + " + C", "x + C", String(p.c),
+        termText(p.c + 1, 1) + " + C", termText(-p.c, 1) + " + C",
+        termText(p.c, 1)];
+    }
+    shuffle(cand);
+    var out = [ans];
+    cand.forEach(function (k2) {
+      if (out.length < 4 && validOption(k2) && out.indexOf(k2) < 0) out.push(k2);
+    });
+    var extra = 2;
+    while (out.length < 4) {
+      var str;
+      if (kind === "anti") {
+        str = polyFrac([[p.a + extra, p.n + 1, p.n + 1],
+          [p.b, 2, 2], [p.c, 1, 1]]) + " + C";
+      } else if (kind === "constant") {
+        str = termText(p.c + extra, 1) + " + C";
+      } else {
+        var kk = kind === "def1" ? 1 : 2;
+        var ff = defFrac(p, kk);
+        str = fracStr(ff[0] + extra * ff[1], ff[1]);
+      }
+      if (validOption(str) && out.indexOf(str) < 0) out.push(str);
+      extra++;
+    }
+    return shuffle(out);
+  }
+  function randInt(lo, hi) {
+    return lo + Math.floor(Math.random() * (hi - lo + 1));
+  }
+  function newQuiz() {
+    var kind, p, guard = 0;
+    var prev = state.quizKind != null
+      ? state.quizKind + ":" + state.quizA + ":" + state.quizN +
+        ":" + state.quizB + ":" + state.quizC : "";
+    do {
+      kind = KINDS[Math.floor(Math.random() * KINDS.length)];
+      p = { a: randInt(-5, 5), n: randInt(1, 4),
+        b: randInt(-5, 5), c: randInt(-5, 5) };
+      if (p.a === 0) p.a = 2;
+      if (kind === "constant" && p.c === 0) p.c = 3;
+      guard++;
+    } while (guard < 200 && (!validQuiz(kind, p) ||
+      (kind + ":" + p.a + ":" + p.n + ":" + p.b + ":" + p.c) === prev));
+    state.quizKind = kind;
+    state.quizA = p.a; state.quizN = p.n;
+    state.quizB = p.b; state.quizC = p.c;
+    state.quizOptions = makeOptions(kind, p);
+    state.quizDone = false; state.quizRight = false;
+    save(); render();
+    show(quizText());
+    return true;
+  }
+  function pick(value) {
+    if (quizActive()) return checkAnswer(value);
+    if (state.quizDone) return newQuiz();
+    show("還沒有題目，先按「出一題」。");
+    return false;
+  }
+  function checkAnswer(value) {
+    if (state.quizKind == null) {
+      show("還沒有題目，先按「出一題」。");
+      return false;
+    }
+    if (state.quizDone) return newQuiz();
+    var v = String(value);
+    if (state.quizOptions.indexOf(v) < 0) {
+      show("請點下面其中一個答案。");
+      return false;
+    }
+    var ans = kindAnswer(state.quizKind, shownParams());
+    var right = v === String(ans);
+    state.quizDone = true;
+    state.quizRight = right;
+    adoptQuiz();
+    state.total = Math.min(9999, state.total + 1);
+    if (right) {
+      state.correct = Math.min(9999, state.correct + 1);
+      state.streak = Math.min(9999, state.streak + 1);
+      state.best = Math.max(state.best, state.streak);
+    } else {
+      state.streak = 0;
+    }
+    save(); render();
+    show((right ? "答對了！" : "答錯了，正確答案是 " + ans + "。") +
+      detailText() + scoreText());
+    return true;
+  }
+  function copyResult() {
+    var text = "積分：" + detailText() + scoreText();
+    function done() { show("已複製：" + text); }
+    function fail() { show("複製失敗，請直接看畫面： " + text); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand && document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) done(); else fail();
+      } catch (e) { fail(); }
+    }
+    return true;
+  }
+  function clearScore() {
+    if (!state.total && state.quizKind == null) {
+      show("還沒有練習成績，不用清除。");
+      return false;
+    }
+    if (Date.now() > clearArmUntil) {
+      clearArmUntil = Date.now() + 8000;
+      show("再按一次「清除成績」才會清掉練習成績與目前題目" +
+        "（正在看的函數保留）。");
+      return false;
+    }
+    clearArmUntil = 0;
+    adoptQuiz(); clearQuiz();
+    state.total = 0; state.correct = 0;
+    state.streak = 0; state.best = 0;
+    save(); render();
+    show("練習成績已清除。");
+    return true;
+  }
+  function build() {
+    overlay = document.createElement("div");
+    overlay.className = "homepage146-overlay";
+    overlay.hidden = true;
+    panel = document.createElement("div");
+    panel.className = "homepage146-panel";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-modal", "true");
+    panel.setAttribute("aria-label", "課堂積分");
+    panel.tabIndex = -1;
+    var head = document.createElement("p");
+    head.className = "homepage146-head";
+    head.textContent = "課堂積分";
+    bigEl = document.createElement("p");
+    bigEl.className = "homepage146-big";
+    bigEl.setAttribute("aria-hidden", "true");
+    stageEl = document.createElement("div");
+    stageEl.className = "homepage146-stage";
+    var unit = document.createElement("p");
+    unit.className = "homepage146-unit";
+    unit.textContent = "f(x) = ax^n + bx + c；積分逐項算：指數加 1、除以新指數，最後加 C。";
+    gridEl = document.createElement("div");
+    gridEl.className = "homepage146-grid";
+    var tools = document.createElement("div");
+    tools.className = "homepage146-tools";
+    function tool(text, fn) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "homepage146-tool";
+      btn.textContent = text;
+      btn.addEventListener("click", fn);
+      tools.appendChild(btn);
+      return btn;
+    }
+    tool("a +1", function () { adjust("a", 1); });
+    tool("a -1", function () { adjust("a", -1); });
+    tool("n +1", function () { adjust("n", 1); });
+    tool("n -1", function () { adjust("n", -1); });
+    tool("b +1", function () { adjust("b", 1); });
+    tool("b -1", function () { adjust("b", -1); });
+    tool("c +1", function () { adjust("c", 1); });
+    tool("c -1", function () { adjust("c", -1); });
+    tool("出一題", function () { newQuiz(); });
+    tool("自由看積分", function () { freeView(); });
+    infoEl = document.createElement("p");
+    infoEl.className = "homepage146-info";
+    quizEl = document.createElement("p");
+    quizEl.className = "homepage146-quiz";
+    quizEl.setAttribute("aria-hidden", "true");
+    scoreEl = document.createElement("p");
+    scoreEl.className = "homepage146-score";
+    liveEl = document.createElement("p");
+    liveEl.className = "homepage146-live";
+    liveEl.setAttribute("aria-live", "polite");
+    var foot = document.createElement("div");
+    foot.className = "homepage146-foot";
+    function btn(text, fn) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "homepage146-btn";
+      b.textContent = text;
+      b.addEventListener("click", fn);
+      foot.appendChild(b);
+      return b;
+    }
+    btn("複製結果", function () { copyResult(); });
+    clearBtn = btn("清除成績", function () { clearScore(); });
+    btn("關閉", function () { close(); });
+    panel.appendChild(head);
+    panel.appendChild(bigEl);
+    panel.appendChild(stageEl);
+    panel.appendChild(unit);
+    panel.appendChild(gridEl);
+    panel.appendChild(tools);
+    panel.appendChild(infoEl);
+    panel.appendChild(quizEl);
+    panel.appendChild(scoreEl);
+    panel.appendChild(liveEl);
+    panel.appendChild(foot);
+    overlay.appendChild(panel);
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay) close();
+    });
+    document.body.appendChild(overlay);
+  }
+  function open() {
+    if (!overlay) build();
+    if (isOpen()) return true;
+    lastFocus = document.activeElement;
+    overlay.hidden = false;
+    document.documentElement.classList.add("homepage146-open");
+    render();
+    if (panel.focus) {
+      try { panel.focus({ preventScroll: true }); }
+      catch (e) { panel.focus(); }
+    }
+    show("課堂積分：" + detailText() + "Esc 關閉。");
+    return true;
+  }
+  function close() {
+    if (!isOpen()) return;
+    overlay.hidden = true;
+    document.documentElement.classList.remove("homepage146-open");
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); }
+      catch (e) { lastFocus.focus(); }
+    }
+    show("已關閉課堂積分；Ctrl+Alt+I 可再打開。");
+  }
+  function toggle(clearFirst) {
+    if (clearFirst) {
+      if (!overlay) build();
+      if (!isOpen()) open();
+      clearScore();
+      return true;
+    }
+    if (isOpen()) { close(); return false; }
+    return open();
+  }
+
+  /* 指令面板與驗證用 */
+  window.__homepage146Integral = function (clearFirst) {
+    return toggle(!!clearFirst);
+  };
+  window.__homepage146IntegralState = function () {
+    var p = shownParams();
+    return {
+      open: isOpen(), a: state.a, n: state.n, b: state.b, c: state.c,
+      shownA: p.a, shownN: p.n, shownB: p.b, shownC: p.c,
+      fText: fText(p), antiText: antiText(p),
+      def1: defText(p, 1), def2: defText(p, 2),
+      mainText: mainText(p),
+      numberText: fullText(p), detailText: detailText(),
+      quizKind: state.quizKind,
+      quizA: state.quizA, quizN: state.quizN,
+      quizB: state.quizB, quizC: state.quizC,
+      quizAnswer: state.quizKind == null ? null :
+        kindAnswer(state.quizKind, p),
+      quizOptions: state.quizOptions.slice(),
+      quizDone: state.quizDone, quizRight: state.quizRight,
+      quizText: quizText(), scoreText: scoreText(),
+      totalAnswered: state.total, correct: state.correct,
+      streak: state.streak, best: state.best
+    };
+  };
+  window.__homepage146IntegralControl = function (action, value) {
+    if (!overlay) build();
+    if (action === "set" && value) {
+      setParams(value);
+    } else if (action === "adjust" && value) {
+      adjust(value.field, value.delta);
+    } else if (action === "free") freeView();
+    else if (action === "newQuiz") newQuiz();
+    else if (action === "setQuiz" && value) {
+      var kind = cleanKind(value.kind);
+      var qp = cleanParams(value, state);
+      var opts = cleanOptions(value.options, kindAnswer(kind, qp));
+      if (opts.length === 4 && validQuiz(kind, qp)) {
+        state.quizKind = kind;
+        state.quizA = qp.a; state.quizN = qp.n;
+        state.quizB = qp.b; state.quizC = qp.c;
+      } else {
+        state.quizKind = null;
+        state.quizA = null; state.quizN = null;
+        state.quizB = null; state.quizC = null;
+      }
+      state.quizOptions = opts;
+      state.quizDone = false; state.quizRight = false;
+      save(); render();
+    } else if (action === "answer") checkAnswer(value);
+    else if (action === "pick") pick(value);
+    else if (action === "clearScore") clearScore();
+    else if (action === "copy") copyResult();
+    return window.__homepage146IntegralState();
+  };
+
+  function inField(t) {
+    return !!(t && (t.isContentEditable ||
+      /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || "") ||
+      (t.closest && t.closest(".cmdk"))));
+  }
+  function otherDialogOpen() {
+    var dlg = document.querySelector("dialog.cmdk");
+    if (dlg && dlg.open) return true;
+    var els = document.querySelectorAll(
+      ".homepage58-overlay, .homepage60-overlay, " +
+      ".homepage61-panel, .homepage76-overlay, " +
+      ".homepage77-overlay, .homepage80-overlay, " +
+      ".homepage81-overlay, .homepage82-overlay, " +
+      ".homepage83-overlay, .homepage84-overlay, " +
+      ".homepage85-overlay, .homepage86-overlay, " +
+      ".homepage87-overlay, .homepage88-overlay, " +
+      ".homepage89-overlay, .homepage90-overlay, " +
+      ".homepage91-overlay, .homepage92-overlay, " +
+      ".homepage93-overlay, .homepage94-overlay, " +
+      ".homepage95-overlay, .homepage96-overlay, " +
+      ".homepage97-overlay, .homepage98-overlay, " +
+      ".homepage99-overlay, .homepage100-overlay, " +
+      ".homepage101-overlay, .homepage102-overlay, " +
+      ".homepage103-overlay, .homepage104-overlay, " +
+      ".homepage105-overlay, .homepage106-overlay, " +
+      ".homepage107-overlay, .homepage108-overlay, " +
+      ".homepage109-overlay, .homepage110-overlay, " +
+      ".homepage111-overlay, .homepage112-overlay, " +
+      ".homepage113-overlay, .homepage114-overlay, " +
+      ".homepage115-overlay, .homepage116-overlay, " +
+      ".homepage117-overlay, .homepage118-overlay, " +
+      ".homepage119-overlay, .homepage120-overlay, " +
+      ".homepage121-overlay, .homepage122-overlay, " +
+      ".homepage123-overlay, .homepage124-overlay, " +
+      ".homepage125-overlay, .homepage126-overlay, " +
+      ".homepage127-overlay, .homepage128-overlay, " +
+      ".homepage129-overlay, .homepage130-overlay, " +
+      ".homepage131-overlay, .homepage132-overlay, " +
+      ".homepage133-overlay, .homepage134-overlay, " +
+      ".homepage135-overlay, .homepage136-overlay, " +
+      ".homepage137-overlay, .homepage138-overlay, " +
+      ".homepage139-overlay, .homepage140-overlay, " +
+      ".homepage141-overlay, .homepage142-overlay, " +
+      ".homepage143-overlay, .homepage144-overlay, " +
+      ".homepage145-overlay");
+    for (var i = 0; i < els.length; i++) {
+      if (!els[i].hidden) return true;
+    }
+    return false;
+  }
+  window.addEventListener("storage", function (e) {
+    if (!e || e.key !== STORE_KEY || dnt()) return;
+    try { state = clean(JSON.parse(e.newValue)); }
+    catch (err) { return; }
+    if (isOpen()) render();
+  });
+  /* 用 window 捕捉先於先前輪次的 document 處理，
+     面板開啟時其他 Alt 快捷鍵不搶操作 */
+  window.addEventListener("keydown", function (e) {
+    if (e.isComposing) return;
+    var isKey = e.code === "KeyI" ||
+      e.key === "i" || e.key === "I";
+    if (isOpen()) {
+      if (e.key === "Escape") {
+        e.preventDefault(); e.stopPropagation(); close(); return;
+      }
+      if (e.ctrlKey && e.altKey && !e.metaKey && isKey) {
+        e.preventDefault(); e.stopPropagation();
+        if (e.shiftKey) clearScore(); else close();
+        return;
+      }
+      if (e.altKey) {
+        e.preventDefault(); e.stopPropagation(); return;
+      }
+      if (e.key === "Tab") {
+        var els = panel.querySelectorAll("button, input");
+        var usable = [];
+        for (var i = 0; i < els.length; i++) {
+          if (!els[i].disabled) usable.push(els[i]);
+        }
+        if (!usable.length) return;
+        var firstBtn = usable[0];
+        var lastBtn = usable[usable.length - 1];
+        var idx = usable.indexOf(document.activeElement);
+        if (e.shiftKey && idx <= 0) {
+          e.preventDefault(); lastBtn.focus();
+        } else if (!e.shiftKey && idx === usable.length - 1) {
+          e.preventDefault(); firstBtn.focus();
+        }
+      }
+      return;
+    }
+    if (e.metaKey || !e.ctrlKey || !e.altKey || !isKey) return;
+    if (inField(e.target) || otherDialogOpen()) return;
+    e.preventDefault(); e.stopPropagation();
+    toggle(!!e.shiftKey);
+  }, true);
+
+  /* 指令面板頁尾補提示，讓 Ctrl+Alt+I 找得到（不新增按鈕） */
+  function patchFoot() {
+    var foot = document.querySelector(".cmdk .cmdk-foot");
+    if (!foot || foot.querySelector("[data-homepage146]")) return;
+    var hint = document.createElement("span");
+    hint.setAttribute("data-homepage146", "1");
+    hint.textContent = "Ctrl+Alt+I 看積分";
+    foot.appendChild(hint);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(patchFoot).observe(document.documentElement, {
+      childList: true, subtree: true
+    });
+  }
+  patchFoot();
+})();
+</script>
+
+<script>/* homepage-round147：課堂複數
+   首頁已有積分
+   （Ctrl+Alt+I）、微分
+   （Ctrl+Alt+D）與矩陣
+   （Ctrl+Alt+M），但數學課教
+   複數：實部、虛部、共軛與
+   模長，還要另外在黑板
+   一項一項算。
+   本輪用 Ctrl+Alt+Z
+   （複數常用 z 表示，也可從
+   指令面板搜「複數」開啟；
+   只按 Alt+Z 仍是放大截圖、
+   不衝突）：大圖看 z 與 w，
+   可加減換 a、b、c、d，
+   隨機出題練習，
+   Shift+Ctrl+Alt+Z 清除
+   練習成績（按兩次確認），Esc
+   或再按 Ctrl+Alt+Z 關閉。
+   成績記在本機、跨分頁同步；
+   不要追蹤訊號（DNT／GPC）時
+   不讀不存。 */
+(function () {
+  "use strict";
+  var notice = null, noticeTimer = 0;
+  var overlay = null, panel = null, bigEl = null, stageEl = null;
+  var gridEl = null, infoEl = null, quizEl = null, scoreEl = null;
+  var liveEl = null, clearBtn = null, lastFocus = null;
+  var STORE_KEY = "homepage147-complex";
+  var clearArmUntil = 0;
+  var KINDS = ["add", "mul", "conj", "modulus"];
+  function dnt() {
+    try {
+      return navigator.globalPrivacyControl === true ||
+        navigator.doNotTrack === "1" || window.doNotTrack === "1";
+    } catch (e) { return false; }
+  }
+  function clampInt(v, lo, hi, def) {
+    v = Math.floor(Number(v));
+    if (!isFinite(v)) return def;
+    return Math.max(lo, Math.min(hi, v));
+  }
+  function cleanKind(k) { return KINDS.indexOf(k) >= 0 ? k : "add"; }
+  function cleanParams(raw, def) {
+    raw = raw && typeof raw === "object" ? raw : {};
+    var p = { a: clampInt(raw.a, -6, 6, def.a),
+      b: clampInt(raw.b, -6, 6, def.b),
+      c: clampInt(raw.c, -6, 6, def.c),
+      d: clampInt(raw.d, -6, 6, def.d) };
+    if (p.b === 0) p.b = def.b || 4;
+    if (p.d === 0) p.d = def.d || -2;
+    return p;
+  }
+  function imagText(coef) {
+    if (coef === 1) return "i";
+    if (coef === -1) return "-i";
+    return coef + "i";
+  }
+  function complexText(re, im) {
+    if (im === 0) return String(re);
+    if (re === 0) return imagText(im);
+    if (im > 0) return re + " + " + imagText(im);
+    return re + " - " + imagText(-im);
+  }
+  function zText(p) { return complexText(p.a, p.b); }
+  function wText(p) { return complexText(p.c, p.d); }
+  function addText(p) { return complexText(p.a + p.c, p.b + p.d); }
+  function subText(p) { return complexText(p.a - p.c, p.b - p.d); }
+  function mulText(p) {
+    return complexText(p.a * p.c - p.b * p.d,
+      p.a * p.d + p.b * p.c);
+  }
+  function conjText(p) { return complexText(p.a, -p.b); }
+  function modulusText(re, im) {
+    var n = re * re + im * im;
+    var r = Math.round(Math.sqrt(n));
+    if (r * r === n) return String(r);
+    for (var k = Math.floor(Math.sqrt(n)); k >= 2; k--) {
+      if (n % (k * k) === 0) return k + "√" + (n / (k * k));
+    }
+    return "√" + n;
+  }
+  function mainText(p) { return "z + w = " + addText(p); }
+  function fullText(p) {
+    return "z = " + zText(p) + "，w = " + wText(p) +
+      "，z + w = " + addText(p) +
+      "，z - w = " + subText(p) +
+      "，z × w = " + mulText(p) +
+      "，z 的共軛複數 = " + conjText(p) +
+      "，|z| = " + modulusText(p.a, p.b);
+  }
+  function kindAnswer(kind, p) {
+    if (kind === "mul") return mulText(p);
+    if (kind === "conj") return conjText(p);
+    if (kind === "modulus") return modulusText(p.a, p.b);
+    return addText(p);
+  }
+  function validQuiz(kind, p) {
+    return Math.abs(p.a) <= 6 && p.b !== 0 && Math.abs(p.b) <= 6 &&
+      Math.abs(p.c) <= 6 && p.d !== 0 && Math.abs(p.d) <= 6;
+  }
+  function validOption(str) {
+    return /^-?\d+( [+-] (\d+)?i)?$/.test(str) ||
+      /^-?(\d+)?i$/.test(str) ||
+      /^(\d+)?√\d+$/.test(str);
+  }
+  function cleanOptions(raw, ans) {
+    if (!raw || typeof raw.length !== "number" ||
+        raw.length !== 4) return [];
+    var out = [], i;
+    for (i = 0; i < 4; i++) {
+      var str = String(raw[i]);
+      if (!validOption(str)) return [];
+      if (out.indexOf(str) >= 0) return [];
+      out.push(str);
+    }
+    return out.indexOf(String(ans)) >= 0 ? out : [];
+  }
+  function clean(raw) {
+    var out = { a: 3, b: 4, c: 1, d: -2,
+      quizKind: null, quizA: null, quizB: null, quizC: null, quizD: null,
+      quizOptions: [], quizDone: false, quizRight: false,
+      total: 0, correct: 0, streak: 0, best: 0 };
+    if (!raw || typeof raw !== "object") return out;
+    var p = cleanParams(raw, out);
+    out.a = p.a; out.b = p.b; out.c = p.c; out.d = p.d;
+    if (raw.quizKind != null && raw.quizA != null) {
+      var kind = cleanKind(raw.quizKind);
+      var qp = cleanParams({ a: raw.quizA, b: raw.quizB,
+        c: raw.quizC, d: raw.quizD }, out);
+      var opts = cleanOptions(raw.quizOptions, kindAnswer(kind, qp));
+      if (opts.length === 4 && validQuiz(kind, qp)) {
+        out.quizKind = kind;
+        out.quizA = qp.a; out.quizB = qp.b;
+        out.quizC = qp.c; out.quizD = qp.d;
+        out.quizOptions = opts;
+      }
+    }
+    out.quizDone = raw.quizDone === true && out.quizKind != null;
+    out.quizRight = raw.quizRight === true && out.quizDone;
+    out.total = clampInt(raw.total, 0, 9999, 0);
+    out.correct = Math.min(out.total, clampInt(raw.correct, 0, 9999, 0));
+    out.streak = Math.min(out.correct, clampInt(raw.streak, 0, 9999, 0));
+    out.best = Math.max(out.streak,
+      Math.min(out.correct, clampInt(raw.best, 0, 9999, 0)));
+    return out;
+  }
+  var state = load();
+  function load() {
+    if (dnt()) return clean(null);
+    try {
+      return clean(JSON.parse(window.localStorage.getItem(STORE_KEY)));
+    } catch (e) { return clean(null); }
+  }
+  function save() {
+    if (dnt()) return;
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch (e) { /* 存不了只在本次有效 */ }
+  }
+  function show(msg) {
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.className = "homepage48-notice homepage147-notice";
+      notice.setAttribute("role", "status");
+      notice.setAttribute("aria-live", "polite");
+      document.body.appendChild(notice);
+    }
+    notice.textContent = msg;
+    notice.hidden = false;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(function () { notice.hidden = true; }, 4600);
+  }
+  function isOpen() { return !!(overlay && !overlay.hidden); }
+  function quizActive() { return state.quizKind != null && !state.quizDone; }
+  function shownParams() {
+    if (state.quizKind != null) {
+      return { a: state.quizA, b: state.quizB,
+        c: state.quizC, d: state.quizD };
+    }
+    return { a: state.a, b: state.b, c: state.c, d: state.d };
+  }
+  function detailText(p) {
+    if (!p) p = shownParams();
+    return fullText(p) + "。" +
+      "複數 z = a + bi 裡，a 是實部、b 是虛部，i 滿足 i² = -1。" +
+      "相加時實部加實部、虛部加虛部：" +
+      zText(p) + " 加 " + wText(p) + " 等於 " + addText(p) + "。" +
+      "相乘要把 i² 換成 -1，所以實部是 ac - bd、虛部是 ad + bc，" +
+      "z × w = " + mulText(p) + "。" +
+      "共軛複數只把虛部變號：" + zText(p) + " 的共軛是 " +
+      conjText(p) + "，實部不變。" +
+      "模長 |z| 是複數平面上到原點的距離，|z| = √(a² + b²) = " +
+      modulusText(p.a, p.b) + "。" +
+      "不要搞混：i² 是 -1 不是 1；模長要開根號，不是 a² + b² 本身。";
+  }
+  function hintText(kind, p) {
+    if (kind === "mul") {
+      return "逐項相乘，遇到 i² 換成 -1：實部 ac - bd = " +
+        (p.a * p.c - p.b * p.d) + "，虛部 ad + bc = " +
+        (p.a * p.d + p.b * p.c) + "。";
+    }
+    if (kind === "conj") {
+      return "共軛只把虛部 " + p.b + " 變號，實部 " + p.a + " 不變。";
+    }
+    if (kind === "modulus") {
+      return "|z| = √(a² + b²) = √(" + (p.a * p.a) + " + " +
+        (p.b * p.b) + ")，記得開根號。";
+    }
+    return "實部 " + p.a + " 加 " + p.c + "，虛部 " + p.b +
+      " 加 " + p.d + "，分開算。";
+  }
+  function quizQuestion() {
+    var p = shownParams();
+    var head = "z = " + zText(p) + "，w = " + wText(p) + "，";
+    if (state.quizKind === "mul") return head + "z × w = ？";
+    if (state.quizKind === "conj") {
+      return "z = " + zText(p) + "，z 的共軛複數 = ？";
+    }
+    if (state.quizKind === "modulus") {
+      return "z = " + zText(p) + "，|z| = ？";
+    }
+    return head + "z + w = ？";
+  }
+  function quizText() {
+    if (state.quizKind == null) {
+      return "還沒有題目，按「出一題」開始練習。";
+    }
+    var q = "練習題：" + quizQuestion();
+    if (!state.quizDone) return q + "點下面的答案作答。";
+    var ans = kindAnswer(state.quizKind, shownParams());
+    return q + "答案是 " + ans +
+      (state.quizRight ? "，答對了！" : "，這一題答錯了。");
+  }
+  function scoreText() {
+    if (!state.total) return "練習成績：還沒有作答。";
+    return "練習成績：答對 " + state.correct + "／" + state.total +
+      " 題，連續答對 " + state.streak + " 題，最佳連續 " +
+      state.best + " 題。";
+  }
+  function fnBox(parts, x, y, w, label, value, cls, hide) {
+    parts.push('<rect class="homepage147-term-box ' + cls +
+      '" x="' + x + '" y="' + y + '" width="' + w +
+      '" height="76" rx="12"></rect>');
+    parts.push('<text class="homepage147-mat-label" x="' + (x + w / 2) +
+      '" y="' + (y - 10) + '">' + label + "</text>");
+    parts.push('<text class="homepage147-term-value" x="' + (x + w / 2) +
+      '" y="' + (y + 48) + '">' + (hide ? "?" : value) + "</text>");
+  }
+  function stageSvg(p, hideKind) {
+    var parts = [];
+    parts.push('<svg class="homepage147-svg" viewBox="0 0 480 360" ' +
+      'aria-hidden="true" focusable="false">');
+    parts.push('<text class="homepage147-unit-label" x="240" y="28">' +
+      "複數：實部、虛部分開算，i² = -1</text>");
+    parts.push('<text class="homepage147-road-label" x="240" y="60">' +
+      (hideKind ? "先在心裡算一算，再點下面的答案" :
+        "z × w = " + mulText(p)) + "</text>");
+    fnBox(parts, 20, 104, 200, "z = a + bi", zText(p),
+      "homepage147-term-box-first", false);
+    parts.push('<text class="homepage147-op-label" x="240" y="152">+</text>');
+    fnBox(parts, 260, 104, 200, "w = c + di", wText(p),
+      "homepage147-term-box-last", false);
+    fnBox(parts, 20, 226, 200, "z + w", addText(p),
+      hideKind === "add" ? "homepage147-term-box-unknown" : "",
+      hideKind === "add");
+    fnBox(parts, 260, 226, 200, "z × w", mulText(p),
+      hideKind === "mul" ? "homepage147-term-box-unknown" : "",
+      hideKind === "mul");
+    parts.push('<text class="homepage147-eq-check" x="240" y="338">' +
+      "共軛 = " +
+      (hideKind === "conj" ? "?" : conjText(p)) +
+      "；|z| = " +
+      (hideKind === "modulus" ? "?" : modulusText(p.a, p.b)) +
+      "</text>");
+    parts.push("</svg>");
+    return parts.join("");
+  }
+  function render() {
+    if (!overlay) return;
+    var active = quizActive();
+    var p = shownParams();
+    bigEl.textContent = active ? quizQuestion() : mainText(p);
+    stageEl.innerHTML = stageSvg(p, active ? state.quizKind : null);
+    stageEl.setAttribute("aria-label", active
+      ? "練習題的複數圖，" + quizText()
+      : "複數圖，" + detailText(p));
+    gridEl.textContent = "";
+    gridEl.className = "homepage147-grid" +
+      (state.quizKind == null ? " homepage147-grid-empty" : "");
+    var ans = state.quizKind == null ? null :
+      String(kindAnswer(state.quizKind, p));
+    state.quizOptions.forEach(function (option) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "homepage147-cell" +
+        (state.quizDone && option === ans
+          ? " homepage147-cell-answer" : "");
+      btn.textContent = option;
+      btn.setAttribute("aria-label", "答案選項：" + option);
+      btn.addEventListener("click", function () { pick(option); });
+      gridEl.appendChild(btn);
+    });
+    infoEl.textContent = active
+      ? hintText(state.quizKind, p)
+      : detailText(p);
+    quizEl.textContent = quizText();
+    scoreEl.textContent = scoreText();
+    clearBtn.disabled = !state.total && state.quizKind == null;
+    liveEl.textContent = bigEl.textContent + "。" +
+      infoEl.textContent + quizText() + scoreText();
+  }
+  function clearQuiz() {
+    state.quizKind = null;
+    state.quizA = null; state.quizB = null;
+    state.quizC = null; state.quizD = null;
+    state.quizOptions = [];
+    state.quizDone = false; state.quizRight = false;
+  }
+  function adoptQuiz() {
+    if (state.quizDone) {
+      state.a = state.quizA; state.b = state.quizB;
+      state.c = state.quizC; state.d = state.quizD;
+    }
+  }
+  function setParams(next) {
+    if (quizActive()) { show("練習中先作答：" + quizText()); return false; }
+    var p = cleanParams(next, state);
+    if (p.a === state.a && p.b === state.b &&
+        p.c === state.c && p.d === state.d &&
+        state.quizKind == null) {
+      show("已經是 " + detailText());
+      return false;
+    }
+    state.a = p.a; state.b = p.b; state.c = p.c; state.d = p.d;
+    clearQuiz();
+    save(); render();
+    show("複數：" + detailText());
+    return true;
+  }
+  function adjust(field, delta) {
+    delta = Math.floor(Number(delta));
+    if (["a", "b", "c", "d"].indexOf(field) < 0 ||
+        [1, -1].indexOf(delta) < 0) {
+      show("請用 a、b、c、d 的加減按鈕。");
+      return false;
+    }
+    if (quizActive()) { show("練習中先作答：" + quizText()); return false; }
+    var next = { a: state.a, b: state.b, c: state.c, d: state.d };
+    next[field] += delta;
+    var names = { a: "z 的實部 a", b: "z 的虛部 b",
+      c: "w 的實部 c", d: "w 的虛部 d" };
+    if (next[field] < -6 || next[field] > 6) {
+      show("現在是 " + fullText(shownParams()) + "；" + names[field] +
+        "只能 -6 到 6，先換一個加減。");
+      return false;
+    }
+    if (next.b === 0 || next.d === 0) {
+      show("虛部不能是 0，那就變成實數、看不到 i 了，先換另一個加減。");
+      return false;
+    }
+    return setParams(next);
+  }
+  function freeView() {
+    if (state.quizKind == null) {
+      show("現在就是自由看複數，用加減按鈕換 a、b、c、d。");
+      return false;
+    }
+    adoptQuiz(); clearQuiz();
+    save(); render();
+    show("回到自由看複數：" + detailText());
+    return true;
+  }
+  function shuffle(list) {
+    var i, j, tmp;
+    for (i = list.length - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1));
+      tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+    }
+    return list;
+  }
+  function makeOptions(kind, p) {
+    var ans = String(kindAnswer(kind, p)), cand;
+    if (kind === "add") {
+      cand = [
+        complexText(p.a + p.c, p.b - p.d),
+        complexText(p.a - p.c, p.b + p.d),
+        complexText(p.a + p.c + 1, p.b + p.d),
+        complexText(p.a + p.c, p.b + p.d + 1),
+        subText(p),
+        complexText(p.b + p.d, p.a + p.c)
+      ];
+    } else if (kind === "mul") {
+      cand = [
+        complexText(p.a * p.c + p.b * p.d, p.a * p.d + p.b * p.c),
+        complexText(p.a * p.c - p.b * p.d, p.a * p.d - p.b * p.c),
+        complexText(p.a * p.c, p.b * p.d),
+        complexText(p.a * p.c - p.b * p.d + 1, p.a * p.d + p.b * p.c),
+        complexText(p.a * p.c - p.b * p.d, p.a * p.d + p.b * p.c + 1),
+        addText(p)
+      ];
+    } else if (kind === "conj") {
+      cand = [
+        zText(p),
+        complexText(-p.a, -p.b),
+        complexText(-p.a, p.b),
+        complexText(p.b, p.a),
+        complexText(p.a, -p.b + 1),
+        complexText(p.a + 1, -p.b)
+      ];
+    } else {
+      cand = [
+        String(p.a * p.a + p.b * p.b),
+        String(Math.abs(p.a) + Math.abs(p.b)),
+        modulusText(p.a, 0),
+        modulusText(0, p.b),
+        modulusText(p.a + 1, p.b),
+        modulusText(p.a, p.b + 1),
+        String(Math.abs(p.a - p.b))
+      ];
+    }
+    shuffle(cand);
+    var out = [ans];
+    cand.forEach(function (k2) {
+      if (out.length < 4 && validOption(k2) && out.indexOf(k2) < 0) out.push(k2);
+    });
+    var extra = 2;
+    while (out.length < 4) {
+      var str;
+      if (kind === "modulus") {
+        str = modulusText(p.a + extra, p.b);
+      } else if (kind === "conj") {
+        str = complexText(p.a + extra, -p.b);
+      } else if (kind === "mul") {
+        str = complexText(p.a * p.c - p.b * p.d + extra,
+          p.a * p.d + p.b * p.c);
+      } else {
+        str = complexText(p.a + p.c + extra, p.b + p.d);
+      }
+      if (validOption(str) && out.indexOf(str) < 0) out.push(str);
+      extra++;
+    }
+    return shuffle(out);
+  }
+  function randInt(lo, hi) {
+    return lo + Math.floor(Math.random() * (hi - lo + 1));
+  }
+  function newQuiz() {
+    var kind, p, guard = 0;
+    var prev = state.quizKind != null
+      ? state.quizKind + ":" + state.quizA + ":" + state.quizB +
+        ":" + state.quizC + ":" + state.quizD : "";
+    do {
+      kind = KINDS[Math.floor(Math.random() * KINDS.length)];
+      p = { a: randInt(-5, 5), b: randInt(-5, 5),
+        c: randInt(-5, 5), d: randInt(-5, 5) };
+      if (p.b === 0) p.b = 3;
+      if (p.d === 0) p.d = -2;
+      guard++;
+    } while (guard < 200 && (!validQuiz(kind, p) ||
+      (kind + ":" + p.a + ":" + p.b + ":" + p.c + ":" + p.d) === prev));
+    state.quizKind = kind;
+    state.quizA = p.a; state.quizB = p.b;
+    state.quizC = p.c; state.quizD = p.d;
+    state.quizOptions = makeOptions(kind, p);
+    state.quizDone = false; state.quizRight = false;
+    save(); render();
+    show(quizText());
+    return true;
+  }
+  function pick(value) {
+    if (quizActive()) return checkAnswer(value);
+    if (state.quizDone) return newQuiz();
+    show("還沒有題目，先按「出一題」。");
+    return false;
+  }
+  function checkAnswer(value) {
+    if (state.quizKind == null) {
+      show("還沒有題目，先按「出一題」。");
+      return false;
+    }
+    if (state.quizDone) return newQuiz();
+    var v = String(value);
+    if (state.quizOptions.indexOf(v) < 0) {
+      show("請點下面其中一個答案。");
+      return false;
+    }
+    var ans = kindAnswer(state.quizKind, shownParams());
+    var right = v === String(ans);
+    state.quizDone = true;
+    state.quizRight = right;
+    adoptQuiz();
+    state.total = Math.min(9999, state.total + 1);
+    if (right) {
+      state.correct = Math.min(9999, state.correct + 1);
+      state.streak = Math.min(9999, state.streak + 1);
+      state.best = Math.max(state.best, state.streak);
+    } else {
+      state.streak = 0;
+    }
+    save(); render();
+    show((right ? "答對了！" : "答錯了，正確答案是 " + ans + "。") +
+      detailText() + scoreText());
+    return true;
+  }
+  function copyResult() {
+    var text = "複數：" + detailText() + scoreText();
+    function done() { show("已複製：" + text); }
+    function fail() { show("複製失敗，請直接看畫面： " + text); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand && document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) done(); else fail();
+      } catch (e) { fail(); }
+    }
+    return true;
+  }
+  function clearScore() {
+    if (!state.total && state.quizKind == null) {
+      show("還沒有練習成績，不用清除。");
+      return false;
+    }
+    if (Date.now() > clearArmUntil) {
+      clearArmUntil = Date.now() + 8000;
+      show("再按一次「清除成績」才會清掉練習成績與目前題目" +
+        "（正在看的複數保留）。");
+      return false;
+    }
+    clearArmUntil = 0;
+    adoptQuiz(); clearQuiz();
+    state.total = 0; state.correct = 0;
+    state.streak = 0; state.best = 0;
+    save(); render();
+    show("練習成績已清除。");
+    return true;
+  }
+  function build() {
+    overlay = document.createElement("div");
+    overlay.className = "homepage147-overlay";
+    overlay.hidden = true;
+    panel = document.createElement("div");
+    panel.className = "homepage147-panel";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-modal", "true");
+    panel.setAttribute("aria-label", "課堂複數");
+    panel.tabIndex = -1;
+    var head = document.createElement("p");
+    head.className = "homepage147-head";
+    head.textContent = "課堂複數";
+    bigEl = document.createElement("p");
+    bigEl.className = "homepage147-big";
+    bigEl.setAttribute("aria-hidden", "true");
+    stageEl = document.createElement("div");
+    stageEl.className = "homepage147-stage";
+    var unit = document.createElement("p");
+    unit.className = "homepage147-unit";
+    unit.textContent = "z = a + bi，w = c + di；實部、虛部分開算，i² = -1。";
+    gridEl = document.createElement("div");
+    gridEl.className = "homepage147-grid";
+    var tools = document.createElement("div");
+    tools.className = "homepage147-tools";
+    function tool(text, fn) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "homepage147-tool";
+      btn.textContent = text;
+      btn.addEventListener("click", fn);
+      tools.appendChild(btn);
+      return btn;
+    }
+    tool("a +1", function () { adjust("a", 1); });
+    tool("a -1", function () { adjust("a", -1); });
+    tool("b +1", function () { adjust("b", 1); });
+    tool("b -1", function () { adjust("b", -1); });
+    tool("c +1", function () { adjust("c", 1); });
+    tool("c -1", function () { adjust("c", -1); });
+    tool("d +1", function () { adjust("d", 1); });
+    tool("d -1", function () { adjust("d", -1); });
+    tool("出一題", function () { newQuiz(); });
+    tool("自由看複數", function () { freeView(); });
+    infoEl = document.createElement("p");
+    infoEl.className = "homepage147-info";
+    quizEl = document.createElement("p");
+    quizEl.className = "homepage147-quiz";
+    quizEl.setAttribute("aria-hidden", "true");
+    scoreEl = document.createElement("p");
+    scoreEl.className = "homepage147-score";
+    liveEl = document.createElement("p");
+    liveEl.className = "homepage147-live";
+    liveEl.setAttribute("aria-live", "polite");
+    var foot = document.createElement("div");
+    foot.className = "homepage147-foot";
+    function btn(text, fn) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "homepage147-btn";
+      b.textContent = text;
+      b.addEventListener("click", fn);
+      foot.appendChild(b);
+      return b;
+    }
+    btn("複製結果", function () { copyResult(); });
+    clearBtn = btn("清除成績", function () { clearScore(); });
+    btn("關閉", function () { close(); });
+    panel.appendChild(head);
+    panel.appendChild(bigEl);
+    panel.appendChild(stageEl);
+    panel.appendChild(unit);
+    panel.appendChild(gridEl);
+    panel.appendChild(tools);
+    panel.appendChild(infoEl);
+    panel.appendChild(quizEl);
+    panel.appendChild(scoreEl);
+    panel.appendChild(liveEl);
+    panel.appendChild(foot);
+    overlay.appendChild(panel);
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay) close();
+    });
+    document.body.appendChild(overlay);
+  }
+  function open() {
+    if (!overlay) build();
+    if (isOpen()) return true;
+    lastFocus = document.activeElement;
+    overlay.hidden = false;
+    document.documentElement.classList.add("homepage147-open");
+    render();
+    if (panel.focus) {
+      try { panel.focus({ preventScroll: true }); }
+      catch (e) { panel.focus(); }
+    }
+    show("課堂複數：" + detailText() + "Esc 關閉。");
+    return true;
+  }
+  function close() {
+    if (!isOpen()) return;
+    overlay.hidden = true;
+    document.documentElement.classList.remove("homepage147-open");
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); }
+      catch (e) { lastFocus.focus(); }
+    }
+    show("已關閉課堂複數；Ctrl+Alt+Z 可再打開。");
+  }
+  function toggle(clearFirst) {
+    if (clearFirst) {
+      if (!overlay) build();
+      if (!isOpen()) open();
+      clearScore();
+      return true;
+    }
+    if (isOpen()) { close(); return false; }
+    return open();
+  }
+
+  /* 指令面板與驗證用 */
+  window.__homepage147Complex = function (clearFirst) {
+    return toggle(!!clearFirst);
+  };
+  window.__homepage147ComplexState = function () {
+    var p = shownParams();
+    return {
+      open: isOpen(), a: state.a, b: state.b, c: state.c, d: state.d,
+      shownA: p.a, shownB: p.b, shownC: p.c, shownD: p.d,
+      zText: zText(p), wText: wText(p),
+      addText: addText(p), mulText: mulText(p),
+      conjText: conjText(p), modulusText: modulusText(p.a, p.b),
+      mainText: mainText(p),
+      numberText: fullText(p), detailText: detailText(),
+      quizKind: state.quizKind,
+      quizA: state.quizA, quizB: state.quizB,
+      quizC: state.quizC, quizD: state.quizD,
+      quizAnswer: state.quizKind == null ? null :
+        kindAnswer(state.quizKind, p),
+      quizOptions: state.quizOptions.slice(),
+      quizDone: state.quizDone, quizRight: state.quizRight,
+      quizText: quizText(), scoreText: scoreText(),
+      totalAnswered: state.total, correct: state.correct,
+      streak: state.streak, best: state.best
+    };
+  };
+  window.__homepage147ComplexControl = function (action, value) {
+    if (!overlay) build();
+    if (action === "set" && value) {
+      setParams(value);
+    } else if (action === "adjust" && value) {
+      adjust(value.field, value.delta);
+    } else if (action === "free") freeView();
+    else if (action === "newQuiz") newQuiz();
+    else if (action === "setQuiz" && value) {
+      var kind = cleanKind(value.kind);
+      var qp = cleanParams(value, state);
+      var opts = cleanOptions(value.options, kindAnswer(kind, qp));
+      if (opts.length === 4 && validQuiz(kind, qp)) {
+        state.quizKind = kind;
+        state.quizA = qp.a; state.quizB = qp.b;
+        state.quizC = qp.c; state.quizD = qp.d;
+      } else {
+        state.quizKind = null;
+        state.quizA = null; state.quizB = null;
+        state.quizC = null; state.quizD = null;
+      }
+      state.quizOptions = opts;
+      state.quizDone = false; state.quizRight = false;
+      save(); render();
+    } else if (action === "answer") checkAnswer(value);
+    else if (action === "pick") pick(value);
+    else if (action === "clearScore") clearScore();
+    else if (action === "copy") copyResult();
+    return window.__homepage147ComplexState();
+  };
+
+  function inField(t) {
+    return !!(t && (t.isContentEditable ||
+      /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || "") ||
+      (t.closest && t.closest(".cmdk"))));
+  }
+  function otherDialogOpen() {
+    var dlg = document.querySelector("dialog.cmdk");
+    if (dlg && dlg.open) return true;
+    var els = document.querySelectorAll(
+      ".homepage58-overlay, .homepage60-overlay, " +
+      ".homepage61-panel, .homepage76-overlay, " +
+      ".homepage77-overlay, .homepage80-overlay, " +
+      ".homepage81-overlay, .homepage82-overlay, " +
+      ".homepage83-overlay, .homepage84-overlay, " +
+      ".homepage85-overlay, .homepage86-overlay, " +
+      ".homepage87-overlay, .homepage88-overlay, " +
+      ".homepage89-overlay, .homepage90-overlay, " +
+      ".homepage91-overlay, .homepage92-overlay, " +
+      ".homepage93-overlay, .homepage94-overlay, " +
+      ".homepage95-overlay, .homepage96-overlay, " +
+      ".homepage97-overlay, .homepage98-overlay, " +
+      ".homepage99-overlay, .homepage100-overlay, " +
+      ".homepage101-overlay, .homepage102-overlay, " +
+      ".homepage103-overlay, .homepage104-overlay, " +
+      ".homepage105-overlay, .homepage106-overlay, " +
+      ".homepage107-overlay, .homepage108-overlay, " +
+      ".homepage109-overlay, .homepage110-overlay, " +
+      ".homepage111-overlay, .homepage112-overlay, " +
+      ".homepage113-overlay, .homepage114-overlay, " +
+      ".homepage115-overlay, .homepage116-overlay, " +
+      ".homepage117-overlay, .homepage118-overlay, " +
+      ".homepage119-overlay, .homepage120-overlay, " +
+      ".homepage121-overlay, .homepage122-overlay, " +
+      ".homepage123-overlay, .homepage124-overlay, " +
+      ".homepage125-overlay, .homepage126-overlay, " +
+      ".homepage127-overlay, .homepage128-overlay, " +
+      ".homepage129-overlay, .homepage130-overlay, " +
+      ".homepage131-overlay, .homepage132-overlay, " +
+      ".homepage133-overlay, .homepage134-overlay, " +
+      ".homepage135-overlay, .homepage136-overlay, " +
+      ".homepage137-overlay, .homepage138-overlay, " +
+      ".homepage139-overlay, .homepage140-overlay, " +
+      ".homepage141-overlay, .homepage142-overlay, " +
+      ".homepage143-overlay, .homepage144-overlay, " +
+      ".homepage145-overlay, .homepage146-overlay");
+    for (var i = 0; i < els.length; i++) {
+      if (!els[i].hidden) return true;
+    }
+    return false;
+  }
+  window.addEventListener("storage", function (e) {
+    if (!e || e.key !== STORE_KEY || dnt()) return;
+    try { state = clean(JSON.parse(e.newValue)); }
+    catch (err) { return; }
+    if (isOpen()) render();
+  });
+  /* 用 window 捕捉先於先前輪次的 document 處理，
+     面板開啟時其他 Alt 快捷鍵不搶操作 */
+  window.addEventListener("keydown", function (e) {
+    if (e.isComposing) return;
+    var isKey = e.code === "KeyZ" ||
+      e.key === "z" || e.key === "Z";
+    if (isOpen()) {
+      if (e.key === "Escape") {
+        e.preventDefault(); e.stopPropagation(); close(); return;
+      }
+      if (e.ctrlKey && e.altKey && !e.metaKey && isKey) {
+        e.preventDefault(); e.stopPropagation();
+        if (e.shiftKey) clearScore(); else close();
+        return;
+      }
+      if (e.altKey) {
+        e.preventDefault(); e.stopPropagation(); return;
+      }
+      if (e.key === "Tab") {
+        var els = panel.querySelectorAll("button, input");
+        var usable = [];
+        for (var i = 0; i < els.length; i++) {
+          if (!els[i].disabled) usable.push(els[i]);
+        }
+        if (!usable.length) return;
+        var firstBtn = usable[0];
+        var lastBtn = usable[usable.length - 1];
+        var idx = usable.indexOf(document.activeElement);
+        if (e.shiftKey && idx <= 0) {
+          e.preventDefault(); lastBtn.focus();
+        } else if (!e.shiftKey && idx === usable.length - 1) {
+          e.preventDefault(); firstBtn.focus();
+        }
+      }
+      return;
+    }
+    if (e.metaKey || !e.ctrlKey || !e.altKey || !isKey) return;
+    if (inField(e.target) || otherDialogOpen()) return;
+    e.preventDefault(); e.stopPropagation();
+    toggle(!!e.shiftKey);
+  }, true);
+
+  /* 指令面板頁尾補提示，讓 Ctrl+Alt+Z 找得到（不新增按鈕） */
+  function patchFoot() {
+    var foot = document.querySelector(".cmdk .cmdk-foot");
+    if (!foot || foot.querySelector("[data-homepage147]")) return;
+    var hint = document.createElement("span");
+    hint.setAttribute("data-homepage147", "1");
+    hint.textContent = "Ctrl+Alt+Z 看複數";
+    foot.appendChild(hint);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(patchFoot).observe(document.documentElement, {
+      childList: true, subtree: true
+    });
+  }
+  patchFoot();
+})();
+</script>
+
+<script>/* homepage-round148：課堂集合
+   首頁已有複數
+   （Ctrl+Alt+Z）、積分
+   （Ctrl+Alt+I）與矩陣
+   （Ctrl+Alt+M），但數學課教
+   集合：聯集、交集、差集與
+   元素個數，還要另外在黑板
+   一個一個列。
+   本輪用 Ctrl+Alt+U
+   （U 是聯集 Union，也可從
+   指令面板搜「集合」開啟；
+   只按 Alt+U 仍是下載清單、
+   不衝突）：大圖看 A 與 B，
+   可加減換 a、b、c、d，
+   隨機出題練習，
+   Shift+Ctrl+Alt+U 清除
+   練習成績（按兩次確認），Esc
+   或再按 Ctrl+Alt+U 關閉。
+   成績記在本機、跨分頁同步；
+   不要追蹤訊號（DNT／GPC）時
+   不讀不存。 */
+(function () {
+  "use strict";
+  var notice = null, noticeTimer = 0;
+  var overlay = null, panel = null, bigEl = null, stageEl = null;
+  var gridEl = null, infoEl = null, quizEl = null, scoreEl = null;
+  var liveEl = null, clearBtn = null, lastFocus = null;
+  var STORE_KEY = "homepage148-sets";
+  var clearArmUntil = 0;
+  var KINDS = ["union", "inter", "diff", "count"];
+  function dnt() {
+    try {
+      return navigator.globalPrivacyControl === true ||
+        navigator.doNotTrack === "1" || window.doNotTrack === "1";
+    } catch (e) { return false; }
+  }
+  function clampInt(v, lo, hi, def) {
+    v = Math.floor(Number(v));
+    if (!isFinite(v)) return def;
+    return Math.max(lo, Math.min(hi, v));
+  }
+  function cleanKind(k) { return KINDS.indexOf(k) >= 0 ? k : "union"; }
+  function validParams(p) {
+    return p && [p.a, p.b, p.c, p.d].every(function (v) {
+      return Math.floor(v) === v && v >= 0 && v <= 9;
+    }) && p.a <= p.b && p.c <= p.d &&
+      p.b - p.a + 1 >= 2 && p.b - p.a + 1 <= 6 &&
+      p.d - p.c + 1 >= 2 && p.d - p.c + 1 <= 6;
+  }
+  function cleanParams(raw, def) {
+    raw = raw && typeof raw === "object" ? raw : {};
+    var p = { a: clampInt(raw.a, 0, 9, def.a),
+      b: clampInt(raw.b, 0, 9, def.b),
+      c: clampInt(raw.c, 0, 9, def.c),
+      d: clampInt(raw.d, 0, 9, def.d) };
+    if (!validParams(p)) {
+      return { a: def.a, b: def.b, c: def.c, d: def.d };
+    }
+    return p;
+  }
+  function rangeSet(lo, hi) {
+    var out = [];
+    for (var v = lo; v <= hi; v++) out.push(v);
+    return out;
+  }
+  function setA(p) { return rangeSet(p.a, p.b); }
+  function setB(p) { return rangeSet(p.c, p.d); }
+  function unionSet(p) {
+    var seen = {}, out = [];
+    setA(p).concat(setB(p)).forEach(function (v) {
+      if (!seen[v]) { seen[v] = 1; out.push(v); }
+    });
+    return out.sort(function (x, y) { return x - y; });
+  }
+  function interSet(p) {
+    var inB = {};
+    setB(p).forEach(function (v) { inB[v] = 1; });
+    return setA(p).filter(function (v) { return inB[v]; });
+  }
+  function diffSet(p) {
+    var inB = {};
+    setB(p).forEach(function (v) { inB[v] = 1; });
+    return setA(p).filter(function (v) { return !inB[v]; });
+  }
+  function diffBASet(p) {
+    var inA = {};
+    setA(p).forEach(function (v) { inA[v] = 1; });
+    return setB(p).filter(function (v) { return !inA[v]; });
+  }
+  function formatSet(list) {
+    if (!list.length) return "∅";
+    return "{" + list.join(", ") + "}";
+  }
+  function aText(p) { return formatSet(setA(p)); }
+  function bText(p) { return formatSet(setB(p)); }
+  function unionText(p) { return formatSet(unionSet(p)); }
+  function interText(p) { return formatSet(interSet(p)); }
+  function diffText(p) { return formatSet(diffSet(p)); }
+  function countText(p) { return String(unionSet(p).length); }
+  function mainText(p) { return "A ∪ B = " + unionText(p); }
+  function fullText(p) {
+    return "A = " + aText(p) + "，B = " + bText(p) +
+      "，A ∪ B = " + unionText(p) +
+      "，A ∩ B = " + interText(p) +
+      "，A - B = " + diffText(p) +
+      "，n(A) = " + setA(p).length +
+      "，n(B) = " + setB(p).length +
+      "，n(A ∪ B) = " + countText(p);
+  }
+  function kindAnswer(kind, p) {
+    if (kind === "inter") return interText(p);
+    if (kind === "diff") return diffText(p);
+    if (kind === "count") return countText(p);
+    return unionText(p);
+  }
+  function validQuiz(kind, p) { return validParams(p); }
+  function validOption(str) {
+    return /^(\{\d(, \d)*\}|∅|\d{1,2})$/.test(str);
+  }
+  function cleanOptions(raw, ans) {
+    if (!raw || typeof raw.length !== "number" ||
+        raw.length !== 4) return [];
+    var out = [], i;
+    for (i = 0; i < 4; i++) {
+      var str = String(raw[i]);
+      if (!validOption(str)) return [];
+      if (out.indexOf(str) >= 0) return [];
+      out.push(str);
+    }
+    return out.indexOf(String(ans)) >= 0 ? out : [];
+  }
+  function clean(raw) {
+    var out = { a: 1, b: 4, c: 3, d: 5,
+      quizKind: null, quizA: null, quizB: null, quizC: null, quizD: null,
+      quizOptions: [], quizDone: false, quizRight: false,
+      total: 0, correct: 0, streak: 0, best: 0 };
+    if (!raw || typeof raw !== "object") return out;
+    var p = cleanParams(raw, out);
+    out.a = p.a; out.b = p.b; out.c = p.c; out.d = p.d;
+    if (raw.quizKind != null && raw.quizA != null) {
+      var kind = cleanKind(raw.quizKind);
+      var qp = cleanParams({ a: raw.quizA, b: raw.quizB,
+        c: raw.quizC, d: raw.quizD }, out);
+      var opts = cleanOptions(raw.quizOptions, kindAnswer(kind, qp));
+      if (opts.length === 4 && validQuiz(kind, qp)) {
+        out.quizKind = kind;
+        out.quizA = qp.a; out.quizB = qp.b;
+        out.quizC = qp.c; out.quizD = qp.d;
+        out.quizOptions = opts;
+      }
+    }
+    out.quizDone = raw.quizDone === true && out.quizKind != null;
+    out.quizRight = raw.quizRight === true && out.quizDone;
+    out.total = clampInt(raw.total, 0, 9999, 0);
+    out.correct = Math.min(out.total, clampInt(raw.correct, 0, 9999, 0));
+    out.streak = Math.min(out.correct, clampInt(raw.streak, 0, 9999, 0));
+    out.best = Math.max(out.streak,
+      Math.min(out.correct, clampInt(raw.best, 0, 9999, 0)));
+    return out;
+  }
+  var state = load();
+  function load() {
+    if (dnt()) return clean(null);
+    try {
+      return clean(JSON.parse(window.localStorage.getItem(STORE_KEY)));
+    } catch (e) { return clean(null); }
+  }
+  function save() {
+    if (dnt()) return;
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch (e) { /* 存不了只在本次有效 */ }
+  }
+  function show(msg) {
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.className = "homepage48-notice homepage148-notice";
+      notice.setAttribute("role", "status");
+      notice.setAttribute("aria-live", "polite");
+      document.body.appendChild(notice);
+    }
+    notice.textContent = msg;
+    notice.hidden = false;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(function () { notice.hidden = true; }, 4600);
+  }
+  function isOpen() { return !!(overlay && !overlay.hidden); }
+  function quizActive() { return state.quizKind != null && !state.quizDone; }
+  function shownParams() {
+    if (state.quizKind != null) {
+      return { a: state.quizA, b: state.quizB,
+        c: state.quizC, d: state.quizD };
+    }
+    return { a: state.a, b: state.b, c: state.c, d: state.d };
+  }
+  function detailText(p) {
+    if (!p) p = shownParams();
+    return fullText(p) + "。" +
+      "聯集 A ∪ B 是「在 A 或在 B（或兩邊）」的元素合起來，" +
+      "兩邊都有的重複元素只寫一次，所以 A ∪ B = " +
+      unionText(p) + "。" +
+      "交集 A ∩ B 是「兩邊都有」的元素，A ∩ B = " +
+      interText(p) + "。" +
+      "差集 A - B 是「在 A 但不在 B」的元素，A - B = " +
+      diffText(p) + "，方向不要寫反。" +
+      "元素個數 n(A ∪ B) = n(A) + n(B) - n(A ∩ B) = " +
+      setA(p).length + " + " + setB(p).length + " - " +
+      interSet(p).length + " = " + countText(p) +
+      "，因為交集被算了兩次，要扣回來一次。" +
+      "不要搞混：集合裡元素順序不重要，但同一個元素不能重複寫。";
+  }
+  function hintText(kind, p) {
+    if (kind === "inter") {
+      return "交集只留「兩邊都有」的元素，一個一個對照 A 和 B。";
+    }
+    if (kind === "diff") {
+      return "差集 A - B 只留「在 A 但不在 B」的元素，方向不要寫反。";
+    }
+    if (kind === "count") {
+      return "n(A ∪ B) = n(A) + n(B) - n(A ∩ B)，" +
+        "交集被算兩次，要扣回來一次。";
+    }
+    return "聯集把 A 和 B 的元素合起來，重複的元素只寫一次。";
+  }
+  function quizQuestion() {
+    var p = shownParams();
+    var head = "A = " + aText(p) + "，B = " + bText(p) + "，";
+    if (state.quizKind === "inter") return head + "A ∩ B = ？";
+    if (state.quizKind === "diff") return head + "A - B = ？";
+    if (state.quizKind === "count") return head + "n(A ∪ B) = ？";
+    return head + "A ∪ B = ？";
+  }
+  function quizText() {
+    if (state.quizKind == null) {
+      return "還沒有題目，按「出一題」開始練習。";
+    }
+    var q = "練習題：" + quizQuestion();
+    if (!state.quizDone) return q + "點下面的答案作答。";
+    var ans = kindAnswer(state.quizKind, shownParams());
+    return q + "答案是 " + ans +
+      (state.quizRight ? "，答對了！" : "，這一題答錯了。");
+  }
+  function scoreText() {
+    if (!state.total) return "練習成績：還沒有作答。";
+    return "練習成績：答對 " + state.correct + "／" + state.total +
+      " 題，連續答對 " + state.streak + " 題，最佳連續 " +
+      state.best + " 題。";
+  }
+  function fnBox(parts, x, y, w, label, value, cls, hide) {
+    var shown = hide ? "?" : value;
+    var size = shown.length <= 16 ? 17 :
+      (shown.length <= 22 ? 14 : 12);
+    parts.push('<rect class="homepage148-term-box ' + cls +
+      '" x="' + x + '" y="' + y + '" width="' + w +
+      '" height="76" rx="12"></rect>');
+    parts.push('<text class="homepage148-mat-label" x="' + (x + w / 2) +
+      '" y="' + (y - 10) + '">' + label + "</text>");
+    parts.push('<text class="homepage148-term-value" style="font-size:' +
+      size + 'px" x="' + (x + w / 2) +
+      '" y="' + (y + 48) + '">' + shown + "</text>");
+  }
+  function stageSvg(p, hideKind) {
+    var parts = [];
+    var hideUnion = hideKind === "union" || hideKind === "count";
+    parts.push('<svg class="homepage148-svg" viewBox="0 0 480 386" ' +
+      'aria-hidden="true" focusable="false">');
+    parts.push('<text class="homepage148-unit-label" x="240" y="28">' +
+      "集合：聯集、交集、差集</text>");
+    parts.push('<text class="homepage148-road-label" x="240" y="60">' +
+      (hideKind ? "先在心裡算一算，再點下面的答案" :
+        "A ∩ B = " + interText(p)) + "</text>");
+    fnBox(parts, 20, 104, 200, "A", aText(p),
+      "homepage148-term-box-first", false);
+    parts.push('<text class="homepage148-op-label" x="240" y="152">∪</text>');
+    fnBox(parts, 260, 104, 200, "B", bText(p),
+      "homepage148-term-box-last", false);
+    fnBox(parts, 20, 226, 200, "A ∪ B", unionText(p),
+      hideUnion ? "homepage148-term-box-unknown" : "",
+      hideUnion);
+    fnBox(parts, 260, 226, 200, "A ∩ B", interText(p),
+      hideKind === "inter" ? "homepage148-term-box-unknown" : "",
+      hideKind === "inter");
+    parts.push('<text class="homepage148-eq-check" x="240" y="338">' +
+      "A - B = " +
+      (hideKind === "diff" ? "?" : diffText(p)) +
+      "；n(A ∪ B) = " +
+      (hideKind === "count" ? "?" : countText(p)) +
+      "</text>");
+    parts.push('<text class="homepage148-eq-check" x="240" y="364">' +
+      "n(A) = " + setA(p).length +
+      "，n(B) = " + setB(p).length +
+      "，n(A ∩ B) = " + interSet(p).length +
+      "</text>");
+    parts.push("</svg>");
+    return parts.join("");
+  }
+  function render() {
+    if (!overlay) return;
+    var active = quizActive();
+    var p = shownParams();
+    bigEl.textContent = active ? quizQuestion() : mainText(p);
+    stageEl.innerHTML = stageSvg(p, active ? state.quizKind : null);
+    stageEl.setAttribute("aria-label", active
+      ? "練習題的集合圖，" + quizText()
+      : "集合圖，" + detailText(p));
+    gridEl.textContent = "";
+    gridEl.className = "homepage148-grid" +
+      (state.quizKind == null ? " homepage148-grid-empty" : "");
+    var ans = state.quizKind == null ? null :
+      String(kindAnswer(state.quizKind, p));
+    state.quizOptions.forEach(function (option) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "homepage148-cell" +
+        (state.quizDone && option === ans
+          ? " homepage148-cell-answer" : "");
+      btn.textContent = option;
+      btn.setAttribute("aria-label", "答案選項：" + option);
+      btn.addEventListener("click", function () { pick(option); });
+      gridEl.appendChild(btn);
+    });
+    infoEl.textContent = active
+      ? hintText(state.quizKind, p)
+      : detailText(p);
+    quizEl.textContent = quizText();
+    scoreEl.textContent = scoreText();
+    clearBtn.disabled = !state.total && state.quizKind == null;
+    liveEl.textContent = bigEl.textContent + "。" +
+      infoEl.textContent + quizText() + scoreText();
+  }
+  function clearQuiz() {
+    state.quizKind = null;
+    state.quizA = null; state.quizB = null;
+    state.quizC = null; state.quizD = null;
+    state.quizOptions = [];
+    state.quizDone = false; state.quizRight = false;
+  }
+  function adoptQuiz() {
+    if (state.quizDone) {
+      state.a = state.quizA; state.b = state.quizB;
+      state.c = state.quizC; state.d = state.quizD;
+    }
+  }
+  function setParams(next) {
+    if (quizActive()) { show("練習中先作答：" + quizText()); return false; }
+    var p = next && typeof next === "object" ? {
+      a: Math.floor(Number(next.a)), b: Math.floor(Number(next.b)),
+      c: Math.floor(Number(next.c)), d: Math.floor(Number(next.d))
+    } : null;
+    if (!validParams(p)) {
+      show("這樣不行：a、b、c、d 都要是 0 到 9，a 不能比 b 大、" +
+        "c 不能比 d 大，A 和 B 各要有 2 到 6 個元素，先保持不變。");
+      return false;
+    }
+    if (p.a === state.a && p.b === state.b &&
+        p.c === state.c && p.d === state.d &&
+        state.quizKind == null) {
+      show("已經是 " + detailText());
+      return false;
+    }
+    state.a = p.a; state.b = p.b; state.c = p.c; state.d = p.d;
+    clearQuiz();
+    save(); render();
+    show("集合：" + detailText());
+    return true;
+  }
+  function adjust(field, delta) {
+    delta = Math.floor(Number(delta));
+    if (["a", "b", "c", "d"].indexOf(field) < 0 ||
+        [1, -1].indexOf(delta) < 0) {
+      show("請用 a、b、c、d 的加減按鈕。");
+      return false;
+    }
+    if (quizActive()) { show("練習中先作答：" + quizText()); return false; }
+    var next = { a: state.a, b: state.b, c: state.c, d: state.d };
+    next[field] += delta;
+    var names = { a: "A 的起點 a", b: "A 的終點 b",
+      c: "B 的起點 c", d: "B 的終點 d" };
+    if (next[field] < 0 || next[field] > 9) {
+      show("現在是 " + fullText(shownParams()) + "；" + names[field] +
+        "只能 0 到 9，先換一個加減。");
+      return false;
+    }
+    if (next.a > next.b) {
+      show("A 的起點 a 不能比終點 b 大，集合會變成空的，先換另一個加減。");
+      return false;
+    }
+    if (next.c > next.d) {
+      show("B 的起點 c 不能比終點 d 大，集合會變成空的，先換另一個加減。");
+      return false;
+    }
+    if (next.b - next.a + 1 < 2 || next.d - next.c + 1 < 2) {
+      show("A 和 B 各至少要有 2 個元素，先換另一個加減。");
+      return false;
+    }
+    if (next.b - next.a + 1 > 6 || next.d - next.c + 1 > 6) {
+      show("A 和 B 各最多 6 個元素，太多會看不清楚，先換另一個加減。");
+      return false;
+    }
+    return setParams(next);
+  }
+  function freeView() {
+    if (state.quizKind == null) {
+      show("現在就是自由看集合，用加減按鈕換 a、b、c、d。");
+      return false;
+    }
+    adoptQuiz(); clearQuiz();
+    save(); render();
+    show("回到自由看集合：" + detailText());
+    return true;
+  }
+  function shuffle(list) {
+    var i, j, tmp;
+    for (i = list.length - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1));
+      tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+    }
+    return list;
+  }
+  function makeOptions(kind, p) {
+    var ans = String(kindAnswer(kind, p)), cand;
+    var dupUnion = setA(p).concat(setB(p))
+      .sort(function (x, y) { return x - y; });
+    if (kind === "union") {
+      cand = [
+        formatSet(dupUnion),
+        interText(p),
+        diffText(p),
+        aText(p),
+        bText(p),
+        formatSet(unionSet(p).slice(1)),
+        formatSet(unionSet(p).slice(0, -1))
+      ];
+    } else if (kind === "inter") {
+      cand = [
+        unionText(p),
+        diffText(p),
+        formatSet(diffBASet(p)),
+        aText(p),
+        bText(p),
+        formatSet(interSet(p).slice(1)),
+        "∅"
+      ];
+    } else if (kind === "diff") {
+      cand = [
+        formatSet(diffBASet(p)),
+        unionText(p),
+        interText(p),
+        aText(p),
+        bText(p),
+        formatSet(diffSet(p).slice(1)),
+        "∅"
+      ];
+    } else {
+      var nA = setA(p).length, nB = setB(p).length;
+      var nI = interSet(p).length, nU = unionSet(p).length;
+      cand = [
+        String(nA + nB),
+        String(nA + nB - 2 * nI),
+        String(nI),
+        String(nA),
+        String(nB),
+        String(nU + 1),
+        String(Math.max(0, nU - 1))
+      ];
+    }
+    shuffle(cand);
+    var out = [ans];
+    cand.forEach(function (k2) {
+      if (out.length < 4 && validOption(k2) && out.indexOf(k2) < 0) out.push(k2);
+    });
+    var extra = 0;
+    while (out.length < 4 && extra <= 9) {
+      var str;
+      if (kind === "count") {
+        str = String(unionSet(p).length + 2 + extra);
+      } else {
+        var base = kind === "inter" ? interSet(p) :
+          (kind === "diff" ? diffSet(p) : unionSet(p));
+        var toggled = base.indexOf(extra) >= 0
+          ? base.filter(function (v) { return v !== extra; })
+          : base.concat([extra]).sort(function (x, y) { return x - y; });
+        str = formatSet(toggled);
+      }
+      if (validOption(str) && out.indexOf(str) < 0) out.push(str);
+      extra++;
+    }
+    return shuffle(out);
+  }
+  function randInt(lo, hi) {
+    return lo + Math.floor(Math.random() * (hi - lo + 1));
+  }
+  function randParams() {
+    var sizeA = randInt(2, 5), sizeB = randInt(2, 5);
+    var a = randInt(0, 9 - sizeA + 1);
+    var c = randInt(0, 9 - sizeB + 1);
+    return { a: a, b: a + sizeA - 1, c: c, d: c + sizeB - 1 };
+  }
+  function newQuiz() {
+    var kind, p, guard = 0;
+    var prevKind = state.quizKind;
+    var prev = state.quizKind != null
+      ? state.quizKind + ":" + state.quizA + ":" + state.quizB +
+        ":" + state.quizC + ":" + state.quizD : "";
+    do {
+      kind = KINDS[Math.floor(Math.random() * KINDS.length)];
+      p = randParams();
+      guard++;
+    } while (guard < 200 && (!validQuiz(kind, p) ||
+      kind === prevKind ||
+      (kind + ":" + p.a + ":" + p.b + ":" + p.c + ":" + p.d) === prev));
+    state.quizKind = kind;
+    state.quizA = p.a; state.quizB = p.b;
+    state.quizC = p.c; state.quizD = p.d;
+    state.quizOptions = makeOptions(kind, p);
+    state.quizDone = false; state.quizRight = false;
+    save(); render();
+    show(quizText());
+    return true;
+  }
+  function pick(value) {
+    if (quizActive()) return checkAnswer(value);
+    if (state.quizDone) return newQuiz();
+    show("還沒有題目，先按「出一題」。");
+    return false;
+  }
+  function checkAnswer(value) {
+    if (state.quizKind == null) {
+      show("還沒有題目，先按「出一題」。");
+      return false;
+    }
+    if (state.quizDone) return newQuiz();
+    var v = String(value);
+    if (state.quizOptions.indexOf(v) < 0) {
+      show("請點下面其中一個答案。");
+      return false;
+    }
+    var ans = kindAnswer(state.quizKind, shownParams());
+    var right = v === String(ans);
+    state.quizDone = true;
+    state.quizRight = right;
+    adoptQuiz();
+    state.total = Math.min(9999, state.total + 1);
+    if (right) {
+      state.correct = Math.min(9999, state.correct + 1);
+      state.streak = Math.min(9999, state.streak + 1);
+      state.best = Math.max(state.best, state.streak);
+    } else {
+      state.streak = 0;
+    }
+    save(); render();
+    show((right ? "答對了！" : "答錯了，正確答案是 " + ans + "。") +
+      detailText() + scoreText());
+    return true;
+  }
+  function copyResult() {
+    var text = "集合：" + detailText() + scoreText();
+    function done() { show("已複製：" + text); }
+    function fail() { show("複製失敗，請直接看畫面： " + text); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand && document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) done(); else fail();
+      } catch (e) { fail(); }
+    }
+    return true;
+  }
+  function clearScore() {
+    if (!state.total && state.quizKind == null) {
+      show("還沒有練習成績，不用清除。");
+      return false;
+    }
+    if (Date.now() > clearArmUntil) {
+      clearArmUntil = Date.now() + 8000;
+      show("再按一次「清除成績」才會清掉練習成績與目前題目" +
+        "（正在看的集合保留）。");
+      return false;
+    }
+    clearArmUntil = 0;
+    adoptQuiz(); clearQuiz();
+    state.total = 0; state.correct = 0;
+    state.streak = 0; state.best = 0;
+    save(); render();
+    show("練習成績已清除。");
+    return true;
+  }
+  function build() {
+    overlay = document.createElement("div");
+    overlay.className = "homepage148-overlay";
+    overlay.hidden = true;
+    panel = document.createElement("div");
+    panel.className = "homepage148-panel";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-modal", "true");
+    panel.setAttribute("aria-label", "課堂集合");
+    panel.tabIndex = -1;
+    var head = document.createElement("p");
+    head.className = "homepage148-head";
+    head.textContent = "課堂集合";
+    bigEl = document.createElement("p");
+    bigEl.className = "homepage148-big";
+    bigEl.setAttribute("aria-hidden", "true");
+    stageEl = document.createElement("div");
+    stageEl.className = "homepage148-stage";
+    var unit = document.createElement("p");
+    unit.className = "homepage148-unit";
+    unit.textContent = "A = {a, a+1, …, b}，B = {c, …, d}；聯集重複只寫一次。";
+    gridEl = document.createElement("div");
+    gridEl.className = "homepage148-grid";
+    var tools = document.createElement("div");
+    tools.className = "homepage148-tools";
+    function tool(text, fn) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "homepage148-tool";
+      btn.textContent = text;
+      btn.addEventListener("click", fn);
+      tools.appendChild(btn);
+      return btn;
+    }
+    tool("a +1", function () { adjust("a", 1); });
+    tool("a -1", function () { adjust("a", -1); });
+    tool("b +1", function () { adjust("b", 1); });
+    tool("b -1", function () { adjust("b", -1); });
+    tool("c +1", function () { adjust("c", 1); });
+    tool("c -1", function () { adjust("c", -1); });
+    tool("d +1", function () { adjust("d", 1); });
+    tool("d -1", function () { adjust("d", -1); });
+    tool("出一題", function () { newQuiz(); });
+    tool("自由看集合", function () { freeView(); });
+    infoEl = document.createElement("p");
+    infoEl.className = "homepage148-info";
+    quizEl = document.createElement("p");
+    quizEl.className = "homepage148-quiz";
+    quizEl.setAttribute("aria-hidden", "true");
+    scoreEl = document.createElement("p");
+    scoreEl.className = "homepage148-score";
+    liveEl = document.createElement("p");
+    liveEl.className = "homepage148-live";
+    liveEl.setAttribute("aria-live", "polite");
+    var foot = document.createElement("div");
+    foot.className = "homepage148-foot";
+    function btn(text, fn) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "homepage148-btn";
+      b.textContent = text;
+      b.addEventListener("click", fn);
+      foot.appendChild(b);
+      return b;
+    }
+    btn("複製結果", function () { copyResult(); });
+    clearBtn = btn("清除成績", function () { clearScore(); });
+    btn("關閉", function () { close(); });
+    panel.appendChild(head);
+    panel.appendChild(bigEl);
+    panel.appendChild(stageEl);
+    panel.appendChild(unit);
+    panel.appendChild(gridEl);
+    panel.appendChild(tools);
+    panel.appendChild(infoEl);
+    panel.appendChild(quizEl);
+    panel.appendChild(scoreEl);
+    panel.appendChild(liveEl);
+    panel.appendChild(foot);
+    overlay.appendChild(panel);
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay) close();
+    });
+    document.body.appendChild(overlay);
+  }
+  function open() {
+    if (!overlay) build();
+    if (isOpen()) return true;
+    lastFocus = document.activeElement;
+    overlay.hidden = false;
+    document.documentElement.classList.add("homepage148-open");
+    render();
+    if (panel.focus) {
+      try { panel.focus({ preventScroll: true }); }
+      catch (e) { panel.focus(); }
+    }
+    show("課堂集合：" + detailText() + "Esc 關閉。");
+    return true;
+  }
+  function close() {
+    if (!isOpen()) return;
+    overlay.hidden = true;
+    document.documentElement.classList.remove("homepage148-open");
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); }
+      catch (e) { lastFocus.focus(); }
+    }
+    show("已關閉課堂集合；Ctrl+Alt+U 可再打開。");
+  }
+  function toggle(clearFirst) {
+    if (clearFirst) {
+      if (!overlay) build();
+      if (!isOpen()) open();
+      clearScore();
+      return true;
+    }
+    if (isOpen()) { close(); return false; }
+    return open();
+  }
+
+  /* 指令面板與驗證用 */
+  window.__homepage148Sets = function (clearFirst) {
+    return toggle(!!clearFirst);
+  };
+  window.__homepage148SetsState = function () {
+    var p = shownParams();
+    return {
+      open: isOpen(), a: state.a, b: state.b, c: state.c, d: state.d,
+      shownA: p.a, shownB: p.b, shownC: p.c, shownD: p.d,
+      aText: aText(p), bText: bText(p),
+      unionText: unionText(p), interText: interText(p),
+      diffText: diffText(p), countText: countText(p),
+      mainText: mainText(p),
+      numberText: fullText(p), detailText: detailText(),
+      quizKind: state.quizKind,
+      quizA: state.quizA, quizB: state.quizB,
+      quizC: state.quizC, quizD: state.quizD,
+      quizAnswer: state.quizKind == null ? null :
+        kindAnswer(state.quizKind, p),
+      quizOptions: state.quizOptions.slice(),
+      quizDone: state.quizDone, quizRight: state.quizRight,
+      quizText: quizText(), scoreText: scoreText(),
+      totalAnswered: state.total, correct: state.correct,
+      streak: state.streak, best: state.best
+    };
+  };
+  window.__homepage148SetsControl = function (action, value) {
+    if (!overlay) build();
+    if (action === "set" && value) {
+      setParams(value);
+    } else if (action === "adjust" && value) {
+      adjust(value.field, value.delta);
+    } else if (action === "free") freeView();
+    else if (action === "newQuiz") newQuiz();
+    else if (action === "setQuiz" && value) {
+      var kind = cleanKind(value.kind);
+      var qp = cleanParams(value, state);
+      var opts = cleanOptions(value.options, kindAnswer(kind, qp));
+      if (opts.length === 4 && validQuiz(kind, qp)) {
+        state.quizKind = kind;
+        state.quizA = qp.a; state.quizB = qp.b;
+        state.quizC = qp.c; state.quizD = qp.d;
+      } else {
+        state.quizKind = null;
+        state.quizA = null; state.quizB = null;
+        state.quizC = null; state.quizD = null;
+      }
+      state.quizOptions = opts;
+      state.quizDone = false; state.quizRight = false;
+      save(); render();
+    } else if (action === "answer") checkAnswer(value);
+    else if (action === "pick") pick(value);
+    else if (action === "clearScore") clearScore();
+    else if (action === "copy") copyResult();
+    return window.__homepage148SetsState();
+  };
+
+  function inField(t) {
+    return !!(t && (t.isContentEditable ||
+      /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || "") ||
+      (t.closest && t.closest(".cmdk"))));
+  }
+  function otherDialogOpen() {
+    var dlg = document.querySelector("dialog.cmdk");
+    if (dlg && dlg.open) return true;
+    var els = document.querySelectorAll(
+      ".homepage58-overlay, .homepage60-overlay, " +
+      ".homepage61-panel, .homepage76-overlay, " +
+      ".homepage77-overlay, .homepage80-overlay, " +
+      ".homepage81-overlay, .homepage82-overlay, " +
+      ".homepage83-overlay, .homepage84-overlay, " +
+      ".homepage85-overlay, .homepage86-overlay, " +
+      ".homepage87-overlay, .homepage88-overlay, " +
+      ".homepage89-overlay, .homepage90-overlay, " +
+      ".homepage91-overlay, .homepage92-overlay, " +
+      ".homepage93-overlay, .homepage94-overlay, " +
+      ".homepage95-overlay, .homepage96-overlay, " +
+      ".homepage97-overlay, .homepage98-overlay, " +
+      ".homepage99-overlay, .homepage100-overlay, " +
+      ".homepage101-overlay, .homepage102-overlay, " +
+      ".homepage103-overlay, .homepage104-overlay, " +
+      ".homepage105-overlay, .homepage106-overlay, " +
+      ".homepage107-overlay, .homepage108-overlay, " +
+      ".homepage109-overlay, .homepage110-overlay, " +
+      ".homepage111-overlay, .homepage112-overlay, " +
+      ".homepage113-overlay, .homepage114-overlay, " +
+      ".homepage115-overlay, .homepage116-overlay, " +
+      ".homepage117-overlay, .homepage118-overlay, " +
+      ".homepage119-overlay, .homepage120-overlay, " +
+      ".homepage121-overlay, .homepage122-overlay, " +
+      ".homepage123-overlay, .homepage124-overlay, " +
+      ".homepage125-overlay, .homepage126-overlay, " +
+      ".homepage127-overlay, .homepage128-overlay, " +
+      ".homepage129-overlay, .homepage130-overlay, " +
+      ".homepage131-overlay, .homepage132-overlay, " +
+      ".homepage133-overlay, .homepage134-overlay, " +
+      ".homepage135-overlay, .homepage136-overlay, " +
+      ".homepage137-overlay, .homepage138-overlay, " +
+      ".homepage139-overlay, .homepage140-overlay, " +
+      ".homepage141-overlay, .homepage142-overlay, " +
+      ".homepage143-overlay, .homepage144-overlay, " +
+      ".homepage145-overlay, .homepage146-overlay, " +
+      ".homepage147-overlay");
+    for (var i = 0; i < els.length; i++) {
+      if (!els[i].hidden) return true;
+    }
+    return false;
+  }
+  window.addEventListener("storage", function (e) {
+    if (!e || e.key !== STORE_KEY || dnt()) return;
+    try { state = clean(JSON.parse(e.newValue)); }
+    catch (err) { return; }
+    if (isOpen()) render();
+  });
+  /* 用 window 捕捉先於先前輪次的 document 處理，
+     面板開啟時其他 Alt 快捷鍵不搶操作 */
+  window.addEventListener("keydown", function (e) {
+    if (e.isComposing) return;
+    var isKey = e.code === "KeyU" ||
+      e.key === "u" || e.key === "U";
+    if (isOpen()) {
+      if (e.key === "Escape") {
+        e.preventDefault(); e.stopPropagation(); close(); return;
+      }
+      if (e.ctrlKey && e.altKey && !e.metaKey && isKey) {
+        e.preventDefault(); e.stopPropagation();
+        if (e.shiftKey) clearScore(); else close();
+        return;
+      }
+      if (e.altKey) {
+        e.preventDefault(); e.stopPropagation(); return;
+      }
+      if (e.key === "Tab") {
+        var els = panel.querySelectorAll("button, input");
+        var usable = [];
+        for (var i = 0; i < els.length; i++) {
+          if (!els[i].disabled) usable.push(els[i]);
+        }
+        if (!usable.length) return;
+        var firstBtn = usable[0];
+        var lastBtn = usable[usable.length - 1];
+        var idx = usable.indexOf(document.activeElement);
+        if (e.shiftKey && idx <= 0) {
+          e.preventDefault(); lastBtn.focus();
+        } else if (!e.shiftKey && idx === usable.length - 1) {
+          e.preventDefault(); firstBtn.focus();
+        }
+      }
+      return;
+    }
+    if (e.metaKey || !e.ctrlKey || !e.altKey || !isKey) return;
+    if (inField(e.target) || otherDialogOpen()) return;
+    e.preventDefault(); e.stopPropagation();
+    toggle(!!e.shiftKey);
+  }, true);
+
+  /* 指令面板頁尾補提示，讓 Ctrl+Alt+U 找得到（不新增按鈕） */
+  function patchFoot() {
+    var foot = document.querySelector(".cmdk .cmdk-foot");
+    if (!foot || foot.querySelector("[data-homepage148]")) return;
+    var hint = document.createElement("span");
+    hint.setAttribute("data-homepage148", "1");
+    hint.textContent = "Ctrl+Alt+U 看集合";
+    foot.appendChild(hint);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(patchFoot).observe(document.documentElement, {
+      childList: true, subtree: true
+    });
+  }
+  patchFoot();
+})();
+</script>
+
+<script>/* homepage-round149：課堂不等式
+   首頁已有集合
+   （Ctrl+Alt+U）、未知數
+   （Ctrl+Alt+X）與正負數，
+   但數學課教不等式：移項、
+   除以負數不等號要反過來、
+   整數解，還要另外在黑板
+   一步一步算。
+   本輪用 Ctrl+Alt+K
+   （也可從指令面板搜「不等式」
+   開啟；只按 Alt+K 仍是
+   計分板、不衝突）：大圖看
+   ax + b 與 c 的大小，可加減
+   換 a、b、c 與不等號，
+   隨機出題練習，
+   Shift+Ctrl+Alt+K 清除
+   練習成績（按兩次確認），Esc
+   或再按 Ctrl+Alt+K 關閉。
+   成績記在本機、跨分頁同步；
+   不要追蹤訊號（DNT／GPC）時
+   不讀不存。 */
+(function () {
+  "use strict";
+  var notice = null, noticeTimer = 0;
+  var overlay = null, panel = null, bigEl = null, stageEl = null;
+  var gridEl = null, infoEl = null, quizEl = null, scoreEl = null;
+  var liveEl = null, clearBtn = null, lastFocus = null;
+  var STORE_KEY = "homepage149-inequality";
+  var clearArmUntil = 0;
+  var KINDS = ["solve", "bound", "int", "count"];
+  var RELS = [">", "≥", "<", "≤"];
+  var FLIP = { ">": "<", "≥": "≤", "<": ">", "≤": "≥" };
+  function dnt() {
+    try {
+      return navigator.globalPrivacyControl === true ||
+        navigator.doNotTrack === "1" || window.doNotTrack === "1";
+    } catch (e) { return false; }
+  }
+  function clampInt(v, lo, hi, def) {
+    v = Math.floor(Number(v));
+    if (!isFinite(v)) return def;
+    return Math.max(lo, Math.min(hi, v));
+  }
+  function cleanKind(k) { return KINDS.indexOf(k) >= 0 ? k : "solve"; }
+  function validParams(p) {
+    return p && Math.floor(p.a) === p.a && p.a >= -5 && p.a <= 5 &&
+      p.a !== 0 && Math.floor(p.b) === p.b && p.b >= -9 && p.b <= 9 &&
+      Math.floor(p.c) === p.c && p.c >= -9 && p.c <= 9 &&
+      Math.floor(p.d) === p.d && p.d >= 0 && p.d <= 3;
+  }
+  function cleanParams(raw, def) {
+    raw = raw && typeof raw === "object" ? raw : {};
+    var p = { a: clampInt(raw.a, -5, 5, def.a),
+      b: clampInt(raw.b, -9, 9, def.b),
+      c: clampInt(raw.c, -9, 9, def.c),
+      d: clampInt(raw.d, 0, 3, def.d) };
+    if (!validParams(p)) {
+      return { a: def.a, b: def.b, c: def.c, d: def.d };
+    }
+    return p;
+  }
+  function gcd(x, y) {
+    x = Math.abs(x); y = Math.abs(y);
+    while (y) { var t = x % y; x = y; y = t; }
+    return x || 1;
+  }
+  function fracText(num, den) {
+    if (den < 0) { num = -num; den = -den; }
+    var g = gcd(num, den); num /= g; den /= g;
+    return den === 1 ? String(num) : num + "/" + den;
+  }
+  function rel(p) { return RELS[p.d]; }
+  function solRel(p) { return p.a < 0 ? FLIP[rel(p)] : rel(p); }
+  function rhs(p) { return p.c - p.b; }
+  function boundText(p) { return fracText(rhs(p), p.a); }
+  function axText(a) {
+    if (a === 1) return "x";
+    if (a === -1) return "-x";
+    return a + "x";
+  }
+  function exprText(p) {
+    var s = axText(p.a);
+    if (p.b > 0) s += " + " + p.b;
+    if (p.b < 0) s += " - " + (-p.b);
+    return s + " " + rel(p) + " " + p.c;
+  }
+  function movedText(p) {
+    return axText(p.a) + " " + rel(p) + " " + rhs(p);
+  }
+  function solutionText(p) {
+    return "x " + solRel(p) + " " + boundText(p);
+  }
+  function boundParts(p) {
+    var num = rhs(p), den = p.a;
+    if (den < 0) { num = -num; den = -den; }
+    return { num: num, den: den };
+  }
+  function floorBound(p) {
+    var q = boundParts(p);
+    return Math.floor(q.num / q.den);
+  }
+  function ceilBound(p) {
+    var q = boundParts(p);
+    return Math.ceil(q.num / q.den);
+  }
+  function isGreater(p) {
+    var r = solRel(p); return r === ">" || r === "≥";
+  }
+  function intText(p) {
+    var r = solRel(p);
+    if (r === ">") return String(floorBound(p) + 1);
+    if (r === "≥") return String(ceilBound(p));
+    if (r === "<") return String(ceilBound(p) - 1);
+    return String(floorBound(p));
+  }
+  function intLabel(p) {
+    return isGreater(p) ? "最小整數解" : "最大整數解";
+  }
+  function satisfies(p, x) {
+    var v = p.a * x + p.b, r = rel(p);
+    if (r === ">") return v > p.c;
+    if (r === "≥") return v >= p.c;
+    if (r === "<") return v < p.c;
+    return v <= p.c;
+  }
+  function countText(p) {
+    var n = 0, x;
+    for (x = -5; x <= 5; x++) if (satisfies(p, x)) n++;
+    return String(n);
+  }
+  function mainText(p) {
+    return exprText(p) + "，解是 " + solutionText(p);
+  }
+  function fullText(p) {
+    return exprText(p) + "，移項得 " + movedText(p) +
+      "，邊界 x = " + boundText(p) +
+      "，解是 " + solutionText(p) +
+      "，" + intLabel(p) + "是 " + intText(p) +
+      "，-5 到 5 的整數中有 " + countText(p) + " 個解";
+  }
+  function kindAnswer(kind, p) {
+    if (kind === "bound") return boundText(p);
+    if (kind === "int") return intText(p);
+    if (kind === "count") return countText(p);
+    return solutionText(p);
+  }
+  function validQuiz(kind, p) { return validParams(p); }
+  function validOption(str) {
+    return /^(x [><≥≤] -?\d+(\/\d+)?|-?\d+(\/\d+)?)$/.test(str);
+  }
+  function cleanOptions(raw, ans) {
+    if (!raw || typeof raw.length !== "number" ||
+        raw.length !== 4) return [];
+    var out = [], i;
+    for (i = 0; i < 4; i++) {
+      var str = String(raw[i]);
+      if (!validOption(str)) return [];
+      if (out.indexOf(str) >= 0) return [];
+      out.push(str);
+    }
+    return out.indexOf(String(ans)) >= 0 ? out : [];
+  }
+  function clean(raw) {
+    var out = { a: 2, b: 3, c: 9, d: 0,
+      quizKind: null, quizA: null, quizB: null, quizC: null, quizD: null,
+      quizOptions: [], quizDone: false, quizRight: false,
+      total: 0, correct: 0, streak: 0, best: 0 };
+    if (!raw || typeof raw !== "object") return out;
+    var p = cleanParams(raw, out);
+    out.a = p.a; out.b = p.b; out.c = p.c; out.d = p.d;
+    if (raw.quizKind != null && raw.quizA != null) {
+      var kind = cleanKind(raw.quizKind);
+      var qp = cleanParams({ a: raw.quizA, b: raw.quizB,
+        c: raw.quizC, d: raw.quizD }, out);
+      var opts = cleanOptions(raw.quizOptions, kindAnswer(kind, qp));
+      if (opts.length === 4 && validQuiz(kind, qp)) {
+        out.quizKind = kind;
+        out.quizA = qp.a; out.quizB = qp.b;
+        out.quizC = qp.c; out.quizD = qp.d;
+        out.quizOptions = opts;
+      }
+    }
+    out.quizDone = raw.quizDone === true && out.quizKind != null;
+    out.quizRight = raw.quizRight === true && out.quizDone;
+    out.total = clampInt(raw.total, 0, 9999, 0);
+    out.correct = Math.min(out.total, clampInt(raw.correct, 0, 9999, 0));
+    out.streak = Math.min(out.correct, clampInt(raw.streak, 0, 9999, 0));
+    out.best = Math.max(out.streak,
+      Math.min(out.correct, clampInt(raw.best, 0, 9999, 0)));
+    return out;
+  }
+  var state = load();
+  function load() {
+    if (dnt()) return clean(null);
+    try {
+      return clean(JSON.parse(window.localStorage.getItem(STORE_KEY)));
+    } catch (e) { return clean(null); }
+  }
+  function save() {
+    if (dnt()) return;
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch (e) { /* 存不了只在本次有效 */ }
+  }
+  function show(msg) {
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.className = "homepage48-notice homepage149-notice";
+      notice.setAttribute("role", "status");
+      notice.setAttribute("aria-live", "polite");
+      document.body.appendChild(notice);
+    }
+    notice.textContent = msg;
+    notice.hidden = false;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(function () { notice.hidden = true; }, 4600);
+  }
+  function isOpen() { return !!(overlay && !overlay.hidden); }
+  function quizActive() { return state.quizKind != null && !state.quizDone; }
+  function shownParams() {
+    if (state.quizKind != null) {
+      return { a: state.quizA, b: state.quizB,
+        c: state.quizC, d: state.quizD };
+    }
+    return { a: state.a, b: state.b, c: state.c, d: state.d };
+  }
+  function detailText(p) {
+    if (!p) p = shownParams();
+    return fullText(p) + "。" +
+      "先移項：" + (p.b === 0 ? "沒有常數項要移，" :
+        "把 " + (p.b > 0 ? "+ " + p.b : "- " + (-p.b)) +
+        " 移到右邊要變號，") +
+      "得到 " + movedText(p) + "。" +
+      "再兩邊除以 " + p.a + "：" +
+      (p.a < 0
+        ? "除以負數，不等號要反過來（" + rel(p) + " 變 " +
+          solRel(p) + "），這是最容易錯的地方。"
+        : "除以正數，不等號方向不變。") +
+      "所以解是 " + solutionText(p) + "，邊界 x = " +
+      boundText(p) + (rel(p) === "≥" || rel(p) === "≤"
+        ? " 本身也是解（有等號）。" : " 本身不是解（沒有等號）。") +
+      intLabel(p) + "是 " + intText(p) +
+      "，不要直接把邊界四捨五入。" +
+      "不要搞混：移項變號和除以負數變號是兩件不同的事。";
+  }
+  function hintText(kind, p) {
+    if (kind === "bound") {
+      return "邊界是讓兩邊相等的那個 x：先移項，再除以 a。";
+    }
+    if (kind === "int") {
+      return "先解出範圍，再找" + intLabel(p) +
+        "；邊界本身是不是解，要看有沒有等號。";
+    }
+    if (kind === "count") {
+      return "把 -5 到 5 的整數一個一個代回去，或先解出範圍再數。";
+    }
+    return "先移項變號，再除以 a；除以負數時不等號要反過來。";
+  }
+  function quizQuestion() {
+    var p = shownParams();
+    var head = exprText(p) + "，";
+    if (state.quizKind === "bound") return head + "邊界 x = ？";
+    if (state.quizKind === "int") {
+      return head + intLabel(p) + "是？";
+    }
+    if (state.quizKind === "count") {
+      return head + "-5 到 5 的整數中有幾個解？";
+    }
+    return head + "解是？";
+  }
+  function quizText() {
+    if (state.quizKind == null) {
+      return "還沒有題目，按「出一題」開始練習。";
+    }
+    var q = "練習題：" + quizQuestion();
+    if (!state.quizDone) return q + "點下面的答案作答。";
+    var ans = kindAnswer(state.quizKind, shownParams());
+    return q + "答案是 " + ans +
+      (state.quizRight ? "，答對了！" : "，這一題答錯了。");
+  }
+  function scoreText() {
+    if (!state.total) return "練習成績：還沒有作答。";
+    return "練習成績：答對 " + state.correct + "／" + state.total +
+      " 題，連續答對 " + state.streak + " 題，最佳連續 " +
+      state.best + " 題。";
+  }
+  function fnBox(parts, x, y, w, label, value, cls, hide) {
+    var shown = hide ? "?" : value;
+    var size = shown.length <= 16 ? 17 :
+      (shown.length <= 22 ? 14 : 12);
+    parts.push('<rect class="homepage149-term-box ' + cls +
+      '" x="' + x + '" y="' + y + '" width="' + w +
+      '" height="76" rx="12"></rect>');
+    parts.push('<text class="homepage149-mat-label" x="' + (x + w / 2) +
+      '" y="' + (y - 10) + '">' + label + "</text>");
+    parts.push('<text class="homepage149-term-value" style="font-size:' +
+      size + 'px" x="' + (x + w / 2) +
+      '" y="' + (y + 48) + '">' + shown + "</text>");
+  }
+  function stageSvg(p, hideKind) {
+    var parts = [];
+    var hideBound = hideKind === "bound";
+    var hideSol = hideKind === "solve" || hideKind === "bound";
+    parts.push('<svg class="homepage149-svg" viewBox="0 0 480 386" ' +
+      'aria-hidden="true" focusable="false">');
+    parts.push('<text class="homepage149-unit-label" x="240" y="28">' +
+      "不等式：移項、變號、整數解</text>");
+    parts.push('<text class="homepage149-road-label" x="240" y="60">' +
+      (hideKind ? "先在心裡算一算，再點下面的答案" :
+        "解是 " + solutionText(p)) + "</text>");
+    fnBox(parts, 20, 104, 200, "原式", exprText(p),
+      "homepage149-term-box-first", false);
+    parts.push('<text class="homepage149-op-label" x="240" y="152">→</text>');
+    fnBox(parts, 260, 104, 200, "移項後", movedText(p),
+      "homepage149-term-box-last", false);
+    fnBox(parts, 20, 226, 200, "邊界", "x = " + boundText(p),
+      hideBound ? "homepage149-term-box-unknown" : "", hideBound);
+    fnBox(parts, 260, 226, 200, "解", solutionText(p),
+      hideSol ? "homepage149-term-box-unknown" : "", hideSol);
+    parts.push('<text class="homepage149-eq-check" x="240" y="338">' +
+      intLabel(p) + "是 " +
+      (hideKind === "int" ? "?" : intText(p)) +
+      "；-5 到 5 共 " +
+      (hideKind === "count" ? "?" : countText(p)) + " 個解" +
+      "</text>");
+    parts.push('<text class="homepage149-eq-check" x="240" y="364">' +
+      (p.a < 0 ? "除以負數 " + p.a + "，不等號要反過來" :
+        "除以正數 " + p.a + "，不等號方向不變") +
+      "</text>");
+    parts.push("</svg>");
+    return parts.join("");
+  }
+  function render() {
+    if (!overlay) return;
+    var active = quizActive();
+    var p = shownParams();
+    bigEl.textContent = active ? quizQuestion() : mainText(p);
+    stageEl.innerHTML = stageSvg(p, active ? state.quizKind : null);
+    stageEl.setAttribute("aria-label", active
+      ? "練習題的不等式圖，" + quizText()
+      : "不等式圖，" + detailText(p));
+    gridEl.textContent = "";
+    gridEl.className = "homepage149-grid" +
+      (state.quizKind == null ? " homepage149-grid-empty" : "");
+    var ans = state.quizKind == null ? null :
+      String(kindAnswer(state.quizKind, p));
+    state.quizOptions.forEach(function (option) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "homepage149-cell" +
+        (state.quizDone && option === ans
+          ? " homepage149-cell-answer" : "");
+      btn.textContent = option;
+      btn.setAttribute("aria-label", "答案選項：" + option);
+      btn.addEventListener("click", function () { pick(option); });
+      gridEl.appendChild(btn);
+    });
+    infoEl.textContent = active
+      ? hintText(state.quizKind, p)
+      : detailText(p);
+    quizEl.textContent = quizText();
+    scoreEl.textContent = scoreText();
+    clearBtn.disabled = !state.total && state.quizKind == null;
+    liveEl.textContent = bigEl.textContent + "。" +
+      infoEl.textContent + quizText() + scoreText();
+  }
+  function clearQuiz() {
+    state.quizKind = null;
+    state.quizA = null; state.quizB = null;
+    state.quizC = null; state.quizD = null;
+    state.quizOptions = [];
+    state.quizDone = false; state.quizRight = false;
+  }
+  function adoptQuiz() {
+    if (state.quizDone) {
+      state.a = state.quizA; state.b = state.quizB;
+      state.c = state.quizC; state.d = state.quizD;
+    }
+  }
+  function setParams(next) {
+    if (quizActive()) { show("練習中先作答：" + quizText()); return false; }
+    var p = next && typeof next === "object" ? {
+      a: Math.floor(Number(next.a)), b: Math.floor(Number(next.b)),
+      c: Math.floor(Number(next.c)), d: Math.floor(Number(next.d))
+    } : null;
+    if (!validParams(p)) {
+      show("這樣不行：a 要是 -5 到 5 且不能是 0，b、c 要是 -9 到 9，" +
+        "不等號用加減按鈕換，先保持不變。");
+      return false;
+    }
+    if (p.a === state.a && p.b === state.b &&
+        p.c === state.c && p.d === state.d &&
+        state.quizKind == null) {
+      show("已經是 " + detailText());
+      return false;
+    }
+    state.a = p.a; state.b = p.b; state.c = p.c; state.d = p.d;
+    clearQuiz();
+    save(); render();
+    show("不等式：" + detailText());
+    return true;
+  }
+  function adjust(field, delta) {
+    delta = Math.floor(Number(delta));
+    if (["a", "b", "c", "d"].indexOf(field) < 0 ||
+        [1, -1].indexOf(delta) < 0) {
+      show("請用 a、b、c、不等號的加減按鈕。");
+      return false;
+    }
+    if (quizActive()) { show("練習中先作答：" + quizText()); return false; }
+    var next = { a: state.a, b: state.b, c: state.c, d: state.d };
+    if (field === "d") {
+      next.d = (state.d + delta + 4) % 4;
+      return setParams(next);
+    }
+    next[field] += delta;
+    if (field === "a" && next.a === 0) next.a = delta;
+    var names = { a: "x 的係數 a", b: "常數 b", c: "右邊的 c" };
+    var lo = field === "a" ? -5 : -9;
+    var hi = field === "a" ? 5 : 9;
+    if (next[field] < lo || next[field] > hi) {
+      show("現在是 " + fullText(shownParams()) + "；" + names[field] +
+        "只能 " + lo + " 到 " + hi + "，先換一個加減。");
+      return false;
+    }
+    return setParams(next);
+  }
+  function freeView() {
+    if (state.quizKind == null) {
+      show("現在就是自由看不等式，用加減按鈕換 a、b、c 與不等號。");
+      return false;
+    }
+    adoptQuiz(); clearQuiz();
+    save(); render();
+    show("回到自由看不等式：" + detailText());
+    return true;
+  }
+  function shuffle(list) {
+    var i, j, tmp;
+    for (i = list.length - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1));
+      tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+    }
+    return list;
+  }
+  function makeOptions(kind, p) {
+    var ans = String(kindAnswer(kind, p)), cand;
+    var bp = boundParts(p);
+    if (kind === "solve") {
+      cand = [
+        "x " + FLIP[solRel(p)] + " " + boundText(p),
+        "x " + rel(p) + " " + boundText(p),
+        "x " + solRel(p) + " " + fracText(bp.num + bp.den, bp.den),
+        "x " + solRel(p) + " " + fracText(bp.num - bp.den, bp.den),
+        "x " + solRel(p) + " " + rhs(p),
+        "x " + solRel(p) + " " + fracText(-bp.num, bp.den)
+      ];
+    } else if (kind === "bound") {
+      cand = [
+        String(rhs(p)),
+        fracText(-bp.num, bp.den),
+        fracText(bp.num + bp.den, bp.den),
+        fracText(bp.num - bp.den, bp.den),
+        String(p.c),
+        fracText(rhs(p), Math.abs(p.a))
+      ];
+    } else if (kind === "int") {
+      var v = Number(intText(p));
+      cand = [String(v + 1), String(v - 1), String(v + 2),
+        String(v - 2), String(floorBound(p)), String(ceilBound(p))];
+    } else {
+      var n = Number(countText(p));
+      cand = [String(n + 1), String(Math.max(0, n - 1)),
+        String(11 - n), String(n + 2), String(Math.max(0, n - 2)),
+        "11"];
+    }
+    shuffle(cand);
+    var out = [ans];
+    cand.forEach(function (k2) {
+      if (out.length < 4 && validOption(k2) && out.indexOf(k2) < 0) out.push(k2);
+    });
+    var extra = 1;
+    while (out.length < 4 && extra <= 20) {
+      var str = kind === "solve"
+        ? "x " + solRel(p) + " " + fracText(bp.num + extra * bp.den, bp.den)
+        : kind === "bound"
+          ? fracText(bp.num + extra * bp.den, bp.den)
+          : String(Number(ans) + extra + 2);
+      if (validOption(str) && out.indexOf(str) < 0) out.push(str);
+      extra++;
+    }
+    return shuffle(out);
+  }
+  function randInt(lo, hi) {
+    return lo + Math.floor(Math.random() * (hi - lo + 1));
+  }
+  function randParams() {
+    var a = 0;
+    while (a === 0) a = randInt(-4, 4);
+    return { a: a, b: randInt(-6, 6), c: randInt(-6, 9),
+      d: randInt(0, 3) };
+  }
+  function newQuiz() {
+    var kind, p, guard = 0;
+    var prevKind = state.quizKind;
+    var prev = state.quizKind != null
+      ? state.quizKind + ":" + state.quizA + ":" + state.quizB +
+        ":" + state.quizC + ":" + state.quizD : "";
+    do {
+      kind = KINDS[Math.floor(Math.random() * KINDS.length)];
+      p = randParams();
+      guard++;
+    } while (guard < 200 && (!validQuiz(kind, p) ||
+      kind === prevKind ||
+      (kind + ":" + p.a + ":" + p.b + ":" + p.c + ":" + p.d) === prev));
+    state.quizKind = kind;
+    state.quizA = p.a; state.quizB = p.b;
+    state.quizC = p.c; state.quizD = p.d;
+    state.quizOptions = makeOptions(kind, p);
+    state.quizDone = false; state.quizRight = false;
+    save(); render();
+    show(quizText());
+    return true;
+  }
+  function pick(value) {
+    if (quizActive()) return checkAnswer(value);
+    if (state.quizDone) return newQuiz();
+    show("還沒有題目，先按「出一題」。");
+    return false;
+  }
+  function checkAnswer(value) {
+    if (state.quizKind == null) {
+      show("還沒有題目，先按「出一題」。");
+      return false;
+    }
+    if (state.quizDone) return newQuiz();
+    var v = String(value);
+    if (state.quizOptions.indexOf(v) < 0) {
+      show("請點下面其中一個答案。");
+      return false;
+    }
+    var ans = kindAnswer(state.quizKind, shownParams());
+    var right = v === String(ans);
+    state.quizDone = true;
+    state.quizRight = right;
+    adoptQuiz();
+    state.total = Math.min(9999, state.total + 1);
+    if (right) {
+      state.correct = Math.min(9999, state.correct + 1);
+      state.streak = Math.min(9999, state.streak + 1);
+      state.best = Math.max(state.best, state.streak);
+    } else {
+      state.streak = 0;
+    }
+    save(); render();
+    show((right ? "答對了！" : "答錯了，正確答案是 " + ans + "。") +
+      detailText() + scoreText());
+    return true;
+  }
+  function copyResult() {
+    var text = "不等式：" + detailText() + scoreText();
+    function done() { show("已複製：" + text); }
+    function fail() { show("複製失敗，請直接看畫面： " + text); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand && document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) done(); else fail();
+      } catch (e) { fail(); }
+    }
+    return true;
+  }
+  function clearScore() {
+    if (!state.total && state.quizKind == null) {
+      show("還沒有練習成績，不用清除。");
+      return false;
+    }
+    if (Date.now() > clearArmUntil) {
+      clearArmUntil = Date.now() + 8000;
+      show("再按一次「清除成績」才會清掉練習成績與目前題目" +
+        "（正在看的不等式保留）。");
+      return false;
+    }
+    clearArmUntil = 0;
+    adoptQuiz(); clearQuiz();
+    state.total = 0; state.correct = 0;
+    state.streak = 0; state.best = 0;
+    save(); render();
+    show("練習成績已清除。");
+    return true;
+  }
+  function build() {
+    overlay = document.createElement("div");
+    overlay.className = "homepage149-overlay";
+    overlay.hidden = true;
+    panel = document.createElement("div");
+    panel.className = "homepage149-panel";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-modal", "true");
+    panel.setAttribute("aria-label", "課堂不等式");
+    panel.tabIndex = -1;
+    var head = document.createElement("p");
+    head.className = "homepage149-head";
+    head.textContent = "課堂不等式";
+    bigEl = document.createElement("p");
+    bigEl.className = "homepage149-big";
+    bigEl.setAttribute("aria-hidden", "true");
+    stageEl = document.createElement("div");
+    stageEl.className = "homepage149-stage";
+    var unit = document.createElement("p");
+    unit.className = "homepage149-unit";
+    unit.textContent = "ax + b 與 c 比大小；除以負數，不等號要反過來。";
+    gridEl = document.createElement("div");
+    gridEl.className = "homepage149-grid";
+    var tools = document.createElement("div");
+    tools.className = "homepage149-tools";
+    function tool(text, fn) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "homepage149-tool";
+      btn.textContent = text;
+      btn.addEventListener("click", fn);
+      tools.appendChild(btn);
+      return btn;
+    }
+    tool("a +1", function () { adjust("a", 1); });
+    tool("a -1", function () { adjust("a", -1); });
+    tool("b +1", function () { adjust("b", 1); });
+    tool("b -1", function () { adjust("b", -1); });
+    tool("c +1", function () { adjust("c", 1); });
+    tool("c -1", function () { adjust("c", -1); });
+    tool("不等號 →", function () { adjust("d", 1); });
+    tool("← 不等號", function () { adjust("d", -1); });
+    tool("出一題", function () { newQuiz(); });
+    tool("自由看不等式", function () { freeView(); });
+    infoEl = document.createElement("p");
+    infoEl.className = "homepage149-info";
+    quizEl = document.createElement("p");
+    quizEl.className = "homepage149-quiz";
+    quizEl.setAttribute("aria-hidden", "true");
+    scoreEl = document.createElement("p");
+    scoreEl.className = "homepage149-score";
+    liveEl = document.createElement("p");
+    liveEl.className = "homepage149-live";
+    liveEl.setAttribute("aria-live", "polite");
+    var foot = document.createElement("div");
+    foot.className = "homepage149-foot";
+    function btn(text, fn) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "homepage149-btn";
+      b.textContent = text;
+      b.addEventListener("click", fn);
+      foot.appendChild(b);
+      return b;
+    }
+    btn("複製結果", function () { copyResult(); });
+    clearBtn = btn("清除成績", function () { clearScore(); });
+    btn("關閉", function () { close(); });
+    panel.appendChild(head);
+    panel.appendChild(bigEl);
+    panel.appendChild(stageEl);
+    panel.appendChild(unit);
+    panel.appendChild(gridEl);
+    panel.appendChild(tools);
+    panel.appendChild(infoEl);
+    panel.appendChild(quizEl);
+    panel.appendChild(scoreEl);
+    panel.appendChild(liveEl);
+    panel.appendChild(foot);
+    overlay.appendChild(panel);
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay) close();
+    });
+    document.body.appendChild(overlay);
+  }
+  function open() {
+    if (!overlay) build();
+    if (isOpen()) return true;
+    lastFocus = document.activeElement;
+    overlay.hidden = false;
+    document.documentElement.classList.add("homepage149-open");
+    render();
+    if (panel.focus) {
+      try { panel.focus({ preventScroll: true }); }
+      catch (e) { panel.focus(); }
+    }
+    show("課堂不等式：" + detailText() + "Esc 關閉。");
+    return true;
+  }
+  function close() {
+    if (!isOpen()) return;
+    overlay.hidden = true;
+    document.documentElement.classList.remove("homepage149-open");
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); }
+      catch (e) { lastFocus.focus(); }
+    }
+    show("已關閉課堂不等式；Ctrl+Alt+K 可再打開。");
+  }
+  function toggle(clearFirst) {
+    if (clearFirst) {
+      if (!overlay) build();
+      if (!isOpen()) open();
+      clearScore();
+      return true;
+    }
+    if (isOpen()) { close(); return false; }
+    return open();
+  }
+
+  /* 指令面板與驗證用 */
+  window.__homepage149Inequality = function (clearFirst) {
+    return toggle(!!clearFirst);
+  };
+  window.__homepage149InequalityState = function () {
+    var p = shownParams();
+    return {
+      open: isOpen(), a: state.a, b: state.b, c: state.c, d: state.d,
+      shownA: p.a, shownB: p.b, shownC: p.c, shownD: p.d,
+      exprText: exprText(p), movedText: movedText(p),
+      boundText: boundText(p), solutionText: solutionText(p),
+      intText: intText(p), countText: countText(p),
+      mainText: mainText(p),
+      numberText: fullText(p), detailText: detailText(),
+      quizKind: state.quizKind,
+      quizA: state.quizA, quizB: state.quizB,
+      quizC: state.quizC, quizD: state.quizD,
+      quizAnswer: state.quizKind == null ? null :
+        kindAnswer(state.quizKind, p),
+      quizOptions: state.quizOptions.slice(),
+      quizDone: state.quizDone, quizRight: state.quizRight,
+      quizText: quizText(), scoreText: scoreText(),
+      totalAnswered: state.total, correct: state.correct,
+      streak: state.streak, best: state.best
+    };
+  };
+  window.__homepage149InequalityControl = function (action, value) {
+    if (!overlay) build();
+    if (action === "set" && value) {
+      setParams(value);
+    } else if (action === "adjust" && value) {
+      adjust(value.field, value.delta);
+    } else if (action === "free") freeView();
+    else if (action === "newQuiz") newQuiz();
+    else if (action === "setQuiz" && value) {
+      var kind = cleanKind(value.kind);
+      var qp = cleanParams(value, state);
+      var opts = cleanOptions(value.options, kindAnswer(kind, qp));
+      if (opts.length === 4 && validQuiz(kind, qp)) {
+        state.quizKind = kind;
+        state.quizA = qp.a; state.quizB = qp.b;
+        state.quizC = qp.c; state.quizD = qp.d;
+      } else {
+        state.quizKind = null;
+        state.quizA = null; state.quizB = null;
+        state.quizC = null; state.quizD = null;
+      }
+      state.quizOptions = opts;
+      state.quizDone = false; state.quizRight = false;
+      save(); render();
+    } else if (action === "answer") checkAnswer(value);
+    else if (action === "pick") pick(value);
+    else if (action === "clearScore") clearScore();
+    else if (action === "copy") copyResult();
+    return window.__homepage149InequalityState();
+  };
+
+  function inField(t) {
+    return !!(t && (t.isContentEditable ||
+      /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || "") ||
+      (t.closest && t.closest(".cmdk"))));
+  }
+  function otherDialogOpen() {
+    var dlg = document.querySelector("dialog.cmdk");
+    if (dlg && dlg.open) return true;
+    var els = document.querySelectorAll(
+      ".homepage58-overlay, .homepage60-overlay, " +
+      ".homepage61-panel, .homepage76-overlay, " +
+      ".homepage77-overlay, .homepage80-overlay, " +
+      ".homepage81-overlay, .homepage82-overlay, " +
+      ".homepage83-overlay, .homepage84-overlay, " +
+      ".homepage85-overlay, .homepage86-overlay, " +
+      ".homepage87-overlay, .homepage88-overlay, " +
+      ".homepage89-overlay, .homepage90-overlay, " +
+      ".homepage91-overlay, .homepage92-overlay, " +
+      ".homepage93-overlay, .homepage94-overlay, " +
+      ".homepage95-overlay, .homepage96-overlay, " +
+      ".homepage97-overlay, .homepage98-overlay, " +
+      ".homepage99-overlay, .homepage100-overlay, " +
+      ".homepage101-overlay, .homepage102-overlay, " +
+      ".homepage103-overlay, .homepage104-overlay, " +
+      ".homepage105-overlay, .homepage106-overlay, " +
+      ".homepage107-overlay, .homepage108-overlay, " +
+      ".homepage109-overlay, .homepage110-overlay, " +
+      ".homepage111-overlay, .homepage112-overlay, " +
+      ".homepage113-overlay, .homepage114-overlay, " +
+      ".homepage115-overlay, .homepage116-overlay, " +
+      ".homepage117-overlay, .homepage118-overlay, " +
+      ".homepage119-overlay, .homepage120-overlay, " +
+      ".homepage121-overlay, .homepage122-overlay, " +
+      ".homepage123-overlay, .homepage124-overlay, " +
+      ".homepage125-overlay, .homepage126-overlay, " +
+      ".homepage127-overlay, .homepage128-overlay, " +
+      ".homepage129-overlay, .homepage130-overlay, " +
+      ".homepage131-overlay, .homepage132-overlay, " +
+      ".homepage133-overlay, .homepage134-overlay, " +
+      ".homepage135-overlay, .homepage136-overlay, " +
+      ".homepage137-overlay, .homepage138-overlay, " +
+      ".homepage139-overlay, .homepage140-overlay, " +
+      ".homepage141-overlay, .homepage142-overlay, " +
+      ".homepage143-overlay, .homepage144-overlay, " +
+      ".homepage145-overlay, .homepage146-overlay, " +
+      ".homepage147-overlay, .homepage148-overlay");
+    for (var i = 0; i < els.length; i++) {
+      if (!els[i].hidden) return true;
+    }
+    return false;
+  }
+  window.addEventListener("storage", function (e) {
+    if (!e || e.key !== STORE_KEY || dnt()) return;
+    try { state = clean(JSON.parse(e.newValue)); }
+    catch (err) { return; }
+    if (isOpen()) render();
+  });
+  /* 用 window 捕捉先於先前輪次的 document 處理，
+     面板開啟時其他 Alt 快捷鍵不搶操作 */
+  window.addEventListener("keydown", function (e) {
+    if (e.isComposing) return;
+    var isKey = e.code === "KeyK" ||
+      e.key === "k" || e.key === "K";
+    if (isOpen()) {
+      if (e.key === "Escape") {
+        e.preventDefault(); e.stopPropagation(); close(); return;
+      }
+      if (e.ctrlKey && e.altKey && !e.metaKey && isKey) {
+        e.preventDefault(); e.stopPropagation();
+        if (e.shiftKey) clearScore(); else close();
+        return;
+      }
+      if (e.altKey) {
+        e.preventDefault(); e.stopPropagation(); return;
+      }
+      if (e.key === "Tab") {
+        var els = panel.querySelectorAll("button, input");
+        var usable = [];
+        for (var i = 0; i < els.length; i++) {
+          if (!els[i].disabled) usable.push(els[i]);
+        }
+        if (!usable.length) return;
+        var firstBtn = usable[0];
+        var lastBtn = usable[usable.length - 1];
+        var idx = usable.indexOf(document.activeElement);
+        if (e.shiftKey && idx <= 0) {
+          e.preventDefault(); lastBtn.focus();
+        } else if (!e.shiftKey && idx === usable.length - 1) {
+          e.preventDefault(); firstBtn.focus();
+        }
+      }
+      return;
+    }
+    if (e.metaKey || !e.ctrlKey || !e.altKey || !isKey) return;
+    if (inField(e.target) || otherDialogOpen()) return;
+    e.preventDefault(); e.stopPropagation();
+    toggle(!!e.shiftKey);
+  }, true);
+
+  /* 指令面板頁尾補提示，讓 Ctrl+Alt+K 找得到（不新增按鈕） */
+  function patchFoot() {
+    var foot = document.querySelector(".cmdk .cmdk-foot");
+    if (!foot || foot.querySelector("[data-homepage149]")) return;
+    var hint = document.createElement("span");
+    hint.setAttribute("data-homepage149", "1");
+    hint.textContent = "Ctrl+Alt+K 看不等式";
+    foot.appendChild(hint);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(patchFoot).observe(document.documentElement, {
+      childList: true, subtree: true
+    });
+  }
+  patchFoot();
+})();
+</script>
+
+<script>/* homepage-round150：課堂中位數與眾數
+   首頁已有平均數、長條圖與
+   圓形圖，但數學課教中位數、
+   眾數與全距，還要另外在
+   黑板先排序再一個一個數。
+   本輪用 Ctrl+Alt+O
+   （也可從指令面板搜「中位數」
+   開啟；只按 Alt+O 仍是
+   只看收藏、不衝突）：大圖看
+   一組數字先排序再找中間，
+   點數字可加一，隨機出題練習，
+   Shift+Ctrl+Alt+O 清除
+   練習成績（按兩次確認），Esc
+   或再按 Ctrl+Alt+O 關閉。
+   成績記在本機、跨分頁同步；
+   不要追蹤訊號（DNT／GPC）時
+   不讀不存。 */
+(function () {
+  "use strict";
+  var notice = null, noticeTimer = 0;
+  var overlay = null, panel = null, bigEl = null, stageEl = null;
+  var gridEl = null, infoEl = null, quizEl = null, scoreEl = null;
+  var liveEl = null, clearBtn = null, lastFocus = null;
+  var STORE_KEY = "homepage150-stats";
+  var clearArmUntil = 0;
+  var KINDS = ["median", "mode", "mean", "range"];
+  function dnt() {
+    try {
+      return navigator.globalPrivacyControl === true ||
+        navigator.doNotTrack === "1" || window.doNotTrack === "1";
+    } catch (e) { return false; }
+  }
+  function clampInt(v, lo, hi, def) {
+    v = Math.floor(Number(v));
+    if (!isFinite(v)) return def;
+    return Math.max(lo, Math.min(hi, v));
+  }
+  function cleanKind(k) { return KINDS.indexOf(k) >= 0 ? k : "median"; }
+  function cleanList(raw, def) {
+    if (!raw || typeof raw.length !== "number" ||
+        raw.length < 5 || raw.length > 7) return def.slice();
+    var out = [], i, v;
+    for (i = 0; i < raw.length; i++) {
+      v = Number(raw[i]);
+      if (!isFinite(v) || Math.floor(v) !== v || v < 0 || v > 20) {
+        return def.slice();
+      }
+      out.push(v);
+    }
+    return out;
+  }
+  function sorted(list) {
+    return list.slice().sort(function (x, y) { return x - y; });
+  }
+  function fmt(v) {
+    var r = Math.round(v * 10) / 10;
+    return String(r);
+  }
+  function medianOf(list) {
+    var s = sorted(list), n = s.length, m = Math.floor(n / 2);
+    return n % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+  function modesOf(list) {
+    var counts = {}, best = 0, i, k;
+    for (i = 0; i < list.length; i++) {
+      counts[list[i]] = (counts[list[i]] || 0) + 1;
+      if (counts[list[i]] > best) best = counts[list[i]];
+    }
+    if (best < 2) return [];
+    var out = [];
+    for (k in counts) if (counts[k] === best) out.push(Number(k));
+    return out.sort(function (x, y) { return x - y; });
+  }
+  function modeText(list) {
+    var m = modesOf(list);
+    return m.length ? m.join("、") : "無眾數";
+  }
+  function meanOf(list) {
+    var sum = 0, i;
+    for (i = 0; i < list.length; i++) sum += list[i];
+    return sum / list.length;
+  }
+  function rangeOf(list) {
+    var s = sorted(list);
+    return s[s.length - 1] - s[0];
+  }
+  function listText(list) { return list.join("、"); }
+  function mainText(list) {
+    return "中位數 " + fmt(medianOf(list)) + "，眾數 " + modeText(list);
+  }
+  function fullText(list) {
+    return "資料 " + listText(list) + "，排序後 " +
+      listText(sorted(list)) + "，中位數 " + fmt(medianOf(list)) +
+      "，眾數 " + modeText(list) + "，平均數 " + fmt(meanOf(list)) +
+      "，全距 " + rangeOf(list);
+  }
+  function kindAnswer(kind, list) {
+    if (kind === "mode") return modeText(list);
+    if (kind === "mean") return fmt(meanOf(list));
+    if (kind === "range") return String(rangeOf(list));
+    return fmt(medianOf(list));
+  }
+  function validQuiz(kind, list) {
+    if (kind === "mode") return modesOf(list).length === 1;
+    return true;
+  }
+  function validOption(str) {
+    return /^(-?\d+(\.\d+)?(、-?\d+)*|無眾數)$/.test(str);
+  }
+  function cleanOptions(raw, ans) {
+    if (!raw || typeof raw.length !== "number" ||
+        raw.length !== 4) return [];
+    var out = [], i, str;
+    for (i = 0; i < 4; i++) {
+      str = String(raw[i]);
+      if (!validOption(str) || out.indexOf(str) >= 0) return [];
+      out.push(str);
+    }
+    return out.indexOf(String(ans)) >= 0 ? out : [];
+  }
+  var DEF = [3, 7, 7, 9, 12];
+  function clean(raw) {
+    var out = { list: DEF.slice(),
+      quizKind: null, quizList: null, quizOptions: [],
+      quizDone: false, quizRight: false,
+      total: 0, correct: 0, streak: 0, best: 0 };
+    if (!raw || typeof raw !== "object") return out;
+    out.list = cleanList(raw.list, DEF);
+    if (raw.quizKind != null && raw.quizList != null) {
+      var kind = cleanKind(raw.quizKind);
+      var ql = cleanList(raw.quizList, []);
+      var opts = cleanOptions(raw.quizOptions, kindAnswer(kind, ql));
+      if (ql.length >= 5 && opts.length === 4 && validQuiz(kind, ql)) {
+        out.quizKind = kind; out.quizList = ql; out.quizOptions = opts;
+      }
+    }
+    out.quizDone = raw.quizDone === true && out.quizKind != null;
+    out.quizRight = raw.quizRight === true && out.quizDone;
+    out.total = clampInt(raw.total, 0, 9999, 0);
+    out.correct = Math.min(out.total, clampInt(raw.correct, 0, 9999, 0));
+    out.streak = Math.min(out.correct, clampInt(raw.streak, 0, 9999, 0));
+    out.best = Math.max(out.streak,
+      Math.min(out.correct, clampInt(raw.best, 0, 9999, 0)));
+    return out;
+  }
+  var state = load();
+  function load() {
+    if (dnt()) return clean(null);
+    try {
+      return clean(JSON.parse(window.localStorage.getItem(STORE_KEY)));
+    } catch (e) { return clean(null); }
+  }
+  function save() {
+    if (dnt()) return;
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch (e) { /* 存不了只在本次有效 */ }
+  }
+  function show(msg) {
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.className = "homepage48-notice homepage150-notice";
+      notice.setAttribute("role", "status");
+      notice.setAttribute("aria-live", "polite");
+      document.body.appendChild(notice);
+    }
+    notice.textContent = msg;
+    notice.hidden = false;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(function () { notice.hidden = true; }, 4600);
+  }
+  function isOpen() { return !!(overlay && !overlay.hidden); }
+  function quizActive() { return state.quizKind != null && !state.quizDone; }
+  function shownList() {
+    return state.quizKind != null ? state.quizList : state.list;
+  }
+  function scoreText() {
+    return "練習成績：答對 " + state.correct + "／" + state.total +
+      " 題，連續答對 " + state.streak + " 題，最佳連續 " +
+      state.best + " 題";
+  }
+  function detailText() {
+    return fullText(shownList()) + "。" + scoreText() + "。";
+  }
+  function quizText() {
+    if (state.quizKind == null) return "";
+    var q = {
+      median: "這組資料的中位數是多少？（先排序再找中間）",
+      mode: "這組資料的眾數是多少？（出現最多次的那個）",
+      mean: "這組資料的平均數是多少？（總和除以個數）",
+      range: "這組資料的全距是多少？（最大值減最小值）"
+    }[state.quizKind];
+    if (state.quizDone) {
+      q += state.quizRight ? " 答對了！" :
+        " 正確答案是 " + kindAnswer(state.quizKind, state.quizList) + "。";
+    }
+    return q;
+  }
+  function hideAnswer() { return quizActive(); }
+  function svgEl(name, attrs, text) {
+    var el = document.createElementNS ?
+      document.createElementNS("http://www.w3.org/2000/svg", name) :
+      document.createElement(name);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    if (text != null) el.textContent = text;
+    return el;
+  }
+  function renderStage() {
+    stageEl.textContent = "";
+    var list = shownList(), hide = hideAnswer();
+    var boxes = [
+      ["原資料", listText(list)],
+      ["排序後", listText(sorted(list))],
+      ["中位數", hide && state.quizKind === "median" ? "?" :
+        fmt(medianOf(list))],
+      ["眾數", hide && state.quizKind === "mode" ? "?" : modeText(list)]
+    ];
+    var svg = svgEl("svg", { "class": "homepage150-svg",
+      viewBox: "0 0 520 150", role: "img",
+      "aria-label": hide ? "資料 " + listText(list) + "，答案先藏起來" :
+        fullText(list) });
+    boxes.forEach(function (box, i) {
+      var x = 8 + i * 128;
+      svg.appendChild(svgEl("rect", { x: x, y: 34, width: 116, height: 84,
+        rx: 12, "class": "homepage150-term-box" +
+        (i === 2 ? " homepage150-term-box-first" :
+         i === 3 ? " homepage150-term-box-last" : "") }));
+      svg.appendChild(svgEl("text", { x: x + 58, y: 24,
+        "class": "homepage150-unit-label" }, box[0]));
+      var t = svgEl("text", { x: x + 58, y: 84,
+        "class": box[1] === "?" ? "homepage150-unknown-label" :
+          "homepage150-term-value" }, box[1]);
+      if (box[1].length > 9) t.setAttribute("font-size", "13");
+      svg.appendChild(t);
+    });
+    stageEl.appendChild(svg);
+  }
+  function render() {
+    if (!overlay) return;
+    var list = shownList(), hide = hideAnswer();
+    bigEl.textContent = hide ? "資料：" + listText(list) :
+      mainText(list);
+    renderStage();
+    gridEl.textContent = "";
+    if (state.quizKind != null) {
+      state.quizOptions.forEach(function (opt) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "homepage150-cell" +
+          (state.quizDone &&
+           opt === kindAnswer(state.quizKind, state.quizList) ?
+           " homepage150-cell-answer" : "");
+        b.textContent = opt;
+        b.setAttribute("aria-label", "選答案 " + opt);
+        b.addEventListener("click", function () { pick(opt); });
+        gridEl.appendChild(b);
+      });
+    } else {
+      list.forEach(function (v, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "homepage150-cell";
+        b.textContent = String(v);
+        b.setAttribute("aria-label",
+          "第 " + (i + 1) + " 個數字 " + v + "，點一下加一，超過 20 回到 0");
+        b.addEventListener("click", function () { bump(i); });
+        gridEl.appendChild(b);
+      });
+    }
+    infoEl.textContent = hide ?
+      "先在心裡算好再選答案；中位數要先排序，眾數數出現次數。" :
+      "中位數先排序再找中間：奇數個取正中間，偶數個取中間兩數的平均。" +
+      "眾數是出現最多次的數，不是最大的數；每個數都只出現一次就是無眾數，" +
+      "也可能有兩個眾數。平均數容易被特別大或特別小的數拉走，" +
+      "全距是最大值減最小值。點上面的數字可以加一（超過 20 回到 0）。";
+    quizEl.textContent = quizText();
+    scoreEl.textContent = scoreText() + "。";
+    liveEl.textContent = detailText();
+    if (clearBtn) {
+      clearBtn.textContent = Date.now() < clearArmUntil ?
+        "再按一次確定清除" : "清除成績";
+    }
+  }
+  function bump(i) {
+    if (state.quizKind != null) return;
+    state.list[i] = state.list[i] >= 20 ? 0 : state.list[i] + 1;
+    save(); render();
+    show("第 " + (i + 1) + " 個數字改成 " + state.list[i] + "；" +
+      fullText(state.list) + "。");
+  }
+  function addOne() {
+    if (state.quizKind != null) return;
+    if (state.list.length >= 7) {
+      show("最多 7 個數字，已經滿了，保持不變。"); return;
+    }
+    state.list.push(5); save(); render();
+    show("多加一個數字 5，現在 " + state.list.length + " 個；" +
+      fullText(state.list) + "。");
+  }
+  function removeOne() {
+    if (state.quizKind != null) return;
+    if (state.list.length <= 5) {
+      show("最少 5 個數字，不能再少，保持不變。"); return;
+    }
+    state.list.pop(); save(); render();
+    show("少了一個數字，現在 " + state.list.length + " 個；" +
+      fullText(state.list) + "。");
+  }
+  function randomList(kind) {
+    var tries = 0, list, i, n;
+    do {
+      n = 5 + Math.floor(Math.random() * 2);
+      list = [];
+      for (i = 0; i < n; i++) {
+        list.push(1 + Math.floor(Math.random() * 15));
+      }
+      tries++;
+    } while (!validQuiz(kind, list) && tries < 200);
+    if (!validQuiz(kind, list)) list = [2, 5, 5, 8, 11];
+    return list;
+  }
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function makeOptions(kind, list) {
+    var ans = kindAnswer(kind, list), s = sorted(list);
+    var pool = [fmt(medianOf(list)), modeText(list),
+      fmt(meanOf(list)), String(rangeOf(list)),
+      String(s[0]), String(s[s.length - 1]),
+      String(list[Math.floor(list.length / 2)]),
+      fmt(Number(ans) + 1), fmt(Number(ans) - 1), "無眾數"];
+    var out = [ans], i;
+    shuffle(pool);
+    for (i = 0; i < pool.length && out.length < 4; i++) {
+      if (validOption(pool[i]) && out.indexOf(pool[i]) < 0) {
+        out.push(pool[i]);
+      }
+    }
+    var extra = 2;
+    while (out.length < 4) {
+      var cand = fmt((Number(ans) || 0) + extra);
+      if (out.indexOf(cand) < 0) out.push(cand);
+      extra++;
+    }
+    return shuffle(out);
+  }
+  var lastKind = null;
+  function newQuiz() {
+    var kinds = KINDS.filter(function (k) { return k !== lastKind; });
+    var kind = kinds[Math.floor(Math.random() * kinds.length)];
+    lastKind = kind;
+    var list = randomList(kind), guard = 0;
+    while (state.quizList &&
+           listText(list) === listText(state.quizList) && guard++ < 20) {
+      list = randomList(kind);
+    }
+    state.quizKind = kind; state.quizList = list;
+    state.quizOptions = makeOptions(kind, list);
+    state.quizDone = false; state.quizRight = false;
+    save(); render();
+    show("練習題：" + quizText() + "資料 " + listText(list) + "。");
+  }
+  function freeView() {
+    state.quizKind = null; state.quizList = null;
+    state.quizOptions = []; state.quizDone = false;
+    state.quizRight = false;
+    save(); render();
+    show("自由看中位數與眾數：" + fullText(state.list) + "。");
+  }
+  function pick(opt) {
+    if (!quizActive()) {
+      if (state.quizKind != null && state.quizDone) newQuiz();
+      return;
+    }
+    checkAnswer(opt);
+  }
+  function checkAnswer(opt) {
+    if (!quizActive()) return;
+    opt = String(opt);
+    if (state.quizOptions.indexOf(opt) < 0) {
+      show("這個答案不在選項裡，不計分，請選上面四個答案之一。");
+      return;
+    }
+    var ans = kindAnswer(state.quizKind, state.quizList);
+    state.quizDone = true;
+    state.quizRight = opt === ans;
+    state.total++;
+    if (state.quizRight) {
+      state.correct++; state.streak++;
+      if (state.streak > state.best) state.best = state.streak;
+    } else state.streak = 0;
+    save(); render();
+    show(state.quizRight ? "答對了！" + fullText(state.quizList) + "。" :
+      "答錯了，正確答案是 " + ans + "。" + fullText(state.quizList) + "。");
+  }
+  function copyResult() {
+    var text = "課堂中位數與眾數：" + fullText(shownList()) + "。" +
+      scoreText() + "。";
+    function done(ok) {
+      show(ok ? "已複製結果：" + text :
+        "複製失敗，請自己抄下來：" + text);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () { done(true); }, function () { done(false); });
+      } else done(false);
+    } catch (e) { done(false); }
+  }
+  function clearScore() {
+    if (!overlay) build();
+    if (!isOpen()) open();
+    if (Date.now() >= clearArmUntil) {
+      clearArmUntil = Date.now() + 8000;
+      render();
+      show("確定要清除中位數與眾數練習成績嗎？8 秒內再按一次「清除成績」" +
+        "才會清除，不按就自動取消。");
+      setTimeout(function () {
+        if (Date.now() >= clearArmUntil) render();
+      }, 8100);
+      return;
+    }
+    clearArmUntil = 0;
+    state.total = 0; state.correct = 0;
+    state.streak = 0; state.best = 0;
+    save(); render();
+    show("已清除中位數與眾數練習成績。");
+  }
+  function build() {
+    overlay = document.createElement("div");
+    overlay.className = "homepage150-overlay";
+    overlay.hidden = true;
+    panel = document.createElement("div");
+    panel.className = "homepage150-panel";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-modal", "true");
+    panel.setAttribute("aria-label",
+      "課堂中位數與眾數：先排序找中間、出現最多次，可改數字與出題練習");
+    panel.tabIndex = -1;
+    var head = document.createElement("p");
+    head.className = "homepage150-head";
+    head.textContent = "課堂中位數與眾數（Ctrl+Alt+O 開關，Esc 關閉）";
+    bigEl = document.createElement("p");
+    bigEl.className = "homepage150-big";
+    stageEl = document.createElement("div");
+    stageEl.className = "homepage150-stage";
+    var unit = document.createElement("p");
+    unit.className = "homepage150-unit";
+    unit.textContent = "中位數先排序；偶數個取中間兩數平均；" +
+      "眾數出現最多次；全距是最大減最小。";
+    gridEl = document.createElement("div");
+    gridEl.className = "homepage150-grid";
+    var tools = document.createElement("div");
+    tools.className = "homepage150-tools";
+    function tool(text, fn) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "homepage150-tool";
+      b.textContent = text;
+      b.addEventListener("click", fn);
+      tools.appendChild(b);
+      return b;
+    }
+    tool("隨機出題", function () { newQuiz(); });
+    tool("自由看中位數與眾數", function () { freeView(); });
+    tool("加一個數字", function () { addOne(); });
+    tool("減一個數字", function () { removeOne(); });
+    infoEl = document.createElement("p");
+    infoEl.className = "homepage150-info";
+    quizEl = document.createElement("p");
+    quizEl.className = "homepage150-quiz";
+    quizEl.setAttribute("aria-hidden", "true");
+    scoreEl = document.createElement("p");
+    scoreEl.className = "homepage150-score";
+    liveEl = document.createElement("p");
+    liveEl.className = "homepage150-live";
+    liveEl.setAttribute("aria-live", "polite");
+    var foot = document.createElement("div");
+    foot.className = "homepage150-foot";
+    function btn(text, fn) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "homepage150-btn";
+      b.textContent = text;
+      b.addEventListener("click", fn);
+      foot.appendChild(b);
+      return b;
+    }
+    btn("複製結果", function () { copyResult(); });
+    clearBtn = btn("清除成績", function () { clearScore(); });
+    btn("關閉", function () { close(); });
+    panel.appendChild(head);
+    panel.appendChild(bigEl);
+    panel.appendChild(stageEl);
+    panel.appendChild(unit);
+    panel.appendChild(gridEl);
+    panel.appendChild(tools);
+    panel.appendChild(infoEl);
+    panel.appendChild(quizEl);
+    panel.appendChild(scoreEl);
+    panel.appendChild(liveEl);
+    panel.appendChild(foot);
+    overlay.appendChild(panel);
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay) close();
+    });
+    document.body.appendChild(overlay);
+  }
+  function open() {
+    if (!overlay) build();
+    if (isOpen()) return true;
+    lastFocus = document.activeElement;
+    overlay.hidden = false;
+    document.documentElement.classList.add("homepage150-open");
+    render();
+    if (panel.focus) {
+      try { panel.focus({ preventScroll: true }); }
+      catch (e) { panel.focus(); }
+    }
+    show("課堂中位數與眾數：" + detailText() + "Esc 關閉。");
+    return true;
+  }
+  function close() {
+    if (!isOpen()) return;
+    overlay.hidden = true;
+    document.documentElement.classList.remove("homepage150-open");
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); }
+      catch (e) { lastFocus.focus(); }
+    }
+    show("已關閉課堂中位數與眾數；Ctrl+Alt+O 可再打開。");
+  }
+  function toggle(clearFirst) {
+    if (clearFirst) {
+      if (!overlay) build();
+      if (!isOpen()) open();
+      clearScore();
+      return true;
+    }
+    if (isOpen()) { close(); return false; }
+    return open();
+  }
+  window.__homepage150Stats = function (clearFirst) {
+    return toggle(!!clearFirst);
+  };
+  window.__homepage150StatsState = function () {
+    var list = shownList();
+    return {
+      open: isOpen(), list: state.list.slice(),
+      shownList: list.slice(), sortedText: listText(sorted(list)),
+      medianText: fmt(medianOf(list)), modeText: modeText(list),
+      meanText: fmt(meanOf(list)), rangeText: String(rangeOf(list)),
+      mainText: mainText(list), numberText: fullText(list),
+      detailText: detailText(),
+      quizKind: state.quizKind,
+      quizList: state.quizList ? state.quizList.slice() : null,
+      quizAnswer: state.quizKind == null ? null :
+        kindAnswer(state.quizKind, list),
+      quizOptions: state.quizOptions.slice(),
+      quizDone: state.quizDone, quizRight: state.quizRight,
+      quizText: quizText(), scoreText: scoreText(),
+      totalAnswered: state.total, correct: state.correct,
+      streak: state.streak, best: state.best
+    };
+  };
+  window.__homepage150StatsControl = function (action, value) {
+    if (!overlay) build();
+    if (action === "set" && value) {
+      freeViewSilent();
+      state.list = cleanList(value.list || value, DEF);
+      save(); render();
+    } else if (action === "bump") bump(Number(value));
+    else if (action === "add") addOne();
+    else if (action === "remove") removeOne();
+    else if (action === "free") freeView();
+    else if (action === "newQuiz") newQuiz();
+    else if (action === "setQuiz" && value) {
+      var kind = cleanKind(value.kind);
+      var ql = cleanList(value.list, []);
+      var opts = cleanOptions(value.options, kindAnswer(kind, ql));
+      if (ql.length >= 5 && opts.length === 4 && validQuiz(kind, ql)) {
+        state.quizKind = kind; state.quizList = ql;
+      } else {
+        state.quizKind = null; state.quizList = null; opts = [];
+      }
+      state.quizOptions = opts;
+      state.quizDone = false; state.quizRight = false;
+      save(); render();
+    } else if (action === "answer") checkAnswer(value);
+    else if (action === "pick") pick(value);
+    else if (action === "clearScore") clearScore();
+    else if (action === "copy") copyResult();
+    return window.__homepage150StatsState();
+  };
+  function freeViewSilent() {
+    state.quizKind = null; state.quizList = null;
+    state.quizOptions = []; state.quizDone = false;
+    state.quizRight = false;
+  }
+  function inField(t) {
+    return !!(t && (t.isContentEditable ||
+      /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || "") ||
+      (t.closest && t.closest(".cmdk"))));
+  }
+  function otherDialogOpen() {
+    var dlg = document.querySelector("dialog.cmdk");
+    if (dlg && dlg.open) return true;
+    var sel = ".homepage58-overlay,.homepage60-overlay,.homepage61-panel";
+    for (var n = 76; n <= 149; n++) {
+      sel += ",.homepage" + n + "-overlay";
+    }
+    var els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) {
+      if (!els[i].hidden) return true;
+    }
+    return false;
+  }
+  window.addEventListener("storage", function (e) {
+    if (!e || e.key !== STORE_KEY || dnt()) return;
+    try { state = clean(JSON.parse(e.newValue)); }
+    catch (err) { return; }
+    if (isOpen()) render();
+  });
+  window.addEventListener("keydown", function (e) {
+    if (e.isComposing) return;
+    var isKey = e.code === "KeyO" || e.key === "o" || e.key === "O";
+    if (isOpen()) {
+      if (e.key === "Escape") {
+        e.preventDefault(); e.stopPropagation(); close(); return;
+      }
+      if (e.ctrlKey && e.altKey && !e.metaKey && isKey) {
+        e.preventDefault(); e.stopPropagation();
+        if (e.shiftKey) clearScore(); else close();
+        return;
+      }
+      if (e.altKey) {
+        e.preventDefault(); e.stopPropagation(); return;
+      }
+      if (e.key === "Tab") {
+        var els = panel.querySelectorAll("button, input");
+        var usable = [];
+        for (var i = 0; i < els.length; i++) {
+          if (!els[i].disabled) usable.push(els[i]);
+        }
+        if (!usable.length) return;
+        var firstBtn = usable[0];
+        var lastBtn = usable[usable.length - 1];
+        var idx = usable.indexOf(document.activeElement);
+        if (e.shiftKey && idx <= 0) {
+          e.preventDefault(); lastBtn.focus();
+        } else if (!e.shiftKey && idx === usable.length - 1) {
+          e.preventDefault(); firstBtn.focus();
+        }
+      }
+      return;
+    }
+    if (e.metaKey || !e.ctrlKey || !e.altKey || !isKey) return;
+    if (inField(e.target) || otherDialogOpen()) return;
+    e.preventDefault(); e.stopPropagation();
+    toggle(!!e.shiftKey);
+  }, true);
+  function patchFoot() {
+    var foot = document.querySelector(".cmdk .cmdk-foot");
+    if (!foot || foot.querySelector("[data-homepage150]")) return;
+    var hint = document.createElement("span");
+    hint.setAttribute("data-homepage150", "1");
+    hint.textContent = "Ctrl+Alt+O 看中位數與眾數";
     foot.appendChild(hint);
   }
   if (window.MutationObserver) {
