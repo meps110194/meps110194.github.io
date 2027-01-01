@@ -16946,13 +16946,639 @@ html.homepage165-open { overflow: hidden; }
   .homepage165-point, .homepage165-point-out { fill: CanvasText; stroke: CanvasText; }
   .homepage165-point-num, .homepage165-out-label { fill: CanvasText; }
 }
+/* homepage-round166：課堂四分位差係數 */
+html.homepage166-open { overflow: hidden; }
+.homepage166-overlay {
+  position: fixed; inset: 0; z-index: 2147483000;
+  display: flex; align-items: center; justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: rgba(3, 6, 14, 0.72);
+}
+.homepage166-overlay[hidden] { display: none; }
+.homepage166-panel {
+  width: min(860px, 100%); max-height: calc(100dvh - 32px); overflow: auto;
+  padding: 20px 22px 18px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 20px; background: var(--panel, #0b1220);
+  color: var(--ink, #e8eef8); box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+.homepage166-panel:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage166-head { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; color: var(--cyan, #22d3ee); text-align: left; }
+.homepage166-big {
+  margin: 0 0 14px; min-height: 1.3em;
+  font-size: clamp(1.55rem, 6.5vmin, 2.6rem); font-weight: 800; line-height: 1.25;
+  color: var(--cyan, #22d3ee); font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.homepage166-stage {
+  margin: 0 auto 8px; padding: 18px 14px 12px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 14px; background: var(--glass, rgba(16, 22, 38, 0.62));
+}
+.homepage166-svg { display: block; width: min(520px, 100%); height: auto; margin: 0 auto; }
+.homepage166-unit-label { fill: var(--cyan, #22d3ee); font-size: 16px; font-weight: 800; text-anchor: middle; }
+.homepage166-road-label { fill: var(--ink, #e8eef8); font-size: 17px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage166-unknown-label { fill: var(--amber, #fbbf24); font-size: 34px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage166-eq-check { fill: var(--muted, #94a3c4); font-size: 15px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage166-term-box { fill: var(--glass, rgba(16, 22, 38, 0.62)); stroke: var(--line-strong, rgba(148, 163, 196, 0.55)); stroke-width: 2; }
+.homepage166-term-box-first { stroke: var(--cyan, #22d3ee); stroke-width: 3; }
+.homepage166-term-box-last { stroke: var(--pink, #f472b6); stroke-width: 3; }
+.homepage166-term-box-unknown { stroke: var(--amber, #fbbf24); stroke-width: 3; stroke-dasharray: 8 6; }
+.homepage166-term-value { fill: var(--ink, #e8eef8); font-size: 17px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage166-term-index { fill: var(--muted, #94a3c4); font-size: 12px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage166-plus-label { fill: var(--pink, #f472b6); font-size: 13px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage166-mat-label { fill: var(--cyan, #22d3ee); font-size: 17px; font-weight: 800; text-anchor: middle; }
+.homepage166-op-label { fill: var(--pink, #f472b6); font-size: 30px; font-weight: 800; text-anchor: middle; }
+.homepage166-unit { margin: 0 auto 14px; font-size: 1rem; line-height: 1.5; color: var(--muted, #94a3c4); overflow-wrap: anywhere; }
+.homepage166-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 auto 16px; }
+.homepage166-grid-empty { display: none; }
+.homepage166-cell {
+  min-height: 56px; padding: 10px 4px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 10px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--ink, #e8eef8); font: inherit; font-size: 1.1rem; font-weight: 800;
+  line-height: 1.3; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.homepage166-cell-answer { border: 2px dashed var(--pink, #f472b6); color: var(--pink, #f472b6); }
+.homepage166-cell:hover, .homepage166-cell:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage166-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 12px; }
+.homepage166-tool {
+  min-height: 48px; padding: 10px 16px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 14px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--cyan, #22d3ee); font: inherit; font-size: 1.05rem; font-weight: 800;
+  line-height: 1.3; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.homepage166-tool:hover, .homepage166-tool:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage166-info { margin: 0 0 12px; font-size: 1.1rem; line-height: 1.65; overflow-wrap: anywhere; }
+.homepage166-quiz { margin: 0 0 10px; min-height: 1.3em; font-size: clamp(1.3rem, 5vmin, 1.9rem); font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.homepage166-score { margin: 0 0 10px; font-size: 1.1rem; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+.homepage166-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.homepage166-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.homepage166-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 64px; padding: 10px 16px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 999px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--ink, #e8eef8); font: inherit; font-size: 0.95rem; line-height: 1.3; cursor: pointer;
+}
+.homepage166-btn:hover:not(:disabled), .homepage166-btn:focus-visible { border-color: var(--cyan, #22d3ee); outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage166-btn:disabled { opacity: 0.45; cursor: default; }
+.homepage166-notice { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .homepage166-panel { padding: 14px 12px 12px; }
+  .homepage166-stage { padding: 12px 6px 10px; }
+  .homepage166-grid { gap: 4px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .homepage166-cell { min-height: 48px; font-size: 1rem; }
+  .homepage166-term-value { font-size: 18px; }
+  .homepage166-eq-check { font-size: 13px; }
+}
+@media (max-height: 640px) {
+  .homepage166-panel { padding: 12px 14px 10px; }
+  .homepage166-big { font-size: clamp(1.6rem, 7vh, 2.4rem); }
+  .homepage166-svg { width: min(320px, 100%); }
+  .homepage166-cell { min-height: 44px; }
+  .homepage166-quiz { font-size: clamp(1.15rem, 4.5vh, 1.6rem); }
+}
+@media print { .homepage166-overlay, .homepage166-notice { display: none !important; } }
+@media (forced-colors: active) {
+  .homepage166-panel, .homepage166-stage, .homepage166-cell, .homepage166-tool, .homepage166-btn { border-color: CanvasText; }
+  .homepage166-head, .homepage166-big, .homepage166-tool, .homepage166-cell { color: CanvasText; }
+  .homepage166-unit-label, .homepage166-road-label, .homepage166-unknown-label, .homepage166-eq-check, .homepage166-term-value, .homepage166-term-index { fill: CanvasText; }
+  .homepage166-term-box { fill: none; stroke: CanvasText; }
+  .homepage166-plus-label { fill: CanvasText; }
+  .homepage166-mat-label, .homepage166-op-label { fill: CanvasText; }
+}
+
+.homepage166-axis { stroke: var(--muted, #94a3c4); stroke-width: 2; }
+.homepage166-whisker { stroke: var(--cyan, #22d3ee); stroke-width: 3; }
+.homepage166-box { fill: rgba(34, 211, 238, 0.18); stroke: var(--cyan, #22d3ee); stroke-width: 3; }
+.homepage166-median-line { stroke: var(--pink, #f472b6); stroke-width: 4; }
+@media (forced-colors: active) {
+  .homepage166-axis, .homepage166-whisker, .homepage166-median-line { stroke: CanvasText; }
+  .homepage166-box { fill: none; stroke: CanvasText; }
+}
+
+.homepage166-band { fill: rgba(34, 211, 238, 0.08); stroke: none; }
+.homepage166-fence { stroke: var(--amber, #fbbf24); stroke-width: 3; stroke-dasharray: 6 4; }
+.homepage166-point { fill: var(--cyan, #22d3ee); stroke: var(--panel, #0b1220); stroke-width: 2; }
+.homepage166-point-out { fill: var(--pink, #f472b6); stroke: var(--panel, #0b1220); stroke-width: 2; }
+.homepage166-point-num { fill: var(--panel, #0b1220); font-size: 10px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage166-out-label { fill: var(--pink, #f472b6); font-size: 13px; font-weight: 800; text-anchor: middle; }
+@media (forced-colors: active) {
+  .homepage166-band { fill: none; }
+  .homepage166-fence { stroke: CanvasText; }
+  .homepage166-point, .homepage166-point-out { fill: CanvasText; stroke: CanvasText; }
+  .homepage166-point-num, .homepage166-out-label { fill: CanvasText; }
+}
+
+/* homepage-round167：課堂中位數絕對偏差 */
+html.homepage167-open { overflow: hidden; }
+.homepage167-overlay {
+  position: fixed; inset: 0; z-index: 2147483000;
+  display: flex; align-items: center; justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: rgba(3, 6, 14, 0.72);
+}
+.homepage167-overlay[hidden] { display: none; }
+.homepage167-panel {
+  width: min(860px, 100%); max-height: calc(100dvh - 32px); overflow: auto;
+  padding: 20px 22px 18px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 20px; background: var(--panel, #0b1220);
+  color: var(--ink, #e8eef8); box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+.homepage167-panel:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage167-head { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; color: var(--cyan, #22d3ee); text-align: left; }
+.homepage167-big {
+  margin: 0 0 14px; min-height: 1.3em;
+  font-size: clamp(1.55rem, 6.5vmin, 2.6rem); font-weight: 800; line-height: 1.25;
+  color: var(--cyan, #22d3ee); font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.homepage167-stage {
+  margin: 0 auto 8px; padding: 18px 14px 12px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 14px; background: var(--glass, rgba(16, 22, 38, 0.62));
+}
+.homepage167-svg { display: block; width: min(520px, 100%); height: auto; margin: 0 auto; }
+.homepage167-unit-label { fill: var(--cyan, #22d3ee); font-size: 16px; font-weight: 800; text-anchor: middle; }
+.homepage167-road-label { fill: var(--ink, #e8eef8); font-size: 17px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage167-unknown-label { fill: var(--amber, #fbbf24); font-size: 34px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage167-eq-check { fill: var(--muted, #94a3c4); font-size: 15px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage167-term-box { fill: var(--glass, rgba(16, 22, 38, 0.62)); stroke: var(--line-strong, rgba(148, 163, 196, 0.55)); stroke-width: 2; }
+.homepage167-term-box-first { stroke: var(--cyan, #22d3ee); stroke-width: 3; }
+.homepage167-term-box-last { stroke: var(--pink, #f472b6); stroke-width: 3; }
+.homepage167-term-box-unknown { stroke: var(--amber, #fbbf24); stroke-width: 3; stroke-dasharray: 8 6; }
+.homepage167-term-value { fill: var(--ink, #e8eef8); font-size: 17px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage167-term-index { fill: var(--muted, #94a3c4); font-size: 12px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage167-plus-label { fill: var(--pink, #f472b6); font-size: 13px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage167-mat-label { fill: var(--cyan, #22d3ee); font-size: 17px; font-weight: 800; text-anchor: middle; }
+.homepage167-op-label { fill: var(--pink, #f472b6); font-size: 30px; font-weight: 800; text-anchor: middle; }
+.homepage167-unit { margin: 0 auto 14px; font-size: 1rem; line-height: 1.5; color: var(--muted, #94a3c4); overflow-wrap: anywhere; }
+.homepage167-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 auto 16px; }
+.homepage167-grid-empty { display: none; }
+.homepage167-cell {
+  min-height: 56px; padding: 10px 4px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 10px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--ink, #e8eef8); font: inherit; font-size: 1.1rem; font-weight: 800;
+  line-height: 1.3; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.homepage167-cell-answer { border: 2px dashed var(--pink, #f472b6); color: var(--pink, #f472b6); }
+.homepage167-cell:hover, .homepage167-cell:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage167-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 12px; }
+.homepage167-tool {
+  min-height: 48px; padding: 10px 16px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 14px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--cyan, #22d3ee); font: inherit; font-size: 1.05rem; font-weight: 800;
+  line-height: 1.3; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.homepage167-tool:hover, .homepage167-tool:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage167-info { margin: 0 0 12px; font-size: 1.1rem; line-height: 1.65; overflow-wrap: anywhere; }
+.homepage167-quiz { margin: 0 0 10px; min-height: 1.3em; font-size: clamp(1.3rem, 5vmin, 1.9rem); font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.homepage167-score { margin: 0 0 10px; font-size: 1.1rem; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+.homepage167-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.homepage167-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.homepage167-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 64px; padding: 10px 16px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 999px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--ink, #e8eef8); font: inherit; font-size: 0.95rem; line-height: 1.3; cursor: pointer;
+}
+.homepage167-btn:hover:not(:disabled), .homepage167-btn:focus-visible { border-color: var(--cyan, #22d3ee); outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage167-btn:disabled { opacity: 0.45; cursor: default; }
+.homepage167-notice { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .homepage167-panel { padding: 14px 12px 12px; }
+  .homepage167-stage { padding: 12px 6px 10px; }
+  .homepage167-grid { gap: 4px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .homepage167-cell { min-height: 48px; font-size: 1rem; }
+  .homepage167-term-value { font-size: 18px; }
+  .homepage167-eq-check { font-size: 13px; }
+}
+@media (max-height: 640px) {
+  .homepage167-panel { padding: 12px 14px 10px; }
+  .homepage167-big { font-size: clamp(1.6rem, 7vh, 2.4rem); }
+  .homepage167-svg { width: min(320px, 100%); }
+  .homepage167-cell { min-height: 44px; }
+  .homepage167-quiz { font-size: clamp(1.15rem, 4.5vh, 1.6rem); }
+}
+@media print { .homepage167-overlay, .homepage167-notice { display: none !important; } }
+@media (forced-colors: active) {
+  .homepage167-panel, .homepage167-stage, .homepage167-cell, .homepage167-tool, .homepage167-btn { border-color: CanvasText; }
+  .homepage167-head, .homepage167-big, .homepage167-tool, .homepage167-cell { color: CanvasText; }
+  .homepage167-unit-label, .homepage167-road-label, .homepage167-unknown-label, .homepage167-eq-check, .homepage167-term-value, .homepage167-term-index { fill: CanvasText; }
+  .homepage167-term-box { fill: none; stroke: CanvasText; }
+  .homepage167-plus-label { fill: CanvasText; }
+  .homepage167-mat-label, .homepage167-op-label { fill: CanvasText; }
+}
+
+.homepage167-axis { stroke: var(--muted, #94a3c4); stroke-width: 2; }
+.homepage167-whisker { stroke: var(--cyan, #22d3ee); stroke-width: 3; }
+.homepage167-box { fill: rgba(34, 211, 238, 0.18); stroke: var(--cyan, #22d3ee); stroke-width: 3; }
+.homepage167-median-line { stroke: var(--pink, #f472b6); stroke-width: 4; }
+@media (forced-colors: active) {
+  .homepage167-axis, .homepage167-whisker, .homepage167-median-line { stroke: CanvasText; }
+  .homepage167-box { fill: none; stroke: CanvasText; }
+}
+
+.homepage167-band { fill: rgba(34, 211, 238, 0.08); stroke: none; }
+.homepage167-fence { stroke: var(--amber, #fbbf24); stroke-width: 3; stroke-dasharray: 6 4; }
+.homepage167-point { fill: var(--cyan, #22d3ee); stroke: var(--panel, #0b1220); stroke-width: 2; }
+.homepage167-point-out { fill: var(--pink, #f472b6); stroke: var(--panel, #0b1220); stroke-width: 2; }
+.homepage167-point-num { fill: var(--panel, #0b1220); font-size: 10px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage167-out-label { fill: var(--pink, #f472b6); font-size: 13px; font-weight: 800; text-anchor: middle; }
+@media (forced-colors: active) {
+  .homepage167-band { fill: none; }
+  .homepage167-fence { stroke: CanvasText; }
+  .homepage167-point, .homepage167-point-out { fill: CanvasText; stroke: CanvasText; }
+  .homepage167-point-num, .homepage167-out-label { fill: CanvasText; }
+}
+/* homepage-round168：課堂標準誤 */
+html.homepage168-open { overflow: hidden; }
+.homepage168-overlay {
+  position: fixed; inset: 0; z-index: 2147483000;
+  display: flex; align-items: center; justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: rgba(3, 6, 14, 0.72);
+}
+.homepage168-overlay[hidden] { display: none; }
+.homepage168-panel {
+  width: min(860px, 100%); max-height: calc(100dvh - 32px); overflow: auto;
+  padding: 20px 22px 18px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 20px; background: var(--panel, #0b1220);
+  color: var(--ink, #e8eef8); box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+.homepage168-panel:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage168-head { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; color: var(--cyan, #22d3ee); text-align: left; }
+.homepage168-big {
+  margin: 0 0 14px; min-height: 1.3em;
+  font-size: clamp(1.55rem, 6.5vmin, 2.6rem); font-weight: 800; line-height: 1.25;
+  color: var(--cyan, #22d3ee); font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.homepage168-stage {
+  margin: 0 auto 8px; padding: 18px 14px 12px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 14px; background: var(--glass, rgba(16, 22, 38, 0.62));
+}
+.homepage168-svg { display: block; width: min(520px, 100%); height: auto; margin: 0 auto; }
+.homepage168-unit-label { fill: var(--cyan, #22d3ee); font-size: 16px; font-weight: 800; text-anchor: middle; }
+.homepage168-road-label { fill: var(--ink, #e8eef8); font-size: 17px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage168-unknown-label { fill: var(--amber, #fbbf24); font-size: 34px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage168-eq-check { fill: var(--muted, #94a3c4); font-size: 15px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage168-term-box { fill: var(--glass, rgba(16, 22, 38, 0.62)); stroke: var(--line-strong, rgba(148, 163, 196, 0.55)); stroke-width: 2; }
+.homepage168-term-box-first { stroke: var(--cyan, #22d3ee); stroke-width: 3; }
+.homepage168-term-box-last { stroke: var(--pink, #f472b6); stroke-width: 3; }
+.homepage168-term-box-unknown { stroke: var(--amber, #fbbf24); stroke-width: 3; stroke-dasharray: 8 6; }
+.homepage168-term-value { fill: var(--ink, #e8eef8); font-size: 17px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage168-term-index { fill: var(--muted, #94a3c4); font-size: 12px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage168-plus-label { fill: var(--pink, #f472b6); font-size: 13px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage168-mat-label { fill: var(--cyan, #22d3ee); font-size: 17px; font-weight: 800; text-anchor: middle; }
+.homepage168-op-label { fill: var(--pink, #f472b6); font-size: 30px; font-weight: 800; text-anchor: middle; }
+.homepage168-unit { margin: 0 auto 14px; font-size: 1rem; line-height: 1.5; color: var(--muted, #94a3c4); overflow-wrap: anywhere; }
+.homepage168-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 auto 16px; }
+.homepage168-grid-empty { display: none; }
+.homepage168-cell {
+  min-height: 56px; padding: 10px 4px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 10px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--ink, #e8eef8); font: inherit; font-size: 1.1rem; font-weight: 800;
+  line-height: 1.3; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.homepage168-cell-answer { border: 2px dashed var(--pink, #f472b6); color: var(--pink, #f472b6); }
+.homepage168-cell:hover, .homepage168-cell:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage168-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 12px; }
+.homepage168-tool {
+  min-height: 48px; padding: 10px 16px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 14px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--cyan, #22d3ee); font: inherit; font-size: 1.05rem; font-weight: 800;
+  line-height: 1.3; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.homepage168-tool:hover, .homepage168-tool:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage168-info { margin: 0 0 12px; font-size: 1.1rem; line-height: 1.65; overflow-wrap: anywhere; }
+.homepage168-quiz { margin: 0 0 10px; min-height: 1.3em; font-size: clamp(1.3rem, 5vmin, 1.9rem); font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.homepage168-score { margin: 0 0 10px; font-size: 1.1rem; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+.homepage168-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.homepage168-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.homepage168-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 64px; padding: 10px 16px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 999px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--ink, #e8eef8); font: inherit; font-size: 0.95rem; line-height: 1.3; cursor: pointer;
+}
+.homepage168-btn:hover:not(:disabled), .homepage168-btn:focus-visible { border-color: var(--cyan, #22d3ee); outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage168-btn:disabled { opacity: 0.45; cursor: default; }
+.homepage168-notice { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .homepage168-panel { padding: 14px 12px 12px; }
+  .homepage168-stage { padding: 12px 6px 10px; }
+  .homepage168-grid { gap: 4px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .homepage168-cell { min-height: 48px; font-size: 1rem; }
+  .homepage168-term-value { font-size: 18px; }
+  .homepage168-eq-check { font-size: 13px; }
+}
+@media (max-height: 640px) {
+  .homepage168-panel { padding: 12px 14px 10px; }
+  .homepage168-big { font-size: clamp(1.6rem, 7vh, 2.4rem); }
+  .homepage168-svg { width: min(320px, 100%); }
+  .homepage168-cell { min-height: 44px; }
+  .homepage168-quiz { font-size: clamp(1.15rem, 4.5vh, 1.6rem); }
+}
+@media print { .homepage168-overlay, .homepage168-notice { display: none !important; } }
+@media (forced-colors: active) {
+  .homepage168-panel, .homepage168-stage, .homepage168-cell, .homepage168-tool, .homepage168-btn { border-color: CanvasText; }
+  .homepage168-head, .homepage168-big, .homepage168-tool, .homepage168-cell { color: CanvasText; }
+  .homepage168-unit-label, .homepage168-road-label, .homepage168-unknown-label, .homepage168-eq-check, .homepage168-term-value, .homepage168-term-index { fill: CanvasText; }
+  .homepage168-term-box { fill: none; stroke: CanvasText; }
+  .homepage168-plus-label { fill: CanvasText; }
+  .homepage168-mat-label, .homepage168-op-label { fill: CanvasText; }
+}
+
+.homepage168-axis { stroke: var(--muted, #94a3c4); stroke-width: 2; }
+.homepage168-whisker { stroke: var(--cyan, #22d3ee); stroke-width: 3; }
+.homepage168-box { fill: rgba(34, 211, 238, 0.18); stroke: var(--cyan, #22d3ee); stroke-width: 3; }
+.homepage168-median-line { stroke: var(--pink, #f472b6); stroke-width: 4; }
+@media (forced-colors: active) {
+  .homepage168-axis, .homepage168-whisker, .homepage168-median-line { stroke: CanvasText; }
+  .homepage168-box { fill: none; stroke: CanvasText; }
+}
+
+.homepage168-band { fill: rgba(34, 211, 238, 0.08); stroke: none; }
+.homepage168-fence { stroke: var(--amber, #fbbf24); stroke-width: 3; stroke-dasharray: 6 4; }
+.homepage168-point { fill: var(--cyan, #22d3ee); stroke: var(--panel, #0b1220); stroke-width: 2; }
+.homepage168-point-out { fill: var(--pink, #f472b6); stroke: var(--panel, #0b1220); stroke-width: 2; }
+.homepage168-point-num { fill: var(--panel, #0b1220); font-size: 10px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage168-out-label { fill: var(--pink, #f472b6); font-size: 13px; font-weight: 800; text-anchor: middle; }
+@media (forced-colors: active) {
+  .homepage168-band { fill: none; }
+  .homepage168-fence { stroke: CanvasText; }
+  .homepage168-point, .homepage168-point-out { fill: CanvasText; stroke: CanvasText; }
+  .homepage168-point-num, .homepage168-out-label { fill: CanvasText; }
+}
+/* homepage-round169：課堂信賴區間 */
+html.homepage169-open { overflow: hidden; }
+.homepage169-overlay {
+  position: fixed; inset: 0; z-index: 2147483000;
+  display: flex; align-items: center; justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: rgba(3, 6, 14, 0.72);
+}
+.homepage169-overlay[hidden] { display: none; }
+.homepage169-panel {
+  width: min(860px, 100%); max-height: calc(100dvh - 32px); overflow: auto;
+  padding: 20px 22px 18px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 20px; background: var(--panel, #0b1220);
+  color: var(--ink, #e8eef8); box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+.homepage169-panel:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage169-head { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; color: var(--cyan, #22d3ee); text-align: left; }
+.homepage169-big {
+  margin: 0 0 14px; min-height: 1.3em;
+  font-size: clamp(1.55rem, 6.5vmin, 2.6rem); font-weight: 800; line-height: 1.25;
+  color: var(--cyan, #22d3ee); font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.homepage169-stage {
+  margin: 0 auto 8px; padding: 18px 14px 12px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 14px; background: var(--glass, rgba(16, 22, 38, 0.62));
+}
+.homepage169-svg { display: block; width: min(520px, 100%); height: auto; margin: 0 auto; }
+.homepage169-unit-label { fill: var(--cyan, #22d3ee); font-size: 16px; font-weight: 800; text-anchor: middle; }
+.homepage169-road-label { fill: var(--ink, #e8eef8); font-size: 17px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage169-unknown-label { fill: var(--amber, #fbbf24); font-size: 34px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage169-eq-check { fill: var(--muted, #94a3c4); font-size: 15px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage169-term-box { fill: var(--glass, rgba(16, 22, 38, 0.62)); stroke: var(--line-strong, rgba(148, 163, 196, 0.55)); stroke-width: 2; }
+.homepage169-term-box-first { stroke: var(--cyan, #22d3ee); stroke-width: 3; }
+.homepage169-term-box-last { stroke: var(--pink, #f472b6); stroke-width: 3; }
+.homepage169-term-box-unknown { stroke: var(--amber, #fbbf24); stroke-width: 3; stroke-dasharray: 8 6; }
+.homepage169-term-value { fill: var(--ink, #e8eef8); font-size: 17px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage169-term-index { fill: var(--muted, #94a3c4); font-size: 12px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage169-plus-label { fill: var(--pink, #f472b6); font-size: 13px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage169-mat-label { fill: var(--cyan, #22d3ee); font-size: 17px; font-weight: 800; text-anchor: middle; }
+.homepage169-op-label { fill: var(--pink, #f472b6); font-size: 30px; font-weight: 800; text-anchor: middle; }
+.homepage169-unit { margin: 0 auto 14px; font-size: 1rem; line-height: 1.5; color: var(--muted, #94a3c4); overflow-wrap: anywhere; }
+.homepage169-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 auto 16px; }
+.homepage169-grid-empty { display: none; }
+.homepage169-cell {
+  min-height: 56px; padding: 10px 4px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 10px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--ink, #e8eef8); font: inherit; font-size: 1.1rem; font-weight: 800;
+  line-height: 1.3; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.homepage169-cell-answer { border: 2px dashed var(--pink, #f472b6); color: var(--pink, #f472b6); }
+.homepage169-cell:hover, .homepage169-cell:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage169-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 12px; }
+.homepage169-tool {
+  min-height: 48px; padding: 10px 16px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 14px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--cyan, #22d3ee); font: inherit; font-size: 1.05rem; font-weight: 800;
+  line-height: 1.3; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.homepage169-tool:hover, .homepage169-tool:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage169-info { margin: 0 0 12px; font-size: 1.1rem; line-height: 1.65; overflow-wrap: anywhere; }
+.homepage169-quiz { margin: 0 0 10px; min-height: 1.3em; font-size: clamp(1.3rem, 5vmin, 1.9rem); font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.homepage169-score { margin: 0 0 10px; font-size: 1.1rem; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+.homepage169-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.homepage169-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.homepage169-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 64px; padding: 10px 16px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 999px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--ink, #e8eef8); font: inherit; font-size: 0.95rem; line-height: 1.3; cursor: pointer;
+}
+.homepage169-btn:hover:not(:disabled), .homepage169-btn:focus-visible { border-color: var(--cyan, #22d3ee); outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage169-btn:disabled { opacity: 0.45; cursor: default; }
+.homepage169-notice { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .homepage169-panel { padding: 14px 12px 12px; }
+  .homepage169-stage { padding: 12px 6px 10px; }
+  .homepage169-grid { gap: 4px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .homepage169-cell { min-height: 48px; font-size: 1rem; }
+  .homepage169-term-value { font-size: 18px; }
+  .homepage169-eq-check { font-size: 13px; }
+}
+@media (max-height: 640px) {
+  .homepage169-panel { padding: 12px 14px 10px; }
+  .homepage169-big { font-size: clamp(1.6rem, 7vh, 2.4rem); }
+  .homepage169-svg { width: min(320px, 100%); }
+  .homepage169-cell { min-height: 44px; }
+  .homepage169-quiz { font-size: clamp(1.15rem, 4.5vh, 1.6rem); }
+}
+@media print { .homepage169-overlay, .homepage169-notice { display: none !important; } }
+@media (forced-colors: active) {
+  .homepage169-panel, .homepage169-stage, .homepage169-cell, .homepage169-tool, .homepage169-btn { border-color: CanvasText; }
+  .homepage169-head, .homepage169-big, .homepage169-tool, .homepage169-cell { color: CanvasText; }
+  .homepage169-unit-label, .homepage169-road-label, .homepage169-unknown-label, .homepage169-eq-check, .homepage169-term-value, .homepage169-term-index { fill: CanvasText; }
+  .homepage169-term-box { fill: none; stroke: CanvasText; }
+  .homepage169-plus-label { fill: CanvasText; }
+  .homepage169-mat-label, .homepage169-op-label { fill: CanvasText; }
+}
+
+.homepage169-axis { stroke: var(--muted, #94a3c4); stroke-width: 2; }
+.homepage169-whisker { stroke: var(--cyan, #22d3ee); stroke-width: 3; }
+.homepage169-box { fill: rgba(34, 211, 238, 0.18); stroke: var(--cyan, #22d3ee); stroke-width: 3; }
+.homepage169-median-line { stroke: var(--pink, #f472b6); stroke-width: 4; }
+@media (forced-colors: active) {
+  .homepage169-axis, .homepage169-whisker, .homepage169-median-line { stroke: CanvasText; }
+  .homepage169-box { fill: none; stroke: CanvasText; }
+}
+
+.homepage169-band { fill: rgba(34, 211, 238, 0.08); stroke: none; }
+.homepage169-fence { stroke: var(--amber, #fbbf24); stroke-width: 3; stroke-dasharray: 6 4; }
+.homepage169-point { fill: var(--cyan, #22d3ee); stroke: var(--panel, #0b1220); stroke-width: 2; }
+.homepage169-point-out { fill: var(--pink, #f472b6); stroke: var(--panel, #0b1220); stroke-width: 2; }
+.homepage169-point-num { fill: var(--panel, #0b1220); font-size: 10px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage169-out-label { fill: var(--pink, #f472b6); font-size: 13px; font-weight: 800; text-anchor: middle; }
+@media (forced-colors: active) {
+  .homepage169-band { fill: none; }
+  .homepage169-fence { stroke: CanvasText; }
+  .homepage169-point, .homepage169-point-out { fill: CanvasText; stroke: CanvasText; }
+  .homepage169-point-num, .homepage169-out-label { fill: CanvasText; }
+}
+/* homepage-round170：課堂檢定統計量 */
+html.homepage170-open { overflow: hidden; }
+.homepage170-overlay {
+  position: fixed; inset: 0; z-index: 2147483000;
+  display: flex; align-items: center; justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: rgba(3, 6, 14, 0.72);
+}
+.homepage170-overlay[hidden] { display: none; }
+.homepage170-panel {
+  width: min(860px, 100%); max-height: calc(100dvh - 32px); overflow: auto;
+  padding: 20px 22px 18px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 20px; background: var(--panel, #0b1220);
+  color: var(--ink, #e8eef8); box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+.homepage170-panel:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage170-head { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; color: var(--cyan, #22d3ee); text-align: left; }
+.homepage170-big {
+  margin: 0 0 14px; min-height: 1.3em;
+  font-size: clamp(1.55rem, 6.5vmin, 2.6rem); font-weight: 800; line-height: 1.25;
+  color: var(--cyan, #22d3ee); font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.homepage170-stage {
+  margin: 0 auto 8px; padding: 18px 14px 12px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 14px; background: var(--glass, rgba(16, 22, 38, 0.62));
+}
+.homepage170-svg { display: block; width: min(520px, 100%); height: auto; margin: 0 auto; }
+.homepage170-unit-label { fill: var(--cyan, #22d3ee); font-size: 16px; font-weight: 800; text-anchor: middle; }
+.homepage170-road-label { fill: var(--ink, #e8eef8); font-size: 17px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage170-unknown-label { fill: var(--amber, #fbbf24); font-size: 34px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage170-eq-check { fill: var(--muted, #94a3c4); font-size: 15px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage170-term-box { fill: var(--glass, rgba(16, 22, 38, 0.62)); stroke: var(--line-strong, rgba(148, 163, 196, 0.55)); stroke-width: 2; }
+.homepage170-term-box-first { stroke: var(--cyan, #22d3ee); stroke-width: 3; }
+.homepage170-term-box-last { stroke: var(--pink, #f472b6); stroke-width: 3; }
+.homepage170-term-box-unknown { stroke: var(--amber, #fbbf24); stroke-width: 3; stroke-dasharray: 8 6; }
+.homepage170-term-value { fill: var(--ink, #e8eef8); font-size: 17px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage170-term-index { fill: var(--muted, #94a3c4); font-size: 12px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage170-plus-label { fill: var(--pink, #f472b6); font-size: 13px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage170-mat-label { fill: var(--cyan, #22d3ee); font-size: 17px; font-weight: 800; text-anchor: middle; }
+.homepage170-op-label { fill: var(--pink, #f472b6); font-size: 30px; font-weight: 800; text-anchor: middle; }
+.homepage170-unit { margin: 0 auto 14px; font-size: 1rem; line-height: 1.5; color: var(--muted, #94a3c4); overflow-wrap: anywhere; }
+.homepage170-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 auto 16px; }
+.homepage170-grid-empty { display: none; }
+.homepage170-cell {
+  min-height: 56px; padding: 10px 4px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 10px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--ink, #e8eef8); font: inherit; font-size: 1.1rem; font-weight: 800;
+  line-height: 1.3; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.homepage170-cell-answer { border: 2px dashed var(--pink, #f472b6); color: var(--pink, #f472b6); }
+.homepage170-cell:hover, .homepage170-cell:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage170-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 12px; }
+.homepage170-tool {
+  min-height: 48px; padding: 10px 16px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 14px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--cyan, #22d3ee); font: inherit; font-size: 1.05rem; font-weight: 800;
+  line-height: 1.3; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.homepage170-tool:hover, .homepage170-tool:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage170-info { margin: 0 0 12px; font-size: 1.1rem; line-height: 1.65; overflow-wrap: anywhere; }
+.homepage170-quiz { margin: 0 0 10px; min-height: 1.3em; font-size: clamp(1.3rem, 5vmin, 1.9rem); font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.homepage170-score { margin: 0 0 10px; font-size: 1.1rem; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+.homepage170-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.homepage170-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.homepage170-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 64px; padding: 10px 16px;
+  border: 1px solid var(--line-strong, rgba(148, 163, 196, 0.28));
+  border-radius: 999px; background: var(--glass, rgba(16, 22, 38, 0.62));
+  color: var(--ink, #e8eef8); font: inherit; font-size: 0.95rem; line-height: 1.3; cursor: pointer;
+}
+.homepage170-btn:hover:not(:disabled), .homepage170-btn:focus-visible { border-color: var(--cyan, #22d3ee); outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.homepage170-btn:disabled { opacity: 0.45; cursor: default; }
+.homepage170-notice { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .homepage170-panel { padding: 14px 12px 12px; }
+  .homepage170-stage { padding: 12px 6px 10px; }
+  .homepage170-grid { gap: 4px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .homepage170-cell { min-height: 48px; font-size: 1rem; }
+  .homepage170-term-value { font-size: 18px; }
+  .homepage170-eq-check { font-size: 13px; }
+}
+@media (max-height: 640px) {
+  .homepage170-panel { padding: 12px 14px 10px; }
+  .homepage170-big { font-size: clamp(1.6rem, 7vh, 2.4rem); }
+  .homepage170-svg { width: min(320px, 100%); }
+  .homepage170-cell { min-height: 44px; }
+  .homepage170-quiz { font-size: clamp(1.15rem, 4.5vh, 1.6rem); }
+}
+@media print { .homepage170-overlay, .homepage170-notice { display: none !important; } }
+@media (forced-colors: active) {
+  .homepage170-panel, .homepage170-stage, .homepage170-cell, .homepage170-tool, .homepage170-btn { border-color: CanvasText; }
+  .homepage170-head, .homepage170-big, .homepage170-tool, .homepage170-cell { color: CanvasText; }
+  .homepage170-unit-label, .homepage170-road-label, .homepage170-unknown-label, .homepage170-eq-check, .homepage170-term-value, .homepage170-term-index { fill: CanvasText; }
+  .homepage170-term-box { fill: none; stroke: CanvasText; }
+  .homepage170-plus-label { fill: CanvasText; }
+  .homepage170-mat-label, .homepage170-op-label { fill: CanvasText; }
+}
+
+.homepage170-axis { stroke: var(--muted, #94a3c4); stroke-width: 2; }
+.homepage170-whisker { stroke: var(--cyan, #22d3ee); stroke-width: 3; }
+.homepage170-box { fill: rgba(34, 211, 238, 0.18); stroke: var(--cyan, #22d3ee); stroke-width: 3; }
+.homepage170-median-line { stroke: var(--pink, #f472b6); stroke-width: 4; }
+@media (forced-colors: active) {
+  .homepage170-axis, .homepage170-whisker, .homepage170-median-line { stroke: CanvasText; }
+  .homepage170-box { fill: none; stroke: CanvasText; }
+}
+
+.homepage170-band { fill: rgba(34, 211, 238, 0.08); stroke: none; }
+.homepage170-fence { stroke: var(--amber, #fbbf24); stroke-width: 3; stroke-dasharray: 6 4; }
+.homepage170-point { fill: var(--cyan, #22d3ee); stroke: var(--panel, #0b1220); stroke-width: 2; }
+.homepage170-point-out { fill: var(--pink, #f472b6); stroke: var(--panel, #0b1220); stroke-width: 2; }
+.homepage170-point-num { fill: var(--panel, #0b1220); font-size: 10px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.homepage170-out-label { fill: var(--pink, #f472b6); font-size: 13px; font-weight: 800; text-anchor: middle; }
+@media (forced-colors: active) {
+  .homepage170-band { fill: none; }
+  .homepage170-fence { stroke: CanvasText; }
+  .homepage170-point, .homepage170-point-out { fill: CanvasText; stroke: CanvasText; }
+  .homepage170-point-num, .homepage170-out-label { fill: CanvasText; }
+}
 
 </style>
   <script>/* homepage-round42：樣式表是全站唯一排版來源，網路抖一下載入失敗
      整頁就沒排版；失敗時自動重試一次（加參數避開壞快取），再失敗就
      標記 class，靠上方首繪底色維持可讀。離線單檔樣式已內嵌、無此連結，
      本 script 直接略過。 */
-  (function(){var l=document.getElementById("homepage-css");if(!l)return;var retried=false;l.addEventListener("error",function(){if(retried){document.documentElement.classList.add("homepage-css-failed");return}retried=true;l.setAttribute("href","assets/portfolio.css?v=20270101dy&r=1")})})();</script>
+  (function(){var l=document.getElementById("homepage-css");if(!l)return;var retried=false;l.addEventListener("error",function(){if(retried){document.documentElement.classList.add("homepage-css-failed");return}retried=true;l.setAttribute("href","assets/portfolio.css?v=20270101ed&r=1")})})();</script>
   <noscript><style>.home-live-stats,.live-band,.bento-filter,.project-view{display:none!important}</style></noscript>
   <title>Polik 專案展示｜教學、創作與系統工具總覽</title>
   <meta property="og:type" content="website">
@@ -22743,6 +23369,101 @@ html.homepage165-open { overflow: hidden; }
         hay: "峰度 清除 成績 練習 kurt clear score shift+ctrl+alt+'"
       });
     }
+    /* homepage-round166：課堂四分位差係數也搜得到（動作由第 166 輪 script 提供） */
+    if (window.__homepage166QcoefState) {
+      var qcoef166 = window.__homepage166QcoefState();
+      items.push({
+        title: qcoef166.open
+          ? "關閉課堂四分位差係數（目前 " + qcoef166.numberText + "）"
+          : "開啟課堂四分位差係數（大圖看中間一半有多分散，目前 " +
+            qcoef166.numberText + "，" + qcoef166.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "qcoef-toggle",
+        hay: "四分位差係數 四分位距 Q1 Q3 中間一半 分散 統計 數學 quartile coefficient qcoef ctrl+alt+."
+      });
+      items.push({
+        title: "清除四分位差係數練習成績（" + qcoef166.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "qcoef-clear",
+        hay: "四分位差係數 清除 成績 練習 qcoef clear score shift+ctrl+alt+."
+      });
+    }
+    /* homepage-round167：課堂中位數絕對偏差也搜得到（動作由第 167 輪 script 提供） */
+    if (window.__homepage167MedMadState) {
+      var medmad167 = window.__homepage167MedMadState();
+      items.push({
+        title: medmad167.open
+          ? "關閉課堂中位數絕對偏差（目前 " + medmad167.numberText + "）"
+          : "開啟課堂中位數絕對偏差（大圖看中間的數離中位數多遠，目前 " +
+            medmad167.numberText + "，" + medmad167.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "medmad-toggle",
+        hay: "中位數絕對偏差 中位數 平均差 分散 統計 數學 median absolute deviation medmad ctrl+alt+,"
+      });
+      items.push({
+        title: "清除中位數絕對偏差練習成績（" + medmad167.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "medmad-clear",
+        hay: "中位數絕對偏差 清除 成績 練習 medmad clear score shift+ctrl+alt+,"
+      });
+    }
+    /* homepage-round168：課堂標準誤也搜得到（動作由第 168 輪 script 提供） */
+    if (window.__homepage168SeState) {
+      var se168 = window.__homepage168SeState();
+      items.push({
+        title: se168.open
+          ? "關閉課堂標準誤（目前 " + se168.numberText + "）"
+          : "開啟課堂標準誤（大圖看平均數有多穩，目前 " +
+            se168.numberText + "，" + se168.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "se-toggle",
+        hay: "標準誤 平均數 標準差 穩定 統計 數學 standard error se ctrl+alt+/"
+      });
+      items.push({
+        title: "清除標準誤練習成績（" + se168.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "se-clear",
+        hay: "標準誤 清除 成績 練習 se clear score shift+ctrl+alt+/"
+      });
+    }
+    /* homepage-round169：課堂信賴區間也搜得到（動作由第 169 輪 script 提供） */
+    if (window.__homepage169CiState) {
+      var ci169 = window.__homepage169CiState();
+      items.push({
+        title: ci169.open
+          ? "關閉課堂信賴區間（目前 " + ci169.numberText + "）"
+          : "開啟課堂信賴區間（大圖看平均數的信賴區間，目前 " +
+            ci169.numberText + "，" + ci169.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "ci-toggle",
+        hay: "信賴區間 平均數 標準誤 誤差 統計 數學 confidence interval ci ctrl+alt+-"
+      });
+      items.push({
+        title: "清除信賴區間練習成績（" + ci169.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "ci-clear",
+        hay: "信賴區間 清除 成績 練習 ci clear score shift+ctrl+alt+-"
+      });
+    }
+    /* homepage-round170：課堂檢定統計量也搜得到（動作由第 170 輪 script 提供） */
+    if (window.__homepage170ZtestState) {
+      var z170 = window.__homepage170ZtestState();
+      items.push({
+        title: z170.open
+          ? "關閉課堂檢定統計量（目前 " + z170.numberText + "）"
+          : "開啟課堂檢定統計量（大圖看平均數離假設平均幾個標準誤，目前 " +
+            z170.numberText + "，" + z170.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "ztest-toggle",
+        hay: "檢定統計量 假設平均 平均數 標準誤 統計 數學 z test ctrl+alt+="
+      });
+      items.push({
+        title: "清除檢定統計量練習成績（" + z170.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "ztest-clear",
+        hay: "檢定統計量 清除 成績 練習 ztest clear score shift+ctrl+alt+="
+      });
+    }
     /* homepage-round58：快捷鍵總覽也搜得到（動作由第 58 輪 script 提供） */
     if (window.__homepage58OpenShortcuts) {
       items.push({
@@ -23904,6 +24625,56 @@ html.homepage165-open { overflow: hidden; }
       if (window.__homepage165Kurt) {
         window.__homepage165Kurt(true);
       }
+    } else if (action === "qcoef-toggle") {
+      /* homepage-round166：面板已關閉，開關課堂四分位差係數 */
+      if (window.__homepage166Qcoef) {
+        window.__homepage166Qcoef(false);
+      }
+    } else if (action === "qcoef-clear") {
+      /* homepage-round166：面板已關閉，清除四分位差係數練習成績 */
+      if (window.__homepage166Qcoef) {
+        window.__homepage166Qcoef(true);
+      }
+    } else if (action === "medmad-toggle") {
+      /* homepage-round167：面板已關閉，開關課堂中位數絕對偏差 */
+      if (window.__homepage167MedMad) {
+        window.__homepage167MedMad(false);
+      }
+    } else if (action === "medmad-clear") {
+      /* homepage-round167：面板已關閉，清除中位數絕對偏差練習成績 */
+      if (window.__homepage167MedMad) {
+        window.__homepage167MedMad(true);
+      }
+    } else if (action === "se-toggle") {
+      /* homepage-round168：面板已關閉，開關課堂標準誤 */
+      if (window.__homepage168Se) {
+        window.__homepage168Se(false);
+      }
+    } else if (action === "se-clear") {
+      /* homepage-round168：面板已關閉，清除標準誤練習成績 */
+      if (window.__homepage168Se) {
+        window.__homepage168Se(true);
+      }
+    } else if (action === "ci-toggle") {
+      /* homepage-round169：面板已關閉，開關課堂信賴區間 */
+      if (window.__homepage169Ci) {
+        window.__homepage169Ci(false);
+      }
+    } else if (action === "ci-clear") {
+      /* homepage-round169：面板已關閉，清除信賴區間練習成績 */
+      if (window.__homepage169Ci) {
+        window.__homepage169Ci(true);
+      }
+    } else if (action === "ztest-toggle") {
+      /* homepage-round170：面板已關閉，開關課堂檢定統計量 */
+      if (window.__homepage170Ztest) {
+        window.__homepage170Ztest(false);
+      }
+    } else if (action === "ztest-clear") {
+      /* homepage-round170：面板已關閉，清除檢定統計量練習成績 */
+      if (window.__homepage170Ztest) {
+        window.__homepage170Ztest(true);
+      }
     } else if (action === "shortcuts") {
       /* homepage-round58：面板已關閉，打開快捷鍵總覽 */
       if (window.__homepage58OpenShortcuts) {
@@ -24852,7 +25623,22 @@ html.homepage165-open { overflow: hidden; }
       ["Shift+Ctrl+Alt+;", "清除偏態係數練習成績（按兩次確認，Esc 關閉）"],
       /* homepage-round165：峰度快捷鍵列入總覽 */
       ["Ctrl+Alt+'", "開關課堂峰度（大圖看資料是尖峰還是平坦，可改數字、出題練習；也可從指令面板搜「峰度」）"],
-      ["Shift+Ctrl+Alt+'", "清除峰度練習成績（按兩次確認，Esc 關閉）"]
+      ["Shift+Ctrl+Alt+'", "清除峰度練習成績（按兩次確認，Esc 關閉）"],
+      /* homepage-round166：四分位差係數快捷鍵列入總覽 */
+      ["Ctrl+Alt+.", "開關課堂四分位差係數（大圖看中間一半有多分散，可改數字、出題練習；也可從指令面板搜「四分位差係數」）"],
+      ["Shift+Ctrl+Alt+.", "清除四分位差係數練習成績（按兩次確認，Esc 關閉）"],
+      /* homepage-round167：中位數絕對偏差快捷鍵列入總覽 */
+      ["Ctrl+Alt+,", "開關課堂中位數絕對偏差（大圖看中間的數離中位數多遠，可改數字、出題練習；也可從指令面板搜「中位數絕對偏差」）"],
+      ["Shift+Ctrl+Alt+,", "清除中位數絕對偏差練習成績（按兩次確認，Esc 關閉）"],
+      /* homepage-round168：標準誤快捷鍵列入總覽 */
+      ["Ctrl+Alt+/", "開關課堂標準誤（大圖看平均數有多穩，可改數字、出題練習；也可從指令面板搜「標準誤」）"],
+      ["Shift+Ctrl+Alt+/", "清除標準誤練習成績（按兩次確認，Esc 關閉）"],
+      /* homepage-round169：信賴區間快捷鍵列入總覽 */
+      ["Ctrl+Alt+-", "開關課堂信賴區間（大圖看平均數的 95% 信賴區間，可改數字、出題練習；也可從指令面板搜「信賴區間」）"],
+      ["Shift+Ctrl+Alt+-", "清除信賴區間練習成績（按兩次確認，Esc 關閉）"],
+      /* homepage-round170：檢定統計量快捷鍵列入總覽 */
+      ["Ctrl+Alt+=", "開關課堂檢定統計量（大圖看平均數離假設平均幾個標準誤，可改數字、出題練習；也可從指令面板搜「檢定統計量」）"],
+      ["Shift+Ctrl+Alt+=", "清除檢定統計量練習成績（按兩次確認，Esc 關閉）"]
     ]],
     ["說明", [
       ["? 或 Alt+/", "打開／關閉這份快捷鍵總覽"]
@@ -86591,6 +87377,3710 @@ html.homepage165-open { overflow: hidden; }
   }
   patchFoot();
 })();
+</script>
+<script>/* homepage-round166：課堂四分位差係數
+   首頁已有四分位距看中間一
+   半有多寬，但寬度有單位、
+   不能直接比不同大小的資料；
+   四分位差係數＝（Q3－Q1）÷
+   （Q3＋Q1）×100%，把寬度
+   換成百分比，越大表示中間
+   一半越分散，全部一樣時是
+   0%。本輪用 Ctrl+Alt+.（句
+   點，也可從指令面板搜「四
+   分位差係數」開啟；只按
+   Alt+. 仍是課堂單位換算、
+   不衝突）：大圖畫 Q1 到 Q3
+   範圍與中位數線，點數字可
+   加一，隨機出題練習，
+   Shift+Ctrl+Alt+. 清除練習
+   成績（按兩次確認），Esc
+   或再按 Ctrl+Alt+. 關閉。
+   成績記在本機、跨分頁同步；
+   不要追蹤訊號（DNT／GPC）時
+   不讀不存。 */
+(function () {
+  "use strict";
+  var notice = null, noticeTimer = 0;
+  var overlay = null, panel = null, bigEl = null, stageEl = null;
+  var gridEl = null, infoEl = null, quizEl = null, scoreEl = null;
+  var liveEl = null, clearBtn = null, lastFocus = null;
+  var STORE_KEY = "homepage166-qcoef";
+  var clearArmUntil = 0;
+  var KINDS = ["qcoef", "q1", "q3", "iqr"];
+  function dnt() {
+    try {
+      return navigator.globalPrivacyControl === true ||
+        navigator.doNotTrack === "1" || window.doNotTrack === "1";
+    } catch (e) { return false; }
+  }
+  function clampInt(v, lo, hi, def) {
+    v = Math.floor(Number(v));
+    if (!isFinite(v)) return def;
+    return Math.max(lo, Math.min(hi, v));
+  }
+  function cleanKind(k) { return KINDS.indexOf(k) >= 0 ? k : "qcoef"; }
+  function cleanList(raw, def) {
+    if (!raw || typeof raw.length !== "number" ||
+        raw.length < 5 || raw.length > 7) return def.slice();
+    var out = [], i, v;
+    for (i = 0; i < raw.length; i++) {
+      v = Number(raw[i]);
+      if (!isFinite(v) || Math.floor(v) !== v || v < 0 || v > 20) {
+        return def.slice();
+      }
+      out.push(v);
+    }
+    return out;
+  }
+  function sorted(list) {
+    return list.slice().sort(function (x, y) { return x - y; });
+  }
+  function minOf(list) { return Math.min.apply(null, list); }
+  function maxOf(list) { return Math.max.apply(null, list); }
+  function sumOf(list) {
+    return list.reduce(function (a, b) { return a + b; }, 0);
+  }
+  function meanOf(list) { return sumOf(list) / list.length; }
+  function stdOf(list) {
+    var m = meanOf(list);
+    var v = list.reduce(function (a, b) {
+      return a + (b - m) * (b - m);
+    }, 0) / list.length;
+    return Math.sqrt(v);
+  }
+  function medianOf(list) {
+    var a = sorted(list), n = a.length;
+    return n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2;
+  }
+  function pctOf(list, p) {
+    var a = sorted(list);
+    var rank = p / 100 * (a.length - 1);
+    var lo = Math.floor(rank), hi = Math.ceil(rank);
+    if (lo === hi) return a[lo];
+    return a[lo] + (a[hi] - a[lo]) * (rank - lo);
+  }
+  function q1Of(list) { return pctOf(list, 25); }
+  function q3Of(list) { return pctOf(list, 75); }
+  function iqrOf(list) { return q3Of(list) - q1Of(list); }
+  function qcoefOf(list) {
+    var sum = q3Of(list) + q1Of(list);
+    if (sum === 0) return 0;
+    return iqrOf(list) / sum * 100;
+  }
+  function directionOf(list) {
+    var v = qcoefOf(list);
+    if (v < 10) return "中間一半很集中";
+    if (v < 25) return "中間一半還算集中";
+    return "中間一半很分散";
+  }
+  function rangeOf(list) { return maxOf(list) - minOf(list); }
+  function fmt2(v) { return String(Math.round(v * 100) / 100); }
+  function listText(list) { return list.join("、"); }
+  function mainText(list) {
+    return "四分位差係數約 " + fmt2(qcoefOf(list)) +
+      "%（" + directionOf(list) + "），Q1 約 " +
+      fmt2(q1Of(list)) + "，Q3 約 " + fmt2(q3Of(list));
+  }
+  function fullText(list) {
+    return "資料 " + listText(list) + "，最小 " +
+      fmt2(minOf(list)) + "，最大 " + fmt2(maxOf(list)) +
+      "，總和 " + fmt2(sumOf(list)) +
+      "，算術平均約 " + fmt2(meanOf(list)) +
+      "，中位數約 " + fmt2(medianOf(list)) +
+      "，標準差約 " + fmt2(stdOf(list)) +
+      "，第一四分位數 Q1 約 " + fmt2(q1Of(list)) +
+      "，第三四分位數 Q3 約 " + fmt2(q3Of(list)) +
+      "，四分位距約 " + fmt2(iqrOf(list)) +
+      "，四分位差係數約 " + fmt2(qcoefOf(list)) +
+      "%（" + directionOf(list) + "）" +
+      "，全距 " + fmt2(rangeOf(list));
+  }
+  function kindAnswer(kind, list) {
+    if (kind === "q1") return fmt2(q1Of(list));
+    if (kind === "q3") return fmt2(q3Of(list));
+    if (kind === "iqr") return fmt2(iqrOf(list));
+    return fmt2(qcoefOf(list));
+  }
+  function validQuiz(kind, list) {
+    return maxOf(list) > minOf(list) && q1Of(list) + q3Of(list) > 0;
+  }
+  function validOption(str) {
+    return /^-?\d+(\.\d+)?$/.test(str);
+  }
+  function cleanOptions(raw, ans) {
+    if (!raw || typeof raw.length !== "number" ||
+        raw.length !== 4) return [];
+    var out = [], i, str;
+    for (i = 0; i < 4; i++) {
+      str = String(raw[i]);
+      if (!validOption(str) || out.indexOf(str) >= 0) return [];
+      out.push(str);
+    }
+    return out.indexOf(String(ans)) >= 0 ? out : [];
+  }
+  var DEF = [2, 5, 6, 7, 20];
+  function clean(raw) {
+    var out = { list: DEF.slice(),
+      quizKind: null, quizList: null, quizOptions: [],
+      quizDone: false, quizRight: false,
+      total: 0, correct: 0, streak: 0, best: 0 };
+    if (!raw || typeof raw !== "object") return out;
+    out.list = cleanList(raw.list, DEF);
+    if (raw.quizKind != null && raw.quizList != null) {
+      var kind = cleanKind(raw.quizKind);
+      var ql = cleanList(raw.quizList, []);
+      var opts = cleanOptions(raw.quizOptions, kindAnswer(kind, ql));
+      if (ql.length >= 5 && opts.length === 4 && validQuiz(kind, ql)) {
+        out.quizKind = kind; out.quizList = ql; out.quizOptions = opts;
+      }
+    }
+    out.quizDone = raw.quizDone === true && out.quizKind != null;
+    out.quizRight = raw.quizRight === true && out.quizDone;
+    out.total = clampInt(raw.total, 0, 9999, 0);
+    out.correct = Math.min(out.total, clampInt(raw.correct, 0, 9999, 0));
+    out.streak = Math.min(out.correct, clampInt(raw.streak, 0, 9999, 0));
+    out.best = Math.max(out.streak,
+      Math.min(out.correct, clampInt(raw.best, 0, 9999, 0)));
+    return out;
+  }
+  var state = load();
+  function load() {
+    if (dnt()) return clean(null);
+    try {
+      return clean(JSON.parse(window.localStorage.getItem(STORE_KEY)));
+    } catch (e) { return clean(null); }
+  }
+  function save() {
+    if (dnt()) return;
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch (e) { /* 存不了只在本次有效 */ }
+  }
+  function show(msg) {
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.className = "homepage48-notice homepage166-notice";
+      notice.setAttribute("role", "status");
+      notice.setAttribute("aria-live", "polite");
+      document.body.appendChild(notice);
+    }
+    notice.textContent = msg;
+    notice.hidden = false;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(function () { notice.hidden = true; }, 4600);
+  }
+  function isOpen() { return !!(overlay && !overlay.hidden); }
+  function quizActive() { return state.quizKind != null && !state.quizDone; }
+  function shownList() {
+    return state.quizKind != null ? state.quizList : state.list;
+  }
+  function scoreText() {
+    return "練習成績：答對 " + state.correct + "／" + state.total +
+      " 題，連續答對 " + state.streak + " 題，最佳連續 " +
+      state.best + " 題";
+  }
+  function detailText() {
+    return fullText(shownList()) + "。" + scoreText() + "。";
+  }
+  function quizText() {
+    if (state.quizKind == null) return "";
+    var q = {
+      qcoef: "這組資料的四分位差係數約是多少%？（(Q3-Q1)÷(Q3+Q1)×100）",
+      q1: "這組資料的第一四分位數 Q1（第 25 百分位數）約是多少？",
+      q3: "這組資料的第三四分位數 Q3（第 75 百分位數）約是多少？",
+      iqr: "這組資料的四分位距（Q3 減 Q1）約是多少？"
+    }[state.quizKind];
+    if (state.quizDone) {
+      q += state.quizRight ? " 答對了！" :
+        " 正確答案是 " + kindAnswer(state.quizKind, state.quizList) + "。";
+    }
+    return q;
+  }
+  function hideAnswer() { return quizActive(); }
+  function svgEl(name, attrs, text) {
+    var el = document.createElementNS ?
+      document.createElementNS("http://www.w3.org/2000/svg", name) :
+      document.createElement(name);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    if (text != null) el.textContent = text;
+    return el;
+  }
+  function renderStage() {
+    stageEl.textContent = "";
+    var list = shownList(), hide = hideAnswer();
+    function X(v) { return 40 + Math.max(0, Math.min(20, v)) * 22; }
+    function lab(kind, value) {
+      return hide && state.quizKind === kind ? "?" : fmt2(value);
+    }
+    var svg = svgEl("svg", { "class": "homepage166-svg",
+      viewBox: "0 0 520 180", role: "img",
+      "aria-label": hide ? "資料 " + listText(list) + "，答案先藏起來" :
+        "四分位差係數圖：" + fullText(list) });
+    svg.appendChild(svgEl("line", { x1: X(0), y1: 140, x2: X(20), y2: 140,
+      "class": "homepage166-axis" }));
+    [0, 5, 10, 15, 20].forEach(function (v) {
+      svg.appendChild(svgEl("line", { x1: X(v), y1: 134, x2: X(v), y2: 146,
+        "class": "homepage166-axis" }));
+      svg.appendChild(svgEl("text", { x: X(v), y: 164,
+        "class": "homepage166-term-index" }, String(v)));
+    });
+    /* Q1 到 Q3 的範圍（中間一半），虛線是 Q1、中位數、Q3 */
+    svg.appendChild(svgEl("rect", {
+      x: X(q1Of(list)), y: 56,
+      width: Math.max(2, X(q3Of(list)) - X(q1Of(list))),
+      height: 56, rx: 6, "class": "homepage166-band" }));
+    [q1Of(list), medianOf(list), q3Of(list)].forEach(function (v) {
+      svg.appendChild(svgEl("line", { x1: X(v), y1: 48, x2: X(v), y2: 120,
+        "class": "homepage166-fence" }));
+    });
+    /* 最小到最大的範圍 */
+    svg.appendChild(svgEl("rect", { x: X(minOf(list)), y: 68,
+      width: Math.max(2, X(maxOf(list)) - X(minOf(list))), height: 32,
+      rx: 4, "class": "homepage166-box" }));
+    /* 資料點 */
+    sorted(list).forEach(function (v, i, arr) {
+      var cy = 84 + (i % 2 === 0 ? -22 : 22);
+      svg.appendChild(svgEl("circle", { cx: X(v), cy: cy, r: 7,
+        "class": (i === 0 || i === arr.length - 1) ?
+          "homepage166-point-out" : "homepage166-point" }));
+      svg.appendChild(svgEl("text", { x: X(v), y: cy + 4,
+        "class": "homepage166-point-num" }, String(v)));
+    });
+    var marks = [
+      ["Q1", lab("q1", q1Of(list)), q1Of(list)],
+      ["Q3", lab("q3", q3Of(list)), q3Of(list)],
+      ["四分位距", lab("iqr", iqrOf(list)), medianOf(list)],
+      ["四分位差係數%", lab("qcoef", qcoefOf(list)), medianOf(list)]
+    ];
+    marks.forEach(function (m, i) {
+      var y = i % 2 === 0 ? 22 : 38;
+      svg.appendChild(svgEl("text", { x: X(m[2]), y: y - 12,
+        "class": "homepage166-unit-label" }, m[0]));
+      svg.appendChild(svgEl("text", { x: X(m[2]), y: y,
+        "class": m[1] === "?" ? "homepage166-unknown-label" :
+          "homepage166-term-value" }, m[1]));
+    });
+    stageEl.appendChild(svg);
+  }
+  function render() {
+    if (!overlay) return;
+    var list = shownList(), hide = hideAnswer();
+    bigEl.textContent = hide ? "資料：" + listText(list) :
+      mainText(list);
+    renderStage();
+    gridEl.textContent = "";
+    if (state.quizKind != null) {
+      state.quizOptions.forEach(function (opt) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "homepage166-cell" +
+          (state.quizDone &&
+           opt === kindAnswer(state.quizKind, state.quizList) ?
+           " homepage166-cell-answer" : "");
+        b.textContent = opt;
+        b.setAttribute("aria-label", "選答案 " + opt);
+        b.addEventListener("click", function () { pick(opt); });
+        gridEl.appendChild(b);
+      });
+    } else {
+      list.forEach(function (v, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "homepage166-cell";
+        b.textContent = String(v);
+        b.setAttribute("aria-label",
+          "第 " + (i + 1) + " 個數字 " + v + "，點一下加一，超過 20 回到 0");
+        b.addEventListener("click", function () { bump(i); });
+        gridEl.appendChild(b);
+      });
+    }
+    infoEl.textContent = hide ?
+      "四分位差係數是百分比，越大表示中間一半越分散，" +
+      "不要和四分位距（有單位的寬度）搞混。" :
+      "四分位差係數＝(Q3-Q1)÷(Q3+Q1)×100%，越大表示" +
+      "中間一半越分散；全部一樣時是 0%。" +
+      "粉紅點就是最小與最大兩端，虛線是 Q1、中位數與 Q3，" +
+      "淺色範圍是 Q1 到 Q3（中間一半）。" +
+      "點上面的數字可以加一（超過 20 回到 0）。";
+    quizEl.textContent = quizText();
+    scoreEl.textContent = scoreText() + "。";
+    liveEl.textContent = detailText();
+    if (clearBtn) {
+      clearBtn.textContent = Date.now() < clearArmUntil ?
+        "再按一次確定清除" : "清除成績";
+    }
+  }
+  function bump(i) {
+    if (state.quizKind != null) return;
+    state.list[i] = state.list[i] >= 20 ? 0 : state.list[i] + 1;
+    save(); render();
+    show("第 " + (i + 1) + " 個數字改成 " + state.list[i] + "；" +
+      fullText(state.list) + "。");
+  }
+  function addOne() {
+    if (state.quizKind != null) return;
+    if (state.list.length >= 7) {
+      show("最多 7 個數字，已經滿了，保持不變。"); return;
+    }
+    state.list.push(5); save(); render();
+    show("多加一個數字 5，現在 " + state.list.length + " 個；" +
+      fullText(state.list) + "。");
+  }
+  function removeOne() {
+    if (state.quizKind != null) return;
+    if (state.list.length <= 5) {
+      show("最少 5 個數字，不能再少，保持不變。"); return;
+    }
+    state.list.pop(); save(); render();
+    show("少了一個數字，現在 " + state.list.length + " 個；" +
+      fullText(state.list) + "。");
+  }
+  function randomList(kind) {
+    var tries = 0, list, i, n;
+    do {
+      n = 5 + Math.floor(Math.random() * 2);
+      list = [];
+      for (i = 0; i < n; i++) {
+        list.push(1 + Math.floor(Math.random() * 15));
+      }
+      tries++;
+    } while (!validQuiz(kind, list) && tries < 200);
+    if (!validQuiz(kind, list)) list = [2, 5, 6, 7, 20];
+    return list;
+  }
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function makeOptions(kind, list) {
+    var ans = kindAnswer(kind, list);
+    var pool = [fmt2(qcoefOf(list)),
+      fmt2(qcoefOf(list) / 100), fmt2(iqrOf(list)),
+      fmt2(q1Of(list)), fmt2(q3Of(list)),
+      fmt2(medianOf(list)), fmt2(rangeOf(list)),
+      fmt2(minOf(list)), fmt2(maxOf(list)),
+      fmt2(Number(ans) + 1), fmt2(Number(ans) - 1),
+      fmt2(Number(ans) + 2), fmt2(Number(ans) * 1.5)];
+    var out = [ans], i;
+    shuffle(pool);
+    for (i = 0; i < pool.length && out.length < 4; i++) {
+      if (validOption(pool[i]) && out.indexOf(pool[i]) < 0) {
+        out.push(pool[i]);
+      }
+    }
+    var extra = 2;
+    while (out.length < 4) {
+      var cand = fmt2((Number(ans) || 0) + extra);
+      if (out.indexOf(cand) < 0) out.push(cand);
+      extra++;
+    }
+    return shuffle(out);
+  }
+  var lastKind = null;
+  function newQuiz() {
+    var kinds = KINDS.filter(function (k) { return k !== lastKind; });
+    var kind = kinds[Math.floor(Math.random() * kinds.length)];
+    lastKind = kind;
+    var list = randomList(kind), guard = 0;
+    while (state.quizList &&
+           listText(list) === listText(state.quizList) && guard++ < 20) {
+      list = randomList(kind);
+    }
+    state.quizKind = kind; state.quizList = list;
+    state.quizOptions = makeOptions(kind, list);
+    state.quizDone = false; state.quizRight = false;
+    save(); render();
+    show("練習題：" + quizText() + "資料 " + listText(list) + "。");
+  }
+  function freeView() {
+    state.quizKind = null; state.quizList = null;
+    state.quizOptions = []; state.quizDone = false;
+    state.quizRight = false;
+    save(); render();
+    show("自由看四分位差係數：" + fullText(state.list) + "。");
+  }
+  function pick(opt) {
+    if (!quizActive()) {
+      if (state.quizKind != null && state.quizDone) newQuiz();
+      return;
+    }
+    checkAnswer(opt);
+  }
+  function checkAnswer(opt) {
+    if (!quizActive()) return;
+    opt = String(opt);
+    if (state.quizOptions.indexOf(opt) < 0) {
+      show("這個答案不在選項裡，不計分，請選上面四個答案之一。");
+      return;
+    }
+    var ans = kindAnswer(state.quizKind, state.quizList);
+    state.quizDone = true;
+    state.quizRight = opt === ans;
+    state.total++;
+    if (state.quizRight) {
+      state.correct++; state.streak++;
+      if (state.streak > state.best) state.best = state.streak;
+    } else state.streak = 0;
+    save(); render();
+    show(state.quizRight ? "答對了！" + fullText(state.quizList) + "。" :
+      "答錯了，正確答案是 " + ans + "。" + fullText(state.quizList) + "。");
+  }
+  function copyResult() {
+    var text = "課堂四分位差係數：" + fullText(shownList()) + "。" +
+      scoreText() + "。";
+    function done(ok) {
+      show(ok ? "已複製結果：" + text :
+        "複製失敗，請自己抄下來：" + text);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () { done(true); }, function () { done(false); });
+      } else done(false);
+    } catch (e) { done(false); }
+  }
+  function clearScore() {
+    if (!overlay) build();
+    if (!isOpen()) open();
+    if (Date.now() >= clearArmUntil) {
+      clearArmUntil = Date.now() + 8000;
+      render();
+      show("確定要清除四分位差係數練習成績嗎？8 秒內再按一次「清除成績」" +
+        "才會清除，不按就自動取消。");
+      setTimeout(function () {
+        if (Date.now() >= clearArmUntil) render();
+      }, 8100);
+      return;
+    }
+    clearArmUntil = 0;
+    state.total = 0; state.correct = 0;
+    state.streak = 0; state.best = 0;
+    save(); render();
+    show("已清除四分位差係數練習成績。");
+  }
+  function build() {
+    overlay = document.createElement("div");
+    overlay.className = "homepage166-overlay";
+    overlay.hidden = true;
+    panel = document.createElement("div");
+    panel.className = "homepage166-panel";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-modal", "true");
+    panel.setAttribute("aria-label",
+      "課堂四分位差係數：看中間一半有多分散，可改數字與出題練習");
+    panel.tabIndex = -1;
+    var head = document.createElement("p");
+    head.className = "homepage166-head";
+    head.textContent = "課堂四分位差係數（Ctrl+Alt+. 開關，Esc 關閉）";
+    bigEl = document.createElement("p");
+    bigEl.className = "homepage166-big";
+    stageEl = document.createElement("div");
+    stageEl.className = "homepage166-stage";
+    var unit = document.createElement("p");
+    unit.className = "homepage166-unit";
+    unit.textContent = "四分位差係數＝(Q3-Q1)÷(Q3+Q1)×100%，越大中間一半越分散；" +
+      "四分位距＝Q3 減 Q1，全距＝最大減最小。";
+    gridEl = document.createElement("div");
+    gridEl.className = "homepage166-grid";
+    var tools = document.createElement("div");
+    tools.className = "homepage166-tools";
+    function tool(text, fn) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "homepage166-tool";
+      b.textContent = text;
+      b.addEventListener("click", fn);
+      tools.appendChild(b);
+      return b;
+    }
+    tool("隨機出題", function () { newQuiz(); });
+    tool("自由看四分位差係數", function () { freeView(); });
+    tool("加一個數字", function () { addOne(); });
+    tool("減一個數字", function () { removeOne(); });
+    infoEl = document.createElement("p");
+    infoEl.className = "homepage166-info";
+    quizEl = document.createElement("p");
+    quizEl.className = "homepage166-quiz";
+    quizEl.setAttribute("aria-hidden", "true");
+    scoreEl = document.createElement("p");
+    scoreEl.className = "homepage166-score";
+    liveEl = document.createElement("p");
+    liveEl.className = "homepage166-live";
+    liveEl.setAttribute("aria-live", "polite");
+    var foot = document.createElement("div");
+    foot.className = "homepage166-foot";
+    function btn(text, fn) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "homepage166-btn";
+      b.textContent = text;
+      b.addEventListener("click", fn);
+      foot.appendChild(b);
+      return b;
+    }
+    btn("複製結果", function () { copyResult(); });
+    clearBtn = btn("清除成績", function () { clearScore(); });
+    btn("關閉", function () { close(); });
+    panel.appendChild(head);
+    panel.appendChild(bigEl);
+    panel.appendChild(stageEl);
+    panel.appendChild(unit);
+    panel.appendChild(gridEl);
+    panel.appendChild(tools);
+    panel.appendChild(infoEl);
+    panel.appendChild(quizEl);
+    panel.appendChild(scoreEl);
+    panel.appendChild(liveEl);
+    panel.appendChild(foot);
+    overlay.appendChild(panel);
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay) close();
+    });
+    document.body.appendChild(overlay);
+  }
+  function open() {
+    if (!overlay) build();
+    if (isOpen()) return true;
+    lastFocus = document.activeElement;
+    overlay.hidden = false;
+    document.documentElement.classList.add("homepage166-open");
+    render();
+    if (panel.focus) {
+      try { panel.focus({ preventScroll: true }); }
+      catch (e) { panel.focus(); }
+    }
+    show("課堂四分位差係數：" + detailText() + "Esc 關閉。");
+    return true;
+  }
+  function close() {
+    if (!isOpen()) return;
+    overlay.hidden = true;
+    document.documentElement.classList.remove("homepage166-open");
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); }
+      catch (e) { lastFocus.focus(); }
+    }
+    show("已關閉課堂四分位差係數；Ctrl+Alt+. 可再打開。");
+  }
+  function toggle(clearFirst) {
+    if (clearFirst) {
+      if (!overlay) build();
+      if (!isOpen()) open();
+      clearScore();
+      return true;
+    }
+    if (isOpen()) { close(); return false; }
+    return open();
+  }
+  window.__homepage166Qcoef = function (clearFirst) {
+    return toggle(!!clearFirst);
+  };
+  window.__homepage166QcoefState = function () {
+    var list = shownList();
+    return {
+      open: isOpen(), list: state.list.slice(),
+      shownList: list.slice(),
+      qcoefText: fmt2(qcoefOf(list)), q1Text: fmt2(q1Of(list)),
+      q3Text: fmt2(q3Of(list)), iqrText: fmt2(iqrOf(list)),
+      meanText: fmt2(meanOf(list)), stdText: fmt2(stdOf(list)),
+      directionText: directionOf(list),
+      rangeText: fmt2(rangeOf(list)), sumText: fmt2(sumOf(list)),
+      mainText: mainText(list), numberText: fullText(list),
+      detailText: detailText(),
+      quizKind: state.quizKind,
+      quizList: state.quizList ? state.quizList.slice() : null,
+      quizAnswer: state.quizKind == null ? null :
+        kindAnswer(state.quizKind, list),
+      quizOptions: state.quizOptions.slice(),
+      quizDone: state.quizDone, quizRight: state.quizRight,
+      quizText: quizText(), scoreText: scoreText(),
+      totalAnswered: state.total, correct: state.correct,
+      streak: state.streak, best: state.best
+    };
+  };
+  window.__homepage166QcoefControl = function (action, value) {
+    if (!overlay) build();
+    if (action === "set" && value) {
+      freeViewSilent();
+      state.list = cleanList(value.list || value, DEF);
+      save(); render();
+    } else if (action === "bump") bump(Number(value));
+    else if (action === "add") addOne();
+    else if (action === "remove") removeOne();
+    else if (action === "free") freeView();
+    else if (action === "newQuiz") newQuiz();
+    else if (action === "setQuiz" && value) {
+      var kind = cleanKind(value.kind);
+      var ql = cleanList(value.list, []);
+      var opts = cleanOptions(value.options, kindAnswer(kind, ql));
+      if (ql.length >= 5 && opts.length === 4 && validQuiz(kind, ql)) {
+        state.quizKind = kind; state.quizList = ql;
+      } else {
+        state.quizKind = null; state.quizList = null; opts = [];
+      }
+      state.quizOptions = opts;
+      state.quizDone = false; state.quizRight = false;
+      save(); render();
+    } else if (action === "answer") checkAnswer(value);
+    else if (action === "pick") pick(value);
+    else if (action === "clearScore") clearScore();
+    else if (action === "copy") copyResult();
+    return window.__homepage166QcoefState();
+  };
+  function freeViewSilent() {
+    state.quizKind = null; state.quizList = null;
+    state.quizOptions = []; state.quizDone = false;
+    state.quizRight = false;
+  }
+  function inField(t) {
+    return !!(t && (t.isContentEditable ||
+      /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || "") ||
+      (t.closest && t.closest(".cmdk"))));
+  }
+  function otherDialogOpen() {
+    var dlg = document.querySelector("dialog.cmdk");
+    if (dlg && dlg.open) return true;
+    var sel = ".homepage58-overlay,.homepage60-overlay,.homepage61-panel";
+    for (var n = 76; n <= 165; n++) {
+      sel += ",.homepage" + n + "-overlay";
+    }
+    var els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) {
+      if (!els[i].hidden) return true;
+    }
+    return false;
+  }
+  window.addEventListener("storage", function (e) {
+    if (!e || e.key !== STORE_KEY || dnt()) return;
+    try { state = clean(JSON.parse(e.newValue)); }
+    catch (err) { return; }
+    if (isOpen()) render();
+  });
+  window.addEventListener("keydown", function (e) {
+    if (e.isComposing) return;
+    var isKey = e.code === "Period" ||
+      e.key === "." || e.key === ">";
+    if (isOpen()) {
+      if (e.key === "Escape") {
+        e.preventDefault(); e.stopPropagation(); close(); return;
+      }
+      if (e.ctrlKey && e.altKey && !e.metaKey && isKey) {
+        e.preventDefault(); e.stopPropagation();
+        if (e.shiftKey) clearScore(); else close();
+        return;
+      }
+      if (e.altKey) {
+        e.preventDefault(); e.stopPropagation(); return;
+      }
+      if (e.key === "Tab") {
+        var els = panel.querySelectorAll("button, input");
+        var usable = [];
+        for (var i = 0; i < els.length; i++) {
+          if (!els[i].disabled) usable.push(els[i]);
+        }
+        if (!usable.length) return;
+        var firstBtn = usable[0];
+        var lastBtn = usable[usable.length - 1];
+        var idx = usable.indexOf(document.activeElement);
+        if (e.shiftKey && idx <= 0) {
+          e.preventDefault(); lastBtn.focus();
+        } else if (!e.shiftKey && idx === usable.length - 1) {
+          e.preventDefault(); firstBtn.focus();
+        }
+      }
+      return;
+    }
+    if (e.metaKey || !e.ctrlKey || !e.altKey || !isKey) return;
+    if (inField(e.target) || otherDialogOpen()) return;
+    try {
+      if (window.getSelection &&
+          String(window.getSelection()).length) return;
+    } catch (err) { /* 選字檢查失敗就照常 */ }
+    e.preventDefault(); e.stopPropagation();
+    toggle(!!e.shiftKey);
+  }, true);
+  function patchFoot() {
+    var foot = document.querySelector(".cmdk .cmdk-foot");
+    if (!foot || foot.querySelector("[data-homepage166]")) return;
+    var hint = document.createElement("span");
+    hint.setAttribute("data-homepage166", "1");
+    hint.textContent = "Ctrl+Alt+. 看四分位差係數";
+    foot.appendChild(hint);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(patchFoot).observe(document.documentElement, {
+      childList: true, subtree: true
+    });
+  }
+  patchFoot();
+})();
+</script>
+<script>/* homepage-round167：課堂中位數絕對偏差
+   首頁已有平均差看每個數離
+   平均數多遠，但平均數容易
+   被極端值拉偏；中位數絕對
+   偏差先算每個數離中位數的
+   距離，再取這些距離的中位
+   數，比較不受極端值影響，
+   全部一樣時是 0。本輪用
+   Ctrl+Alt+,（逗點，也可從
+   指令面板搜「中位數絕對偏
+   差」開啟；只按 Alt+, 仍是
+   課堂九九乘法表、不衝突）：
+   大圖畫中位數加減偏差的範
+   圍，點數字可加一，隨機出
+   題練習，Shift+Ctrl+Alt+,
+   清除練習成績（按兩次確
+   認），Esc 或再按
+   Ctrl+Alt+, 關閉。成績記在
+   本機、跨分頁同步；不要追
+   蹤訊號（DNT／GPC）時不讀
+   不存。 */
+(function () {
+  "use strict";
+  var notice = null, noticeTimer = 0;
+  var overlay = null, panel = null, bigEl = null, stageEl = null;
+  var gridEl = null, infoEl = null, quizEl = null, scoreEl = null;
+  var liveEl = null, clearBtn = null, lastFocus = null;
+  var STORE_KEY = "homepage167-medmad";
+  var clearArmUntil = 0;
+  var KINDS = ["medmad", "median", "meanad", "range"];
+  function dnt() {
+    try {
+      return navigator.globalPrivacyControl === true ||
+        navigator.doNotTrack === "1" || window.doNotTrack === "1";
+    } catch (e) { return false; }
+  }
+  function clampInt(v, lo, hi, def) {
+    v = Math.floor(Number(v));
+    if (!isFinite(v)) return def;
+    return Math.max(lo, Math.min(hi, v));
+  }
+  function cleanKind(k) { return KINDS.indexOf(k) >= 0 ? k : "medmad"; }
+  function cleanList(raw, def) {
+    if (!raw || typeof raw.length !== "number" ||
+        raw.length < 5 || raw.length > 7) return def.slice();
+    var out = [], i, v;
+    for (i = 0; i < raw.length; i++) {
+      v = Number(raw[i]);
+      if (!isFinite(v) || Math.floor(v) !== v || v < 0 || v > 20) {
+        return def.slice();
+      }
+      out.push(v);
+    }
+    return out;
+  }
+  function sorted(list) {
+    return list.slice().sort(function (x, y) { return x - y; });
+  }
+  function minOf(list) { return Math.min.apply(null, list); }
+  function maxOf(list) { return Math.max.apply(null, list); }
+  function sumOf(list) {
+    return list.reduce(function (a, b) { return a + b; }, 0);
+  }
+  function meanOf(list) { return sumOf(list) / list.length; }
+  function stdOf(list) {
+    var m = meanOf(list);
+    var v = list.reduce(function (a, b) {
+      return a + (b - m) * (b - m);
+    }, 0) / list.length;
+    return Math.sqrt(v);
+  }
+  function medianOf(list) {
+    var a = sorted(list), n = a.length;
+    return n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2;
+  }
+  function medmadOf(list) {
+    var m = medianOf(list);
+    return medianOf(list.map(function (v) {
+      return Math.abs(v - m);
+    }));
+  }
+  function meanadOf(list) {
+    var m = meanOf(list);
+    return list.reduce(function (a, b) {
+      return a + Math.abs(b - m);
+    }, 0) / list.length;
+  }
+  function directionOf(list) {
+    var v = medmadOf(list);
+    if (v <= 1) return "中間的數離中位數很近";
+    if (v <= 2.5) return "中間的數離中位數還算近";
+    return "中間的數離中位數很遠";
+  }
+  function rangeOf(list) { return maxOf(list) - minOf(list); }
+  function fmt2(v) { return String(Math.round(v * 100) / 100); }
+  function listText(list) { return list.join("、"); }
+  function mainText(list) {
+    return "中位數絕對偏差約 " + fmt2(medmadOf(list)) +
+      "（" + directionOf(list) + "），中位數約 " +
+      fmt2(medianOf(list)) + "，平均差約 " + fmt2(meanadOf(list));
+  }
+  function fullText(list) {
+    return "資料 " + listText(list) + "，最小 " +
+      fmt2(minOf(list)) + "，最大 " + fmt2(maxOf(list)) +
+      "，總和 " + fmt2(sumOf(list)) +
+      "，算術平均約 " + fmt2(meanOf(list)) +
+      "，中位數約 " + fmt2(medianOf(list)) +
+      "，標準差約 " + fmt2(stdOf(list)) +
+      "，中位數絕對偏差約 " + fmt2(medmadOf(list)) +
+      "（" + directionOf(list) + "）" +
+      "，平均差約 " + fmt2(meanadOf(list)) +
+      "，全距 " + fmt2(rangeOf(list));
+  }
+  function kindAnswer(kind, list) {
+    if (kind === "median") return fmt2(medianOf(list));
+    if (kind === "meanad") return fmt2(meanadOf(list));
+    if (kind === "range") return fmt2(rangeOf(list));
+    return fmt2(medmadOf(list));
+  }
+  function validQuiz(kind, list) {
+    return maxOf(list) > minOf(list) && medmadOf(list) > 0;
+  }
+  function validOption(str) {
+    return /^-?\d+(\.\d+)?$/.test(str);
+  }
+  function cleanOptions(raw, ans) {
+    if (!raw || typeof raw.length !== "number" ||
+        raw.length !== 4) return [];
+    var out = [], i, str;
+    for (i = 0; i < 4; i++) {
+      str = String(raw[i]);
+      if (!validOption(str) || out.indexOf(str) >= 0) return [];
+      out.push(str);
+    }
+    return out.indexOf(String(ans)) >= 0 ? out : [];
+  }
+  var DEF = [2, 5, 6, 7, 20];
+  function clean(raw) {
+    var out = { list: DEF.slice(),
+      quizKind: null, quizList: null, quizOptions: [],
+      quizDone: false, quizRight: false,
+      total: 0, correct: 0, streak: 0, best: 0 };
+    if (!raw || typeof raw !== "object") return out;
+    out.list = cleanList(raw.list, DEF);
+    if (raw.quizKind != null && raw.quizList != null) {
+      var kind = cleanKind(raw.quizKind);
+      var ql = cleanList(raw.quizList, []);
+      var opts = cleanOptions(raw.quizOptions, kindAnswer(kind, ql));
+      if (ql.length >= 5 && opts.length === 4 && validQuiz(kind, ql)) {
+        out.quizKind = kind; out.quizList = ql; out.quizOptions = opts;
+      }
+    }
+    out.quizDone = raw.quizDone === true && out.quizKind != null;
+    out.quizRight = raw.quizRight === true && out.quizDone;
+    out.total = clampInt(raw.total, 0, 9999, 0);
+    out.correct = Math.min(out.total, clampInt(raw.correct, 0, 9999, 0));
+    out.streak = Math.min(out.correct, clampInt(raw.streak, 0, 9999, 0));
+    out.best = Math.max(out.streak,
+      Math.min(out.correct, clampInt(raw.best, 0, 9999, 0)));
+    return out;
+  }
+  var state = load();
+  function load() {
+    if (dnt()) return clean(null);
+    try {
+      return clean(JSON.parse(window.localStorage.getItem(STORE_KEY)));
+    } catch (e) { return clean(null); }
+  }
+  function save() {
+    if (dnt()) return;
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch (e) { /* 存不了只在本次有效 */ }
+  }
+  function show(msg) {
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.className = "homepage48-notice homepage167-notice";
+      notice.setAttribute("role", "status");
+      notice.setAttribute("aria-live", "polite");
+      document.body.appendChild(notice);
+    }
+    notice.textContent = msg;
+    notice.hidden = false;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(function () { notice.hidden = true; }, 4600);
+  }
+  function isOpen() { return !!(overlay && !overlay.hidden); }
+  function quizActive() { return state.quizKind != null && !state.quizDone; }
+  function shownList() {
+    return state.quizKind != null ? state.quizList : state.list;
+  }
+  function scoreText() {
+    return "練習成績：答對 " + state.correct + "／" + state.total +
+      " 題，連續答對 " + state.streak + " 題，最佳連續 " +
+      state.best + " 題";
+  }
+  function detailText() {
+    return fullText(shownList()) + "。" + scoreText() + "。";
+  }
+  function quizText() {
+    if (state.quizKind == null) return "";
+    var q = {
+      medmad: "這組資料的中位數絕對偏差約是多少？（每個數離中位數的距離再取中位數）",
+      median: "這組資料的中位數約是多少？",
+      meanad: "這組資料的平均差約是多少？（每個數離平均數的距離再平均）",
+      range: "這組資料的全距（最大減最小）約是多少？"
+    }[state.quizKind];
+    if (state.quizDone) {
+      q += state.quizRight ? " 答對了！" :
+        " 正確答案是 " + kindAnswer(state.quizKind, state.quizList) + "。";
+    }
+    return q;
+  }
+  function hideAnswer() { return quizActive(); }
+  function svgEl(name, attrs, text) {
+    var el = document.createElementNS ?
+      document.createElementNS("http://www.w3.org/2000/svg", name) :
+      document.createElement(name);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    if (text != null) el.textContent = text;
+    return el;
+  }
+  function renderStage() {
+    stageEl.textContent = "";
+    var list = shownList(), hide = hideAnswer();
+    function X(v) { return 40 + Math.max(0, Math.min(20, v)) * 22; }
+    function lab(kind, value) {
+      return hide && state.quizKind === kind ? "?" : fmt2(value);
+    }
+    var svg = svgEl("svg", { "class": "homepage167-svg",
+      viewBox: "0 0 520 180", role: "img",
+      "aria-label": hide ? "資料 " + listText(list) + "，答案先藏起來" :
+        "中位數絕對偏差圖：" + fullText(list) });
+    svg.appendChild(svgEl("line", { x1: X(0), y1: 140, x2: X(20), y2: 140,
+      "class": "homepage167-axis" }));
+    [0, 5, 10, 15, 20].forEach(function (v) {
+      svg.appendChild(svgEl("line", { x1: X(v), y1: 134, x2: X(v), y2: 146,
+        "class": "homepage167-axis" }));
+      svg.appendChild(svgEl("text", { x: X(v), y: 164,
+        "class": "homepage167-term-index" }, String(v)));
+    });
+    /* 中位數加減偏差的範圍，虛線是下界、中位數、上界 */
+    svg.appendChild(svgEl("rect", {
+      x: X(medianOf(list) - medmadOf(list)), y: 56,
+      width: Math.max(2, X(medianOf(list) + medmadOf(list)) -
+        X(medianOf(list) - medmadOf(list))),
+      height: 56, rx: 6, "class": "homepage167-band" }));
+    [medianOf(list) - medmadOf(list), medianOf(list),
+     medianOf(list) + medmadOf(list)].forEach(function (v) {
+      svg.appendChild(svgEl("line", { x1: X(v), y1: 48, x2: X(v), y2: 120,
+        "class": "homepage167-fence" }));
+    });
+    /* 最小到最大的範圍 */
+    svg.appendChild(svgEl("rect", { x: X(minOf(list)), y: 68,
+      width: Math.max(2, X(maxOf(list)) - X(minOf(list))), height: 32,
+      rx: 4, "class": "homepage167-box" }));
+    /* 資料點 */
+    sorted(list).forEach(function (v, i, arr) {
+      var cy = 84 + (i % 2 === 0 ? -22 : 22);
+      svg.appendChild(svgEl("circle", { cx: X(v), cy: cy, r: 7,
+        "class": (i === 0 || i === arr.length - 1) ?
+          "homepage167-point-out" : "homepage167-point" }));
+      svg.appendChild(svgEl("text", { x: X(v), y: cy + 4,
+        "class": "homepage167-point-num" }, String(v)));
+    });
+    var marks = [
+      ["中位數", lab("median", medianOf(list)), medianOf(list)],
+      ["平均差", lab("meanad", meanadOf(list)), meanOf(list)],
+      ["全距", lab("range", rangeOf(list)), medianOf(list)],
+      ["中位數絕對偏差", lab("medmad", medmadOf(list)), medianOf(list)]
+    ];
+    marks.forEach(function (m, i) {
+      var y = i % 2 === 0 ? 22 : 38;
+      svg.appendChild(svgEl("text", { x: X(m[2]), y: y - 12,
+        "class": "homepage167-unit-label" }, m[0]));
+      svg.appendChild(svgEl("text", { x: X(m[2]), y: y,
+        "class": m[1] === "?" ? "homepage167-unknown-label" :
+          "homepage167-term-value" }, m[1]));
+    });
+    stageEl.appendChild(svg);
+  }
+  function render() {
+    if (!overlay) return;
+    var list = shownList(), hide = hideAnswer();
+    bigEl.textContent = hide ? "資料：" + listText(list) :
+      mainText(list);
+    renderStage();
+    gridEl.textContent = "";
+    if (state.quizKind != null) {
+      state.quizOptions.forEach(function (opt) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "homepage167-cell" +
+          (state.quizDone &&
+           opt === kindAnswer(state.quizKind, state.quizList) ?
+           " homepage167-cell-answer" : "");
+        b.textContent = opt;
+        b.setAttribute("aria-label", "選答案 " + opt);
+        b.addEventListener("click", function () { pick(opt); });
+        gridEl.appendChild(b);
+      });
+    } else {
+      list.forEach(function (v, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "homepage167-cell";
+        b.textContent = String(v);
+        b.setAttribute("aria-label",
+          "第 " + (i + 1) + " 個數字 " + v + "，點一下加一，超過 20 回到 0");
+        b.addEventListener("click", function () { bump(i); });
+        gridEl.appendChild(b);
+      });
+    }
+    infoEl.textContent = hide ?
+      "中位數絕對偏差看中間的數離中位數多遠，" +
+      "不要和平均差（離平均數的距離再平均）搞混。" :
+      "中位數絕對偏差＝每個數離中位數的距離再取中位數，" +
+      "越大表示中間的數離中位數越遠；全部一樣時是 0。" +
+      "粉紅點就是最小與最大兩端，虛線是中位數與上下界，" +
+      "淺色範圍是中位數加減偏差。" +
+      "點上面的數字可以加一（超過 20 回到 0）。";
+    quizEl.textContent = quizText();
+    scoreEl.textContent = scoreText() + "。";
+    liveEl.textContent = detailText();
+    if (clearBtn) {
+      clearBtn.textContent = Date.now() < clearArmUntil ?
+        "再按一次確定清除" : "清除成績";
+    }
+  }
+  function bump(i) {
+    if (state.quizKind != null) return;
+    state.list[i] = state.list[i] >= 20 ? 0 : state.list[i] + 1;
+    save(); render();
+    show("第 " + (i + 1) + " 個數字改成 " + state.list[i] + "；" +
+      fullText(state.list) + "。");
+  }
+  function addOne() {
+    if (state.quizKind != null) return;
+    if (state.list.length >= 7) {
+      show("最多 7 個數字，已經滿了，保持不變。"); return;
+    }
+    state.list.push(5); save(); render();
+    show("多加一個數字 5，現在 " + state.list.length + " 個；" +
+      fullText(state.list) + "。");
+  }
+  function removeOne() {
+    if (state.quizKind != null) return;
+    if (state.list.length <= 5) {
+      show("最少 5 個數字，不能再少，保持不變。"); return;
+    }
+    state.list.pop(); save(); render();
+    show("少了一個數字，現在 " + state.list.length + " 個；" +
+      fullText(state.list) + "。");
+  }
+  function randomList(kind) {
+    var tries = 0, list, i, n;
+    do {
+      n = 5 + Math.floor(Math.random() * 2);
+      list = [];
+      for (i = 0; i < n; i++) {
+        list.push(1 + Math.floor(Math.random() * 15));
+      }
+      tries++;
+    } while (!validQuiz(kind, list) && tries < 200);
+    if (!validQuiz(kind, list)) list = [2, 5, 6, 7, 20];
+    return list;
+  }
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function makeOptions(kind, list) {
+    var ans = kindAnswer(kind, list);
+    var pool = [fmt2(medmadOf(list)),
+      fmt2(meanadOf(list)), fmt2(stdOf(list)),
+      fmt2(medianOf(list)), fmt2(meanOf(list)),
+      fmt2(rangeOf(list)), fmt2(medmadOf(list) / 2),
+      fmt2(minOf(list)), fmt2(maxOf(list)),
+      fmt2(Number(ans) + 1), fmt2(Number(ans) - 1),
+      fmt2(Number(ans) + 2), fmt2(Number(ans) * 1.5)];
+    var out = [ans], i;
+    shuffle(pool);
+    for (i = 0; i < pool.length && out.length < 4; i++) {
+      if (validOption(pool[i]) && out.indexOf(pool[i]) < 0) {
+        out.push(pool[i]);
+      }
+    }
+    var extra = 2;
+    while (out.length < 4) {
+      var cand = fmt2((Number(ans) || 0) + extra);
+      if (out.indexOf(cand) < 0) out.push(cand);
+      extra++;
+    }
+    return shuffle(out);
+  }
+  var lastKind = null;
+  function newQuiz() {
+    var kinds = KINDS.filter(function (k) { return k !== lastKind; });
+    var kind = kinds[Math.floor(Math.random() * kinds.length)];
+    lastKind = kind;
+    var list = randomList(kind), guard = 0;
+    while (state.quizList &&
+           listText(list) === listText(state.quizList) && guard++ < 20) {
+      list = randomList(kind);
+    }
+    state.quizKind = kind; state.quizList = list;
+    state.quizOptions = makeOptions(kind, list);
+    state.quizDone = false; state.quizRight = false;
+    save(); render();
+    show("練習題：" + quizText() + "資料 " + listText(list) + "。");
+  }
+  function freeView() {
+    state.quizKind = null; state.quizList = null;
+    state.quizOptions = []; state.quizDone = false;
+    state.quizRight = false;
+    save(); render();
+    show("自由看中位數絕對偏差：" + fullText(state.list) + "。");
+  }
+  function pick(opt) {
+    if (!quizActive()) {
+      if (state.quizKind != null && state.quizDone) newQuiz();
+      return;
+    }
+    checkAnswer(opt);
+  }
+  function checkAnswer(opt) {
+    if (!quizActive()) return;
+    opt = String(opt);
+    if (state.quizOptions.indexOf(opt) < 0) {
+      show("這個答案不在選項裡，不計分，請選上面四個答案之一。");
+      return;
+    }
+    var ans = kindAnswer(state.quizKind, state.quizList);
+    state.quizDone = true;
+    state.quizRight = opt === ans;
+    state.total++;
+    if (state.quizRight) {
+      state.correct++; state.streak++;
+      if (state.streak > state.best) state.best = state.streak;
+    } else state.streak = 0;
+    save(); render();
+    show(state.quizRight ? "答對了！" + fullText(state.quizList) + "。" :
+      "答錯了，正確答案是 " + ans + "。" + fullText(state.quizList) + "。");
+  }
+  function copyResult() {
+    var text = "課堂中位數絕對偏差：" + fullText(shownList()) + "。" +
+      scoreText() + "。";
+    function done(ok) {
+      show(ok ? "已複製結果：" + text :
+        "複製失敗，請自己抄下來：" + text);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () { done(true); }, function () { done(false); });
+      } else done(false);
+    } catch (e) { done(false); }
+  }
+  function clearScore() {
+    if (!overlay) build();
+    if (!isOpen()) open();
+    if (Date.now() >= clearArmUntil) {
+      clearArmUntil = Date.now() + 8000;
+      render();
+      show("確定要清除中位數絕對偏差練習成績嗎？8 秒內再按一次「清除成績」" +
+        "才會清除，不按就自動取消。");
+      setTimeout(function () {
+        if (Date.now() >= clearArmUntil) render();
+      }, 8100);
+      return;
+    }
+    clearArmUntil = 0;
+    state.total = 0; state.correct = 0;
+    state.streak = 0; state.best = 0;
+    save(); render();
+    show("已清除中位數絕對偏差練習成績。");
+  }
+  function build() {
+    overlay = document.createElement("div");
+    overlay.className = "homepage167-overlay";
+    overlay.hidden = true;
+    panel = document.createElement("div");
+    panel.className = "homepage167-panel";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-modal", "true");
+    panel.setAttribute("aria-label",
+      "課堂中位數絕對偏差：看中間的數離中位數多遠，可改數字與出題練習");
+    panel.tabIndex = -1;
+    var head = document.createElement("p");
+    head.className = "homepage167-head";
+    head.textContent = "課堂中位數絕對偏差（Ctrl+Alt+, 開關，Esc 關閉）";
+    bigEl = document.createElement("p");
+    bigEl.className = "homepage167-big";
+    stageEl = document.createElement("div");
+    stageEl.className = "homepage167-stage";
+    var unit = document.createElement("p");
+    unit.className = "homepage167-unit";
+    unit.textContent = "中位數絕對偏差＝每個數離中位數的距離再取中位數；" +
+      "平均差＝每個數離平均數的距離再平均，全距＝最大減最小。";
+    gridEl = document.createElement("div");
+    gridEl.className = "homepage167-grid";
+    var tools = document.createElement("div");
+    tools.className = "homepage167-tools";
+    function tool(text, fn) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "homepage167-tool";
+      b.textContent = text;
+      b.addEventListener("click", fn);
+      tools.appendChild(b);
+      return b;
+    }
+    tool("隨機出題", function () { newQuiz(); });
+    tool("自由看中位數絕對偏差", function () { freeView(); });
+    tool("加一個數字", function () { addOne(); });
+    tool("減一個數字", function () { removeOne(); });
+    infoEl = document.createElement("p");
+    infoEl.className = "homepage167-info";
+    quizEl = document.createElement("p");
+    quizEl.className = "homepage167-quiz";
+    quizEl.setAttribute("aria-hidden", "true");
+    scoreEl = document.createElement("p");
+    scoreEl.className = "homepage167-score";
+    liveEl = document.createElement("p");
+    liveEl.className = "homepage167-live";
+    liveEl.setAttribute("aria-live", "polite");
+    var foot = document.createElement("div");
+    foot.className = "homepage167-foot";
+    function btn(text, fn) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "homepage167-btn";
+      b.textContent = text;
+      b.addEventListener("click", fn);
+      foot.appendChild(b);
+      return b;
+    }
+    btn("複製結果", function () { copyResult(); });
+    clearBtn = btn("清除成績", function () { clearScore(); });
+    btn("關閉", function () { close(); });
+    panel.appendChild(head);
+    panel.appendChild(bigEl);
+    panel.appendChild(stageEl);
+    panel.appendChild(unit);
+    panel.appendChild(gridEl);
+    panel.appendChild(tools);
+    panel.appendChild(infoEl);
+    panel.appendChild(quizEl);
+    panel.appendChild(scoreEl);
+    panel.appendChild(liveEl);
+    panel.appendChild(foot);
+    overlay.appendChild(panel);
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay) close();
+    });
+    document.body.appendChild(overlay);
+  }
+  function open() {
+    if (!overlay) build();
+    if (isOpen()) return true;
+    lastFocus = document.activeElement;
+    overlay.hidden = false;
+    document.documentElement.classList.add("homepage167-open");
+    render();
+    if (panel.focus) {
+      try { panel.focus({ preventScroll: true }); }
+      catch (e) { panel.focus(); }
+    }
+    show("課堂中位數絕對偏差：" + detailText() + "Esc 關閉。");
+    return true;
+  }
+  function close() {
+    if (!isOpen()) return;
+    overlay.hidden = true;
+    document.documentElement.classList.remove("homepage167-open");
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); }
+      catch (e) { lastFocus.focus(); }
+    }
+    show("已關閉課堂中位數絕對偏差；Ctrl+Alt+, 可再打開。");
+  }
+  function toggle(clearFirst) {
+    if (clearFirst) {
+      if (!overlay) build();
+      if (!isOpen()) open();
+      clearScore();
+      return true;
+    }
+    if (isOpen()) { close(); return false; }
+    return open();
+  }
+  window.__homepage167MedMad = function (clearFirst) {
+    return toggle(!!clearFirst);
+  };
+  window.__homepage167MedMadState = function () {
+    var list = shownList();
+    return {
+      open: isOpen(), list: state.list.slice(),
+      shownList: list.slice(),
+      medmadText: fmt2(medmadOf(list)),
+      medianText: fmt2(medianOf(list)),
+      meanadText: fmt2(meanadOf(list)),
+      meanText: fmt2(meanOf(list)), stdText: fmt2(stdOf(list)),
+      directionText: directionOf(list),
+      rangeText: fmt2(rangeOf(list)), sumText: fmt2(sumOf(list)),
+      mainText: mainText(list), numberText: fullText(list),
+      detailText: detailText(),
+      quizKind: state.quizKind,
+      quizList: state.quizList ? state.quizList.slice() : null,
+      quizAnswer: state.quizKind == null ? null :
+        kindAnswer(state.quizKind, list),
+      quizOptions: state.quizOptions.slice(),
+      quizDone: state.quizDone, quizRight: state.quizRight,
+      quizText: quizText(), scoreText: scoreText(),
+      totalAnswered: state.total, correct: state.correct,
+      streak: state.streak, best: state.best
+    };
+  };
+  window.__homepage167MedMadControl = function (action, value) {
+    if (!overlay) build();
+    if (action === "set" && value) {
+      freeViewSilent();
+      state.list = cleanList(value.list || value, DEF);
+      save(); render();
+    } else if (action === "bump") bump(Number(value));
+    else if (action === "add") addOne();
+    else if (action === "remove") removeOne();
+    else if (action === "free") freeView();
+    else if (action === "newQuiz") newQuiz();
+    else if (action === "setQuiz" && value) {
+      var kind = cleanKind(value.kind);
+      var ql = cleanList(value.list, []);
+      var opts = cleanOptions(value.options, kindAnswer(kind, ql));
+      if (ql.length >= 5 && opts.length === 4 && validQuiz(kind, ql)) {
+        state.quizKind = kind; state.quizList = ql;
+      } else {
+        state.quizKind = null; state.quizList = null; opts = [];
+      }
+      state.quizOptions = opts;
+      state.quizDone = false; state.quizRight = false;
+      save(); render();
+    } else if (action === "answer") checkAnswer(value);
+    else if (action === "pick") pick(value);
+    else if (action === "clearScore") clearScore();
+    else if (action === "copy") copyResult();
+    return window.__homepage167MedMadState();
+  };
+  function freeViewSilent() {
+    state.quizKind = null; state.quizList = null;
+    state.quizOptions = []; state.quizDone = false;
+    state.quizRight = false;
+  }
+  function inField(t) {
+    return !!(t && (t.isContentEditable ||
+      /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || "") ||
+      (t.closest && t.closest(".cmdk"))));
+  }
+  function otherDialogOpen() {
+    var dlg = document.querySelector("dialog.cmdk");
+    if (dlg && dlg.open) return true;
+    var sel = ".homepage58-overlay,.homepage60-overlay,.homepage61-panel";
+    for (var n = 76; n <= 166; n++) {
+      sel += ",.homepage" + n + "-overlay";
+    }
+    var els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) {
+      if (!els[i].hidden) return true;
+    }
+    return false;
+  }
+  window.addEventListener("storage", function (e) {
+    if (!e || e.key !== STORE_KEY || dnt()) return;
+    try { state = clean(JSON.parse(e.newValue)); }
+    catch (err) { return; }
+    if (isOpen()) render();
+  });
+  window.addEventListener("keydown", function (e) {
+    if (e.isComposing) return;
+    var isKey = e.code === "Comma" ||
+      e.key === "," || e.key === "<";
+    if (isOpen()) {
+      if (e.key === "Escape") {
+        e.preventDefault(); e.stopPropagation(); close(); return;
+      }
+      if (e.ctrlKey && e.altKey && !e.metaKey && isKey) {
+        e.preventDefault(); e.stopPropagation();
+        if (e.shiftKey) clearScore(); else close();
+        return;
+      }
+      if (e.altKey) {
+        e.preventDefault(); e.stopPropagation(); return;
+      }
+      if (e.key === "Tab") {
+        var els = panel.querySelectorAll("button, input");
+        var usable = [];
+        for (var i = 0; i < els.length; i++) {
+          if (!els[i].disabled) usable.push(els[i]);
+        }
+        if (!usable.length) return;
+        var firstBtn = usable[0];
+        var lastBtn = usable[usable.length - 1];
+        var idx = usable.indexOf(document.activeElement);
+        if (e.shiftKey && idx <= 0) {
+          e.preventDefault(); lastBtn.focus();
+        } else if (!e.shiftKey && idx === usable.length - 1) {
+          e.preventDefault(); firstBtn.focus();
+        }
+      }
+      return;
+    }
+    if (e.metaKey || !e.ctrlKey || !e.altKey || !isKey) return;
+    if (inField(e.target) || otherDialogOpen()) return;
+    try {
+      if (window.getSelection &&
+          String(window.getSelection()).length) return;
+    } catch (err) { /* 選字檢查失敗就照常 */ }
+    e.preventDefault(); e.stopPropagation();
+    toggle(!!e.shiftKey);
+  }, true);
+  function patchFoot() {
+    var foot = document.querySelector(".cmdk .cmdk-foot");
+    if (!foot || foot.querySelector("[data-homepage167]")) return;
+    var hint = document.createElement("span");
+    hint.setAttribute("data-homepage167", "1");
+    hint.textContent = "Ctrl+Alt+, 看中位數絕對偏差";
+    foot.appendChild(hint);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(patchFoot).observe(document.documentElement, {
+      childList: true, subtree: true
+    });
+  }
+  patchFoot();
+})();
+</script>
+<script>/* homepage-round168：課堂標準誤
+   首頁已有標準差看資料本身
+   有多分散，但平均數穩不穩
+   是另一回事；標準誤＝標準
+   差÷個數的平方根，個數越
+   多平均數越穩、標準誤越
+   小，全部一樣時是 0。本輪
+   用 Ctrl+Alt+/（斜線，也可
+   從指令面板搜「標準誤」開
+   啟；只按 Alt+/ 仍是快捷鍵
+   總覽、不衝突）：大圖畫平
+   均數加減標準誤的範圍，點
+   數字可加一，隨機出題練
+   習，Shift+Ctrl+Alt+/ 清除
+   練習成績（按兩次確認），
+   Esc 或再按 Ctrl+Alt+/ 關
+   閉。成績記在本機、跨分頁
+   同步；不要追蹤訊號（DNT
+   ／GPC）時不讀不存。 */
+(function () {
+  "use strict";
+  var notice = null, noticeTimer = 0;
+  var overlay = null, panel = null, bigEl = null, stageEl = null;
+  var gridEl = null, infoEl = null, quizEl = null, scoreEl = null;
+  var liveEl = null, clearBtn = null, lastFocus = null;
+  var STORE_KEY = "homepage168-se";
+  var clearArmUntil = 0;
+  var KINDS = ["se", "mean", "std", "range"];
+  function dnt() {
+    try {
+      return navigator.globalPrivacyControl === true ||
+        navigator.doNotTrack === "1" || window.doNotTrack === "1";
+    } catch (e) { return false; }
+  }
+  function clampInt(v, lo, hi, def) {
+    v = Math.floor(Number(v));
+    if (!isFinite(v)) return def;
+    return Math.max(lo, Math.min(hi, v));
+  }
+  function cleanKind(k) { return KINDS.indexOf(k) >= 0 ? k : "se"; }
+  function cleanList(raw, def) {
+    if (!raw || typeof raw.length !== "number" ||
+        raw.length < 5 || raw.length > 7) return def.slice();
+    var out = [], i, v;
+    for (i = 0; i < raw.length; i++) {
+      v = Number(raw[i]);
+      if (!isFinite(v) || Math.floor(v) !== v || v < 0 || v > 20) {
+        return def.slice();
+      }
+      out.push(v);
+    }
+    return out;
+  }
+  function sorted(list) {
+    return list.slice().sort(function (x, y) { return x - y; });
+  }
+  function minOf(list) { return Math.min.apply(null, list); }
+  function maxOf(list) { return Math.max.apply(null, list); }
+  function sumOf(list) {
+    return list.reduce(function (a, b) { return a + b; }, 0);
+  }
+  function meanOf(list) { return sumOf(list) / list.length; }
+  function stdOf(list) {
+    var m = meanOf(list);
+    var v = list.reduce(function (a, b) {
+      return a + (b - m) * (b - m);
+    }, 0) / list.length;
+    return Math.sqrt(v);
+  }
+  function medianOf(list) {
+    var a = sorted(list), n = a.length;
+    return n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2;
+  }
+  function seOf(list) {
+    return stdOf(list) / Math.sqrt(list.length);
+  }
+  function meanadOf(list) {
+    var m = meanOf(list);
+    return list.reduce(function (a, b) {
+      return a + Math.abs(b - m);
+    }, 0) / list.length;
+  }
+  function directionOf(list) {
+    var v = seOf(list);
+    if (v <= 1) return "平均數很穩";
+    if (v <= 2) return "平均數還算穩";
+    return "平均數不太穩";
+  }
+  function rangeOf(list) { return maxOf(list) - minOf(list); }
+  function fmt2(v) { return String(Math.round(v * 100) / 100); }
+  function listText(list) { return list.join("、"); }
+  function mainText(list) {
+    return "標準誤約 " + fmt2(seOf(list)) +
+      "（" + directionOf(list) + "），算術平均約 " +
+      fmt2(meanOf(list)) + "，標準差約 " + fmt2(stdOf(list));
+  }
+  function fullText(list) {
+    return "資料 " + listText(list) + "，最小 " +
+      fmt2(minOf(list)) + "，最大 " + fmt2(maxOf(list)) +
+      "，總和 " + fmt2(sumOf(list)) +
+      "，算術平均約 " + fmt2(meanOf(list)) +
+      "，中位數約 " + fmt2(medianOf(list)) +
+      "，標準差約 " + fmt2(stdOf(list)) +
+      "，標準誤約 " + fmt2(seOf(list)) +
+      "（" + directionOf(list) + "）" +
+      "，個數 " + list.length +
+      "，全距 " + fmt2(rangeOf(list));
+  }
+  function kindAnswer(kind, list) {
+    if (kind === "mean") return fmt2(meanOf(list));
+    if (kind === "std") return fmt2(stdOf(list));
+    if (kind === "range") return fmt2(rangeOf(list));
+    return fmt2(seOf(list));
+  }
+  function validQuiz(kind, list) {
+    return maxOf(list) > minOf(list) && seOf(list) > 0;
+  }
+  function validOption(str) {
+    return /^-?\d+(\.\d+)?$/.test(str);
+  }
+  function cleanOptions(raw, ans) {
+    if (!raw || typeof raw.length !== "number" ||
+        raw.length !== 4) return [];
+    var out = [], i, str;
+    for (i = 0; i < 4; i++) {
+      str = String(raw[i]);
+      if (!validOption(str) || out.indexOf(str) >= 0) return [];
+      out.push(str);
+    }
+    return out.indexOf(String(ans)) >= 0 ? out : [];
+  }
+  var DEF = [2, 5, 6, 7, 20];
+  function clean(raw) {
+    var out = { list: DEF.slice(),
+      quizKind: null, quizList: null, quizOptions: [],
+      quizDone: false, quizRight: false,
+      total: 0, correct: 0, streak: 0, best: 0 };
+    if (!raw || typeof raw !== "object") return out;
+    out.list = cleanList(raw.list, DEF);
+    if (raw.quizKind != null && raw.quizList != null) {
+      var kind = cleanKind(raw.quizKind);
+      var ql = cleanList(raw.quizList, []);
+      var opts = cleanOptions(raw.quizOptions, kindAnswer(kind, ql));
+      if (ql.length >= 5 && opts.length === 4 && validQuiz(kind, ql)) {
+        out.quizKind = kind; out.quizList = ql; out.quizOptions = opts;
+      }
+    }
+    out.quizDone = raw.quizDone === true && out.quizKind != null;
+    out.quizRight = raw.quizRight === true && out.quizDone;
+    out.total = clampInt(raw.total, 0, 9999, 0);
+    out.correct = Math.min(out.total, clampInt(raw.correct, 0, 9999, 0));
+    out.streak = Math.min(out.correct, clampInt(raw.streak, 0, 9999, 0));
+    out.best = Math.max(out.streak,
+      Math.min(out.correct, clampInt(raw.best, 0, 9999, 0)));
+    return out;
+  }
+  var state = load();
+  function load() {
+    if (dnt()) return clean(null);
+    try {
+      return clean(JSON.parse(window.localStorage.getItem(STORE_KEY)));
+    } catch (e) { return clean(null); }
+  }
+  function save() {
+    if (dnt()) return;
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch (e) { /* 存不了只在本次有效 */ }
+  }
+  function show(msg) {
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.className = "homepage48-notice homepage168-notice";
+      notice.setAttribute("role", "status");
+      notice.setAttribute("aria-live", "polite");
+      document.body.appendChild(notice);
+    }
+    notice.textContent = msg;
+    notice.hidden = false;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(function () { notice.hidden = true; }, 4600);
+  }
+  function isOpen() { return !!(overlay && !overlay.hidden); }
+  function quizActive() { return state.quizKind != null && !state.quizDone; }
+  function shownList() {
+    return state.quizKind != null ? state.quizList : state.list;
+  }
+  function scoreText() {
+    return "練習成績：答對 " + state.correct + "／" + state.total +
+      " 題，連續答對 " + state.streak + " 題，最佳連續 " +
+      state.best + " 題";
+  }
+  function detailText() {
+    return fullText(shownList()) + "。" + scoreText() + "。";
+  }
+  function quizText() {
+    if (state.quizKind == null) return "";
+    var q = {
+      se: "這組資料的標準誤約是多少？（標準差除以個數的平方根）",
+      mean: "這組資料的算術平均約是多少？",
+      std: "這組資料的標準差約是多少？",
+      range: "這組資料的全距（最大減最小）約是多少？"
+    }[state.quizKind];
+    if (state.quizDone) {
+      q += state.quizRight ? " 答對了！" :
+        " 正確答案是 " + kindAnswer(state.quizKind, state.quizList) + "。";
+    }
+    return q;
+  }
+  function hideAnswer() { return quizActive(); }
+  function svgEl(name, attrs, text) {
+    var el = document.createElementNS ?
+      document.createElementNS("http://www.w3.org/2000/svg", name) :
+      document.createElement(name);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    if (text != null) el.textContent = text;
+    return el;
+  }
+  function renderStage() {
+    stageEl.textContent = "";
+    var list = shownList(), hide = hideAnswer();
+    function X(v) { return 40 + Math.max(0, Math.min(20, v)) * 22; }
+    function lab(kind, value) {
+      return hide && state.quizKind === kind ? "?" : fmt2(value);
+    }
+    var svg = svgEl("svg", { "class": "homepage168-svg",
+      viewBox: "0 0 520 180", role: "img",
+      "aria-label": hide ? "資料 " + listText(list) + "，答案先藏起來" :
+        "標準誤圖：" + fullText(list) });
+    svg.appendChild(svgEl("line", { x1: X(0), y1: 140, x2: X(20), y2: 140,
+      "class": "homepage168-axis" }));
+    [0, 5, 10, 15, 20].forEach(function (v) {
+      svg.appendChild(svgEl("line", { x1: X(v), y1: 134, x2: X(v), y2: 146,
+        "class": "homepage168-axis" }));
+      svg.appendChild(svgEl("text", { x: X(v), y: 164,
+        "class": "homepage168-term-index" }, String(v)));
+    });
+    /* 平均數加減標準誤的範圍，虛線是下界、平均數、上界 */
+    svg.appendChild(svgEl("rect", {
+      x: X(meanOf(list) - seOf(list)), y: 56,
+      width: Math.max(2, X(meanOf(list) + seOf(list)) -
+        X(meanOf(list) - seOf(list))),
+      height: 56, rx: 6, "class": "homepage168-band" }));
+    [meanOf(list) - seOf(list), medianOf(list),
+     meanOf(list) + seOf(list)].forEach(function (v) {
+      svg.appendChild(svgEl("line", { x1: X(v), y1: 48, x2: X(v), y2: 120,
+        "class": "homepage168-fence" }));
+    });
+    /* 最小到最大的範圍 */
+    svg.appendChild(svgEl("rect", { x: X(minOf(list)), y: 68,
+      width: Math.max(2, X(maxOf(list)) - X(minOf(list))), height: 32,
+      rx: 4, "class": "homepage168-box" }));
+    /* 資料點 */
+    sorted(list).forEach(function (v, i, arr) {
+      var cy = 84 + (i % 2 === 0 ? -22 : 22);
+      svg.appendChild(svgEl("circle", { cx: X(v), cy: cy, r: 7,
+        "class": (i === 0 || i === arr.length - 1) ?
+          "homepage168-point-out" : "homepage168-point" }));
+      svg.appendChild(svgEl("text", { x: X(v), y: cy + 4,
+        "class": "homepage168-point-num" }, String(v)));
+    });
+    var marks = [
+      ["算術平均", lab("mean", meanOf(list)), meanOf(list)],
+      ["標準差", lab("std", stdOf(list)), meanOf(list)],
+      ["全距", lab("range", rangeOf(list)), meanOf(list)],
+      ["標準誤", lab("se", seOf(list)), meanOf(list)]
+    ];
+    marks.forEach(function (m, i) {
+      var y = i % 2 === 0 ? 22 : 38;
+      svg.appendChild(svgEl("text", { x: X(m[2]), y: y - 12,
+        "class": "homepage168-unit-label" }, m[0]));
+      svg.appendChild(svgEl("text", { x: X(m[2]), y: y,
+        "class": m[1] === "?" ? "homepage168-unknown-label" :
+          "homepage168-term-value" }, m[1]));
+    });
+    stageEl.appendChild(svg);
+  }
+  function render() {
+    if (!overlay) return;
+    var list = shownList(), hide = hideAnswer();
+    bigEl.textContent = hide ? "資料：" + listText(list) :
+      mainText(list);
+    renderStage();
+    gridEl.textContent = "";
+    if (state.quizKind != null) {
+      state.quizOptions.forEach(function (opt) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "homepage168-cell" +
+          (state.quizDone &&
+           opt === kindAnswer(state.quizKind, state.quizList) ?
+           " homepage168-cell-answer" : "");
+        b.textContent = opt;
+        b.setAttribute("aria-label", "選答案 " + opt);
+        b.addEventListener("click", function () { pick(opt); });
+        gridEl.appendChild(b);
+      });
+    } else {
+      list.forEach(function (v, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "homepage168-cell";
+        b.textContent = String(v);
+        b.setAttribute("aria-label",
+          "第 " + (i + 1) + " 個數字 " + v + "，點一下加一，超過 20 回到 0");
+        b.addEventListener("click", function () { bump(i); });
+        gridEl.appendChild(b);
+      });
+    }
+    infoEl.textContent = hide ?
+      "標準誤看平均數有多穩，" +
+      "不要和標準差（資料本身有多分散）搞混。" :
+      "標準誤＝標準差÷個數的平方根，個數越多平均數越穩、標準誤越小；" +
+      "全部一樣時標準差和標準誤都是 0。" +
+      "粉紅點就是最小與最大兩端，虛線是平均數與上下界，" +
+      "淺色範圍是平均數加減標準誤。" +
+      "點上面的數字可以加一（超過 20 回到 0）。";
+    quizEl.textContent = quizText();
+    scoreEl.textContent = scoreText() + "。";
+    liveEl.textContent = detailText();
+    if (clearBtn) {
+      clearBtn.textContent = Date.now() < clearArmUntil ?
+        "再按一次確定清除" : "清除成績";
+    }
+  }
+  function bump(i) {
+    if (state.quizKind != null) return;
+    state.list[i] = state.list[i] >= 20 ? 0 : state.list[i] + 1;
+    save(); render();
+    show("第 " + (i + 1) + " 個數字改成 " + state.list[i] + "；" +
+      fullText(state.list) + "。");
+  }
+  function addOne() {
+    if (state.quizKind != null) return;
+    if (state.list.length >= 7) {
+      show("最多 7 個數字，已經滿了，保持不變。"); return;
+    }
+    state.list.push(5); save(); render();
+    show("多加一個數字 5，現在 " + state.list.length + " 個；" +
+      fullText(state.list) + "。");
+  }
+  function removeOne() {
+    if (state.quizKind != null) return;
+    if (state.list.length <= 5) {
+      show("最少 5 個數字，不能再少，保持不變。"); return;
+    }
+    state.list.pop(); save(); render();
+    show("少了一個數字，現在 " + state.list.length + " 個；" +
+      fullText(state.list) + "。");
+  }
+  function randomList(kind) {
+    var tries = 0, list, i, n;
+    do {
+      n = 5 + Math.floor(Math.random() * 2);
+      list = [];
+      for (i = 0; i < n; i++) {
+        list.push(1 + Math.floor(Math.random() * 15));
+      }
+      tries++;
+    } while (!validQuiz(kind, list) && tries < 200);
+    if (!validQuiz(kind, list)) list = [2, 5, 6, 7, 20];
+    return list;
+  }
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function makeOptions(kind, list) {
+    var ans = kindAnswer(kind, list);
+    var pool = [fmt2(seOf(list)),
+      fmt2(stdOf(list)), fmt2(meanOf(list)),
+      fmt2(medianOf(list)), fmt2(meanadOf(list)),
+      fmt2(rangeOf(list)), fmt2(stdOf(list) / list.length),
+      fmt2(minOf(list)), fmt2(maxOf(list)),
+      fmt2(Number(ans) + 1), fmt2(Number(ans) - 1),
+      fmt2(Number(ans) + 2), fmt2(Number(ans) * 1.5)];
+    var out = [ans], i;
+    shuffle(pool);
+    for (i = 0; i < pool.length && out.length < 4; i++) {
+      if (validOption(pool[i]) && out.indexOf(pool[i]) < 0) {
+        out.push(pool[i]);
+      }
+    }
+    var extra = 2;
+    while (out.length < 4) {
+      var cand = fmt2((Number(ans) || 0) + extra);
+      if (out.indexOf(cand) < 0) out.push(cand);
+      extra++;
+    }
+    return shuffle(out);
+  }
+  var lastKind = null;
+  function newQuiz() {
+    var kinds = KINDS.filter(function (k) { return k !== lastKind; });
+    var kind = kinds[Math.floor(Math.random() * kinds.length)];
+    lastKind = kind;
+    var list = randomList(kind), guard = 0;
+    while (state.quizList &&
+           listText(list) === listText(state.quizList) && guard++ < 20) {
+      list = randomList(kind);
+    }
+    state.quizKind = kind; state.quizList = list;
+    state.quizOptions = makeOptions(kind, list);
+    state.quizDone = false; state.quizRight = false;
+    save(); render();
+    show("練習題：" + quizText() + "資料 " + listText(list) + "。");
+  }
+  function freeView() {
+    state.quizKind = null; state.quizList = null;
+    state.quizOptions = []; state.quizDone = false;
+    state.quizRight = false;
+    save(); render();
+    show("自由看標準誤：" + fullText(state.list) + "。");
+  }
+  function pick(opt) {
+    if (!quizActive()) {
+      if (state.quizKind != null && state.quizDone) newQuiz();
+      return;
+    }
+    checkAnswer(opt);
+  }
+  function checkAnswer(opt) {
+    if (!quizActive()) return;
+    opt = String(opt);
+    if (state.quizOptions.indexOf(opt) < 0) {
+      show("這個答案不在選項裡，不計分，請選上面四個答案之一。");
+      return;
+    }
+    var ans = kindAnswer(state.quizKind, state.quizList);
+    state.quizDone = true;
+    state.quizRight = opt === ans;
+    state.total++;
+    if (state.quizRight) {
+      state.correct++; state.streak++;
+      if (state.streak > state.best) state.best = state.streak;
+    } else state.streak = 0;
+    save(); render();
+    show(state.quizRight ? "答對了！" + fullText(state.quizList) + "。" :
+      "答錯了，正確答案是 " + ans + "。" + fullText(state.quizList) + "。");
+  }
+  function copyResult() {
+    var text = "課堂標準誤：" + fullText(shownList()) + "。" +
+      scoreText() + "。";
+    function done(ok) {
+      show(ok ? "已複製結果：" + text :
+        "複製失敗，請自己抄下來：" + text);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () { done(true); }, function () { done(false); });
+      } else done(false);
+    } catch (e) { done(false); }
+  }
+  function clearScore() {
+    if (!overlay) build();
+    if (!isOpen()) open();
+    if (Date.now() >= clearArmUntil) {
+      clearArmUntil = Date.now() + 8000;
+      render();
+      show("確定要清除標準誤練習成績嗎？8 秒內再按一次「清除成績」" +
+        "才會清除，不按就自動取消。");
+      setTimeout(function () {
+        if (Date.now() >= clearArmUntil) render();
+      }, 8100);
+      return;
+    }
+    clearArmUntil = 0;
+    state.total = 0; state.correct = 0;
+    state.streak = 0; state.best = 0;
+    save(); render();
+    show("已清除標準誤練習成績。");
+  }
+  function build() {
+    overlay = document.createElement("div");
+    overlay.className = "homepage168-overlay";
+    overlay.hidden = true;
+    panel = document.createElement("div");
+    panel.className = "homepage168-panel";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-modal", "true");
+    panel.setAttribute("aria-label",
+      "課堂標準誤：看平均數有多穩，可改數字與出題練習");
+    panel.tabIndex = -1;
+    var head = document.createElement("p");
+    head.className = "homepage168-head";
+    head.textContent = "課堂標準誤（Ctrl+Alt+/ 開關，Esc 關閉）";
+    bigEl = document.createElement("p");
+    bigEl.className = "homepage168-big";
+    stageEl = document.createElement("div");
+    stageEl.className = "homepage168-stage";
+    var unit = document.createElement("p");
+    unit.className = "homepage168-unit";
+    unit.textContent = "標準誤＝標準差÷個數的平方根；" +
+      "標準差看資料本身有多分散，全距＝最大減最小。";
+    gridEl = document.createElement("div");
+    gridEl.className = "homepage168-grid";
+    var tools = document.createElement("div");
+    tools.className = "homepage168-tools";
+    function tool(text, fn) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "homepage168-tool";
+      b.textContent = text;
+      b.addEventListener("click", fn);
+      tools.appendChild(b);
+      return b;
+    }
+    tool("隨機出題", function () { newQuiz(); });
+    tool("自由看標準誤", function () { freeView(); });
+    tool("加一個數字", function () { addOne(); });
+    tool("減一個數字", function () { removeOne(); });
+    infoEl = document.createElement("p");
+    infoEl.className = "homepage168-info";
+    quizEl = document.createElement("p");
+    quizEl.className = "homepage168-quiz";
+    quizEl.setAttribute("aria-hidden", "true");
+    scoreEl = document.createElement("p");
+    scoreEl.className = "homepage168-score";
+    liveEl = document.createElement("p");
+    liveEl.className = "homepage168-live";
+    liveEl.setAttribute("aria-live", "polite");
+    var foot = document.createElement("div");
+    foot.className = "homepage168-foot";
+    function btn(text, fn) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "homepage168-btn";
+      b.textContent = text;
+      b.addEventListener("click", fn);
+      foot.appendChild(b);
+      return b;
+    }
+    btn("複製結果", function () { copyResult(); });
+    clearBtn = btn("清除成績", function () { clearScore(); });
+    btn("關閉", function () { close(); });
+    panel.appendChild(head);
+    panel.appendChild(bigEl);
+    panel.appendChild(stageEl);
+    panel.appendChild(unit);
+    panel.appendChild(gridEl);
+    panel.appendChild(tools);
+    panel.appendChild(infoEl);
+    panel.appendChild(quizEl);
+    panel.appendChild(scoreEl);
+    panel.appendChild(liveEl);
+    panel.appendChild(foot);
+    overlay.appendChild(panel);
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay) close();
+    });
+    document.body.appendChild(overlay);
+  }
+  function open() {
+    if (!overlay) build();
+    if (isOpen()) return true;
+    lastFocus = document.activeElement;
+    overlay.hidden = false;
+    document.documentElement.classList.add("homepage168-open");
+    render();
+    if (panel.focus) {
+      try { panel.focus({ preventScroll: true }); }
+      catch (e) { panel.focus(); }
+    }
+    show("課堂標準誤：" + detailText() + "Esc 關閉。");
+    return true;
+  }
+  function close() {
+    if (!isOpen()) return;
+    overlay.hidden = true;
+    document.documentElement.classList.remove("homepage168-open");
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); }
+      catch (e) { lastFocus.focus(); }
+    }
+    show("已關閉課堂標準誤；Ctrl+Alt+/ 可再打開。");
+  }
+  function toggle(clearFirst) {
+    if (clearFirst) {
+      if (!overlay) build();
+      if (!isOpen()) open();
+      clearScore();
+      return true;
+    }
+    if (isOpen()) { close(); return false; }
+    return open();
+  }
+  window.__homepage168Se = function (clearFirst) {
+    return toggle(!!clearFirst);
+  };
+  window.__homepage168SeState = function () {
+    var list = shownList();
+    return {
+      open: isOpen(), list: state.list.slice(),
+      shownList: list.slice(),
+      seText: fmt2(seOf(list)),
+      medianText: fmt2(medianOf(list)),
+      meanadText: fmt2(meanadOf(list)),
+      meanText: fmt2(meanOf(list)), stdText: fmt2(stdOf(list)),
+      directionText: directionOf(list),
+      rangeText: fmt2(rangeOf(list)), sumText: fmt2(sumOf(list)),
+      mainText: mainText(list), numberText: fullText(list),
+      detailText: detailText(),
+      quizKind: state.quizKind,
+      quizList: state.quizList ? state.quizList.slice() : null,
+      quizAnswer: state.quizKind == null ? null :
+        kindAnswer(state.quizKind, list),
+      quizOptions: state.quizOptions.slice(),
+      quizDone: state.quizDone, quizRight: state.quizRight,
+      quizText: quizText(), scoreText: scoreText(),
+      totalAnswered: state.total, correct: state.correct,
+      streak: state.streak, best: state.best
+    };
+  };
+  window.__homepage168SeControl = function (action, value) {
+    if (!overlay) build();
+    if (action === "set" && value) {
+      freeViewSilent();
+      state.list = cleanList(value.list || value, DEF);
+      save(); render();
+    } else if (action === "bump") bump(Number(value));
+    else if (action === "add") addOne();
+    else if (action === "remove") removeOne();
+    else if (action === "free") freeView();
+    else if (action === "newQuiz") newQuiz();
+    else if (action === "setQuiz" && value) {
+      var kind = cleanKind(value.kind);
+      var ql = cleanList(value.list, []);
+      var opts = cleanOptions(value.options, kindAnswer(kind, ql));
+      if (ql.length >= 5 && opts.length === 4 && validQuiz(kind, ql)) {
+        state.quizKind = kind; state.quizList = ql;
+      } else {
+        state.quizKind = null; state.quizList = null; opts = [];
+      }
+      state.quizOptions = opts;
+      state.quizDone = false; state.quizRight = false;
+      save(); render();
+    } else if (action === "answer") checkAnswer(value);
+    else if (action === "pick") pick(value);
+    else if (action === "clearScore") clearScore();
+    else if (action === "copy") copyResult();
+    return window.__homepage168SeState();
+  };
+  function freeViewSilent() {
+    state.quizKind = null; state.quizList = null;
+    state.quizOptions = []; state.quizDone = false;
+    state.quizRight = false;
+  }
+  function inField(t) {
+    return !!(t && (t.isContentEditable ||
+      /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || "") ||
+      (t.closest && t.closest(".cmdk"))));
+  }
+  function otherDialogOpen() {
+    var dlg = document.querySelector("dialog.cmdk");
+    if (dlg && dlg.open) return true;
+    var sel = ".homepage58-overlay,.homepage60-overlay,.homepage61-panel";
+    for (var n = 76; n <= 167; n++) {
+      sel += ",.homepage" + n + "-overlay";
+    }
+    var els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) {
+      if (!els[i].hidden) return true;
+    }
+    return false;
+  }
+  window.addEventListener("storage", function (e) {
+    if (!e || e.key !== STORE_KEY || dnt()) return;
+    try { state = clean(JSON.parse(e.newValue)); }
+    catch (err) { return; }
+    if (isOpen()) render();
+  });
+  window.addEventListener("keydown", function (e) {
+    if (e.isComposing) return;
+    var isKey = e.code === "Slash" ||
+      e.key === "/" || e.key === "?";
+    if (isOpen()) {
+      if (e.key === "Escape") {
+        e.preventDefault(); e.stopPropagation(); close(); return;
+      }
+      if (e.ctrlKey && e.altKey && !e.metaKey && isKey) {
+        e.preventDefault(); e.stopPropagation();
+        if (e.shiftKey) clearScore(); else close();
+        return;
+      }
+      if (e.altKey) {
+        e.preventDefault(); e.stopPropagation(); return;
+      }
+      if (e.key === "Tab") {
+        var els = panel.querySelectorAll("button, input");
+        var usable = [];
+        for (var i = 0; i < els.length; i++) {
+          if (!els[i].disabled) usable.push(els[i]);
+        }
+        if (!usable.length) return;
+        var firstBtn = usable[0];
+        var lastBtn = usable[usable.length - 1];
+        var idx = usable.indexOf(document.activeElement);
+        if (e.shiftKey && idx <= 0) {
+          e.preventDefault(); lastBtn.focus();
+        } else if (!e.shiftKey && idx === usable.length - 1) {
+          e.preventDefault(); firstBtn.focus();
+        }
+      }
+      return;
+    }
+    if (e.metaKey || !e.ctrlKey || !e.altKey || !isKey) return;
+    if (inField(e.target) || otherDialogOpen()) return;
+    try {
+      if (window.getSelection &&
+          String(window.getSelection()).length) return;
+    } catch (err) { /* 選字檢查失敗就照常 */ }
+    e.preventDefault(); e.stopPropagation();
+    toggle(!!e.shiftKey);
+  }, true);
+  function patchFoot() {
+    var foot = document.querySelector(".cmdk .cmdk-foot");
+    if (!foot || foot.querySelector("[data-homepage168]")) return;
+    var hint = document.createElement("span");
+    hint.setAttribute("data-homepage168", "1");
+    hint.textContent = "Ctrl+Alt+/ 看標準誤";
+    foot.appendChild(hint);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(patchFoot).observe(document.documentElement, {
+      childList: true, subtree: true
+    });
+  }
+  patchFoot();
+})();
+</script>
+<script>/* homepage-round169：課堂信賴區間
+   首頁已有標準誤看平均數有
+   多穩，信賴區間再把範圍畫
+   出來：95% 信賴區間約是平
+   均數加減 1.96 倍標準誤，
+   區間越寬代表平均數越不
+   確定，全部一樣時寬度是
+   0。本輪用 Ctrl+Alt+-（減
+   號，也可從指令面板搜「信
+   賴區間」開啟；只按 Alt+-
+   仍是縮小文字、不衝突）：
+   大圖畫平均數的信賴區間，
+   點數字可加一，隨機出題練
+   習，Shift+Ctrl+Alt+- 清除
+   練習成績（按兩次確認），
+   Esc 或再按 Ctrl+Alt+- 關
+   閉。成績記在本機、跨分頁
+   同步；不要追蹤訊號（DNT
+   ／GPC）時不讀不存。 */
+(function () {
+  "use strict";
+  var notice = null, noticeTimer = 0;
+  var overlay = null, panel = null, bigEl = null, stageEl = null;
+  var gridEl = null, infoEl = null, quizEl = null, scoreEl = null;
+  var liveEl = null, clearBtn = null, lastFocus = null;
+  var STORE_KEY = "homepage169-ci";
+  var clearArmUntil = 0;
+  var KINDS = ["width", "lower", "upper", "mean"];
+  function dnt() {
+    try {
+      return navigator.globalPrivacyControl === true ||
+        navigator.doNotTrack === "1" || window.doNotTrack === "1";
+    } catch (e) { return false; }
+  }
+  function clampInt(v, lo, hi, def) {
+    v = Math.floor(Number(v));
+    if (!isFinite(v)) return def;
+    return Math.max(lo, Math.min(hi, v));
+  }
+  function cleanKind(k) { return KINDS.indexOf(k) >= 0 ? k : "width"; }
+  function cleanList(raw, def) {
+    if (!raw || typeof raw.length !== "number" ||
+        raw.length < 5 || raw.length > 7) return def.slice();
+    var out = [], i, v;
+    for (i = 0; i < raw.length; i++) {
+      v = Number(raw[i]);
+      if (!isFinite(v) || Math.floor(v) !== v || v < 0 || v > 20) {
+        return def.slice();
+      }
+      out.push(v);
+    }
+    return out;
+  }
+  function sorted(list) {
+    return list.slice().sort(function (x, y) { return x - y; });
+  }
+  function minOf(list) { return Math.min.apply(null, list); }
+  function maxOf(list) { return Math.max.apply(null, list); }
+  function sumOf(list) {
+    return list.reduce(function (a, b) { return a + b; }, 0);
+  }
+  function meanOf(list) { return sumOf(list) / list.length; }
+  function stdOf(list) {
+    var m = meanOf(list);
+    var v = list.reduce(function (a, b) {
+      return a + (b - m) * (b - m);
+    }, 0) / list.length;
+    return Math.sqrt(v);
+  }
+  function medianOf(list) {
+    var a = sorted(list), n = a.length;
+    return n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2;
+  }
+  function seOf(list) {
+    return stdOf(list) / Math.sqrt(list.length);
+  }
+  function marginOf(list) { return 1.96 * seOf(list); }
+  function lowerOf(list) { return meanOf(list) - marginOf(list); }
+  function upperOf(list) { return meanOf(list) + marginOf(list); }
+  function widthOf(list) { return upperOf(list) - lowerOf(list); }
+  function meanadOf(list) {
+    var m = meanOf(list);
+    return list.reduce(function (a, b) {
+      return a + Math.abs(b - m);
+    }, 0) / list.length;
+  }
+  function directionOf(list) {
+    var v = widthOf(list);
+    if (v <= 4) return "區間很窄";
+    if (v <= 8) return "區間還算窄";
+    return "區間很寬";
+  }
+  function rangeOf(list) { return maxOf(list) - minOf(list); }
+  function fmt2(v) { return String(Math.round(v * 100) / 100); }
+  function listText(list) { return list.join("、"); }
+  function mainText(list) {
+    return "95% 信賴區間約 " + fmt2(lowerOf(list)) + " 到 " +
+      fmt2(upperOf(list)) + "（" + directionOf(list) +
+      "），算術平均約 " + fmt2(meanOf(list)) +
+      "，誤差範圍約 ±" + fmt2(marginOf(list));
+  }
+  function fullText(list) {
+    return "資料 " + listText(list) + "，最小 " +
+      fmt2(minOf(list)) + "，最大 " + fmt2(maxOf(list)) +
+      "，總和 " + fmt2(sumOf(list)) +
+      "，算術平均約 " + fmt2(meanOf(list)) +
+      "，中位數約 " + fmt2(medianOf(list)) +
+      "，標準差約 " + fmt2(stdOf(list)) +
+      "，標準誤約 " + fmt2(seOf(list)) +
+      "，95% 信賴區間約 " + fmt2(lowerOf(list)) + " 到 " +
+      fmt2(upperOf(list)) + "（" + directionOf(list) + "）" +
+      "，區間寬度約 " + fmt2(widthOf(list)) +
+      "，誤差範圍約 ±" + fmt2(marginOf(list)) +
+      "，個數 " + list.length +
+      "，全距 " + fmt2(rangeOf(list));
+  }
+  function kindAnswer(kind, list) {
+    if (kind === "mean") return fmt2(meanOf(list));
+    if (kind === "lower") return fmt2(lowerOf(list));
+    if (kind === "upper") return fmt2(upperOf(list));
+    return fmt2(widthOf(list));
+  }
+  function validQuiz(kind, list) {
+    return maxOf(list) > minOf(list) && seOf(list) > 0;
+  }
+  function validOption(str) {
+    return /^-?\d+(\.\d+)?$/.test(str);
+  }
+  function cleanOptions(raw, ans) {
+    if (!raw || typeof raw.length !== "number" ||
+        raw.length !== 4) return [];
+    var out = [], i, str;
+    for (i = 0; i < 4; i++) {
+      str = String(raw[i]);
+      if (!validOption(str) || out.indexOf(str) >= 0) return [];
+      out.push(str);
+    }
+    return out.indexOf(String(ans)) >= 0 ? out : [];
+  }
+  var DEF = [2, 5, 6, 7, 20];
+  function clean(raw) {
+    var out = { list: DEF.slice(),
+      quizKind: null, quizList: null, quizOptions: [],
+      quizDone: false, quizRight: false,
+      total: 0, correct: 0, streak: 0, best: 0 };
+    if (!raw || typeof raw !== "object") return out;
+    out.list = cleanList(raw.list, DEF);
+    if (raw.quizKind != null && raw.quizList != null) {
+      var kind = cleanKind(raw.quizKind);
+      var ql = cleanList(raw.quizList, []);
+      var opts = cleanOptions(raw.quizOptions, kindAnswer(kind, ql));
+      if (ql.length >= 5 && opts.length === 4 && validQuiz(kind, ql)) {
+        out.quizKind = kind; out.quizList = ql; out.quizOptions = opts;
+      }
+    }
+    out.quizDone = raw.quizDone === true && out.quizKind != null;
+    out.quizRight = raw.quizRight === true && out.quizDone;
+    out.total = clampInt(raw.total, 0, 9999, 0);
+    out.correct = Math.min(out.total, clampInt(raw.correct, 0, 9999, 0));
+    out.streak = Math.min(out.correct, clampInt(raw.streak, 0, 9999, 0));
+    out.best = Math.max(out.streak,
+      Math.min(out.correct, clampInt(raw.best, 0, 9999, 0)));
+    return out;
+  }
+  var state = load();
+  function load() {
+    if (dnt()) return clean(null);
+    try {
+      return clean(JSON.parse(window.localStorage.getItem(STORE_KEY)));
+    } catch (e) { return clean(null); }
+  }
+  function save() {
+    if (dnt()) return;
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch (e) { /* 存不了只在本次有效 */ }
+  }
+  function show(msg) {
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.className = "homepage48-notice homepage169-notice";
+      notice.setAttribute("role", "status");
+      notice.setAttribute("aria-live", "polite");
+      document.body.appendChild(notice);
+    }
+    notice.textContent = msg;
+    notice.hidden = false;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(function () { notice.hidden = true; }, 4600);
+  }
+  function isOpen() { return !!(overlay && !overlay.hidden); }
+  function quizActive() { return state.quizKind != null && !state.quizDone; }
+  function shownList() {
+    return state.quizKind != null ? state.quizList : state.list;
+  }
+  function scoreText() {
+    return "練習成績：答對 " + state.correct + "／" + state.total +
+      " 題，連續答對 " + state.streak + " 題，最佳連續 " +
+      state.best + " 題";
+  }
+  function detailText() {
+    return fullText(shownList()) + "。" + scoreText() + "。";
+  }
+  function quizText() {
+    if (state.quizKind == null) return "";
+    var q = {
+      width: "這組資料平均數的 95% 信賴區間寬度約是多少？（上界減下界）",
+      lower: "這組資料平均數的 95% 信賴區間下界約是多少？（平均數減 1.96 倍標準誤）",
+      upper: "這組資料平均數的 95% 信賴區間上界約是多少？（平均數加 1.96 倍標準誤）",
+      mean: "這組資料的算術平均約是多少？"
+    }[state.quizKind];
+    if (state.quizDone) {
+      q += state.quizRight ? " 答對了！" :
+        " 正確答案是 " + kindAnswer(state.quizKind, state.quizList) + "。";
+    }
+    return q;
+  }
+  function hideAnswer() { return quizActive(); }
+  function svgEl(name, attrs, text) {
+    var el = document.createElementNS ?
+      document.createElementNS("http://www.w3.org/2000/svg", name) :
+      document.createElement(name);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    if (text != null) el.textContent = text;
+    return el;
+  }
+  function renderStage() {
+    stageEl.textContent = "";
+    var list = shownList(), hide = hideAnswer();
+    function X(v) { return 40 + Math.max(0, Math.min(20, v)) * 22; }
+    function lab(kind, value) {
+      return hide && state.quizKind === kind ? "?" : fmt2(value);
+    }
+    var svg = svgEl("svg", { "class": "homepage169-svg",
+      viewBox: "0 0 520 180", role: "img",
+      "aria-label": hide ? "資料 " + listText(list) + "，答案先藏起來" :
+        "信賴區間圖：" + fullText(list) });
+    svg.appendChild(svgEl("line", { x1: X(0), y1: 140, x2: X(20), y2: 140,
+      "class": "homepage169-axis" }));
+    [0, 5, 10, 15, 20].forEach(function (v) {
+      svg.appendChild(svgEl("line", { x1: X(v), y1: 134, x2: X(v), y2: 146,
+        "class": "homepage169-axis" }));
+      svg.appendChild(svgEl("text", { x: X(v), y: 164,
+        "class": "homepage169-term-index" }, String(v)));
+    });
+    /* 信賴區間的範圍，虛線是下界、平均數、上界 */
+    svg.appendChild(svgEl("rect", {
+      x: X(lowerOf(list)), y: 56,
+      width: Math.max(2, X(upperOf(list)) - X(lowerOf(list))),
+      height: 56, rx: 6, "class": "homepage169-band" }));
+    [lowerOf(list), meanOf(list),
+     upperOf(list)].forEach(function (v) {
+      svg.appendChild(svgEl("line", { x1: X(v), y1: 48, x2: X(v), y2: 120,
+        "class": "homepage169-fence" }));
+    });
+    /* 最小到最大的範圍 */
+    svg.appendChild(svgEl("rect", { x: X(minOf(list)), y: 68,
+      width: Math.max(2, X(maxOf(list)) - X(minOf(list))), height: 32,
+      rx: 4, "class": "homepage169-box" }));
+    /* 資料點 */
+    sorted(list).forEach(function (v, i, arr) {
+      var cy = 84 + (i % 2 === 0 ? -22 : 22);
+      svg.appendChild(svgEl("circle", { cx: X(v), cy: cy, r: 7,
+        "class": (i === 0 || i === arr.length - 1) ?
+          "homepage169-point-out" : "homepage169-point" }));
+      svg.appendChild(svgEl("text", { x: X(v), y: cy + 4,
+        "class": "homepage169-point-num" }, String(v)));
+    });
+    var marks = [
+      ["算術平均", lab("mean", meanOf(list)), meanOf(list)],
+      ["下界", lab("lower", lowerOf(list)), lowerOf(list)],
+      ["上界", lab("upper", upperOf(list)), upperOf(list)],
+      ["區間寬度", lab("width", widthOf(list)), meanOf(list)]
+    ];
+    marks.forEach(function (m, i) {
+      var y = i % 2 === 0 ? 22 : 38;
+      svg.appendChild(svgEl("text", { x: X(m[2]), y: y - 12,
+        "class": "homepage169-unit-label" }, m[0]));
+      svg.appendChild(svgEl("text", { x: X(m[2]), y: y,
+        "class": m[1] === "?" ? "homepage169-unknown-label" :
+          "homepage169-term-value" }, m[1]));
+    });
+    stageEl.appendChild(svg);
+  }
+  function render() {
+    if (!overlay) return;
+    var list = shownList(), hide = hideAnswer();
+    bigEl.textContent = hide ? "資料：" + listText(list) :
+      mainText(list);
+    renderStage();
+    gridEl.textContent = "";
+    if (state.quizKind != null) {
+      state.quizOptions.forEach(function (opt) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "homepage169-cell" +
+          (state.quizDone &&
+           opt === kindAnswer(state.quizKind, state.quizList) ?
+           " homepage169-cell-answer" : "");
+        b.textContent = opt;
+        b.setAttribute("aria-label", "選答案 " + opt);
+        b.addEventListener("click", function () { pick(opt); });
+        gridEl.appendChild(b);
+      });
+    } else {
+      list.forEach(function (v, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "homepage169-cell";
+        b.textContent = String(v);
+        b.setAttribute("aria-label",
+          "第 " + (i + 1) + " 個數字 " + v + "，點一下加一，超過 20 回到 0");
+        b.addEventListener("click", function () { bump(i); });
+        gridEl.appendChild(b);
+      });
+    }
+    infoEl.textContent = hide ?
+      "信賴區間看平均數大概落在哪個範圍，" +
+      "不要和資料本身的最小到最大搞混。" :
+      "95% 信賴區間約是平均數加減 1.96 倍標準誤，區間越寬平均數越不確定；" +
+      "全部一樣時區間寬度是 0。" +
+      "粉紅點就是最小與最大兩端，虛線是下界、平均數與上界，" +
+      "淺色範圍就是信賴區間。" +
+      "點上面的數字可以加一（超過 20 回到 0）。";
+    quizEl.textContent = quizText();
+    scoreEl.textContent = scoreText() + "。";
+    liveEl.textContent = detailText();
+    if (clearBtn) {
+      clearBtn.textContent = Date.now() < clearArmUntil ?
+        "再按一次確定清除" : "清除成績";
+    }
+  }
+  function bump(i) {
+    if (state.quizKind != null) return;
+    state.list[i] = state.list[i] >= 20 ? 0 : state.list[i] + 1;
+    save(); render();
+    show("第 " + (i + 1) + " 個數字改成 " + state.list[i] + "；" +
+      fullText(state.list) + "。");
+  }
+  function addOne() {
+    if (state.quizKind != null) return;
+    if (state.list.length >= 7) {
+      show("最多 7 個數字，已經滿了，保持不變。"); return;
+    }
+    state.list.push(5); save(); render();
+    show("多加一個數字 5，現在 " + state.list.length + " 個；" +
+      fullText(state.list) + "。");
+  }
+  function removeOne() {
+    if (state.quizKind != null) return;
+    if (state.list.length <= 5) {
+      show("最少 5 個數字，不能再少，保持不變。"); return;
+    }
+    state.list.pop(); save(); render();
+    show("少了一個數字，現在 " + state.list.length + " 個；" +
+      fullText(state.list) + "。");
+  }
+  function randomList(kind) {
+    var tries = 0, list, i, n;
+    do {
+      n = 5 + Math.floor(Math.random() * 2);
+      list = [];
+      for (i = 0; i < n; i++) {
+        list.push(1 + Math.floor(Math.random() * 15));
+      }
+      tries++;
+    } while (!validQuiz(kind, list) && tries < 200);
+    if (!validQuiz(kind, list)) list = [2, 5, 6, 7, 20];
+    return list;
+  }
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function makeOptions(kind, list) {
+    var ans = kindAnswer(kind, list);
+    var pool = [fmt2(widthOf(list)),
+      fmt2(lowerOf(list)), fmt2(upperOf(list)),
+      fmt2(meanOf(list)), fmt2(marginOf(list)),
+      fmt2(seOf(list)), fmt2(stdOf(list)),
+      fmt2(medianOf(list)), fmt2(rangeOf(list)),
+      fmt2(minOf(list)), fmt2(maxOf(list)),
+      fmt2(Number(ans) + 1), fmt2(Number(ans) - 1),
+      fmt2(Number(ans) + 2), fmt2(Number(ans) * 1.5)];
+    var out = [ans], i;
+    shuffle(pool);
+    for (i = 0; i < pool.length && out.length < 4; i++) {
+      if (validOption(pool[i]) && out.indexOf(pool[i]) < 0) {
+        out.push(pool[i]);
+      }
+    }
+    var extra = 2;
+    while (out.length < 4) {
+      var cand = fmt2((Number(ans) || 0) + extra);
+      if (out.indexOf(cand) < 0) out.push(cand);
+      extra++;
+    }
+    return shuffle(out);
+  }
+  var lastKind = null;
+  function newQuiz() {
+    var kinds = KINDS.filter(function (k) { return k !== lastKind; });
+    var kind = kinds[Math.floor(Math.random() * kinds.length)];
+    lastKind = kind;
+    var list = randomList(kind), guard = 0;
+    while (state.quizList &&
+           listText(list) === listText(state.quizList) && guard++ < 20) {
+      list = randomList(kind);
+    }
+    state.quizKind = kind; state.quizList = list;
+    state.quizOptions = makeOptions(kind, list);
+    state.quizDone = false; state.quizRight = false;
+    save(); render();
+    show("練習題：" + quizText() + "資料 " + listText(list) + "。");
+  }
+  function freeView() {
+    state.quizKind = null; state.quizList = null;
+    state.quizOptions = []; state.quizDone = false;
+    state.quizRight = false;
+    save(); render();
+    show("自由看信賴區間：" + fullText(state.list) + "。");
+  }
+  function pick(opt) {
+    if (!quizActive()) {
+      if (state.quizKind != null && state.quizDone) newQuiz();
+      return;
+    }
+    checkAnswer(opt);
+  }
+  function checkAnswer(opt) {
+    if (!quizActive()) return;
+    opt = String(opt);
+    if (state.quizOptions.indexOf(opt) < 0) {
+      show("這個答案不在選項裡，不計分，請選上面四個答案之一。");
+      return;
+    }
+    var ans = kindAnswer(state.quizKind, state.quizList);
+    state.quizDone = true;
+    state.quizRight = opt === ans;
+    state.total++;
+    if (state.quizRight) {
+      state.correct++; state.streak++;
+      if (state.streak > state.best) state.best = state.streak;
+    } else state.streak = 0;
+    save(); render();
+    show(state.quizRight ? "答對了！" + fullText(state.quizList) + "。" :
+      "答錯了，正確答案是 " + ans + "。" + fullText(state.quizList) + "。");
+  }
+  function copyResult() {
+    var text = "課堂信賴區間：" + fullText(shownList()) + "。" +
+      scoreText() + "。";
+    function done(ok) {
+      show(ok ? "已複製結果：" + text :
+        "複製失敗，請自己抄下來：" + text);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () { done(true); }, function () { done(false); });
+      } else done(false);
+    } catch (e) { done(false); }
+  }
+  function clearScore() {
+    if (!overlay) build();
+    if (!isOpen()) open();
+    if (Date.now() >= clearArmUntil) {
+      clearArmUntil = Date.now() + 8000;
+      render();
+      show("確定要清除信賴區間練習成績嗎？8 秒內再按一次「清除成績」" +
+        "才會清除，不按就自動取消。");
+      setTimeout(function () {
+        if (Date.now() >= clearArmUntil) render();
+      }, 8100);
+      return;
+    }
+    clearArmUntil = 0;
+    state.total = 0; state.correct = 0;
+    state.streak = 0; state.best = 0;
+    save(); render();
+    show("已清除信賴區間練習成績。");
+  }
+  function build() {
+    overlay = document.createElement("div");
+    overlay.className = "homepage169-overlay";
+    overlay.hidden = true;
+    panel = document.createElement("div");
+    panel.className = "homepage169-panel";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-modal", "true");
+    panel.setAttribute("aria-label",
+      "課堂信賴區間：看平均數的信賴區間，可改數字與出題練習");
+    panel.tabIndex = -1;
+    var head = document.createElement("p");
+    head.className = "homepage169-head";
+    head.textContent = "課堂信賴區間（Ctrl+Alt+- 開關，Esc 關閉）";
+    bigEl = document.createElement("p");
+    bigEl.className = "homepage169-big";
+    stageEl = document.createElement("div");
+    stageEl.className = "homepage169-stage";
+    var unit = document.createElement("p");
+    unit.className = "homepage169-unit";
+    unit.textContent = "95% 信賴區間約是平均數加減 1.96 倍標準誤；" +
+      "區間越寬，平均數越不確定。";
+    gridEl = document.createElement("div");
+    gridEl.className = "homepage169-grid";
+    var tools = document.createElement("div");
+    tools.className = "homepage169-tools";
+    function tool(text, fn) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "homepage169-tool";
+      b.textContent = text;
+      b.addEventListener("click", fn);
+      tools.appendChild(b);
+      return b;
+    }
+    tool("隨機出題", function () { newQuiz(); });
+    tool("自由看信賴區間", function () { freeView(); });
+    tool("加一個數字", function () { addOne(); });
+    tool("減一個數字", function () { removeOne(); });
+    infoEl = document.createElement("p");
+    infoEl.className = "homepage169-info";
+    quizEl = document.createElement("p");
+    quizEl.className = "homepage169-quiz";
+    quizEl.setAttribute("aria-hidden", "true");
+    scoreEl = document.createElement("p");
+    scoreEl.className = "homepage169-score";
+    liveEl = document.createElement("p");
+    liveEl.className = "homepage169-live";
+    liveEl.setAttribute("aria-live", "polite");
+    var foot = document.createElement("div");
+    foot.className = "homepage169-foot";
+    function btn(text, fn) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "homepage169-btn";
+      b.textContent = text;
+      b.addEventListener("click", fn);
+      foot.appendChild(b);
+      return b;
+    }
+    btn("複製結果", function () { copyResult(); });
+    clearBtn = btn("清除成績", function () { clearScore(); });
+    btn("關閉", function () { close(); });
+    panel.appendChild(head);
+    panel.appendChild(bigEl);
+    panel.appendChild(stageEl);
+    panel.appendChild(unit);
+    panel.appendChild(gridEl);
+    panel.appendChild(tools);
+    panel.appendChild(infoEl);
+    panel.appendChild(quizEl);
+    panel.appendChild(scoreEl);
+    panel.appendChild(liveEl);
+    panel.appendChild(foot);
+    overlay.appendChild(panel);
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay) close();
+    });
+    document.body.appendChild(overlay);
+  }
+  function open() {
+    if (!overlay) build();
+    if (isOpen()) return true;
+    lastFocus = document.activeElement;
+    overlay.hidden = false;
+    document.documentElement.classList.add("homepage169-open");
+    render();
+    if (panel.focus) {
+      try { panel.focus({ preventScroll: true }); }
+      catch (e) { panel.focus(); }
+    }
+    show("課堂信賴區間：" + detailText() + "Esc 關閉。");
+    return true;
+  }
+  function close() {
+    if (!isOpen()) return;
+    overlay.hidden = true;
+    document.documentElement.classList.remove("homepage169-open");
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); }
+      catch (e) { lastFocus.focus(); }
+    }
+    show("已關閉課堂信賴區間；Ctrl+Alt+- 可再打開。");
+  }
+  function toggle(clearFirst) {
+    if (clearFirst) {
+      if (!overlay) build();
+      if (!isOpen()) open();
+      clearScore();
+      return true;
+    }
+    if (isOpen()) { close(); return false; }
+    return open();
+  }
+  window.__homepage169Ci = function (clearFirst) {
+    return toggle(!!clearFirst);
+  };
+  window.__homepage169CiState = function () {
+    var list = shownList();
+    return {
+      open: isOpen(), list: state.list.slice(),
+      shownList: list.slice(),
+      seText: fmt2(seOf(list)),
+      lowerText: fmt2(lowerOf(list)),
+      upperText: fmt2(upperOf(list)),
+      widthText: fmt2(widthOf(list)),
+      marginText: fmt2(marginOf(list)),
+      medianText: fmt2(medianOf(list)),
+      meanadText: fmt2(meanadOf(list)),
+      meanText: fmt2(meanOf(list)), stdText: fmt2(stdOf(list)),
+      directionText: directionOf(list),
+      rangeText: fmt2(rangeOf(list)), sumText: fmt2(sumOf(list)),
+      mainText: mainText(list), numberText: fullText(list),
+      detailText: detailText(),
+      quizKind: state.quizKind,
+      quizList: state.quizList ? state.quizList.slice() : null,
+      quizAnswer: state.quizKind == null ? null :
+        kindAnswer(state.quizKind, list),
+      quizOptions: state.quizOptions.slice(),
+      quizDone: state.quizDone, quizRight: state.quizRight,
+      quizText: quizText(), scoreText: scoreText(),
+      totalAnswered: state.total, correct: state.correct,
+      streak: state.streak, best: state.best
+    };
+  };
+  window.__homepage169CiControl = function (action, value) {
+    if (!overlay) build();
+    if (action === "set" && value) {
+      freeViewSilent();
+      state.list = cleanList(value.list || value, DEF);
+      save(); render();
+    } else if (action === "bump") bump(Number(value));
+    else if (action === "add") addOne();
+    else if (action === "remove") removeOne();
+    else if (action === "free") freeView();
+    else if (action === "newQuiz") newQuiz();
+    else if (action === "setQuiz" && value) {
+      var kind = cleanKind(value.kind);
+      var ql = cleanList(value.list, []);
+      var opts = cleanOptions(value.options, kindAnswer(kind, ql));
+      if (ql.length >= 5 && opts.length === 4 && validQuiz(kind, ql)) {
+        state.quizKind = kind; state.quizList = ql;
+      } else {
+        state.quizKind = null; state.quizList = null; opts = [];
+      }
+      state.quizOptions = opts;
+      state.quizDone = false; state.quizRight = false;
+      save(); render();
+    } else if (action === "answer") checkAnswer(value);
+    else if (action === "pick") pick(value);
+    else if (action === "clearScore") clearScore();
+    else if (action === "copy") copyResult();
+    return window.__homepage169CiState();
+  };
+  function freeViewSilent() {
+    state.quizKind = null; state.quizList = null;
+    state.quizOptions = []; state.quizDone = false;
+    state.quizRight = false;
+  }
+  function inField(t) {
+    return !!(t && (t.isContentEditable ||
+      /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || "") ||
+      (t.closest && t.closest(".cmdk"))));
+  }
+  function otherDialogOpen() {
+    var dlg = document.querySelector("dialog.cmdk");
+    if (dlg && dlg.open) return true;
+    var sel = ".homepage58-overlay,.homepage60-overlay,.homepage61-panel";
+    for (var n = 76; n <= 168; n++) {
+      sel += ",.homepage" + n + "-overlay";
+    }
+    var els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) {
+      if (!els[i].hidden) return true;
+    }
+    return false;
+  }
+  window.addEventListener("storage", function (e) {
+    if (!e || e.key !== STORE_KEY || dnt()) return;
+    try { state = clean(JSON.parse(e.newValue)); }
+    catch (err) { return; }
+    if (isOpen()) render();
+  });
+  window.addEventListener("keydown", function (e) {
+    if (e.isComposing) return;
+    var isKey = e.code === "Minus" ||
+      e.key === "-" || e.key === "_";
+    if (isOpen()) {
+      if (e.key === "Escape") {
+        e.preventDefault(); e.stopPropagation(); close(); return;
+      }
+      if (e.ctrlKey && e.altKey && !e.metaKey && isKey) {
+        e.preventDefault(); e.stopPropagation();
+        if (e.shiftKey) clearScore(); else close();
+        return;
+      }
+      if (e.altKey) {
+        e.preventDefault(); e.stopPropagation(); return;
+      }
+      if (e.key === "Tab") {
+        var els = panel.querySelectorAll("button, input");
+        var usable = [];
+        for (var i = 0; i < els.length; i++) {
+          if (!els[i].disabled) usable.push(els[i]);
+        }
+        if (!usable.length) return;
+        var firstBtn = usable[0];
+        var lastBtn = usable[usable.length - 1];
+        var idx = usable.indexOf(document.activeElement);
+        if (e.shiftKey && idx <= 0) {
+          e.preventDefault(); lastBtn.focus();
+        } else if (!e.shiftKey && idx === usable.length - 1) {
+          e.preventDefault(); firstBtn.focus();
+        }
+      }
+      return;
+    }
+    if (e.metaKey || !e.ctrlKey || !e.altKey || !isKey) return;
+    if (inField(e.target) || otherDialogOpen()) return;
+    try {
+      if (window.getSelection &&
+          String(window.getSelection()).length) return;
+    } catch (err) { /* 選字檢查失敗就照常 */ }
+    e.preventDefault(); e.stopPropagation();
+    toggle(!!e.shiftKey);
+  }, true);
+  function patchFoot() {
+    var foot = document.querySelector(".cmdk .cmdk-foot");
+    if (!foot || foot.querySelector("[data-homepage169]")) return;
+    var hint = document.createElement("span");
+    hint.setAttribute("data-homepage169", "1");
+    hint.textContent = "Ctrl+Alt+- 看信賴區間";
+    foot.appendChild(hint);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(patchFoot).observe(document.documentElement, {
+      childList: true, subtree: true
+    });
+  }
+  patchFoot();
+})();
+
+</script>
+<script>/* homepage-round170：課堂檢定統計量
+   首頁已有信賴區間看平均數
+   的範圍，檢定統計量再看平
+   均數離假設平均 5 有幾個標
+   準誤：z＝（平均數－5）÷
+   標準誤，絕對值越大越不像
+   假設平均，全部一樣時 z 是
+   0。本輪用 Ctrl+Alt+=（等
+   號，也可從指令面板搜「檢
+   定統計量」開啟；只按 Alt+=
+   仍是放大文字、不衝突）：
+   大圖畫平均數與假設平均的
+   距離，點數字可加一，隨機
+   出題練習，Shift+Ctrl+Alt+=
+   清除練習成績（按兩次確
+   認），Esc 或再按 Ctrl+Alt+=
+   關閉。成績記在本機、跨分
+   頁同步；不要追蹤訊號（DNT
+   ／GPC）時不讀不存。 */
+(function () {
+  "use strict";
+  var notice = null, noticeTimer = 0;
+  var overlay = null, panel = null, bigEl = null, stageEl = null;
+  var gridEl = null, infoEl = null, quizEl = null, scoreEl = null;
+  var liveEl = null, clearBtn = null, lastFocus = null;
+  var STORE_KEY = "homepage170-ztest";
+  var clearArmUntil = 0;
+  var KINDS = ["z", "diff", "mean", "se"];
+  function dnt() {
+    try {
+      return navigator.globalPrivacyControl === true ||
+        navigator.doNotTrack === "1" || window.doNotTrack === "1";
+    } catch (e) { return false; }
+  }
+  function clampInt(v, lo, hi, def) {
+    v = Math.floor(Number(v));
+    if (!isFinite(v)) return def;
+    return Math.max(lo, Math.min(hi, v));
+  }
+  function cleanKind(k) { return KINDS.indexOf(k) >= 0 ? k : "z"; }
+  function cleanList(raw, def) {
+    if (!raw || typeof raw.length !== "number" ||
+        raw.length < 5 || raw.length > 7) return def.slice();
+    var out = [], i, v;
+    for (i = 0; i < raw.length; i++) {
+      v = Number(raw[i]);
+      if (!isFinite(v) || Math.floor(v) !== v || v < 0 || v > 20) {
+        return def.slice();
+      }
+      out.push(v);
+    }
+    return out;
+  }
+  function sorted(list) {
+    return list.slice().sort(function (x, y) { return x - y; });
+  }
+  function minOf(list) { return Math.min.apply(null, list); }
+  function maxOf(list) { return Math.max.apply(null, list); }
+  function sumOf(list) {
+    return list.reduce(function (a, b) { return a + b; }, 0);
+  }
+  function meanOf(list) { return sumOf(list) / list.length; }
+  function stdOf(list) {
+    var m = meanOf(list);
+    var v = list.reduce(function (a, b) {
+      return a + (b - m) * (b - m);
+    }, 0) / list.length;
+    return Math.sqrt(v);
+  }
+  function medianOf(list) {
+    var a = sorted(list), n = a.length;
+    return n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2;
+  }
+  function seOf(list) {
+    return stdOf(list) / Math.sqrt(list.length);
+  }
+  function diffOf(list) { return meanOf(list) - 5; }
+  function zOf(list) {
+    var se = seOf(list);
+    return se > 0 ? diffOf(list) / se : 0;
+  }
+  function meanadOf(list) {
+    var m = meanOf(list);
+    return list.reduce(function (a, b) {
+      return a + Math.abs(b - m);
+    }, 0) / list.length;
+  }
+  function directionOf(list) {
+    var v = Math.abs(zOf(list));
+    if (v >= 1.96) return "明顯偏離假設平均 5";
+    if (v >= 1) return "有點偏離假設平均 5";
+    return "還看不出偏離假設平均 5";
+  }
+  function rangeOf(list) { return maxOf(list) - minOf(list); }
+  function fmt2(v) { return String(Math.round(v * 100) / 100); }
+  function listText(list) { return list.join("、"); }
+  function mainText(list) {
+    return "檢定統計量約 " + fmt2(zOf(list)) + "（" +
+      directionOf(list) + "），算術平均約 " +
+      fmt2(meanOf(list)) + "，標準誤約 " + fmt2(seOf(list));
+  }
+  function fullText(list) {
+    return "資料 " + listText(list) + "，最小 " +
+      fmt2(minOf(list)) + "，最大 " + fmt2(maxOf(list)) +
+      "，總和 " + fmt2(sumOf(list)) +
+      "，算術平均約 " + fmt2(meanOf(list)) +
+      "，中位數約 " + fmt2(medianOf(list)) +
+      "，標準差約 " + fmt2(stdOf(list)) +
+      "，標準誤約 " + fmt2(seOf(list)) +
+      "，假設平均 5，平均數減假設平均約 " + fmt2(diffOf(list)) +
+      "，檢定統計量約 " + fmt2(zOf(list)) +
+      "（" + directionOf(list) + "）" +
+      "，個數 " + list.length +
+      "，全距 " + fmt2(rangeOf(list));
+  }
+  function kindAnswer(kind, list) {
+    if (kind === "mean") return fmt2(meanOf(list));
+    if (kind === "diff") return fmt2(diffOf(list));
+    if (kind === "se") return fmt2(seOf(list));
+    return fmt2(zOf(list));
+  }
+  function validQuiz(kind, list) {
+    return maxOf(list) > minOf(list) && seOf(list) > 0 &&
+      Math.abs(diffOf(list)) > 0.5;
+  }
+  function validOption(str) {
+    return /^-?\d+(\.\d+)?$/.test(str);
+  }
+  function cleanOptions(raw, ans) {
+    if (!raw || typeof raw.length !== "number" ||
+        raw.length !== 4) return [];
+    var out = [], i, str;
+    for (i = 0; i < 4; i++) {
+      str = String(raw[i]);
+      if (!validOption(str) || out.indexOf(str) >= 0) return [];
+      out.push(str);
+    }
+    return out.indexOf(String(ans)) >= 0 ? out : [];
+  }
+  var DEF = [2, 5, 6, 7, 20];
+  function clean(raw) {
+    var out = { list: DEF.slice(),
+      quizKind: null, quizList: null, quizOptions: [],
+      quizDone: false, quizRight: false,
+      total: 0, correct: 0, streak: 0, best: 0 };
+    if (!raw || typeof raw !== "object") return out;
+    out.list = cleanList(raw.list, DEF);
+    if (raw.quizKind != null && raw.quizList != null) {
+      var kind = cleanKind(raw.quizKind);
+      var ql = cleanList(raw.quizList, []);
+      var opts = cleanOptions(raw.quizOptions, kindAnswer(kind, ql));
+      if (ql.length >= 5 && opts.length === 4 && validQuiz(kind, ql)) {
+        out.quizKind = kind; out.quizList = ql; out.quizOptions = opts;
+      }
+    }
+    out.quizDone = raw.quizDone === true && out.quizKind != null;
+    out.quizRight = raw.quizRight === true && out.quizDone;
+    out.total = clampInt(raw.total, 0, 9999, 0);
+    out.correct = Math.min(out.total, clampInt(raw.correct, 0, 9999, 0));
+    out.streak = Math.min(out.correct, clampInt(raw.streak, 0, 9999, 0));
+    out.best = Math.max(out.streak,
+      Math.min(out.correct, clampInt(raw.best, 0, 9999, 0)));
+    return out;
+  }
+  var state = load();
+  function load() {
+    if (dnt()) return clean(null);
+    try {
+      return clean(JSON.parse(window.localStorage.getItem(STORE_KEY)));
+    } catch (e) { return clean(null); }
+  }
+  function save() {
+    if (dnt()) return;
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch (e) { /* 存不了只在本次有效 */ }
+  }
+  function show(msg) {
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.className = "homepage48-notice homepage170-notice";
+      notice.setAttribute("role", "status");
+      notice.setAttribute("aria-live", "polite");
+      document.body.appendChild(notice);
+    }
+    notice.textContent = msg;
+    notice.hidden = false;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(function () { notice.hidden = true; }, 4600);
+  }
+  function isOpen() { return !!(overlay && !overlay.hidden); }
+  function quizActive() { return state.quizKind != null && !state.quizDone; }
+  function shownList() {
+    return state.quizKind != null ? state.quizList : state.list;
+  }
+  function scoreText() {
+    return "練習成績：答對 " + state.correct + "／" + state.total +
+      " 題，連續答對 " + state.streak + " 題，最佳連續 " +
+      state.best + " 題";
+  }
+  function detailText() {
+    return fullText(shownList()) + "。" + scoreText() + "。";
+  }
+  function quizText() {
+    if (state.quizKind == null) return "";
+    var q = {
+      z: "假設平均是 5，這組資料的檢定統計量約是多少？（平均數減 5，再除以標準誤）",
+      diff: "這組資料的平均數減假設平均 5 約是多少？",
+      se: "這組資料平均數的標準誤約是多少？（標準差除以個數的平方根）",
+      mean: "這組資料的算術平均約是多少？"
+    }[state.quizKind];
+    if (state.quizDone) {
+      q += state.quizRight ? " 答對了！" :
+        " 正確答案是 " + kindAnswer(state.quizKind, state.quizList) + "。";
+    }
+    return q;
+  }
+  function hideAnswer() { return quizActive(); }
+  function svgEl(name, attrs, text) {
+    var el = document.createElementNS ?
+      document.createElementNS("http://www.w3.org/2000/svg", name) :
+      document.createElement(name);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    if (text != null) el.textContent = text;
+    return el;
+  }
+  function renderStage() {
+    stageEl.textContent = "";
+    var list = shownList(), hide = hideAnswer();
+    function X(v) { return 40 + Math.max(0, Math.min(20, v)) * 22; }
+    function lab(kind, value) {
+      return hide && state.quizKind === kind ? "?" : fmt2(value);
+    }
+    var svg = svgEl("svg", { "class": "homepage170-svg",
+      viewBox: "0 0 520 180", role: "img",
+      "aria-label": hide ? "資料 " + listText(list) + "，答案先藏起來" :
+        "檢定統計量圖：" + fullText(list) });
+    svg.appendChild(svgEl("line", { x1: X(0), y1: 140, x2: X(20), y2: 140,
+      "class": "homepage170-axis" }));
+    [0, 5, 10, 15, 20].forEach(function (v) {
+      svg.appendChild(svgEl("line", { x1: X(v), y1: 134, x2: X(v), y2: 146,
+        "class": "homepage170-axis" }));
+      svg.appendChild(svgEl("text", { x: X(v), y: 164,
+        "class": "homepage170-term-index" }, String(v)));
+    });
+    /* 平均數到假設平均的距離，虛線是假設平均與平均數 */
+    svg.appendChild(svgEl("rect", {
+      x: X(Math.min(5, meanOf(list))), y: 56,
+      width: Math.max(2, Math.abs(X(meanOf(list)) - X(5))),
+      height: 56, rx: 6, "class": "homepage170-band" }));
+    [5, meanOf(list)].forEach(function (v) {
+      svg.appendChild(svgEl("line", { x1: X(v), y1: 48, x2: X(v), y2: 120,
+        "class": "homepage170-fence" }));
+    });
+    /* 最小到最大的範圍 */
+    svg.appendChild(svgEl("rect", { x: X(minOf(list)), y: 68,
+      width: Math.max(2, X(maxOf(list)) - X(minOf(list))), height: 32,
+      rx: 4, "class": "homepage170-box" }));
+    /* 資料點 */
+    sorted(list).forEach(function (v, i, arr) {
+      var cy = 84 + (i % 2 === 0 ? -22 : 22);
+      svg.appendChild(svgEl("circle", { cx: X(v), cy: cy, r: 7,
+        "class": (i === 0 || i === arr.length - 1) ?
+          "homepage170-point-out" : "homepage170-point" }));
+      svg.appendChild(svgEl("text", { x: X(v), y: cy + 4,
+        "class": "homepage170-point-num" }, String(v)));
+    });
+    var marks = [
+      ["算術平均", lab("mean", meanOf(list)), meanOf(list)],
+      ["假設平均", "5", 5],
+      ["平均減假設", lab("diff", diffOf(list)), meanOf(list)],
+      ["檢定統計量", lab("z", zOf(list)), meanOf(list)]
+    ];
+    marks.forEach(function (m, i) {
+      var y = i % 2 === 0 ? 22 : 38;
+      svg.appendChild(svgEl("text", { x: X(m[2]), y: y - 12,
+        "class": "homepage170-unit-label" }, m[0]));
+      svg.appendChild(svgEl("text", { x: X(m[2]), y: y,
+        "class": m[1] === "?" ? "homepage170-unknown-label" :
+          "homepage170-term-value" }, m[1]));
+    });
+    stageEl.appendChild(svg);
+  }
+  function render() {
+    if (!overlay) return;
+    var list = shownList(), hide = hideAnswer();
+    bigEl.textContent = hide ? "資料：" + listText(list) :
+      mainText(list);
+    renderStage();
+    gridEl.textContent = "";
+    if (state.quizKind != null) {
+      state.quizOptions.forEach(function (opt) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "homepage170-cell" +
+          (state.quizDone &&
+           opt === kindAnswer(state.quizKind, state.quizList) ?
+           " homepage170-cell-answer" : "");
+        b.textContent = opt;
+        b.setAttribute("aria-label", "選答案 " + opt);
+        b.addEventListener("click", function () { pick(opt); });
+        gridEl.appendChild(b);
+      });
+    } else {
+      list.forEach(function (v, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "homepage170-cell";
+        b.textContent = String(v);
+        b.setAttribute("aria-label",
+          "第 " + (i + 1) + " 個數字 " + v + "，點一下加一，超過 20 回到 0");
+        b.addEventListener("click", function () { bump(i); });
+        gridEl.appendChild(b);
+      });
+    }
+    infoEl.textContent = hide ?
+      "檢定統計量看平均數離假設平均 5 有幾個標準誤，" +
+      "不要和平均數本身搞混。" :
+      "檢定統計量＝（平均數－假設平均 5）÷標準誤，絕對值越大越不像假設平均；" +
+      "全部一樣時檢定統計量是 0。" +
+      "粉紅點就是最小與最大兩端，虛線是假設平均與平均數，" +
+      "淺色範圍就是兩者的距離。" +
+      "點上面的數字可以加一（超過 20 回到 0）。";
+    quizEl.textContent = quizText();
+    scoreEl.textContent = scoreText() + "。";
+    liveEl.textContent = detailText();
+    if (clearBtn) {
+      clearBtn.textContent = Date.now() < clearArmUntil ?
+        "再按一次確定清除" : "清除成績";
+    }
+  }
+  function bump(i) {
+    if (state.quizKind != null) return;
+    state.list[i] = state.list[i] >= 20 ? 0 : state.list[i] + 1;
+    save(); render();
+    show("第 " + (i + 1) + " 個數字改成 " + state.list[i] + "；" +
+      fullText(state.list) + "。");
+  }
+  function addOne() {
+    if (state.quizKind != null) return;
+    if (state.list.length >= 7) {
+      show("最多 7 個數字，已經滿了，保持不變。"); return;
+    }
+    state.list.push(5); save(); render();
+    show("多加一個數字 5，現在 " + state.list.length + " 個；" +
+      fullText(state.list) + "。");
+  }
+  function removeOne() {
+    if (state.quizKind != null) return;
+    if (state.list.length <= 5) {
+      show("最少 5 個數字，不能再少，保持不變。"); return;
+    }
+    state.list.pop(); save(); render();
+    show("少了一個數字，現在 " + state.list.length + " 個；" +
+      fullText(state.list) + "。");
+  }
+  function randomList(kind) {
+    var tries = 0, list, i, n;
+    do {
+      n = 5 + Math.floor(Math.random() * 2);
+      list = [];
+      for (i = 0; i < n; i++) {
+        list.push(1 + Math.floor(Math.random() * 15));
+      }
+      tries++;
+    } while (!validQuiz(kind, list) && tries < 200);
+    if (!validQuiz(kind, list)) list = [2, 5, 6, 7, 20];
+    return list;
+  }
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function makeOptions(kind, list) {
+    var ans = kindAnswer(kind, list);
+    var pool = [fmt2(zOf(list)), fmt2(-zOf(list)),
+      fmt2(diffOf(list)), fmt2(meanOf(list)),
+      fmt2(seOf(list)), fmt2(stdOf(list)),
+      fmt2(medianOf(list)), fmt2(rangeOf(list)),
+      fmt2(minOf(list)), fmt2(maxOf(list)),
+      fmt2(Number(ans) + 1), fmt2(Number(ans) - 1),
+      fmt2(Number(ans) + 2), fmt2(Number(ans) * 1.5)];
+    var out = [ans], i;
+    shuffle(pool);
+    for (i = 0; i < pool.length && out.length < 4; i++) {
+      if (validOption(pool[i]) && out.indexOf(pool[i]) < 0) {
+        out.push(pool[i]);
+      }
+    }
+    var extra = 2;
+    while (out.length < 4) {
+      var cand = fmt2((Number(ans) || 0) + extra);
+      if (out.indexOf(cand) < 0) out.push(cand);
+      extra++;
+    }
+    return shuffle(out);
+  }
+  var lastKind = null;
+  function newQuiz() {
+    var kinds = KINDS.filter(function (k) { return k !== lastKind; });
+    var kind = kinds[Math.floor(Math.random() * kinds.length)];
+    lastKind = kind;
+    var list = randomList(kind), guard = 0;
+    while (state.quizList &&
+           listText(list) === listText(state.quizList) && guard++ < 20) {
+      list = randomList(kind);
+    }
+    state.quizKind = kind; state.quizList = list;
+    state.quizOptions = makeOptions(kind, list);
+    state.quizDone = false; state.quizRight = false;
+    save(); render();
+    show("練習題：" + quizText() + "資料 " + listText(list) + "。");
+  }
+  function freeView() {
+    state.quizKind = null; state.quizList = null;
+    state.quizOptions = []; state.quizDone = false;
+    state.quizRight = false;
+    save(); render();
+    show("自由看檢定統計量：" + fullText(state.list) + "。");
+  }
+  function pick(opt) {
+    if (!quizActive()) {
+      if (state.quizKind != null && state.quizDone) newQuiz();
+      return;
+    }
+    checkAnswer(opt);
+  }
+  function checkAnswer(opt) {
+    if (!quizActive()) return;
+    opt = String(opt);
+    if (state.quizOptions.indexOf(opt) < 0) {
+      show("這個答案不在選項裡，不計分，請選上面四個答案之一。");
+      return;
+    }
+    var ans = kindAnswer(state.quizKind, state.quizList);
+    state.quizDone = true;
+    state.quizRight = opt === ans;
+    state.total++;
+    if (state.quizRight) {
+      state.correct++; state.streak++;
+      if (state.streak > state.best) state.best = state.streak;
+    } else state.streak = 0;
+    save(); render();
+    show(state.quizRight ? "答對了！" + fullText(state.quizList) + "。" :
+      "答錯了，正確答案是 " + ans + "。" + fullText(state.quizList) + "。");
+  }
+  function copyResult() {
+    var text = "課堂檢定統計量：" + fullText(shownList()) + "。" +
+      scoreText() + "。";
+    function done(ok) {
+      show(ok ? "已複製結果：" + text :
+        "複製失敗，請自己抄下來：" + text);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () { done(true); }, function () { done(false); });
+      } else done(false);
+    } catch (e) { done(false); }
+  }
+  function clearScore() {
+    if (!overlay) build();
+    if (!isOpen()) open();
+    if (Date.now() >= clearArmUntil) {
+      clearArmUntil = Date.now() + 8000;
+      render();
+      show("確定要清除檢定統計量練習成績嗎？8 秒內再按一次「清除成績」" +
+        "才會清除，不按就自動取消。");
+      setTimeout(function () {
+        if (Date.now() >= clearArmUntil) render();
+      }, 8100);
+      return;
+    }
+    clearArmUntil = 0;
+    state.total = 0; state.correct = 0;
+    state.streak = 0; state.best = 0;
+    save(); render();
+    show("已清除檢定統計量練習成績。");
+  }
+  function build() {
+    overlay = document.createElement("div");
+    overlay.className = "homepage170-overlay";
+    overlay.hidden = true;
+    panel = document.createElement("div");
+    panel.className = "homepage170-panel";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-modal", "true");
+    panel.setAttribute("aria-label",
+      "課堂檢定統計量：看平均數離假設平均幾個標準誤，可改數字與出題練習");
+    panel.tabIndex = -1;
+    var head = document.createElement("p");
+    head.className = "homepage170-head";
+    head.textContent = "課堂檢定統計量（Ctrl+Alt+= 開關，Esc 關閉）";
+    bigEl = document.createElement("p");
+    bigEl.className = "homepage170-big";
+    stageEl = document.createElement("div");
+    stageEl.className = "homepage170-stage";
+    var unit = document.createElement("p");
+    unit.className = "homepage170-unit";
+    unit.textContent = "檢定統計量＝（平均數－假設平均 5）÷標準誤；" +
+      "絕對值越大，越不像假設平均。";
+    gridEl = document.createElement("div");
+    gridEl.className = "homepage170-grid";
+    var tools = document.createElement("div");
+    tools.className = "homepage170-tools";
+    function tool(text, fn) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "homepage170-tool";
+      b.textContent = text;
+      b.addEventListener("click", fn);
+      tools.appendChild(b);
+      return b;
+    }
+    tool("隨機出題", function () { newQuiz(); });
+    tool("自由看檢定統計量", function () { freeView(); });
+    tool("加一個數字", function () { addOne(); });
+    tool("減一個數字", function () { removeOne(); });
+    infoEl = document.createElement("p");
+    infoEl.className = "homepage170-info";
+    quizEl = document.createElement("p");
+    quizEl.className = "homepage170-quiz";
+    quizEl.setAttribute("aria-hidden", "true");
+    scoreEl = document.createElement("p");
+    scoreEl.className = "homepage170-score";
+    liveEl = document.createElement("p");
+    liveEl.className = "homepage170-live";
+    liveEl.setAttribute("aria-live", "polite");
+    var foot = document.createElement("div");
+    foot.className = "homepage170-foot";
+    function btn(text, fn) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "homepage170-btn";
+      b.textContent = text;
+      b.addEventListener("click", fn);
+      foot.appendChild(b);
+      return b;
+    }
+    btn("複製結果", function () { copyResult(); });
+    clearBtn = btn("清除成績", function () { clearScore(); });
+    btn("關閉", function () { close(); });
+    panel.appendChild(head);
+    panel.appendChild(bigEl);
+    panel.appendChild(stageEl);
+    panel.appendChild(unit);
+    panel.appendChild(gridEl);
+    panel.appendChild(tools);
+    panel.appendChild(infoEl);
+    panel.appendChild(quizEl);
+    panel.appendChild(scoreEl);
+    panel.appendChild(liveEl);
+    panel.appendChild(foot);
+    overlay.appendChild(panel);
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay) close();
+    });
+    document.body.appendChild(overlay);
+  }
+  function open() {
+    if (!overlay) build();
+    if (isOpen()) return true;
+    lastFocus = document.activeElement;
+    overlay.hidden = false;
+    document.documentElement.classList.add("homepage170-open");
+    render();
+    if (panel.focus) {
+      try { panel.focus({ preventScroll: true }); }
+      catch (e) { panel.focus(); }
+    }
+    show("課堂檢定統計量：" + detailText() + "Esc 關閉。");
+    return true;
+  }
+  function close() {
+    if (!isOpen()) return;
+    overlay.hidden = true;
+    document.documentElement.classList.remove("homepage170-open");
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); }
+      catch (e) { lastFocus.focus(); }
+    }
+    show("已關閉課堂檢定統計量；Ctrl+Alt+= 可再打開。");
+  }
+  function toggle(clearFirst) {
+    if (clearFirst) {
+      if (!overlay) build();
+      if (!isOpen()) open();
+      clearScore();
+      return true;
+    }
+    if (isOpen()) { close(); return false; }
+    return open();
+  }
+  window.__homepage170Ztest = function (clearFirst) {
+    return toggle(!!clearFirst);
+  };
+  window.__homepage170ZtestState = function () {
+    var list = shownList();
+    return {
+      open: isOpen(), list: state.list.slice(),
+      shownList: list.slice(),
+      seText: fmt2(seOf(list)),
+      diffText: fmt2(diffOf(list)),
+      zText: fmt2(zOf(list)),
+      medianText: fmt2(medianOf(list)),
+      meanadText: fmt2(meanadOf(list)),
+      meanText: fmt2(meanOf(list)), stdText: fmt2(stdOf(list)),
+      directionText: directionOf(list),
+      rangeText: fmt2(rangeOf(list)), sumText: fmt2(sumOf(list)),
+      mainText: mainText(list), numberText: fullText(list),
+      detailText: detailText(),
+      quizKind: state.quizKind,
+      quizList: state.quizList ? state.quizList.slice() : null,
+      quizAnswer: state.quizKind == null ? null :
+        kindAnswer(state.quizKind, list),
+      quizOptions: state.quizOptions.slice(),
+      quizDone: state.quizDone, quizRight: state.quizRight,
+      quizText: quizText(), scoreText: scoreText(),
+      totalAnswered: state.total, correct: state.correct,
+      streak: state.streak, best: state.best
+    };
+  };
+  window.__homepage170ZtestControl = function (action, value) {
+    if (!overlay) build();
+    if (action === "set" && value) {
+      freeViewSilent();
+      state.list = cleanList(value.list || value, DEF);
+      save(); render();
+    } else if (action === "bump") bump(Number(value));
+    else if (action === "add") addOne();
+    else if (action === "remove") removeOne();
+    else if (action === "free") freeView();
+    else if (action === "newQuiz") newQuiz();
+    else if (action === "setQuiz" && value) {
+      var kind = cleanKind(value.kind);
+      var ql = cleanList(value.list, []);
+      var opts = cleanOptions(value.options, kindAnswer(kind, ql));
+      if (ql.length >= 5 && opts.length === 4 && validQuiz(kind, ql)) {
+        state.quizKind = kind; state.quizList = ql;
+      } else {
+        state.quizKind = null; state.quizList = null; opts = [];
+      }
+      state.quizOptions = opts;
+      state.quizDone = false; state.quizRight = false;
+      save(); render();
+    } else if (action === "answer") checkAnswer(value);
+    else if (action === "pick") pick(value);
+    else if (action === "clearScore") clearScore();
+    else if (action === "copy") copyResult();
+    return window.__homepage170ZtestState();
+  };
+  function freeViewSilent() {
+    state.quizKind = null; state.quizList = null;
+    state.quizOptions = []; state.quizDone = false;
+    state.quizRight = false;
+  }
+  function inField(t) {
+    return !!(t && (t.isContentEditable ||
+      /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || "") ||
+      (t.closest && t.closest(".cmdk"))));
+  }
+  function otherDialogOpen() {
+    var dlg = document.querySelector("dialog.cmdk");
+    if (dlg && dlg.open) return true;
+    var sel = ".homepage58-overlay,.homepage60-overlay,.homepage61-panel";
+    for (var n = 76; n <= 169; n++) {
+      sel += ",.homepage" + n + "-overlay";
+    }
+    var els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) {
+      if (!els[i].hidden) return true;
+    }
+    return false;
+  }
+  window.addEventListener("storage", function (e) {
+    if (!e || e.key !== STORE_KEY || dnt()) return;
+    try { state = clean(JSON.parse(e.newValue)); }
+    catch (err) { return; }
+    if (isOpen()) render();
+  });
+  window.addEventListener("keydown", function (e) {
+    if (e.isComposing) return;
+    var isKey = e.code === "Equal" ||
+      e.key === "=" || e.key === "+";
+    if (isOpen()) {
+      if (e.key === "Escape") {
+        e.preventDefault(); e.stopPropagation(); close(); return;
+      }
+      if (e.ctrlKey && e.altKey && !e.metaKey && isKey) {
+        e.preventDefault(); e.stopPropagation();
+        if (e.shiftKey) clearScore(); else close();
+        return;
+      }
+      if (e.altKey) {
+        e.preventDefault(); e.stopPropagation(); return;
+      }
+      if (e.key === "Tab") {
+        var els = panel.querySelectorAll("button, input");
+        var usable = [];
+        for (var i = 0; i < els.length; i++) {
+          if (!els[i].disabled) usable.push(els[i]);
+        }
+        if (!usable.length) return;
+        var firstBtn = usable[0];
+        var lastBtn = usable[usable.length - 1];
+        var idx = usable.indexOf(document.activeElement);
+        if (e.shiftKey && idx <= 0) {
+          e.preventDefault(); lastBtn.focus();
+        } else if (!e.shiftKey && idx === usable.length - 1) {
+          e.preventDefault(); firstBtn.focus();
+        }
+      }
+      return;
+    }
+    if (e.metaKey || !e.ctrlKey || !e.altKey || !isKey) return;
+    if (inField(e.target) || otherDialogOpen()) return;
+    try {
+      if (window.getSelection &&
+          String(window.getSelection()).length) return;
+    } catch (err) { /* 選字檢查失敗就照常 */ }
+    e.preventDefault(); e.stopPropagation();
+    toggle(!!e.shiftKey);
+  }, true);
+  function patchFoot() {
+    var foot = document.querySelector(".cmdk .cmdk-foot");
+    if (!foot || foot.querySelector("[data-homepage170]")) return;
+    var hint = document.createElement("span");
+    hint.setAttribute("data-homepage170", "1");
+    hint.textContent = "Ctrl+Alt+= 看檢定統計量";
+    foot.appendChild(hint);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(patchFoot).observe(document.documentElement, {
+      childList: true, subtree: true
+    });
+  }
+  patchFoot();
+})();
+
 </script>
 </body>
 
