@@ -5002,7 +5002,1051 @@ const KEY_CODES={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyP:'p',KeyM:'m',
   HumboldtPenguinAgentRoomLightToggle:'humboldtpenguinagentroomlighttoggle',
   MagellanicPenguinAgentRoomLightToggle:'magellanicpenguinagentroomlighttoggle',
   GalapagosPenguinAgentRoomLightToggle:'galapagospenguinagentroomlighttoggle',
-  WhiteFlipperedPenguinAgentRoomLightToggle:'whiteflipperedpenguinagentroomlighttoggle'};
+  WhiteFlipperedPenguinAgentRoomLightToggle:'whiteflipperedpenguinagentroomlighttoggle',
+  /* 北跳岩企鵝代理室燈/南跳岩企鵝代理室燈/安蒂波德斯企鵝代理室燈/
+     查塔姆企鵝代理室燈/莫斯利企鵝代理室燈專用鍵（第 1611–1615 輪）：
+     NorthernRockhopperPenguinAgentRoomLightToggle/SouthernRockhopperPenguinAgentRoomLightToggle/
+     AntipodesPenguinAgentRoomLightToggle/ChathamPenguinAgentRoomLightToggle/
+     MoseleyPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換北跳岩企鵝代理室燈/南跳岩企鵝代理室燈/
+     安蒂波德斯企鵝代理室燈/查塔姆企鵝代理室燈/莫斯利企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 WhiteFlipperedPenguinAgentRoomLightToggle。
+     對到 northernrockhopperpenguinagentroomlighttoggle/southernrockhopperpenguinagentroomlighttoggle/
+     antipodespenguinagentroomlighttoggle/chathampenguinagentroomlighttoggle/
+     moseleypenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  NorthernRockhopperPenguinAgentRoomLightToggle:'northernrockhopperpenguinagentroomlighttoggle',
+  SouthernRockhopperPenguinAgentRoomLightToggle:'southernrockhopperpenguinagentroomlighttoggle',
+  AntipodesPenguinAgentRoomLightToggle:'antipodespenguinagentroomlighttoggle',
+  ChathamPenguinAgentRoomLightToggle:'chathampenguinagentroomlighttoggle',
+  MoseleyPenguinAgentRoomLightToggle:'moseleypenguinagentroomlighttoggle',
+  /* 史克拉特企鵝代理室燈/東跳岩企鵝代理室燈/西跳岩企鵝代理室燈/
+     特里斯坦企鵝代理室燈/冠企鵝代理室燈專用鍵（第 1616–1620 輪）：
+     SclaterPenguinAgentRoomLightToggle/EasternRockhopperPenguinAgentRoomLightToggle/
+     WesternRockhopperPenguinAgentRoomLightToggle/TristanPenguinAgentRoomLightToggle/
+     EudyptesPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換史克拉特企鵝代理室燈/東跳岩企鵝代理室燈/
+     西跳岩企鵝代理室燈/特里斯坦企鵝代理室燈/冠企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 MoseleyPenguinAgentRoomLightToggle。
+     對到 sclaterpenguinagentroomlighttoggle/easternrockhopperpenguinagentroomlighttoggle/
+     westernrockhopperpenguinagentroomlighttoggle/tristanpenguinagentroomlighttoggle/
+     eudyptespenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SclaterPenguinAgentRoomLightToggle:'sclaterpenguinagentroomlighttoggle',
+  EasternRockhopperPenguinAgentRoomLightToggle:'easternrockhopperpenguinagentroomlighttoggle',
+  WesternRockhopperPenguinAgentRoomLightToggle:'westernrockhopperpenguinagentroomlighttoggle',
+  TristanPenguinAgentRoomLightToggle:'tristanpenguinagentroomlighttoggle',
+  EudyptesPenguinAgentRoomLightToggle:'eudyptespenguinagentroomlighttoggle',
+  /* 王企鵝屬代理室燈/阿德利企鵝屬代理室燈/環企鵝屬代理室燈/
+     小企鵝屬代理室燈/黃眼企鵝屬代理室燈專用鍵（第 1621–1625 輪）：
+     AptenodytesPenguinAgentRoomLightToggle/PygoscelisPenguinAgentRoomLightToggle/
+     SpheniscusPenguinAgentRoomLightToggle/EudyptulaPenguinAgentRoomLightToggle/
+     MegadyptesPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換王企鵝屬代理室燈/阿德利企鵝屬代理室燈/
+     環企鵝屬代理室燈/小企鵝屬代理室燈/黃眼企鵝屬代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 EudyptesPenguinAgentRoomLightToggle。
+     對到 aptenodytespenguinagentroomlighttoggle/pygoscelispenguinagentroomlighttoggle/
+     spheniscuspenguinagentroomlighttoggle/eudyptulapenguinagentroomlighttoggle/
+     megadyptespenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  AptenodytesPenguinAgentRoomLightToggle:'aptenodytespenguinagentroomlighttoggle',
+  PygoscelisPenguinAgentRoomLightToggle:'pygoscelispenguinagentroomlighttoggle',
+  SpheniscusPenguinAgentRoomLightToggle:'spheniscuspenguinagentroomlighttoggle',
+  EudyptulaPenguinAgentRoomLightToggle:'eudyptulapenguinagentroomlighttoggle',
+  MegadyptesPenguinAgentRoomLightToggle:'megadyptespenguinagentroomlighttoggle',
+  /* 企鵝科代理室燈/企鵝目代理室燈/福斯特企鵝代理室燈/
+     巴塔哥尼亞企鵝代理室燈/金冠企鵝代理室燈專用鍵（第 1626–1630 輪）：
+     SpheniscidaePenguinAgentRoomLightToggle/SphenisciformesPenguinAgentRoomLightToggle/
+     ForsteriPenguinAgentRoomLightToggle/PatagonicusPenguinAgentRoomLightToggle/
+     ChrysolophusPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換企鵝科代理室燈/企鵝目代理室燈/福斯特企鵝代理室燈/
+     巴塔哥尼亞企鵝代理室燈/金冠企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 MegadyptesPenguinAgentRoomLightToggle。
+     對到 spheniscidaepenguinagentroomlighttoggle/sphenisciformespenguinagentroomlighttoggle/
+     forsteripenguinagentroomlighttoggle/patagonicuspenguinagentroomlighttoggle/
+     chrysolophuspenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SpheniscidaePenguinAgentRoomLightToggle:'spheniscidaepenguinagentroomlighttoggle',
+  SphenisciformesPenguinAgentRoomLightToggle:'sphenisciformespenguinagentroomlighttoggle',
+  ForsteriPenguinAgentRoomLightToggle:'forsteripenguinagentroomlighttoggle',
+  PatagonicusPenguinAgentRoomLightToggle:'patagonicuspenguinagentroomlighttoggle',
+  ChrysolophusPenguinAgentRoomLightToggle:'chrysolophuspenguinagentroomlighttoggle',
+  /* 史氏企鵝代理室燈/厚嘴企鵝代理室燈/強壯企鵝代理室燈/
+     菲氏企鵝代理室燈/金眉企鵝代理室燈專用鍵（第 1631–1635 輪）：
+     SchlegeliPenguinAgentRoomLightToggle/PachyrhynchusPenguinAgentRoomLightToggle/
+     RobustusPenguinAgentRoomLightToggle/FilholiPenguinAgentRoomLightToggle/
+     ChrysocomePenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換史氏企鵝代理室燈/厚嘴企鵝代理室燈/
+     強壯企鵝代理室燈/菲氏企鵝代理室燈/金眉企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 ChrysolophusPenguinAgentRoomLightToggle。
+     對到 schlegelipenguinagentroomlighttoggle/pachyrhynchuspenguinagentroomlighttoggle/
+     robustuspenguinagentroomlighttoggle/filholipenguinagentroomlighttoggle/
+     chrysocomepenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SchlegeliPenguinAgentRoomLightToggle:'schlegelipenguinagentroomlighttoggle',
+  PachyrhynchusPenguinAgentRoomLightToggle:'pachyrhynchuspenguinagentroomlighttoggle',
+  RobustusPenguinAgentRoomLightToggle:'robustuspenguinagentroomlighttoggle',
+  FilholiPenguinAgentRoomLightToggle:'filholipenguinagentroomlighttoggle',
+  ChrysocomePenguinAgentRoomLightToggle:'chrysocomepenguinagentroomlighttoggle',
+  /* 南極企鵝代理室燈/巴布亞種企鵝代理室燈/阿德利種企鵝代理室燈/
+     非洲種企鵝代理室燈/洪堡種企鵝代理室燈專用鍵（第 1636–1640 輪）：
+     AntarcticaPenguinAgentRoomLightToggle/PapuaPenguinAgentRoomLightToggle/
+     AdeliaePenguinAgentRoomLightToggle/DemersusPenguinAgentRoomLightToggle/
+     HumboldtiPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換南極企鵝代理室燈/巴布亞種企鵝代理室燈/
+     阿德利種企鵝代理室燈/非洲種企鵝代理室燈/洪堡種企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 ChrysocomePenguinAgentRoomLightToggle。
+     對到 antarcticapenguinagentroomlighttoggle/papuapenguinagentroomlighttoggle/
+     adeliaepenguinagentroomlighttoggle/demersuspenguinagentroomlighttoggle/
+     humboldtipenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  AntarcticaPenguinAgentRoomLightToggle:'antarcticapenguinagentroomlighttoggle',
+  PapuaPenguinAgentRoomLightToggle:'papuapenguinagentroomlighttoggle',
+  AdeliaePenguinAgentRoomLightToggle:'adeliaepenguinagentroomlighttoggle',
+  DemersusPenguinAgentRoomLightToggle:'demersuspenguinagentroomlighttoggle',
+  HumboldtiPenguinAgentRoomLightToggle:'humboldtipenguinagentroomlighttoggle',
+  /* 麥哲倫種企鵝代理室燈/加拉巴哥種企鵝代理室燈/小藍種企鵝代理室燈/
+     白鰭種企鵝代理室燈/變異種企鵝代理室燈專用鍵（第 1641–1645 輪）：
+     MagellanicusPenguinAgentRoomLightToggle/MendiculusPenguinAgentRoomLightToggle/
+     MinorPenguinAgentRoomLightToggle/AlbosignataPenguinAgentRoomLightToggle/
+     VariabilisPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換麥哲倫種企鵝代理室燈/加拉巴哥種企鵝代理室燈/
+     小藍種企鵝代理室燈/白鰭種企鵝代理室燈/變異種企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 HumboldtiPenguinAgentRoomLightToggle。
+     對到 magellanicuspenguinagentroomlighttoggle/mendiculuspenguinagentroomlighttoggle/
+     minorpenguinagentroomlighttoggle/albosignatapenguinagentroomlighttoggle/
+     variabilispenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  MagellanicusPenguinAgentRoomLightToggle:'magellanicuspenguinagentroomlighttoggle',
+  MendiculusPenguinAgentRoomLightToggle:'mendiculuspenguinagentroomlighttoggle',
+  MinorPenguinAgentRoomLightToggle:'minorpenguinagentroomlighttoggle',
+  AlbosignataPenguinAgentRoomLightToggle:'albosignatapenguinagentroomlighttoggle',
+  VariabilisPenguinAgentRoomLightToggle:'variabilispenguinagentroomlighttoggle',
+  /* 伊雷代爾種企鵝代理室燈/新荷蘭種企鵝代理室燈/烏迪納種企鵝代理室燈/
+     對蹠種企鵝代理室燈/黃眼種企鵝代理室燈專用鍵（第 1646–1650 輪）：
+     IredaleiPenguinAgentRoomLightToggle/NovaehollandiaePenguinAgentRoomLightToggle/
+     UndinaPenguinAgentRoomLightToggle/AntipodumPenguinAgentRoomLightToggle/
+     HoihoPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換伊雷代爾種企鵝代理室燈/新荷蘭種企鵝代理室燈/
+     烏迪納種企鵝代理室燈/對蹠種企鵝代理室燈/黃眼種企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 VariabilisPenguinAgentRoomLightToggle。
+     對到 iredaleipenguinagentroomlighttoggle/novaehollandiaepenguinagentroomlighttoggle/
+     undinapenguinagentroomlighttoggle/antipodumpenguinagentroomlighttoggle/
+     hoihopenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  IredaleiPenguinAgentRoomLightToggle:'iredaleipenguinagentroomlighttoggle',
+  NovaehollandiaePenguinAgentRoomLightToggle:'novaehollandiaepenguinagentroomlighttoggle',
+  UndinaPenguinAgentRoomLightToggle:'undinapenguinagentroomlighttoggle',
+  AntipodumPenguinAgentRoomLightToggle:'antipodumpenguinagentroomlighttoggle',
+  HoihoPenguinAgentRoomLightToggle:'hoihopenguinagentroomlighttoggle',
+  /* 懷塔哈種企鵝代理室燈/馬普爾斯種企鵝代理室燈/里奇種企鵝代理室燈/
+     凱魯庫種企鵝代理室燈/懷馬努種企鵝代理室燈專用鍵（第 1651–1655 輪）：
+     WaitahaPenguinAgentRoomLightToggle/MarplesiPenguinAgentRoomLightToggle/
+     RidgeniPenguinAgentRoomLightToggle/KairukuPenguinAgentRoomLightToggle/
+     WaimanuPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換懷塔哈種企鵝代理室燈/馬普爾斯種企鵝代理室燈/
+     里奇種企鵝代理室燈/凱魯庫種企鵝代理室燈/懷馬努種企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 HoihoPenguinAgentRoomLightToggle。
+     對到 waitahapenguinagentroomlighttoggle/marplesipenguinagentroomlighttoggle/
+     ridgenipenguinagentroomlighttoggle/kairukupenguinagentroomlighttoggle/
+     waimanupenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  WaitahaPenguinAgentRoomLightToggle:'waitahapenguinagentroomlighttoggle',
+  MarplesiPenguinAgentRoomLightToggle:'marplesipenguinagentroomlighttoggle',
+  RidgeniPenguinAgentRoomLightToggle:'ridgenipenguinagentroomlighttoggle',
+  KairukuPenguinAgentRoomLightToggle:'kairukupenguinagentroomlighttoggle',
+  WaimanuPenguinAgentRoomLightToggle:'waimanupenguinagentroomlighttoggle',
+  /* 庫米馬努種企鵝代理室燈/克羅斯瓦利種企鵝代理室燈/古企鵝屬代理室燈/
+     人企鵝屬代理室燈/印加企鵝屬代理室燈專用鍵（第 1656–1660 輪）：
+     KumimanuPenguinAgentRoomLightToggle/CrossvalliaPenguinAgentRoomLightToggle/
+     PalaeeudyptesPenguinAgentRoomLightToggle/AnthropornisPenguinAgentRoomLightToggle/
+     IcadyptesPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換庫米馬努種企鵝代理室燈/克羅斯瓦利種企鵝代理室燈/
+     古企鵝屬代理室燈/人企鵝屬代理室燈/印加企鵝屬代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 WaimanuPenguinAgentRoomLightToggle。
+     對到 kumimanupenguinagentroomlighttoggle/crossvalliapenguinagentroomlighttoggle/
+     palaeeudyptespenguinagentroomlighttoggle/anthropornispenguinagentroomlighttoggle/
+     icadyptespenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  KumimanuPenguinAgentRoomLightToggle:'kumimanupenguinagentroomlighttoggle',
+  CrossvalliaPenguinAgentRoomLightToggle:'crossvalliapenguinagentroomlighttoggle',
+  PalaeeudyptesPenguinAgentRoomLightToggle:'palaeeudyptespenguinagentroomlighttoggle',
+  AnthropornisPenguinAgentRoomLightToggle:'anthropornispenguinagentroomlighttoggle',
+  IcadyptesPenguinAgentRoomLightToggle:'icadyptespenguinagentroomlighttoggle',
+  /* 秘魯企鵝屬代理室燈/水王企鵝屬代理室燈/馬德林企鵝屬代理室燈/
+     副王企鵝屬代理室燈/古環企鵝屬代理室燈專用鍵（第 1661–1665 輪）：
+     PerudyptesPenguinAgentRoomLightToggle/InkayacuPenguinAgentRoomLightToggle/
+     MadrynornisPenguinAgentRoomLightToggle/ParaptenodytesPenguinAgentRoomLightToggle/
+     PalaeospheniscusPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換秘魯企鵝屬代理室燈/水王企鵝屬代理室燈/
+     馬德林企鵝屬代理室燈/副王企鵝屬代理室燈/古環企鵝屬代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 IcadyptesPenguinAgentRoomLightToggle。
+     對到 perudyptespenguinagentroomlighttoggle/inkayacupenguinagentroomlighttoggle/
+     madrynornispenguinagentroomlighttoggle/paraptenodytespenguinagentroomlighttoggle/
+     palaeospheniscuspenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  PerudyptesPenguinAgentRoomLightToggle:'perudyptespenguinagentroomlighttoggle',
+  InkayacuPenguinAgentRoomLightToggle:'inkayacupenguinagentroomlighttoggle',
+  MadrynornisPenguinAgentRoomLightToggle:'madrynornispenguinagentroomlighttoggle',
+  ParaptenodytesPenguinAgentRoomLightToggle:'paraptenodytespenguinagentroomlighttoggle',
+  PalaeospheniscusPenguinAgentRoomLightToggle:'palaeospheniscuspenguinagentroomlighttoggle',
+  /* 埃雷蒂企鵝屬代理室燈/假王企鵝屬代理室燈/扁企鵝屬代理室燈/
+     鄧特倫企鵝屬代理室燈/科羅拉企鵝屬代理室燈專用鍵（第 1666–1670 輪）：
+     EretiscusPenguinAgentRoomLightToggle/PseudaptenodytesPenguinAgentRoomLightToggle/
+     PlatydyptesPenguinAgentRoomLightToggle/DuntroonornisPenguinAgentRoomLightToggle/
+     KororaPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換埃雷蒂企鵝屬代理室燈/假王企鵝屬代理室燈/
+     扁企鵝屬代理室燈/鄧特倫企鵝屬代理室燈/科羅拉企鵝屬代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 PalaeospheniscusPenguinAgentRoomLightToggle。
+     對到 eretiscuspenguinagentroomlighttoggle/pseudaptenodytespenguinagentroomlighttoggle/
+     platydyptespenguinagentroomlighttoggle/duntroonornispenguinagentroomlighttoggle/
+     kororapenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  EretiscusPenguinAgentRoomLightToggle:'eretiscuspenguinagentroomlighttoggle',
+  PseudaptenodytesPenguinAgentRoomLightToggle:'pseudaptenodytespenguinagentroomlighttoggle',
+  PlatydyptesPenguinAgentRoomLightToggle:'platydyptespenguinagentroomlighttoggle',
+  DuntroonornisPenguinAgentRoomLightToggle:'duntroonornispenguinagentroomlighttoggle',
+  KororaPenguinAgentRoomLightToggle:'kororapenguinagentroomlighttoggle',
+  /* 塞奎懷馬努企鵝屬代理室燈/穆里懷馬努企鵝屬代理室燈/庫波烏波烏企鵝屬代理室燈/
+     凱伊卡企鵝屬代理室燈/帕庫企鵝屬代理室燈專用鍵（第 1671–1675 輪）：
+     SequiwaimanuPenguinAgentRoomLightToggle/MuriwaimanuPenguinAgentRoomLightToggle/
+     KupoupouPenguinAgentRoomLightToggle/KaiikaPenguinAgentRoomLightToggle/
+     PakudyptesPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換塞奎懷馬努企鵝屬代理室燈/穆里懷馬努企鵝屬代理室燈/
+     庫波烏波烏企鵝屬代理室燈/凱伊卡企鵝屬代理室燈/帕庫企鵝屬代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 KororaPenguinAgentRoomLightToggle。
+     對到 sequiwaimanupenguinagentroomlighttoggle/muriwaimanupenguinagentroomlighttoggle/
+     kupoupoupenguinagentroomlighttoggle/kaiikapenguinagentroomlighttoggle/
+     pakudyptespenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SequiwaimanuPenguinAgentRoomLightToggle:'sequiwaimanupenguinagentroomlighttoggle',
+  MuriwaimanuPenguinAgentRoomLightToggle:'muriwaimanupenguinagentroomlighttoggle',
+  KupoupouPenguinAgentRoomLightToggle:'kupoupoupenguinagentroomlighttoggle',
+  KaiikaPenguinAgentRoomLightToggle:'kaiikapenguinagentroomlighttoggle',
+  PakudyptesPenguinAgentRoomLightToggle:'pakudyptespenguinagentroomlighttoggle',
+  /* 阿爾凱企鵝屬代理室燈/海豚企鵝屬代理室燈/馬蘭比企鵝屬代理室燈/
+     梅塞塔企鵝屬代理室燈/托尼企鵝屬代理室燈專用鍵（第 1676–1680 輪）：
+     ArchaeospheniscusPenguinAgentRoomLightToggle/DelphinornisPenguinAgentRoomLightToggle/
+     MarambiornisPenguinAgentRoomLightToggle/MesetaornisPenguinAgentRoomLightToggle/
+     TonniornisPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換阿爾凱企鵝屬代理室燈/海豚企鵝屬代理室燈/
+     馬蘭比企鵝屬代理室燈/梅塞塔企鵝屬代理室燈/托尼企鵝屬代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 PakudyptesPenguinAgentRoomLightToggle。
+     對到 archaeospheniscuspenguinagentroomlighttoggle/delphinornispenguinagentroomlighttoggle/
+     marambiornispenguinagentroomlighttoggle/mesetaornispenguinagentroomlighttoggle/
+     tonniornispenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ArchaeospheniscusPenguinAgentRoomLightToggle:'archaeospheniscuspenguinagentroomlighttoggle',
+  DelphinornisPenguinAgentRoomLightToggle:'delphinornispenguinagentroomlighttoggle',
+  MarambiornisPenguinAgentRoomLightToggle:'marambiornispenguinagentroomlighttoggle',
+  MesetaornisPenguinAgentRoomLightToggle:'mesetaornispenguinagentroomlighttoggle',
+  TonniornisPenguinAgentRoomLightToggle:'tonniornispenguinagentroomlighttoggle',
+  /* 丘布特企鵝屬代理室燈/因古扎企鵝屬代理室燈/核企鵝屬代理室燈/
+     德格企鵝屬代理室燈/塔西企鵝屬代理室燈專用鍵（第 1681–1685 輪）：
+     ChubutodyptesPenguinAgentRoomLightToggle/InguzaPenguinAgentRoomLightToggle/
+     NucleornisPenguinAgentRoomLightToggle/DegePenguinAgentRoomLightToggle/
+     TasidyptesPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換丘布特企鵝屬代理室燈/因古扎企鵝屬代理室燈/
+     核企鵝屬代理室燈/德格企鵝屬代理室燈/塔西企鵝屬代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 TonniornisPenguinAgentRoomLightToggle。
+     對到 chubutodyptespenguinagentroomlighttoggle/inguzapenguinagentroomlighttoggle/
+     nucleornispenguinagentroomlighttoggle/degepenguinagentroomlighttoggle/
+     tasidyptespenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ChubutodyptesPenguinAgentRoomLightToggle:'chubutodyptespenguinagentroomlighttoggle',
+  InguzaPenguinAgentRoomLightToggle:'inguzapenguinagentroomlighttoggle',
+  NucleornisPenguinAgentRoomLightToggle:'nucleornispenguinagentroomlighttoggle',
+  DegePenguinAgentRoomLightToggle:'degepenguinagentroomlighttoggle',
+  TasidyptesPenguinAgentRoomLightToggle:'tasidyptespenguinagentroomlighttoggle',
+  /* 維曼企鵝屬代理室燈/直翼企鵝屬代理室燈/意外企鵝屬代理室燈/
+     人形企鵝屬代理室燈/厚企鵝屬代理室燈專用鍵（第 1686–1690 輪）：
+     WimanornisPenguinAgentRoomLightToggle/OrthopteryxPenguinAgentRoomLightToggle/
+     AprosdokitosPenguinAgentRoomLightToggle/AnthropodyptesPenguinAgentRoomLightToggle/
+     PachydyptesPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換維曼企鵝屬代理室燈/直翼企鵝屬代理室燈/
+     意外企鵝屬代理室燈/人形企鵝屬代理室燈/厚企鵝屬代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 TasidyptesPenguinAgentRoomLightToggle。
+     對到 wimanornispenguinagentroomlighttoggle/orthopteryxpenguinagentroomlighttoggle/
+     aprosdokitospenguinagentroomlighttoggle/anthropodyptespenguinagentroomlighttoggle/
+     pachydyptespenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  WimanornisPenguinAgentRoomLightToggle:'wimanornispenguinagentroomlighttoggle',
+  OrthopteryxPenguinAgentRoomLightToggle:'orthopteryxpenguinagentroomlighttoggle',
+  AprosdokitosPenguinAgentRoomLightToggle:'aprosdokitospenguinagentroomlighttoggle',
+  AnthropodyptesPenguinAgentRoomLightToggle:'anthropodyptespenguinagentroomlighttoggle',
+  PachydyptesPenguinAgentRoomLightToggle:'pachydyptespenguinagentroomlighttoggle',
+  /* 特雷因加企鵝屬代理室燈/馬普爾斯鳥企鵝屬代理室燈/佩特拉企鵝屬代理室燈/
+     懷帕拉企鵝屬代理室燈/莫埃拉基企鵝代理室燈專用鍵（第 1691–1695 輪）：
+     TereingaornisPenguinAgentRoomLightToggle/MarplesornisPenguinAgentRoomLightToggle/
+     PetradyptesPenguinAgentRoomLightToggle/WaiparadyptesPenguinAgentRoomLightToggle/
+     MoerakiPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換特雷因加企鵝屬代理室燈/馬普爾斯鳥企鵝屬代理室燈/
+     佩特拉企鵝屬代理室燈/懷帕拉企鵝屬代理室燈/莫埃拉基企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 PachydyptesPenguinAgentRoomLightToggle。
+     對到 tereingaornispenguinagentroomlighttoggle/marplesornispenguinagentroomlighttoggle/
+     petradyptespenguinagentroomlighttoggle/waiparadyptespenguinagentroomlighttoggle/
+     moerakipenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  TereingaornisPenguinAgentRoomLightToggle:'tereingaornispenguinagentroomlighttoggle',
+  MarplesornisPenguinAgentRoomLightToggle:'marplesornispenguinagentroomlighttoggle',
+  PetradyptesPenguinAgentRoomLightToggle:'petradyptespenguinagentroomlighttoggle',
+  WaiparadyptesPenguinAgentRoomLightToggle:'waiparadyptespenguinagentroomlighttoggle',
+  MoerakiPenguinAgentRoomLightToggle:'moerakipenguinagentroomlighttoggle',
+  /* 斯芬企鵝屬代理室燈/南極鳥企鵝屬代理室燈/近環企鵝屬代理室燈/
+     托尼梅塞塔企鵝代理室燈/鄧特倫小企鵝代理室燈專用鍵（第 1696–1700 輪）：
+     SpheniscornisPenguinAgentRoomLightToggle/AntarctornisPenguinAgentRoomLightToggle/
+     PerispheniscusPenguinAgentRoomLightToggle/TonniornisMesetaPenguinAgentRoomLightToggle/
+     DuntroonornisParvusPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換斯芬企鵝屬代理室燈/南極鳥企鵝屬代理室燈/
+     近環企鵝屬代理室燈/托尼梅塞塔企鵝代理室燈/鄧特倫小企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 MoerakiPenguinAgentRoomLightToggle。
+     對到 spheniscornispenguinagentroomlighttoggle/antarctornispenguinagentroomlighttoggle/
+     perispheniscuspenguinagentroomlighttoggle/tonniornismesetapenguinagentroomlighttoggle/
+     duntroonornisparvuspenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SpheniscornisPenguinAgentRoomLightToggle:'spheniscornispenguinagentroomlighttoggle',
+  AntarctornisPenguinAgentRoomLightToggle:'antarctornispenguinagentroomlighttoggle',
+  PerispheniscusPenguinAgentRoomLightToggle:'perispheniscuspenguinagentroomlighttoggle',
+  TonniornisMesetaPenguinAgentRoomLightToggle:'tonniornismesetapenguinagentroomlighttoggle',
+  DuntroonornisParvusPenguinAgentRoomLightToggle:'duntroonornisparvuspenguinagentroomlighttoggle',
+  /* 庫米馬努比斯企鵝代理室燈/克羅斯瓦利懷帕拉企鵝代理室燈/古南極企鵝代理室燈/
+     諾登斯基爾德人企鵝代理室燈/薩拉斯印加企鵝代理室燈專用鍵（第 1701–1705 輪）：
+     KumimanuBiceaePenguinAgentRoomLightToggle/CrossvalliaWaiparensisPenguinAgentRoomLightToggle/
+     PalaeeudyptesAntarcticusPenguinAgentRoomLightToggle/AnthropornisNordenskjoeldiPenguinAgentRoomLightToggle/
+     IcadyptesSalasiPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換庫米馬努比斯企鵝代理室燈/克羅斯瓦利懷帕拉企鵝代理室燈/
+     古南極企鵝代理室燈/諾登斯基爾德人企鵝代理室燈/薩拉斯印加企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 DuntroonornisParvusPenguinAgentRoomLightToggle。
+     對到 kumimanubiceaepenguinagentroomlighttoggle/crossvalliawaiparensispenguinagentroomlighttoggle/
+     palaeeudyptesantarcticuspenguinagentroomlighttoggle/anthropornisnordenskjoeldipenguinagentroomlighttoggle/
+     icadyptessalasipenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  KumimanuBiceaePenguinAgentRoomLightToggle:'kumimanubiceaepenguinagentroomlighttoggle',
+  CrossvalliaWaiparensisPenguinAgentRoomLightToggle:'crossvalliawaiparensispenguinagentroomlighttoggle',
+  PalaeeudyptesAntarcticusPenguinAgentRoomLightToggle:'palaeeudyptesantarcticuspenguinagentroomlighttoggle',
+  AnthropornisNordenskjoeldiPenguinAgentRoomLightToggle:'anthropornisnordenskjoeldipenguinagentroomlighttoggle',
+  IcadyptesSalasiPenguinAgentRoomLightToggle:'icadyptessalasipenguinagentroomlighttoggle',
+  /* 德弗里斯秘魯企鵝代理室燈/帕拉卡斯水王企鵝代理室燈/奇妙馬德林企鵝代理室燈/南極副王企鵝代理室燈/貝爾格古環企鵝代理室燈專用鍵（第 1706–1710 輪）：
+     PerudyptesDevriesiPenguinAgentRoomLightToggle/InkayacuParacasensisPenguinAgentRoomLightToggle/
+     MadrynornisMirandusPenguinAgentRoomLightToggle/ParaptenodytesAntarcticusPenguinAgentRoomLightToggle/
+     PalaeospheniscusBergiPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換德弗里斯秘魯企鵝代理室燈/帕拉卡斯水王企鵝代理室燈/奇妙馬德林企鵝代理室燈/南極副王企鵝代理室燈/貝爾格古環企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 IcadyptesSalasiPenguinAgentRoomLightToggle。
+     對到 perudyptesdevriesipenguinagentroomlighttoggle/inkayacuparacasensispenguinagentroomlighttoggle/
+     madrynornismiranduspenguinagentroomlighttoggle/paraptenodytesantarcticuspenguinagentroomlighttoggle/
+     palaeospheniscusbergipenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  PerudyptesDevriesiPenguinAgentRoomLightToggle:'perudyptesdevriesipenguinagentroomlighttoggle',
+  InkayacuParacasensisPenguinAgentRoomLightToggle:'inkayacuparacasensispenguinagentroomlighttoggle',
+  MadrynornisMirandusPenguinAgentRoomLightToggle:'madrynornismiranduspenguinagentroomlighttoggle',
+  ParaptenodytesAntarcticusPenguinAgentRoomLightToggle:'paraptenodytesantarcticuspenguinagentroomlighttoggle',
+  PalaeospheniscusBergiPenguinAgentRoomLightToggle:'palaeospheniscusbergipenguinagentroomlighttoggle',
+  /* 托尼埃雷蒂企鵝代理室燈/巴塔哥尼亞古環企鵝代理室燈/纖細古環企鵝代理室燈/雙腔古環企鵝代理室燈/維曼古環企鵝代理室燈專用鍵（第 1711–1715 輪）：
+     EretiscusTonniPenguinAgentRoomLightToggle/PalaeospheniscusPatagonicusPenguinAgentRoomLightToggle/
+     PalaeospheniscusGracilisPenguinAgentRoomLightToggle/PalaeospheniscusBiloculataPenguinAgentRoomLightToggle/
+     PalaeospheniscusWimaniPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換托尼埃雷蒂企鵝代理室燈/巴塔哥尼亞古環企鵝代理室燈/纖細古環企鵝代理室燈/雙腔古環企鵝代理室燈/維曼古環企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 PalaeospheniscusBergiPenguinAgentRoomLightToggle。
+     對到 eretiscustonnipenguinagentroomlighttoggle/palaeospheniscuspatagonicuspenguinagentroomlighttoggle/
+     palaeospheniscusgracilispenguinagentroomlighttoggle/palaeospheniscusbiloculatapenguinagentroomlighttoggle/
+     palaeospheniscuswimanipenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  EretiscusTonniPenguinAgentRoomLightToggle:'eretiscustonnipenguinagentroomlighttoggle',
+  PalaeospheniscusPatagonicusPenguinAgentRoomLightToggle:'palaeospheniscuspatagonicuspenguinagentroomlighttoggle',
+  PalaeospheniscusGracilisPenguinAgentRoomLightToggle:'palaeospheniscusgracilispenguinagentroomlighttoggle',
+  PalaeospheniscusBiloculataPenguinAgentRoomLightToggle:'palaeospheniscusbiloculatapenguinagentroomlighttoggle',
+  PalaeospheniscusWimaniPenguinAgentRoomLightToggle:'palaeospheniscuswimanipenguinagentroomlighttoggle',
+  /* 穆伊松環企鵝代理室燈/烏爾巴尼環企鵝代理室燈/巨喙環企鵝代理室燈/大阿德利企鵝代理室燈/泰里阿德利企鵝代理室燈專用鍵（第 1716–1720 輪）：
+     SpheniscusMuizoniPenguinAgentRoomLightToggle/SpheniscusUrbaniPenguinAgentRoomLightToggle/
+     SpheniscusMegaramphusPenguinAgentRoomLightToggle/PygoscelisGrandisPenguinAgentRoomLightToggle/
+     PygoscelisTyreeiPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換穆伊松環企鵝代理室燈/烏爾巴尼環企鵝代理室燈/
+     巨喙環企鵝代理室燈/大阿德利企鵝代理室燈/泰里阿德利企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 PalaeospheniscusWimaniPenguinAgentRoomLightToggle。
+     對到 spheniscusmuizonipenguinagentroomlighttoggle/spheniscusurbanipenguinagentroomlighttoggle/
+     spheniscusmegaramphuspenguinagentroomlighttoggle/pygoscelisgrandispenguinagentroomlighttoggle/
+     pygoscelistyreeipenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SpheniscusMuizoniPenguinAgentRoomLightToggle:'spheniscusmuizonipenguinagentroomlighttoggle',
+  SpheniscusUrbaniPenguinAgentRoomLightToggle:'spheniscusurbanipenguinagentroomlighttoggle',
+  SpheniscusMegaramphusPenguinAgentRoomLightToggle:'spheniscusmegaramphuspenguinagentroomlighttoggle',
+  PygoscelisGrandisPenguinAgentRoomLightToggle:'pygoscelisgrandispenguinagentroomlighttoggle',
+  PygoscelisTyreeiPenguinAgentRoomLightToggle:'pygoscelistyreeipenguinagentroomlighttoggle',
+  /* 阿塔夫冠企鵝代理室燈/卡勞伊納冠企鵝代理室燈/安蒂波德斯黃眼企鵝代理室燈/卡爾德拉阿德利企鵝代理室燈/智利環企鵝代理室燈專用鍵（第 1721–1725 輪）：
+     EudyptesAtavusPenguinAgentRoomLightToggle/EudyptesCalauinaPenguinAgentRoomLightToggle/
+     MegadyptesAntipodesPenguinAgentRoomLightToggle/PygoscelisCalderensisPenguinAgentRoomLightToggle/
+     SpheniscusChilensisPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換阿塔夫冠企鵝代理室燈/卡勞伊納冠企鵝代理室燈/
+     安蒂波德斯黃眼企鵝代理室燈/卡爾德拉阿德利企鵝代理室燈/智利環企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 PygoscelisTyreeiPenguinAgentRoomLightToggle。
+     對到 eudyptesatavuspenguinagentroomlighttoggle/eudyptescalauinapenguinagentroomlighttoggle/
+     megadyptesantipodespenguinagentroomlighttoggle/pygosceliscalderensispenguinagentroomlighttoggle/
+     spheniscuschilensispenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  EudyptesAtavusPenguinAgentRoomLightToggle:'eudyptesatavuspenguinagentroomlighttoggle',
+  EudyptesCalauinaPenguinAgentRoomLightToggle:'eudyptescalauinapenguinagentroomlighttoggle',
+  MegadyptesAntipodesPenguinAgentRoomLightToggle:'megadyptesantipodespenguinagentroomlighttoggle',
+  PygoscelisCalderensisPenguinAgentRoomLightToggle:'pygosceliscalderensispenguinagentroomlighttoggle',
+  SpheniscusChilensisPenguinAgentRoomLightToggle:'spheniscuschilensispenguinagentroomlighttoggle',
+  /* 前非洲環企鵝代理室燈/克萊科夫斯基古企鵝代理室燈/大人企鵝代理室燈/圖阿塔希懷馬努企鵝代理室燈/羅西塞奎懷馬努企鵝代理室燈專用鍵（第 1726–1730 輪）：
+     SpheniscusPredemersusPenguinAgentRoomLightToggle/PalaeeudyptesKlekowskiiPenguinAgentRoomLightToggle/
+     AnthropornisGrandisPenguinAgentRoomLightToggle/WaimanuTuatahiPenguinAgentRoomLightToggle/
+     SequiwaimanuRosieaePenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換前非洲環企鵝代理室燈/克萊科夫斯基古企鵝代理室燈/大人企鵝代理室燈/圖阿塔希懷馬努企鵝代理室燈/羅西塞奎懷馬努企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 SpheniscusChilensisPenguinAgentRoomLightToggle。
+     對到 spheniscuspredemersuspenguinagentroomlighttoggle/palaeeudyptesklekowskiipenguinagentroomlighttoggle/
+     anthropornisgrandispenguinagentroomlighttoggle/waimanutuatahipenguinagentroomlighttoggle/
+     sequiwaimanurosieaepenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SpheniscusPredemersusPenguinAgentRoomLightToggle:'spheniscuspredemersuspenguinagentroomlighttoggle',
+  PalaeeudyptesKlekowskiiPenguinAgentRoomLightToggle:'palaeeudyptesklekowskiipenguinagentroomlighttoggle',
+  AnthropornisGrandisPenguinAgentRoomLightToggle:'anthropornisgrandispenguinagentroomlighttoggle',
+  WaimanuTuatahiPenguinAgentRoomLightToggle:'waimanutuatahipenguinagentroomlighttoggle',
+  SequiwaimanuRosieaePenguinAgentRoomLightToggle:'sequiwaimanurosieaepenguinagentroomlighttoggle',
+  /* 庫波烏波烏斯蒂爾韋爾企鵝代理室燈/凱伊卡馬克斯韋爾企鵝代理室燈/帕庫哈卡塔拉梅阿企鵝代理室燈/阿爾凱洛韋企鵝代理室燈/海豚纖細企鵝代理室燈專用鍵（第 1731–1735 輪）：
+     KupoupouStilwelliPenguinAgentRoomLightToggle/KaiikaMaxwelliPenguinAgentRoomLightToggle/
+     PakudyptesHakatarameaPenguinAgentRoomLightToggle/ArchaeospheniscusLoweiPenguinAgentRoomLightToggle/
+     DelphinornisGracilisPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換庫波烏波烏斯蒂爾韋爾企鵝代理室燈/凱伊卡馬克斯韋爾企鵝代理室燈/帕庫哈卡塔拉梅阿企鵝代理室燈/阿爾凱洛韋企鵝代理室燈/海豚纖細企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 SequiwaimanuRosieaePenguinAgentRoomLightToggle。
+     對到 kupoupoustilwellipenguinagentroomlighttoggle/kaiikamaxwellipenguinagentroomlighttoggle/
+     pakudypteshakatarameapenguinagentroomlighttoggle/archaeospheniscusloweipenguinagentroomlighttoggle/
+     delphinornisgracilispenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  KupoupouStilwelliPenguinAgentRoomLightToggle:'kupoupoustilwellipenguinagentroomlighttoggle',
+  KaiikaMaxwelliPenguinAgentRoomLightToggle:'kaiikamaxwellipenguinagentroomlighttoggle',
+  PakudyptesHakatarameaPenguinAgentRoomLightToggle:'pakudypteshakatarameapenguinagentroomlighttoggle',
+  ArchaeospheniscusLoweiPenguinAgentRoomLightToggle:'archaeospheniscusloweipenguinagentroomlighttoggle',
+  DelphinornisGracilisPenguinAgentRoomLightToggle:'delphinornisgracilispenguinagentroomlighttoggle',
+  /* 馬蘭比纖細企鵝代理室燈/極地梅塞塔企鵝代理室燈/最小托尼企鵝代理室燈/雙腔丘布特企鵝代理室燈/前非洲因古扎企鵝代理室燈專用鍵（第 1736–1740 輪）：
+     MarambiornisExilisPenguinAgentRoomLightToggle/MesetaornisPolarisPenguinAgentRoomLightToggle/
+     TonniornisMinimumPenguinAgentRoomLightToggle/ChubutodyptesBiloculataPenguinAgentRoomLightToggle/
+     InguzaPredemersusPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換馬蘭比纖細企鵝代理室燈/極地梅塞塔企鵝代理室燈/最小托尼企鵝代理室燈/雙腔丘布特企鵝代理室燈/前非洲因古扎企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 DelphinornisGracilisPenguinAgentRoomLightToggle。
+     對到 marambiornisexilispenguinagentroomlighttoggle/mesetaornispolarispenguinagentroomlighttoggle/
+     tonniornisminimumpenguinagentroomlighttoggle/chubutodyptesbiloculatapenguinagentroomlighttoggle/
+     inguzapredemersuspenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  MarambiornisExilisPenguinAgentRoomLightToggle:'marambiornisexilispenguinagentroomlighttoggle',
+  MesetaornisPolarisPenguinAgentRoomLightToggle:'mesetaornispolarispenguinagentroomlighttoggle',
+  TonniornisMinimumPenguinAgentRoomLightToggle:'tonniornisminimumpenguinagentroomlighttoggle',
+  ChubutodyptesBiloculataPenguinAgentRoomLightToggle:'chubutodyptesbiloculatapenguinagentroomlighttoggle',
+  InguzaPredemersusPenguinAgentRoomLightToggle:'inguzapredemersuspenguinagentroomlighttoggle',
+  /* 核奇特企鵝代理室燈/塔西短喙企鵝代理室燈/維曼巴塔哥尼亞企鵝代理室燈/直翼巨型企鵝代理室燈/意外小翼企鵝代理室燈專用鍵（第 1741–1745 輪）：
+     NucleornisInsolitusPenguinAgentRoomLightToggle/TasidyptesBrevirostrisPenguinAgentRoomLightToggle/
+     WimanornisPatagonicusPenguinAgentRoomLightToggle/OrthopteryxGiganteusPenguinAgentRoomLightToggle/
+     AprosdokitosMicroterusPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換核奇特企鵝代理室燈/塔西短喙企鵝代理室燈/維曼巴塔哥尼亞企鵝代理室燈/直翼巨型企鵝代理室燈/意外小翼企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 InguzaPredemersusPenguinAgentRoomLightToggle。
+     對到 nucleornisinsolituspenguinagentroomlighttoggle/tasidyptesbrevirostrispenguinagentroomlighttoggle/
+     wimanornispatagonicuspenguinagentroomlighttoggle/orthopteryxgiganteuspenguinagentroomlighttoggle/
+     aprosdokitosmicroteruspenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  NucleornisInsolitusPenguinAgentRoomLightToggle:'nucleornisinsolituspenguinagentroomlighttoggle',
+  TasidyptesBrevirostrisPenguinAgentRoomLightToggle:'tasidyptesbrevirostrispenguinagentroomlighttoggle',
+  WimanornisPatagonicusPenguinAgentRoomLightToggle:'wimanornispatagonicuspenguinagentroomlighttoggle',
+  OrthopteryxGiganteusPenguinAgentRoomLightToggle:'orthopteryxgiganteuspenguinagentroomlighttoggle',
+  AprosdokitosMicroterusPenguinAgentRoomLightToggle:'aprosdokitosmicroteruspenguinagentroomlighttoggle',
+  /* 辛普森厚企鵝代理室燈/懷塔哈特雷因加企鵝代理室燈/諾瓦拉馬普爾斯鳥企鵝代理室燈/斯通豪斯佩特拉企鵝代理室燈/哈卡塔拉梅阿懷帕拉企鵝代理室燈專用鍵（第 1746–1750 輪）：
+     PachydyptesSimpsoniPenguinAgentRoomLightToggle/TereingaornisWaitahaPenguinAgentRoomLightToggle/
+     MarplesornisNovaraePenguinAgentRoomLightToggle/PetradyptesStonehouseiPenguinAgentRoomLightToggle/
+     WaiparadyptesHakatarameaPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換辛普森厚企鵝代理室燈/懷塔哈特雷因加企鵝代理室燈/諾瓦拉馬普爾斯鳥企鵝代理室燈/斯通豪斯佩特拉企鵝代理室燈/哈卡塔拉梅阿懷帕拉企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 AprosdokitosMicroterusPenguinAgentRoomLightToggle。
+     對到 pachydyptessimpsonipenguinagentroomlighttoggle/tereingaorniswaitahapenguinagentroomlighttoggle/
+     marplesornisnovaraepenguinagentroomlighttoggle/petradyptesstonehouseipenguinagentroomlighttoggle/
+     waiparadypteshakatarameapenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  PachydyptesSimpsoniPenguinAgentRoomLightToggle:'pachydyptessimpsonipenguinagentroomlighttoggle',
+  TereingaornisWaitahaPenguinAgentRoomLightToggle:'tereingaorniswaitahapenguinagentroomlighttoggle',
+  MarplesornisNovaraePenguinAgentRoomLightToggle:'marplesornisnovaraepenguinagentroomlighttoggle',
+  PetradyptesStonehouseiPenguinAgentRoomLightToggle:'petradyptesstonehouseipenguinagentroomlighttoggle',
+  WaiparadyptesHakatarameaPenguinAgentRoomLightToggle:'waiparadypteshakatarameapenguinagentroomlighttoggle',
+  /* 古爾德南極鳥企鵝代理室燈/西摩島南極鳥企鵝代理室燈/維曼近環企鵝代理室燈/皇帝托尼企鵝代理室燈/纖細鄧特倫企鵝代理室燈專用鍵（第 1751–1755 輪）：
+     SpheniscornisGouldiPenguinAgentRoomLightToggle/AntarctornisSeymourensisPenguinAgentRoomLightToggle/
+     PerispheniscusWimaniPenguinAgentRoomLightToggle/TonniornisImperatorPenguinAgentRoomLightToggle/
+     DuntroonornisTenuisPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換古爾德南極鳥企鵝代理室燈/西摩島南極鳥企鵝代理室燈/維曼近環企鵝代理室燈/皇帝托尼企鵝代理室燈/纖細鄧特倫企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 WaiparadyptesHakatarameaPenguinAgentRoomLightToggle。
+     對到 spheniscornisgouldipenguinagentroomlighttoggle/antarctornisseymourensispenguinagentroomlighttoggle/
+     perispheniscuswimanipenguinagentroomlighttoggle/tonniornisimperatorpenguinagentroomlighttoggle/
+     duntroonornistenuispenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SpheniscornisGouldiPenguinAgentRoomLightToggle:'spheniscornisgouldipenguinagentroomlighttoggle',
+  AntarctornisSeymourensisPenguinAgentRoomLightToggle:'antarctornisseymourensispenguinagentroomlighttoggle',
+  PerispheniscusWimaniPenguinAgentRoomLightToggle:'perispheniscuswimanipenguinagentroomlighttoggle',
+  TonniornisImperatorPenguinAgentRoomLightToggle:'tonniornisimperatorpenguinagentroomlighttoggle',
+  DuntroonornisTenuisPenguinAgentRoomLightToggle:'duntroonornistenuispenguinagentroomlighttoggle',
+  /* 奧利弗科羅拉企鵝代理室燈/圖阿塔希穆里懷馬努企鵝代理室燈/纖細塞奎懷馬努企鵝代理室燈/小庫波烏波烏企鵝代理室燈/小凱伊卡企鵝代理室燈專用鍵（第 1756–1760 輪）：
+     KororaOliveriPenguinAgentRoomLightToggle/MuriwaimanuTuatahiPenguinAgentRoomLightToggle/
+     SequiwaimanuTenuisPenguinAgentRoomLightToggle/KupoupouMinorPenguinAgentRoomLightToggle/
+     KaiikaMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換奧利弗科羅拉企鵝代理室燈/圖阿塔希穆里懷馬努企鵝代理室燈/纖細塞奎懷馬努企鵝代理室燈/小庫波烏波烏企鵝代理室燈/小凱伊卡企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 DuntroonornisTenuisPenguinAgentRoomLightToggle。
+     對到 kororaoliveripenguinagentroomlighttoggle/muriwaimanutuatahipenguinagentroomlighttoggle/
+     sequiwaimanutenuispenguinagentroomlighttoggle/kupoupouminorpenguinagentroomlighttoggle/
+     kaiikaminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  KororaOliveriPenguinAgentRoomLightToggle:'kororaoliveripenguinagentroomlighttoggle',
+  MuriwaimanuTuatahiPenguinAgentRoomLightToggle:'muriwaimanutuatahipenguinagentroomlighttoggle',
+  SequiwaimanuTenuisPenguinAgentRoomLightToggle:'sequiwaimanutenuispenguinagentroomlighttoggle',
+  KupoupouMinorPenguinAgentRoomLightToggle:'kupoupouminorpenguinagentroomlighttoggle',
+  KaiikaMinorPenguinAgentRoomLightToggle:'kaiikaminorpenguinagentroomlighttoggle',
+  /* 小帕庫企鵝代理室燈/小阿爾凱企鵝代理室燈/小海豚企鵝代理室燈/小馬蘭比企鵝代理室燈/小梅塞塔企鵝代理室燈專用鍵（第 1761–1765 輪）：
+     PakudyptesMinorPenguinAgentRoomLightToggle/ArchaeospheniscusMinorPenguinAgentRoomLightToggle/
+     DelphinornisMinorPenguinAgentRoomLightToggle/MarambiornisMinorPenguinAgentRoomLightToggle/
+     MesetaornisMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小帕庫企鵝代理室燈/小阿爾凱企鵝代理室燈/小海豚企鵝代理室燈/小馬蘭比企鵝代理室燈/小梅塞塔企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 KaiikaMinorPenguinAgentRoomLightToggle。
+     對到 pakudyptesminorpenguinagentroomlighttoggle/archaeospheniscusminorpenguinagentroomlighttoggle/
+     delphinornisminorpenguinagentroomlighttoggle/marambiornisminorpenguinagentroomlighttoggle/
+     mesetaornisminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  PakudyptesMinorPenguinAgentRoomLightToggle:'pakudyptesminorpenguinagentroomlighttoggle',
+  ArchaeospheniscusMinorPenguinAgentRoomLightToggle:'archaeospheniscusminorpenguinagentroomlighttoggle',
+  DelphinornisMinorPenguinAgentRoomLightToggle:'delphinornisminorpenguinagentroomlighttoggle',
+  MarambiornisMinorPenguinAgentRoomLightToggle:'marambiornisminorpenguinagentroomlighttoggle',
+  MesetaornisMinorPenguinAgentRoomLightToggle:'mesetaornisminorpenguinagentroomlighttoggle',
+  /* 小托尼企鵝代理室燈/小丘布特企鵝代理室燈/小因古扎企鵝代理室燈/小核企鵝代理室燈/小塔西企鵝代理室燈專用鍵（第 1766–1770 輪）：
+     TonniornisMinorPenguinAgentRoomLightToggle/ChubutodyptesMinorPenguinAgentRoomLightToggle/
+     InguzaMinorPenguinAgentRoomLightToggle/NucleornisMinorPenguinAgentRoomLightToggle/
+     TasidyptesMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小托尼企鵝代理室燈/小丘布特企鵝代理室燈/小因古扎企鵝代理室燈/小核企鵝代理室燈/小塔西企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 MesetaornisMinorPenguinAgentRoomLightToggle。
+     對到 tonniornisminorpenguinagentroomlighttoggle/chubutodyptesminorpenguinagentroomlighttoggle/
+     inguzaminorpenguinagentroomlighttoggle/nucleornisminorpenguinagentroomlighttoggle/
+     tasidyptesminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  TonniornisMinorPenguinAgentRoomLightToggle:'tonniornisminorpenguinagentroomlighttoggle',
+  ChubutodyptesMinorPenguinAgentRoomLightToggle:'chubutodyptesminorpenguinagentroomlighttoggle',
+  InguzaMinorPenguinAgentRoomLightToggle:'inguzaminorpenguinagentroomlighttoggle',
+  NucleornisMinorPenguinAgentRoomLightToggle:'nucleornisminorpenguinagentroomlighttoggle',
+  TasidyptesMinorPenguinAgentRoomLightToggle:'tasidyptesminorpenguinagentroomlighttoggle',
+  /* 小維曼企鵝代理室燈/小直翼企鵝代理室燈/小意外企鵝代理室燈/小厚企鵝代理室燈/小特雷因加企鵝代理室燈專用鍵（第 1771–1775 輪）：
+     WimanornisMinorPenguinAgentRoomLightToggle/OrthopteryxMinorPenguinAgentRoomLightToggle/
+     AprosdokitosMinorPenguinAgentRoomLightToggle/PachydyptesMinorPenguinAgentRoomLightToggle/
+     TereingaornisMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小維曼企鵝代理室燈/小直翼企鵝代理室燈/小意外企鵝代理室燈/小厚企鵝代理室燈/小特雷因加企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 TasidyptesMinorPenguinAgentRoomLightToggle。
+     對到 wimanornisminorpenguinagentroomlighttoggle/orthopteryxminorpenguinagentroomlighttoggle/
+     aprosdokitosminorpenguinagentroomlighttoggle/pachydyptesminorpenguinagentroomlighttoggle/
+     tereingaornisminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  WimanornisMinorPenguinAgentRoomLightToggle:'wimanornisminorpenguinagentroomlighttoggle',
+  OrthopteryxMinorPenguinAgentRoomLightToggle:'orthopteryxminorpenguinagentroomlighttoggle',
+  AprosdokitosMinorPenguinAgentRoomLightToggle:'aprosdokitosminorpenguinagentroomlighttoggle',
+  PachydyptesMinorPenguinAgentRoomLightToggle:'pachydyptesminorpenguinagentroomlighttoggle',
+  TereingaornisMinorPenguinAgentRoomLightToggle:'tereingaornisminorpenguinagentroomlighttoggle',
+  /* 小馬普爾斯鳥企鵝代理室燈/小佩特拉企鵝代理室燈/小懷帕拉企鵝代理室燈/小斯芬企鵝代理室燈/小南極鳥企鵝代理室燈專用鍵（第 1776–1780 輪）：
+     MarplesornisMinorPenguinAgentRoomLightToggle/PetradyptesMinorPenguinAgentRoomLightToggle/
+     WaiparadyptesMinorPenguinAgentRoomLightToggle/SpheniscornisMinorPenguinAgentRoomLightToggle/
+     AntarctornisMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小馬普爾斯鳥企鵝代理室燈/小佩特拉企鵝代理室燈/小懷帕拉企鵝代理室燈/小斯芬企鵝代理室燈/小南極鳥企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 TereingaornisMinorPenguinAgentRoomLightToggle。
+     對到 marplesornisminorpenguinagentroomlighttoggle/petradyptesminorpenguinagentroomlighttoggle/
+     waiparadyptesminorpenguinagentroomlighttoggle/spheniscornisminorpenguinagentroomlighttoggle/
+     antarctornisminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  MarplesornisMinorPenguinAgentRoomLightToggle:'marplesornisminorpenguinagentroomlighttoggle',
+  PetradyptesMinorPenguinAgentRoomLightToggle:'petradyptesminorpenguinagentroomlighttoggle',
+  WaiparadyptesMinorPenguinAgentRoomLightToggle:'waiparadyptesminorpenguinagentroomlighttoggle',
+  SpheniscornisMinorPenguinAgentRoomLightToggle:'spheniscornisminorpenguinagentroomlighttoggle',
+  AntarctornisMinorPenguinAgentRoomLightToggle:'antarctornisminorpenguinagentroomlighttoggle',
+  /* 小近環企鵝代理室燈/小鄧特倫企鵝代理室燈/小科羅拉企鵝代理室燈/小穆里懷馬努企鵝代理室燈/小塞奎懷馬努企鵝代理室燈專用鍵（第 1781–1785 輪）：
+     PerispheniscusMinorPenguinAgentRoomLightToggle/DuntroonornisMinorPenguinAgentRoomLightToggle/
+     KororaMinorPenguinAgentRoomLightToggle/MuriwaimanuMinorPenguinAgentRoomLightToggle/
+     SequiwaimanuMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小近環企鵝代理室燈/小鄧特倫企鵝代理室燈/小科羅拉企鵝代理室燈/小穆里懷馬努企鵝代理室燈/小塞奎懷馬努企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 AntarctornisMinorPenguinAgentRoomLightToggle。
+     對到 perispheniscusminorpenguinagentroomlighttoggle/duntroonornisminorpenguinagentroomlighttoggle/
+     kororaminorpenguinagentroomlighttoggle/muriwaimanuminorpenguinagentroomlighttoggle/
+     sequiwaimanuminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  PerispheniscusMinorPenguinAgentRoomLightToggle:'perispheniscusminorpenguinagentroomlighttoggle',
+  DuntroonornisMinorPenguinAgentRoomLightToggle:'duntroonornisminorpenguinagentroomlighttoggle',
+  KororaMinorPenguinAgentRoomLightToggle:'kororaminorpenguinagentroomlighttoggle',
+  MuriwaimanuMinorPenguinAgentRoomLightToggle:'muriwaimanuminorpenguinagentroomlighttoggle',
+  SequiwaimanuMinorPenguinAgentRoomLightToggle:'sequiwaimanuminorpenguinagentroomlighttoggle',
+  /* 小埃雷蒂企鵝代理室燈/小假王企鵝代理室燈/小扁企鵝代理室燈/小人形企鵝代理室燈/小德格企鵝代理室燈專用鍵（第 1786–1790 輪）：
+     EretiscusMinorPenguinAgentRoomLightToggle/PseudaptenodytesMinorPenguinAgentRoomLightToggle/
+     PlatydyptesMinorPenguinAgentRoomLightToggle/AnthropodyptesMinorPenguinAgentRoomLightToggle/
+     DegeMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小埃雷蒂企鵝代理室燈/小假王企鵝代理室燈/小扁企鵝代理室燈/小人形企鵝代理室燈/小德格企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 SequiwaimanuMinorPenguinAgentRoomLightToggle。
+     對到 eretiscusminorpenguinagentroomlighttoggle/pseudaptenodytesminorpenguinagentroomlighttoggle/
+     platydyptesminorpenguinagentroomlighttoggle/anthropodyptesminorpenguinagentroomlighttoggle/
+     degeminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  EretiscusMinorPenguinAgentRoomLightToggle:'eretiscusminorpenguinagentroomlighttoggle',
+  PseudaptenodytesMinorPenguinAgentRoomLightToggle:'pseudaptenodytesminorpenguinagentroomlighttoggle',
+  PlatydyptesMinorPenguinAgentRoomLightToggle:'platydyptesminorpenguinagentroomlighttoggle',
+  AnthropodyptesMinorPenguinAgentRoomLightToggle:'anthropodyptesminorpenguinagentroomlighttoggle',
+  DegeMinorPenguinAgentRoomLightToggle:'degeminorpenguinagentroomlighttoggle',
+  /* 小庫米馬努企鵝代理室燈/小克羅斯瓦利企鵝代理室燈/小古企鵝代理室燈/小人企鵝代理室燈/小印加企鵝代理室燈專用鍵（第 1791–1795 輪）：
+     KumimanuMinorPenguinAgentRoomLightToggle/CrossvalliaMinorPenguinAgentRoomLightToggle/
+     PalaeeudyptesMinorPenguinAgentRoomLightToggle/AnthropornisMinorPenguinAgentRoomLightToggle/
+     IcadyptesMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小庫米馬努企鵝代理室燈/小克羅斯瓦利企鵝代理室燈/小古企鵝代理室燈/小人企鵝代理室燈/小印加企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 DegeMinorPenguinAgentRoomLightToggle。
+     對到 kumimanuminorpenguinagentroomlighttoggle/crossvalliaminorpenguinagentroomlighttoggle/
+     palaeeudyptesminorpenguinagentroomlighttoggle/anthropornisminorpenguinagentroomlighttoggle/
+     icadyptesminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  KumimanuMinorPenguinAgentRoomLightToggle:'kumimanuminorpenguinagentroomlighttoggle',
+  CrossvalliaMinorPenguinAgentRoomLightToggle:'crossvalliaminorpenguinagentroomlighttoggle',
+  PalaeeudyptesMinorPenguinAgentRoomLightToggle:'palaeeudyptesminorpenguinagentroomlighttoggle',
+  AnthropornisMinorPenguinAgentRoomLightToggle:'anthropornisminorpenguinagentroomlighttoggle',
+  IcadyptesMinorPenguinAgentRoomLightToggle:'icadyptesminorpenguinagentroomlighttoggle',
+  /* 小秘魯企鵝代理室燈/小水王企鵝代理室燈/小馬德林企鵝代理室燈/小副王企鵝代理室燈/小古環企鵝代理室燈專用鍵（第 1796–1800 輪）：
+     PerudyptesMinorPenguinAgentRoomLightToggle/InkayacuMinorPenguinAgentRoomLightToggle/
+     MadrynornisMinorPenguinAgentRoomLightToggle/ParaptenodytesMinorPenguinAgentRoomLightToggle/
+     PalaeospheniscusMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小秘魯企鵝代理室燈/小水王企鵝代理室燈/小馬德林企鵝代理室燈/小副王企鵝代理室燈/小古環企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 IcadyptesMinorPenguinAgentRoomLightToggle。
+     對到 perudyptesminorpenguinagentroomlighttoggle/inkayacuminorpenguinagentroomlighttoggle/
+     madrynornisminorpenguinagentroomlighttoggle/paraptenodytesminorpenguinagentroomlighttoggle/
+     palaeospheniscusminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  PerudyptesMinorPenguinAgentRoomLightToggle:'perudyptesminorpenguinagentroomlighttoggle',
+  InkayacuMinorPenguinAgentRoomLightToggle:'inkayacuminorpenguinagentroomlighttoggle',
+  MadrynornisMinorPenguinAgentRoomLightToggle:'madrynornisminorpenguinagentroomlighttoggle',
+  ParaptenodytesMinorPenguinAgentRoomLightToggle:'paraptenodytesminorpenguinagentroomlighttoggle',
+  PalaeospheniscusMinorPenguinAgentRoomLightToggle:'palaeospheniscusminorpenguinagentroomlighttoggle',
+  /* 小懷塔哈企鵝代理室燈/小馬普爾斯企鵝代理室燈/小里奇企鵝代理室燈/小凱魯庫企鵝代理室燈/小懷馬努企鵝代理室燈專用鍵（第 1801–1805 輪）：
+     WaitahaMinorPenguinAgentRoomLightToggle/MarplesiMinorPenguinAgentRoomLightToggle/
+     RidgeniMinorPenguinAgentRoomLightToggle/KairukuMinorPenguinAgentRoomLightToggle/
+     WaimanuMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小懷塔哈企鵝代理室燈/小馬普爾斯企鵝代理室燈/小里奇企鵝代理室燈/小凱魯庫企鵝代理室燈/小懷馬努企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 PalaeospheniscusMinorPenguinAgentRoomLightToggle。
+     對到 waitahaminorpenguinagentroomlighttoggle/marplesiminorpenguinagentroomlighttoggle/
+     ridgeniminorpenguinagentroomlighttoggle/kairukuminorpenguinagentroomlighttoggle/
+     waimanuminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  WaitahaMinorPenguinAgentRoomLightToggle:'waitahaminorpenguinagentroomlighttoggle',
+  MarplesiMinorPenguinAgentRoomLightToggle:'marplesiminorpenguinagentroomlighttoggle',
+  RidgeniMinorPenguinAgentRoomLightToggle:'ridgeniminorpenguinagentroomlighttoggle',
+  KairukuMinorPenguinAgentRoomLightToggle:'kairukuminorpenguinagentroomlighttoggle',
+  WaimanuMinorPenguinAgentRoomLightToggle:'waimanuminorpenguinagentroomlighttoggle',
+  /* 小黃眼企鵝代理室燈/小企鵝科代理室燈/小企鵝目代理室燈/小福斯特企鵝代理室燈/小巴塔哥尼亞企鵝代理室燈專用鍵（第 1806–1810 輪）：
+     MegadyptesMinorPenguinAgentRoomLightToggle/SpheniscidaeMinorPenguinAgentRoomLightToggle/
+     SphenisciformesMinorPenguinAgentRoomLightToggle/ForsteriMinorPenguinAgentRoomLightToggle/
+     PatagonicusMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小黃眼企鵝代理室燈/小企鵝科代理室燈/小企鵝目代理室燈/小福斯特企鵝代理室燈/小巴塔哥尼亞企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 WaimanuMinorPenguinAgentRoomLightToggle。
+     對到 megadyptesminorpenguinagentroomlighttoggle/spheniscidaeminorpenguinagentroomlighttoggle/
+     sphenisciformesminorpenguinagentroomlighttoggle/forsteriminorpenguinagentroomlighttoggle/
+     patagonicusminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  MegadyptesMinorPenguinAgentRoomLightToggle:'megadyptesminorpenguinagentroomlighttoggle',
+  SpheniscidaeMinorPenguinAgentRoomLightToggle:'spheniscidaeminorpenguinagentroomlighttoggle',
+  SphenisciformesMinorPenguinAgentRoomLightToggle:'sphenisciformesminorpenguinagentroomlighttoggle',
+  ForsteriMinorPenguinAgentRoomLightToggle:'forsteriminorpenguinagentroomlighttoggle',
+  PatagonicusMinorPenguinAgentRoomLightToggle:'patagonicusminorpenguinagentroomlighttoggle',
+  /* 小金冠企鵝代理室燈/小史氏企鵝代理室燈/小厚嘴企鵝代理室燈/小強壯企鵝代理室燈/小菲氏企鵝代理室燈專用鍵（第 1811–1815 輪）：
+     ChrysolophusMinorPenguinAgentRoomLightToggle/SchlegeliMinorPenguinAgentRoomLightToggle/
+     PachyrhynchusMinorPenguinAgentRoomLightToggle/RobustusMinorPenguinAgentRoomLightToggle/
+     FilholiMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小金冠企鵝代理室燈/小史氏企鵝代理室燈/小厚嘴企鵝代理室燈/小強壯企鵝代理室燈/小菲氏企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 PatagonicusMinorPenguinAgentRoomLightToggle。
+     對到 chrysolophusminorpenguinagentroomlighttoggle/schlegeliminorpenguinagentroomlighttoggle/
+     pachyrhynchusminorpenguinagentroomlighttoggle/robustusminorpenguinagentroomlighttoggle/
+     filholiminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ChrysolophusMinorPenguinAgentRoomLightToggle:'chrysolophusminorpenguinagentroomlighttoggle',
+  SchlegeliMinorPenguinAgentRoomLightToggle:'schlegeliminorpenguinagentroomlighttoggle',
+  PachyrhynchusMinorPenguinAgentRoomLightToggle:'pachyrhynchusminorpenguinagentroomlighttoggle',
+  RobustusMinorPenguinAgentRoomLightToggle:'robustusminorpenguinagentroomlighttoggle',
+  FilholiMinorPenguinAgentRoomLightToggle:'filholiminorpenguinagentroomlighttoggle',
+  /* 小金眉企鵝代理室燈/小南極種企鵝代理室燈/小巴布亞種企鵝代理室燈/小阿德利種企鵝代理室燈/小非洲種企鵝代理室燈專用鍵（第 1816–1820 輪）：
+     ChrysocomeMinorPenguinAgentRoomLightToggle/AntarcticaMinorPenguinAgentRoomLightToggle/
+     PapuaMinorPenguinAgentRoomLightToggle/AdeliaeMinorPenguinAgentRoomLightToggle/
+     DemersusMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小金眉企鵝代理室燈/小南極種企鵝代理室燈/小巴布亞種企鵝代理室燈/小阿德利種企鵝代理室燈/小非洲種企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 FilholiMinorPenguinAgentRoomLightToggle。
+     對到 chrysocomeminorpenguinagentroomlighttoggle/antarcticaminorpenguinagentroomlighttoggle/
+     papuaminorpenguinagentroomlighttoggle/adeliaeminorpenguinagentroomlighttoggle/
+     demersusminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ChrysocomeMinorPenguinAgentRoomLightToggle:'chrysocomeminorpenguinagentroomlighttoggle',
+  AntarcticaMinorPenguinAgentRoomLightToggle:'antarcticaminorpenguinagentroomlighttoggle',
+  PapuaMinorPenguinAgentRoomLightToggle:'papuaminorpenguinagentroomlighttoggle',
+  AdeliaeMinorPenguinAgentRoomLightToggle:'adeliaeminorpenguinagentroomlighttoggle',
+  DemersusMinorPenguinAgentRoomLightToggle:'demersusminorpenguinagentroomlighttoggle',
+  /* 小洪堡種企鵝代理室燈/小麥哲倫種企鵝代理室燈/小加拉巴哥種企鵝代理室燈/小小藍種企鵝代理室燈/小白鰭種企鵝代理室燈專用鍵（第 1821–1825 輪）：
+     HumboldtiMinorPenguinAgentRoomLightToggle/MagellanicusMinorPenguinAgentRoomLightToggle/
+     MendiculusMinorPenguinAgentRoomLightToggle/MinorMinorPenguinAgentRoomLightToggle/
+     AlbosignataMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小洪堡種企鵝代理室燈/小麥哲倫種企鵝代理室燈/小加拉巴哥種企鵝代理室燈/小小藍種企鵝代理室燈/小白鰭種企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 DemersusMinorPenguinAgentRoomLightToggle。
+     對到 humboldtiminorpenguinagentroomlighttoggle/magellanicusminorpenguinagentroomlighttoggle/
+     mendiculusminorpenguinagentroomlighttoggle/minorminorpenguinagentroomlighttoggle/
+     albosignataminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  HumboldtiMinorPenguinAgentRoomLightToggle:'humboldtiminorpenguinagentroomlighttoggle',
+  MagellanicusMinorPenguinAgentRoomLightToggle:'magellanicusminorpenguinagentroomlighttoggle',
+  MendiculusMinorPenguinAgentRoomLightToggle:'mendiculusminorpenguinagentroomlighttoggle',
+  MinorMinorPenguinAgentRoomLightToggle:'minorminorpenguinagentroomlighttoggle',
+  AlbosignataMinorPenguinAgentRoomLightToggle:'albosignataminorpenguinagentroomlighttoggle',
+  /* 小變異種企鵝代理室燈/小伊雷代爾種企鵝代理室燈/小新荷蘭種企鵝代理室燈/小烏迪納種企鵝代理室燈/小對蹠種企鵝代理室燈專用鍵（第 1826–1830 輪）：
+     VariabilisMinorPenguinAgentRoomLightToggle/IredaleiMinorPenguinAgentRoomLightToggle/
+     NovaehollandiaeMinorPenguinAgentRoomLightToggle/UndinaMinorPenguinAgentRoomLightToggle/
+     AntipodesMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小變異種企鵝代理室燈/小伊雷代爾種企鵝代理室燈/小新荷蘭種企鵝代理室燈/小烏迪納種企鵝代理室燈/小對蹠種企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 AlbosignataMinorPenguinAgentRoomLightToggle。
+     對到 variabilisminorpenguinagentroomlighttoggle/iredaleiminorpenguinagentroomlighttoggle/
+     novaehollandiaeminorpenguinagentroomlighttoggle/undinaminorpenguinagentroomlighttoggle/
+     antipodesminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  VariabilisMinorPenguinAgentRoomLightToggle:'variabilisminorpenguinagentroomlighttoggle',
+  IredaleiMinorPenguinAgentRoomLightToggle:'iredaleiminorpenguinagentroomlighttoggle',
+  NovaehollandiaeMinorPenguinAgentRoomLightToggle:'novaehollandiaeminorpenguinagentroomlighttoggle',
+  UndinaMinorPenguinAgentRoomLightToggle:'undinaminorpenguinagentroomlighttoggle',
+  AntipodesMinorPenguinAgentRoomLightToggle:'antipodesminorpenguinagentroomlighttoggle',
+  /* 小莫斯利種企鵝代理室燈/小史克拉特種企鵝代理室燈/小查塔姆種企鵝代理室燈/小懷塔哈種企鵝代理室燈/小黃眼種企鵝代理室燈專用鍵（第 1831–1835 輪）：
+     MoseleyiMinorPenguinAgentRoomLightToggle/SclateriMinorPenguinAgentRoomLightToggle/
+     ChathamensisMinorPenguinAgentRoomLightToggle/WaitahaensisMinorPenguinAgentRoomLightToggle/
+     HoihoiMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小莫斯利種企鵝代理室燈/小史克拉特種企鵝代理室燈/小查塔姆種企鵝代理室燈/小懷塔哈種企鵝代理室燈/小黃眼種企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 AntipodesMinorPenguinAgentRoomLightToggle。
+     對到 moseleyiminorpenguinagentroomlighttoggle/sclateriminorpenguinagentroomlighttoggle/
+     chathamensisminorpenguinagentroomlighttoggle/waitahaensisminorpenguinagentroomlighttoggle/
+     hoihoiminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  MoseleyiMinorPenguinAgentRoomLightToggle:'moseleyiminorpenguinagentroomlighttoggle',
+  SclateriMinorPenguinAgentRoomLightToggle:'sclateriminorpenguinagentroomlighttoggle',
+  ChathamensisMinorPenguinAgentRoomLightToggle:'chathamensisminorpenguinagentroomlighttoggle',
+  WaitahaensisMinorPenguinAgentRoomLightToggle:'waitahaensisminorpenguinagentroomlighttoggle',
+  HoihoiMinorPenguinAgentRoomLightToggle:'hoihoiminorpenguinagentroomlighttoggle',
+  /* 小王企鵝屬代理室燈/小阿德利企鵝屬代理室燈/小環企鵝屬代理室燈/小小企鵝屬代理室燈/小冠企鵝屬代理室燈專用鍵（第 1836–1840 輪）：
+     AptenodytesMinorPenguinAgentRoomLightToggle/PygoscelisMinorPenguinAgentRoomLightToggle/
+     SpheniscusMinorPenguinAgentRoomLightToggle/EudyptulaMinorPenguinAgentRoomLightToggle/
+     EudyptesMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小王企鵝屬代理室燈/小阿德利企鵝屬代理室燈/小環企鵝屬代理室燈/小小企鵝屬代理室燈/小冠企鵝屬代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 HoihoiMinorPenguinAgentRoomLightToggle。
+     對到 aptenodytesminorpenguinagentroomlighttoggle/pygoscelisminorpenguinagentroomlighttoggle/
+     spheniscusminorpenguinagentroomlighttoggle/eudyptulaminorpenguinagentroomlighttoggle/
+     eudyptesminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  AptenodytesMinorPenguinAgentRoomLightToggle:'aptenodytesminorpenguinagentroomlighttoggle',
+  PygoscelisMinorPenguinAgentRoomLightToggle:'pygoscelisminorpenguinagentroomlighttoggle',
+  SpheniscusMinorPenguinAgentRoomLightToggle:'spheniscusminorpenguinagentroomlighttoggle',
+  EudyptulaMinorPenguinAgentRoomLightToggle:'eudyptulaminorpenguinagentroomlighttoggle',
+  EudyptesMinorPenguinAgentRoomLightToggle:'eudyptesminorpenguinagentroomlighttoggle',
+  /* 小企鵝亞科代理室燈/小王企鵝亞科代理室燈/小阿德利企鵝亞科代理室燈/小冠企鵝亞科代理室燈/小企鵝族代理室燈專用鍵（第 1841–1845 輪）：
+     SpheniscinaeMinorPenguinAgentRoomLightToggle/AptenodytinaeMinorPenguinAgentRoomLightToggle/
+     PygoscelinaeMinorPenguinAgentRoomLightToggle/EudyptinaeMinorPenguinAgentRoomLightToggle/
+     SphenisciniMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小企鵝亞科代理室燈/小王企鵝亞科代理室燈/小阿德利企鵝亞科代理室燈/小冠企鵝亞科代理室燈/小企鵝族代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 EudyptesMinorPenguinAgentRoomLightToggle。
+     對到 spheniscinaeminorpenguinagentroomlighttoggle/aptenodytinaeminorpenguinagentroomlighttoggle/
+     pygoscelinaeminorpenguinagentroomlighttoggle/eudyptinaeminorpenguinagentroomlighttoggle/
+     sphenisciniminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SpheniscinaeMinorPenguinAgentRoomLightToggle:'spheniscinaeminorpenguinagentroomlighttoggle',
+  AptenodytinaeMinorPenguinAgentRoomLightToggle:'aptenodytinaeminorpenguinagentroomlighttoggle',
+  PygoscelinaeMinorPenguinAgentRoomLightToggle:'pygoscelinaeminorpenguinagentroomlighttoggle',
+  EudyptinaeMinorPenguinAgentRoomLightToggle:'eudyptinaeminorpenguinagentroomlighttoggle',
+  SphenisciniMinorPenguinAgentRoomLightToggle:'sphenisciniminorpenguinagentroomlighttoggle',
+  /* 小王企鵝族代理室燈/小阿德利企鵝族代理室燈/小冠企鵝族代理室燈/小小企鵝族代理室燈/小黃眼企鵝族代理室燈專用鍵（第 1846–1850 輪）：
+     AptenodytiniMinorPenguinAgentRoomLightToggle/PygosceliniMinorPenguinAgentRoomLightToggle/
+     EudyptiniMinorPenguinAgentRoomLightToggle/EudyptuliniMinorPenguinAgentRoomLightToggle/
+     MegadyptiniMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小王企鵝族代理室燈/小阿德利企鵝族代理室燈/小冠企鵝族代理室燈/小小企鵝族代理室燈/小黃眼企鵝族代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 SphenisciniMinorPenguinAgentRoomLightToggle。
+     對到 aptenodytiniminorpenguinagentroomlighttoggle/pygosceliniminorpenguinagentroomlighttoggle/
+     eudyptiniminorpenguinagentroomlighttoggle/eudyptuliniminorpenguinagentroomlighttoggle/
+     megadyptiniminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  AptenodytiniMinorPenguinAgentRoomLightToggle:'aptenodytiniminorpenguinagentroomlighttoggle',
+  PygosceliniMinorPenguinAgentRoomLightToggle:'pygosceliniminorpenguinagentroomlighttoggle',
+  EudyptiniMinorPenguinAgentRoomLightToggle:'eudyptiniminorpenguinagentroomlighttoggle',
+  EudyptuliniMinorPenguinAgentRoomLightToggle:'eudyptuliniminorpenguinagentroomlighttoggle',
+  MegadyptiniMinorPenguinAgentRoomLightToggle:'megadyptiniminorpenguinagentroomlighttoggle',
+  /* 小企鵝亞族代理室燈/小王企鵝亞族代理室燈/小阿德利企鵝亞族代理室燈/小冠企鵝亞族代理室燈/小小企鵝亞族代理室燈專用鍵（第 1851–1855 輪）：
+     SpheniscinaMinorPenguinAgentRoomLightToggle/AptenodytinaMinorPenguinAgentRoomLightToggle/
+     PygoscelinaMinorPenguinAgentRoomLightToggle/EudyptinaMinorPenguinAgentRoomLightToggle/
+     EudyptulinaMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小企鵝亞族代理室燈/小王企鵝亞族代理室燈/小阿德利企鵝亞族代理室燈/小冠企鵝亞族代理室燈/小小企鵝亞族代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 MegadyptiniMinorPenguinAgentRoomLightToggle。
+     對到 spheniscinaminorpenguinagentroomlighttoggle/aptenodytinaminorpenguinagentroomlighttoggle/
+     pygoscelinaminorpenguinagentroomlighttoggle/eudyptinaminorpenguinagentroomlighttoggle/
+     eudyptulinaminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SpheniscinaMinorPenguinAgentRoomLightToggle:'spheniscinaminorpenguinagentroomlighttoggle',
+  AptenodytinaMinorPenguinAgentRoomLightToggle:'aptenodytinaminorpenguinagentroomlighttoggle',
+  PygoscelinaMinorPenguinAgentRoomLightToggle:'pygoscelinaminorpenguinagentroomlighttoggle',
+  EudyptinaMinorPenguinAgentRoomLightToggle:'eudyptinaminorpenguinagentroomlighttoggle',
+  EudyptulinaMinorPenguinAgentRoomLightToggle:'eudyptulinaminorpenguinagentroomlighttoggle',
+  /* 小黃眼企鵝亞族代理室燈/小企鵝總科代理室燈/小王企鵝總科代理室燈/小阿德利企鵝總科代理室燈/小冠企鵝總科代理室燈專用鍵（第 1856–1860 輪）：
+     MegadyptinaMinorPenguinAgentRoomLightToggle/SpheniscoideaMinorPenguinAgentRoomLightToggle/
+     AptenodytoideaMinorPenguinAgentRoomLightToggle/PygosceloideaMinorPenguinAgentRoomLightToggle/
+     EudyptoideaMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小黃眼企鵝亞族代理室燈/小企鵝總科代理室燈/小王企鵝總科代理室燈/小阿德利企鵝總科代理室燈/小冠企鵝總科代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 EudyptulinaMinorPenguinAgentRoomLightToggle。
+     對到 megadyptinaminorpenguinagentroomlighttoggle/spheniscoideaminorpenguinagentroomlighttoggle/
+     aptenodytoideaminorpenguinagentroomlighttoggle/pygosceloideaminorpenguinagentroomlighttoggle/
+     eudyptoideaminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  MegadyptinaMinorPenguinAgentRoomLightToggle:'megadyptinaminorpenguinagentroomlighttoggle',
+  SpheniscoideaMinorPenguinAgentRoomLightToggle:'spheniscoideaminorpenguinagentroomlighttoggle',
+  AptenodytoideaMinorPenguinAgentRoomLightToggle:'aptenodytoideaminorpenguinagentroomlighttoggle',
+  PygosceloideaMinorPenguinAgentRoomLightToggle:'pygosceloideaminorpenguinagentroomlighttoggle',
+  EudyptoideaMinorPenguinAgentRoomLightToggle:'eudyptoideaminorpenguinagentroomlighttoggle',
+  /* 小小企鵝總科代理室燈/小黃眼企鵝總科代理室燈/小企鵝下目代理室燈/小王企鵝下目代理室燈/小阿德利企鵝下目代理室燈專用鍵（第 1861–1865 輪）：
+     EudyptuloideaMinorPenguinAgentRoomLightToggle/MegadyptoideaMinorPenguinAgentRoomLightToggle/
+     SpheniscimorphaeMinorPenguinAgentRoomLightToggle/AptenodytimorphaeMinorPenguinAgentRoomLightToggle/
+     PygoscelimorphaeMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小小企鵝總科代理室燈/小黃眼企鵝總科代理室燈/小企鵝下目代理室燈/小王企鵝下目代理室燈/小阿德利企鵝下目代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 EudyptoideaMinorPenguinAgentRoomLightToggle。
+     對到 eudyptuloideaminorpenguinagentroomlighttoggle/megadyptoideaminorpenguinagentroomlighttoggle/
+     spheniscimorphaeminorpenguinagentroomlighttoggle/aptenodytimorphaeminorpenguinagentroomlighttoggle/
+     pygoscelimorphaeminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  EudyptuloideaMinorPenguinAgentRoomLightToggle:'eudyptuloideaminorpenguinagentroomlighttoggle',
+  MegadyptoideaMinorPenguinAgentRoomLightToggle:'megadyptoideaminorpenguinagentroomlighttoggle',
+  SpheniscimorphaeMinorPenguinAgentRoomLightToggle:'spheniscimorphaeminorpenguinagentroomlighttoggle',
+  AptenodytimorphaeMinorPenguinAgentRoomLightToggle:'aptenodytimorphaeminorpenguinagentroomlighttoggle',
+  PygoscelimorphaeMinorPenguinAgentRoomLightToggle:'pygoscelimorphaeminorpenguinagentroomlighttoggle',
+  /* 小冠企鵝下目代理室燈/小小企鵝下目代理室燈/小黃眼企鵝下目代理室燈/小企鵝派代理室燈/小王企鵝派代理室燈專用鍵（第 1866–1870 輪）：
+     EudyptimorphaeMinorPenguinAgentRoomLightToggle/EudyptulimorphaeMinorPenguinAgentRoomLightToggle/
+     MegadyptimorphaeMinorPenguinAgentRoomLightToggle/SpheniscidesMinorPenguinAgentRoomLightToggle/
+     AptenodytidesMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小冠企鵝下目代理室燈/小小企鵝下目代理室燈/小黃眼企鵝下目代理室燈/小企鵝派代理室燈/小王企鵝派代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 PygoscelimorphaeMinorPenguinAgentRoomLightToggle。
+     對到 eudyptimorphaeminorpenguinagentroomlighttoggle/eudyptulimorphaeminorpenguinagentroomlighttoggle/
+     megadyptimorphaeminorpenguinagentroomlighttoggle/spheniscidesminorpenguinagentroomlighttoggle/
+     aptenodytidesminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  EudyptimorphaeMinorPenguinAgentRoomLightToggle:'eudyptimorphaeminorpenguinagentroomlighttoggle',
+  EudyptulimorphaeMinorPenguinAgentRoomLightToggle:'eudyptulimorphaeminorpenguinagentroomlighttoggle',
+  MegadyptimorphaeMinorPenguinAgentRoomLightToggle:'megadyptimorphaeminorpenguinagentroomlighttoggle',
+  SpheniscidesMinorPenguinAgentRoomLightToggle:'spheniscidesminorpenguinagentroomlighttoggle',
+  AptenodytidesMinorPenguinAgentRoomLightToggle:'aptenodytidesminorpenguinagentroomlighttoggle',
+  /* 小阿德利企鵝派代理室燈/小冠企鵝派代理室燈/小小企鵝派代理室燈/小黃眼企鵝派代理室燈/小企鵝類群代理室燈專用鍵（第 1871–1875 輪）：
+     PygoscelidesMinorPenguinAgentRoomLightToggle/EudyptidesMinorPenguinAgentRoomLightToggle/
+     EudyptulidesMinorPenguinAgentRoomLightToggle/MegadyptidesMinorPenguinAgentRoomLightToggle/
+     SpheniscanaMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小阿德利企鵝派代理室燈/小冠企鵝派代理室燈/小小企鵝派代理室燈/小黃眼企鵝派代理室燈/小企鵝類群代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 AptenodytidesMinorPenguinAgentRoomLightToggle。
+     對到 pygoscelidesminorpenguinagentroomlighttoggle/eudyptidesminorpenguinagentroomlighttoggle/
+     eudyptulidesminorpenguinagentroomlighttoggle/megadyptidesminorpenguinagentroomlighttoggle/
+     spheniscanaminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  PygoscelidesMinorPenguinAgentRoomLightToggle:'pygoscelidesminorpenguinagentroomlighttoggle',
+  EudyptidesMinorPenguinAgentRoomLightToggle:'eudyptidesminorpenguinagentroomlighttoggle',
+  EudyptulidesMinorPenguinAgentRoomLightToggle:'eudyptulidesminorpenguinagentroomlighttoggle',
+  MegadyptidesMinorPenguinAgentRoomLightToggle:'megadyptidesminorpenguinagentroomlighttoggle',
+  SpheniscanaMinorPenguinAgentRoomLightToggle:'spheniscanaminorpenguinagentroomlighttoggle',
+  /* 小王企鵝類群代理室燈/小阿德利企鵝類群代理室燈/小冠企鵝類群代理室燈/小小企鵝類群代理室燈/小黃眼企鵝類群代理室燈專用鍵（第 1876–1880 輪）：
+     AptenodytanaMinorPenguinAgentRoomLightToggle/PygoscelanaMinorPenguinAgentRoomLightToggle/EudyptanaMinorPenguinAgentRoomLightToggle/EudyptulanaMinorPenguinAgentRoomLightToggle/MegadyptanaMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小王企鵝類群代理室燈/小阿德利企鵝類群代理室燈/小冠企鵝類群代理室燈/小小企鵝類群代理室燈/小黃眼企鵝類群代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 SpheniscanaMinorPenguinAgentRoomLightToggle。
+     對到 aptenodytanaminorpenguinagentroomlighttoggle/pygoscelanaminorpenguinagentroomlighttoggle/eudyptanaminorpenguinagentroomlighttoggle/eudyptulanaminorpenguinagentroomlighttoggle/megadyptanaminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  AptenodytanaMinorPenguinAgentRoomLightToggle:'aptenodytanaminorpenguinagentroomlighttoggle',
+  PygoscelanaMinorPenguinAgentRoomLightToggle:'pygoscelanaminorpenguinagentroomlighttoggle',
+  EudyptanaMinorPenguinAgentRoomLightToggle:'eudyptanaminorpenguinagentroomlighttoggle',
+  EudyptulanaMinorPenguinAgentRoomLightToggle:'eudyptulanaminorpenguinagentroomlighttoggle',
+  MegadyptanaMinorPenguinAgentRoomLightToggle:'megadyptanaminorpenguinagentroomlighttoggle',
+  /* 小企鵝亞目代理室燈/小王企鵝亞目代理室燈/小阿德利企鵝亞目代理室燈/小冠企鵝亞目代理室燈/小小企鵝亞目代理室燈專用鍵（第 1881–1885 輪）：
+     SpheniscoideiMinorPenguinAgentRoomLightToggle/AptenodytoideiMinorPenguinAgentRoomLightToggle/PygosceloideiMinorPenguinAgentRoomLightToggle/EudyptoideiMinorPenguinAgentRoomLightToggle/EudyptuloideiMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小企鵝亞目代理室燈/小王企鵝亞目代理室燈/小阿德利企鵝亞目代理室燈/小冠企鵝亞目代理室燈/小小企鵝亞目代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 MegadyptanaMinorPenguinAgentRoomLightToggle。
+     對到 spheniscoideiminorpenguinagentroomlighttoggle/aptenodytoideiminorpenguinagentroomlighttoggle/pygosceloideiminorpenguinagentroomlighttoggle/eudyptoideiminorpenguinagentroomlighttoggle/eudyptuloideiminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SpheniscoideiMinorPenguinAgentRoomLightToggle:'spheniscoideiminorpenguinagentroomlighttoggle',
+  AptenodytoideiMinorPenguinAgentRoomLightToggle:'aptenodytoideiminorpenguinagentroomlighttoggle',
+  PygosceloideiMinorPenguinAgentRoomLightToggle:'pygosceloideiminorpenguinagentroomlighttoggle',
+  EudyptoideiMinorPenguinAgentRoomLightToggle:'eudyptoideiminorpenguinagentroomlighttoggle',
+  EudyptuloideiMinorPenguinAgentRoomLightToggle:'eudyptuloideiminorpenguinagentroomlighttoggle',
+  /* 小黃眼企鵝亞目代理室燈/小企鵝亞總科代理室燈/小王企鵝亞總科代理室燈/小阿德利企鵝亞總科代理室燈/小冠企鵝亞總科代理室燈專用鍵（第 1886–1890 輪）：
+     MegadyptoideiMinorPenguinAgentRoomLightToggle/SpheniscoideaeMinorPenguinAgentRoomLightToggle/AptenodytoideaeMinorPenguinAgentRoomLightToggle/PygosceloideaeMinorPenguinAgentRoomLightToggle/EudyptoideaeMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小黃眼企鵝亞目代理室燈/小企鵝亞總科代理室燈/小王企鵝亞總科代理室燈/小阿德利企鵝亞總科代理室燈/小冠企鵝亞總科代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 EudyptuloideiMinorPenguinAgentRoomLightToggle。
+     對到 megadyptoideiminorpenguinagentroomlighttoggle/spheniscoideaeminorpenguinagentroomlighttoggle/aptenodytoideaeminorpenguinagentroomlighttoggle/pygosceloideaeminorpenguinagentroomlighttoggle/eudyptoideaeminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  MegadyptoideiMinorPenguinAgentRoomLightToggle:'megadyptoideiminorpenguinagentroomlighttoggle',
+  SpheniscoideaeMinorPenguinAgentRoomLightToggle:'spheniscoideaeminorpenguinagentroomlighttoggle',
+  AptenodytoideaeMinorPenguinAgentRoomLightToggle:'aptenodytoideaeminorpenguinagentroomlighttoggle',
+  PygosceloideaeMinorPenguinAgentRoomLightToggle:'pygosceloideaeminorpenguinagentroomlighttoggle',
+  EudyptoideaeMinorPenguinAgentRoomLightToggle:'eudyptoideaeminorpenguinagentroomlighttoggle',
+  /* 小小企鵝亞總科代理室燈/小黃眼企鵝亞總科代理室燈/小企鵝下總科代理室燈/小王企鵝下總科代理室燈/小阿德利企鵝下總科代理室燈專用鍵（第 1891–1895 輪）：
+     EudyptuloideaeMinorPenguinAgentRoomLightToggle/MegadyptoideaeMinorPenguinAgentRoomLightToggle/SpheniscoideinaMinorPenguinAgentRoomLightToggle/AptenodytoideinaMinorPenguinAgentRoomLightToggle/PygosceloideinaMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小小企鵝亞總科代理室燈/小黃眼企鵝亞總科代理室燈/小企鵝下總科代理室燈/小王企鵝下總科代理室燈/小阿德利企鵝下總科代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 EudyptoideaeMinorPenguinAgentRoomLightToggle。
+     對到 eudyptuloideaeminorpenguinagentroomlighttoggle/megadyptoideaeminorpenguinagentroomlighttoggle/spheniscoideinaminorpenguinagentroomlighttoggle/aptenodytoideinaminorpenguinagentroomlighttoggle/pygosceloideinaminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  EudyptuloideaeMinorPenguinAgentRoomLightToggle:'eudyptuloideaeminorpenguinagentroomlighttoggle',
+  MegadyptoideaeMinorPenguinAgentRoomLightToggle:'megadyptoideaeminorpenguinagentroomlighttoggle',
+  SpheniscoideinaMinorPenguinAgentRoomLightToggle:'spheniscoideinaminorpenguinagentroomlighttoggle',
+  AptenodytoideinaMinorPenguinAgentRoomLightToggle:'aptenodytoideinaminorpenguinagentroomlighttoggle',
+  PygosceloideinaMinorPenguinAgentRoomLightToggle:'pygosceloideinaminorpenguinagentroomlighttoggle',
+  /* 小冠企鵝下總科代理室燈/小小企鵝下總科代理室燈/小黃眼企鵝下總科代理室燈/小企鵝總科類群代理室燈/小王企鵝總科類群代理室燈專用鍵（第 1896–1900 輪）：
+     EudyptoideinaMinorPenguinAgentRoomLightToggle/EudyptuloideinaMinorPenguinAgentRoomLightToggle/MegadyptoideinaMinorPenguinAgentRoomLightToggle/SpheniscoideanaMinorPenguinAgentRoomLightToggle/AptenodytoideanaMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小冠企鵝下總科代理室燈/小小企鵝下總科代理室燈/小黃眼企鵝下總科代理室燈/小企鵝總科類群代理室燈/小王企鵝總科類群代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 PygosceloideinaMinorPenguinAgentRoomLightToggle。
+     對到 eudyptoideinaminorpenguinagentroomlighttoggle/eudyptuloideinaminorpenguinagentroomlighttoggle/megadyptoideinaminorpenguinagentroomlighttoggle/spheniscoideanaminorpenguinagentroomlighttoggle/aptenodytoideanaminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  EudyptoideinaMinorPenguinAgentRoomLightToggle:'eudyptoideinaminorpenguinagentroomlighttoggle',
+  EudyptuloideinaMinorPenguinAgentRoomLightToggle:'eudyptuloideinaminorpenguinagentroomlighttoggle',
+  MegadyptoideinaMinorPenguinAgentRoomLightToggle:'megadyptoideinaminorpenguinagentroomlighttoggle',
+  SpheniscoideanaMinorPenguinAgentRoomLightToggle:'spheniscoideanaminorpenguinagentroomlighttoggle',
+  AptenodytoideanaMinorPenguinAgentRoomLightToggle:'aptenodytoideanaminorpenguinagentroomlighttoggle',
+  /* 小阿德利企鵝總科類群代理室燈/小冠企鵝總科類群代理室燈/小小企鵝總科類群代理室燈/小黃眼企鵝總科類群代理室燈/小企鵝總科派代理室燈專用鍵（第 1901–1905 輪）：
+     PygosceloideanaMinorPenguinAgentRoomLightToggle/EudyptoideanaMinorPenguinAgentRoomLightToggle/EudyptuloideanaMinorPenguinAgentRoomLightToggle/MegadyptoideanaMinorPenguinAgentRoomLightToggle/SpheniscoideidesMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小阿德利企鵝總科類群代理室燈/小冠企鵝總科類群代理室燈/小小企鵝總科類群代理室燈/小黃眼企鵝總科類群代理室燈/小企鵝總科派代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 AptenodytoideanaMinorPenguinAgentRoomLightToggle。
+     對到 pygosceloideanaminorpenguinagentroomlighttoggle/eudyptoideanaminorpenguinagentroomlighttoggle/eudyptuloideanaminorpenguinagentroomlighttoggle/megadyptoideanaminorpenguinagentroomlighttoggle/spheniscoideidesminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  PygosceloideanaMinorPenguinAgentRoomLightToggle:'pygosceloideanaminorpenguinagentroomlighttoggle',
+  EudyptoideanaMinorPenguinAgentRoomLightToggle:'eudyptoideanaminorpenguinagentroomlighttoggle',
+  EudyptuloideanaMinorPenguinAgentRoomLightToggle:'eudyptuloideanaminorpenguinagentroomlighttoggle',
+  MegadyptoideanaMinorPenguinAgentRoomLightToggle:'megadyptoideanaminorpenguinagentroomlighttoggle',
+  SpheniscoideidesMinorPenguinAgentRoomLightToggle:'spheniscoideidesminorpenguinagentroomlighttoggle',
+  /* 小王企鵝總科派代理室燈/小阿德利企鵝總科派代理室燈/小冠企鵝總科派代理室燈/小小企鵝總科派代理室燈/小黃眼企鵝總科派代理室燈專用鍵（第 1906–1910 輪）：
+     AptenodytoideidesMinorPenguinAgentRoomLightToggle/PygosceloideidesMinorPenguinAgentRoomLightToggle/EudyptoideidesMinorPenguinAgentRoomLightToggle/EudyptuloideidesMinorPenguinAgentRoomLightToggle/MegadyptoideidesMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小王企鵝總科派代理室燈/小阿德利企鵝總科派代理室燈/小冠企鵝總科派代理室燈/小小企鵝總科派代理室燈/小黃眼企鵝總科派代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 SpheniscoideidesMinorPenguinAgentRoomLightToggle。
+     對到 aptenodytoideidesminorpenguinagentroomlighttoggle/pygosceloideidesminorpenguinagentroomlighttoggle/eudyptoideidesminorpenguinagentroomlighttoggle/eudyptuloideidesminorpenguinagentroomlighttoggle/megadyptoideidesminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  AptenodytoideidesMinorPenguinAgentRoomLightToggle:'aptenodytoideidesminorpenguinagentroomlighttoggle',
+  PygosceloideidesMinorPenguinAgentRoomLightToggle:'pygosceloideidesminorpenguinagentroomlighttoggle',
+  EudyptoideidesMinorPenguinAgentRoomLightToggle:'eudyptoideidesminorpenguinagentroomlighttoggle',
+  EudyptuloideidesMinorPenguinAgentRoomLightToggle:'eudyptuloideidesminorpenguinagentroomlighttoggle',
+  MegadyptoideidesMinorPenguinAgentRoomLightToggle:'megadyptoideidesminorpenguinagentroomlighttoggle',
+  /* 小企鵝總科亞科代理室燈/小王企鵝總科亞科代理室燈/小阿德利企鵝總科亞科代理室燈/小冠企鵝總科亞科代理室燈/小小企鵝總科亞科代理室燈專用鍵（第 1911–1915 輪）：
+     SpheniscoideinaeMinorPenguinAgentRoomLightToggle/AptenodytoideinaeMinorPenguinAgentRoomLightToggle/PygosceloideinaeMinorPenguinAgentRoomLightToggle/EudyptoideinaeMinorPenguinAgentRoomLightToggle/EudyptuloideinaeMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小企鵝總科亞科代理室燈/小王企鵝總科亞科代理室燈/小阿德利企鵝總科亞科代理室燈/小冠企鵝總科亞科代理室燈/小小企鵝總科亞科代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 MegadyptoideidesMinorPenguinAgentRoomLightToggle。
+     對到 spheniscoideinaeminorpenguinagentroomlighttoggle/aptenodytoideinaeminorpenguinagentroomlighttoggle/pygosceloideinaeminorpenguinagentroomlighttoggle/eudyptoideinaeminorpenguinagentroomlighttoggle/eudyptuloideinaeminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SpheniscoideinaeMinorPenguinAgentRoomLightToggle:'spheniscoideinaeminorpenguinagentroomlighttoggle',
+  AptenodytoideinaeMinorPenguinAgentRoomLightToggle:'aptenodytoideinaeminorpenguinagentroomlighttoggle',
+  PygosceloideinaeMinorPenguinAgentRoomLightToggle:'pygosceloideinaeminorpenguinagentroomlighttoggle',
+  EudyptoideinaeMinorPenguinAgentRoomLightToggle:'eudyptoideinaeminorpenguinagentroomlighttoggle',
+  EudyptuloideinaeMinorPenguinAgentRoomLightToggle:'eudyptuloideinaeminorpenguinagentroomlighttoggle',
+  /* 小黃眼企鵝總科亞科代理室燈/小企鵝總科族代理室燈/小王企鵝總科族代理室燈/小阿德利企鵝總科族代理室燈/小冠企鵝總科族代理室燈專用鍵（第 1916–1920 輪）：
+     MegadyptoideinaeMinorPenguinAgentRoomLightToggle/SpheniscoideiniMinorPenguinAgentRoomLightToggle/AptenodytoideiniMinorPenguinAgentRoomLightToggle/PygosceloideiniMinorPenguinAgentRoomLightToggle/EudyptoideiniMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小黃眼企鵝總科亞科代理室燈/小企鵝總科族代理室燈/小王企鵝總科族代理室燈/小阿德利企鵝總科族代理室燈/小冠企鵝總科族代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 EudyptuloideinaeMinorPenguinAgentRoomLightToggle。
+     對到 megadyptoideinaeminorpenguinagentroomlighttoggle/spheniscoideiniminorpenguinagentroomlighttoggle/aptenodytoideiniminorpenguinagentroomlighttoggle/pygosceloideiniminorpenguinagentroomlighttoggle/eudyptoideiniminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  MegadyptoideinaeMinorPenguinAgentRoomLightToggle:'megadyptoideinaeminorpenguinagentroomlighttoggle',
+  SpheniscoideiniMinorPenguinAgentRoomLightToggle:'spheniscoideiniminorpenguinagentroomlighttoggle',
+  AptenodytoideiniMinorPenguinAgentRoomLightToggle:'aptenodytoideiniminorpenguinagentroomlighttoggle',
+  PygosceloideiniMinorPenguinAgentRoomLightToggle:'pygosceloideiniminorpenguinagentroomlighttoggle',
+  EudyptoideiniMinorPenguinAgentRoomLightToggle:'eudyptoideiniminorpenguinagentroomlighttoggle',
+  /* 小小企鵝總科族代理室燈/小黃眼企鵝總科族代理室燈/小企鵝總科亞族代理室燈/小王企鵝總科亞族代理室燈/小阿德利企鵝總科亞族代理室燈專用鍵（第 1921–1925 輪）：
+     EudyptuloideiniMinorPenguinAgentRoomLightToggle/MegadyptoideiniMinorPenguinAgentRoomLightToggle/SpheniscoideininaMinorPenguinAgentRoomLightToggle/AptenodytoideininaMinorPenguinAgentRoomLightToggle/PygosceloideininaMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小小企鵝總科族代理室燈/小黃眼企鵝總科族代理室燈/小企鵝總科亞族代理室燈/小王企鵝總科亞族代理室燈/小阿德利企鵝總科亞族代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 EudyptoideiniMinorPenguinAgentRoomLightToggle。
+     對到 eudyptuloideiniminorpenguinagentroomlighttoggle/megadyptoideiniminorpenguinagentroomlighttoggle/spheniscoideininaminorpenguinagentroomlighttoggle/aptenodytoideininaminorpenguinagentroomlighttoggle/pygosceloideininaminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  EudyptuloideiniMinorPenguinAgentRoomLightToggle:'eudyptuloideiniminorpenguinagentroomlighttoggle',
+  MegadyptoideiniMinorPenguinAgentRoomLightToggle:'megadyptoideiniminorpenguinagentroomlighttoggle',
+  SpheniscoideininaMinorPenguinAgentRoomLightToggle:'spheniscoideininaminorpenguinagentroomlighttoggle',
+  AptenodytoideininaMinorPenguinAgentRoomLightToggle:'aptenodytoideininaminorpenguinagentroomlighttoggle',
+  PygosceloideininaMinorPenguinAgentRoomLightToggle:'pygosceloideininaminorpenguinagentroomlighttoggle',
+  /* 小冠企鵝總科亞族代理室燈/小小企鵝總科亞族代理室燈/小黃眼企鵝總科亞族代理室燈/小企鵝總科亞族派代理室燈/小王企鵝總科亞族派代理室燈專用鍵（第 1926–1930 輪）：
+     EudyptoideininaMinorPenguinAgentRoomLightToggle/EudyptuloideininaMinorPenguinAgentRoomLightToggle/MegadyptoideininaMinorPenguinAgentRoomLightToggle/SpheniscoideinidesMinorPenguinAgentRoomLightToggle/AptenodytoideinidesMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小冠企鵝總科亞族代理室燈/小小企鵝總科亞族代理室燈/小黃眼企鵝總科亞族代理室燈/小企鵝總科亞族派代理室燈/小王企鵝總科亞族派代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 PygosceloideininaMinorPenguinAgentRoomLightToggle。
+     對到 eudyptoideininaminorpenguinagentroomlighttoggle/eudyptuloideininaminorpenguinagentroomlighttoggle/megadyptoideininaminorpenguinagentroomlighttoggle/spheniscoideinidesminorpenguinagentroomlighttoggle/aptenodytoideinidesminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  EudyptoideininaMinorPenguinAgentRoomLightToggle:'eudyptoideininaminorpenguinagentroomlighttoggle',
+  EudyptuloideininaMinorPenguinAgentRoomLightToggle:'eudyptuloideininaminorpenguinagentroomlighttoggle',
+  MegadyptoideininaMinorPenguinAgentRoomLightToggle:'megadyptoideininaminorpenguinagentroomlighttoggle',
+  SpheniscoideinidesMinorPenguinAgentRoomLightToggle:'spheniscoideinidesminorpenguinagentroomlighttoggle',
+  AptenodytoideinidesMinorPenguinAgentRoomLightToggle:'aptenodytoideinidesminorpenguinagentroomlighttoggle',
+  /* 小阿德利企鵝總科亞族派代理室燈/小冠企鵝總科亞族派代理室燈/小小企鵝總科亞族派代理室燈/小黃眼企鵝總科亞族派代理室燈/小企鵝總科亞族亞科代理室燈專用鍵（第 1931–1935 輪）：
+     PygosceloideinidesMinorPenguinAgentRoomLightToggle/EudyptoideinidesMinorPenguinAgentRoomLightToggle/EudyptuloideinidesMinorPenguinAgentRoomLightToggle/MegadyptoideinidesMinorPenguinAgentRoomLightToggle/SpheniscoideininaeMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小阿德利企鵝總科亞族派代理室燈/小冠企鵝總科亞族派代理室燈/小小企鵝總科亞族派代理室燈/小黃眼企鵝總科亞族派代理室燈/小企鵝總科亞族亞科代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 AptenodytoideinidesMinorPenguinAgentRoomLightToggle。
+     對到 pygosceloideinidesminorpenguinagentroomlighttoggle/eudyptoideinidesminorpenguinagentroomlighttoggle/eudyptuloideinidesminorpenguinagentroomlighttoggle/megadyptoideinidesminorpenguinagentroomlighttoggle/spheniscoideininaeminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  PygosceloideinidesMinorPenguinAgentRoomLightToggle:'pygosceloideinidesminorpenguinagentroomlighttoggle',
+  EudyptoideinidesMinorPenguinAgentRoomLightToggle:'eudyptoideinidesminorpenguinagentroomlighttoggle',
+  EudyptuloideinidesMinorPenguinAgentRoomLightToggle:'eudyptuloideinidesminorpenguinagentroomlighttoggle',
+  MegadyptoideinidesMinorPenguinAgentRoomLightToggle:'megadyptoideinidesminorpenguinagentroomlighttoggle',
+  SpheniscoideininaeMinorPenguinAgentRoomLightToggle:'spheniscoideininaeminorpenguinagentroomlighttoggle',
+  /* 小王企鵝總科亞族亞科代理室燈/小阿德利企鵝總科亞族亞科代理室燈/小冠企鵝總科亞族亞科代理室燈/小小企鵝總科亞族亞科代理室燈/小黃眼企鵝總科亞族亞科代理室燈專用鍵（第 1936–1940 輪）：
+     AptenodytoideininaeMinorPenguinAgentRoomLightToggle/PygosceloideininaeMinorPenguinAgentRoomLightToggle/EudyptoideininaeMinorPenguinAgentRoomLightToggle/EudyptuloideininaeMinorPenguinAgentRoomLightToggle/MegadyptoideininaeMinorPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小王企鵝總科亞族亞科代理室燈/小阿德利企鵝總科亞族亞科代理室燈/小冠企鵝總科亞族亞科代理室燈/小小企鵝總科亞族亞科代理室燈/小黃眼企鵝總科亞族亞科代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 SpheniscoideininaeMinorPenguinAgentRoomLightToggle。
+     對到 aptenodytoideininaeminorpenguinagentroomlighttoggle/pygosceloideininaeminorpenguinagentroomlighttoggle/eudyptoideininaeminorpenguinagentroomlighttoggle/eudyptuloideininaeminorpenguinagentroomlighttoggle/megadyptoideininaeminorpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  AptenodytoideininaeMinorPenguinAgentRoomLightToggle:'aptenodytoideininaeminorpenguinagentroomlighttoggle',
+  PygosceloideininaeMinorPenguinAgentRoomLightToggle:'pygosceloideininaeminorpenguinagentroomlighttoggle',
+  EudyptoideininaeMinorPenguinAgentRoomLightToggle:'eudyptoideininaeminorpenguinagentroomlighttoggle',
+  EudyptuloideininaeMinorPenguinAgentRoomLightToggle:'eudyptuloideininaeminorpenguinagentroomlighttoggle',
+  MegadyptoideininaeMinorPenguinAgentRoomLightToggle:'megadyptoideininaeminorpenguinagentroomlighttoggle'};
 const keyName=e=>KEY_CODES[e.code]||(e.key||'').toLowerCase();
 window.addEventListener('keydown',e=>{
   /* 輸入法組字中（注音/拼音選字）的按鍵是給輸入法的：按空白選字不要開火/開新局、
@@ -7687,6 +8731,872 @@ window.addEventListener('keydown',e=>{
       k==='magellanicpenguinagentroomlighttoggle'||
       k==='galapagospenguinagentroomlighttoggle'||
       k==='whiteflipperedpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* NorthernRockhopperPenguinAgentRoomLightToggle/SouthernRockhopperPenguinAgentRoomLightToggle/
+       AntipodesPenguinAgentRoomLightToggle/ChathamPenguinAgentRoomLightToggle/
+       MoseleyPenguinAgentRoomLightToggle 專用鍵
+       （第 1611–1615 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換北跳岩企鵝代理室燈/南跳岩企鵝代理室燈/
+       安蒂波德斯企鵝代理室燈/查塔姆企鵝代理室燈/莫斯利企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='northernrockhopperpenguinagentroomlighttoggle'||
+      k==='southernrockhopperpenguinagentroomlighttoggle'||
+      k==='antipodespenguinagentroomlighttoggle'||
+      k==='chathampenguinagentroomlighttoggle'||
+      k==='moseleypenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* SclaterPenguinAgentRoomLightToggle/EasternRockhopperPenguinAgentRoomLightToggle/
+       WesternRockhopperPenguinAgentRoomLightToggle/TristanPenguinAgentRoomLightToggle/
+       EudyptesPenguinAgentRoomLightToggle 專用鍵
+       （第 1616–1620 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換史克拉特企鵝代理室燈/東跳岩企鵝代理室燈/
+       西跳岩企鵝代理室燈/特里斯坦企鵝代理室燈/冠企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='sclaterpenguinagentroomlighttoggle'||
+      k==='easternrockhopperpenguinagentroomlighttoggle'||
+      k==='westernrockhopperpenguinagentroomlighttoggle'||
+      k==='tristanpenguinagentroomlighttoggle'||
+      k==='eudyptespenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* AptenodytesPenguinAgentRoomLightToggle/PygoscelisPenguinAgentRoomLightToggle/
+       SpheniscusPenguinAgentRoomLightToggle/EudyptulaPenguinAgentRoomLightToggle/
+       MegadyptesPenguinAgentRoomLightToggle 專用鍵
+       （第 1621–1625 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換王企鵝屬代理室燈/阿德利企鵝屬代理室燈/
+       環企鵝屬代理室燈/小企鵝屬代理室燈/黃眼企鵝屬代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='aptenodytespenguinagentroomlighttoggle'||
+      k==='pygoscelispenguinagentroomlighttoggle'||
+      k==='spheniscuspenguinagentroomlighttoggle'||
+      k==='eudyptulapenguinagentroomlighttoggle'||
+      k==='megadyptespenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* SpheniscidaePenguinAgentRoomLightToggle/SphenisciformesPenguinAgentRoomLightToggle/
+       ForsteriPenguinAgentRoomLightToggle/PatagonicusPenguinAgentRoomLightToggle/
+       ChrysolophusPenguinAgentRoomLightToggle 專用鍵
+       （第 1626–1630 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換企鵝科代理室燈/企鵝目代理室燈/福斯特企鵝代理室燈/
+       巴塔哥尼亞企鵝代理室燈/金冠企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='spheniscidaepenguinagentroomlighttoggle'||
+      k==='sphenisciformespenguinagentroomlighttoggle'||
+      k==='forsteripenguinagentroomlighttoggle'||
+      k==='patagonicuspenguinagentroomlighttoggle'||
+      k==='chrysolophuspenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* SchlegeliPenguinAgentRoomLightToggle/PachyrhynchusPenguinAgentRoomLightToggle/
+       RobustusPenguinAgentRoomLightToggle/FilholiPenguinAgentRoomLightToggle/
+       ChrysocomePenguinAgentRoomLightToggle 專用鍵
+       （第 1631–1635 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換史氏企鵝代理室燈/厚嘴企鵝代理室燈/
+       強壯企鵝代理室燈/菲氏企鵝代理室燈/金眉企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='schlegelipenguinagentroomlighttoggle'||
+      k==='pachyrhynchuspenguinagentroomlighttoggle'||
+      k==='robustuspenguinagentroomlighttoggle'||
+      k==='filholipenguinagentroomlighttoggle'||
+      k==='chrysocomepenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* AntarcticaPenguinAgentRoomLightToggle/PapuaPenguinAgentRoomLightToggle/
+       AdeliaePenguinAgentRoomLightToggle/DemersusPenguinAgentRoomLightToggle/
+       HumboldtiPenguinAgentRoomLightToggle 專用鍵
+       （第 1636–1640 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換南極企鵝代理室燈/巴布亞種企鵝代理室燈/
+       阿德利種企鵝代理室燈/非洲種企鵝代理室燈/洪堡種企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='antarcticapenguinagentroomlighttoggle'||
+      k==='papuapenguinagentroomlighttoggle'||
+      k==='adeliaepenguinagentroomlighttoggle'||
+      k==='demersuspenguinagentroomlighttoggle'||
+      k==='humboldtipenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* MagellanicusPenguinAgentRoomLightToggle/MendiculusPenguinAgentRoomLightToggle/
+       MinorPenguinAgentRoomLightToggle/AlbosignataPenguinAgentRoomLightToggle/
+       VariabilisPenguinAgentRoomLightToggle 專用鍵
+       （第 1641–1645 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換麥哲倫種企鵝代理室燈/加拉巴哥種企鵝代理室燈/
+       小藍種企鵝代理室燈/白鰭種企鵝代理室燈/變異種企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='magellanicuspenguinagentroomlighttoggle'||
+      k==='mendiculuspenguinagentroomlighttoggle'||
+      k==='minorpenguinagentroomlighttoggle'||
+      k==='albosignatapenguinagentroomlighttoggle'||
+      k==='variabilispenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* IredaleiPenguinAgentRoomLightToggle/NovaehollandiaePenguinAgentRoomLightToggle/
+       UndinaPenguinAgentRoomLightToggle/AntipodumPenguinAgentRoomLightToggle/
+       HoihoPenguinAgentRoomLightToggle 專用鍵
+       （第 1646–1650 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換伊雷代爾種企鵝代理室燈/新荷蘭種企鵝代理室燈/
+       烏迪納種企鵝代理室燈/對蹠種企鵝代理室燈/黃眼種企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='iredaleipenguinagentroomlighttoggle'||
+      k==='novaehollandiaepenguinagentroomlighttoggle'||
+      k==='undinapenguinagentroomlighttoggle'||
+      k==='antipodumpenguinagentroomlighttoggle'||
+      k==='hoihopenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* WaitahaPenguinAgentRoomLightToggle/MarplesiPenguinAgentRoomLightToggle/
+       RidgeniPenguinAgentRoomLightToggle/KairukuPenguinAgentRoomLightToggle/
+       WaimanuPenguinAgentRoomLightToggle 專用鍵
+       （第 1651–1655 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換懷塔哈種企鵝代理室燈/馬普爾斯種企鵝代理室燈/
+       里奇種企鵝代理室燈/凱魯庫種企鵝代理室燈/懷馬努種企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='waitahapenguinagentroomlighttoggle'||
+      k==='marplesipenguinagentroomlighttoggle'||
+      k==='ridgenipenguinagentroomlighttoggle'||
+      k==='kairukupenguinagentroomlighttoggle'||
+      k==='waimanupenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* KumimanuPenguinAgentRoomLightToggle/CrossvalliaPenguinAgentRoomLightToggle/
+       PalaeeudyptesPenguinAgentRoomLightToggle/AnthropornisPenguinAgentRoomLightToggle/
+       IcadyptesPenguinAgentRoomLightToggle 專用鍵
+       （第 1656–1660 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換庫米馬努種企鵝代理室燈/克羅斯瓦利種企鵝代理室燈/
+       古企鵝屬代理室燈/人企鵝屬代理室燈/印加企鵝屬代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='kumimanupenguinagentroomlighttoggle'||
+      k==='crossvalliapenguinagentroomlighttoggle'||
+      k==='palaeeudyptespenguinagentroomlighttoggle'||
+      k==='anthropornispenguinagentroomlighttoggle'||
+      k==='icadyptespenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* PerudyptesPenguinAgentRoomLightToggle/InkayacuPenguinAgentRoomLightToggle/
+       MadrynornisPenguinAgentRoomLightToggle/ParaptenodytesPenguinAgentRoomLightToggle/
+       PalaeospheniscusPenguinAgentRoomLightToggle 專用鍵
+       （第 1661–1665 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換秘魯企鵝屬代理室燈/水王企鵝屬代理室燈/
+       馬德林企鵝屬代理室燈/副王企鵝屬代理室燈/古環企鵝屬代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='perudyptespenguinagentroomlighttoggle'||
+      k==='inkayacupenguinagentroomlighttoggle'||
+      k==='madrynornispenguinagentroomlighttoggle'||
+      k==='paraptenodytespenguinagentroomlighttoggle'||
+      k==='palaeospheniscuspenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* EretiscusPenguinAgentRoomLightToggle/PseudaptenodytesPenguinAgentRoomLightToggle/
+       PlatydyptesPenguinAgentRoomLightToggle/DuntroonornisPenguinAgentRoomLightToggle/
+       KororaPenguinAgentRoomLightToggle 專用鍵
+       （第 1666–1670 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換埃雷蒂企鵝屬代理室燈/假王企鵝屬代理室燈/
+       扁企鵝屬代理室燈/鄧特倫企鵝屬代理室燈/科羅拉企鵝屬代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='eretiscuspenguinagentroomlighttoggle'||
+      k==='pseudaptenodytespenguinagentroomlighttoggle'||
+      k==='platydyptespenguinagentroomlighttoggle'||
+      k==='duntroonornispenguinagentroomlighttoggle'||
+      k==='kororapenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* SequiwaimanuPenguinAgentRoomLightToggle/MuriwaimanuPenguinAgentRoomLightToggle/
+       KupoupouPenguinAgentRoomLightToggle/KaiikaPenguinAgentRoomLightToggle/
+       PakudyptesPenguinAgentRoomLightToggle 專用鍵
+       （第 1671–1675 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換塞奎懷馬努企鵝屬代理室燈/穆里懷馬努企鵝屬代理室燈/
+       庫波烏波烏企鵝屬代理室燈/凱伊卡企鵝屬代理室燈/帕庫企鵝屬代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='sequiwaimanupenguinagentroomlighttoggle'||
+      k==='muriwaimanupenguinagentroomlighttoggle'||
+      k==='kupoupoupenguinagentroomlighttoggle'||
+      k==='kaiikapenguinagentroomlighttoggle'||
+      k==='pakudyptespenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* ArchaeospheniscusPenguinAgentRoomLightToggle/DelphinornisPenguinAgentRoomLightToggle/
+       MarambiornisPenguinAgentRoomLightToggle/MesetaornisPenguinAgentRoomLightToggle/
+       TonniornisPenguinAgentRoomLightToggle 專用鍵
+       （第 1676–1680 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換阿爾凱企鵝屬代理室燈/海豚企鵝屬代理室燈/
+       馬蘭比企鵝屬代理室燈/梅塞塔企鵝屬代理室燈/托尼企鵝屬代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='archaeospheniscuspenguinagentroomlighttoggle'||
+      k==='delphinornispenguinagentroomlighttoggle'||
+      k==='marambiornispenguinagentroomlighttoggle'||
+      k==='mesetaornispenguinagentroomlighttoggle'||
+      k==='tonniornispenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* ChubutodyptesPenguinAgentRoomLightToggle/InguzaPenguinAgentRoomLightToggle/
+       NucleornisPenguinAgentRoomLightToggle/DegePenguinAgentRoomLightToggle/
+       TasidyptesPenguinAgentRoomLightToggle 專用鍵
+       （第 1681–1685 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換丘布特企鵝屬代理室燈/因古扎企鵝屬代理室燈/
+       核企鵝屬代理室燈/德格企鵝屬代理室燈/塔西企鵝屬代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='chubutodyptespenguinagentroomlighttoggle'||
+      k==='inguzapenguinagentroomlighttoggle'||
+      k==='nucleornispenguinagentroomlighttoggle'||
+      k==='degepenguinagentroomlighttoggle'||
+      k==='tasidyptespenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* WimanornisPenguinAgentRoomLightToggle/OrthopteryxPenguinAgentRoomLightToggle/
+       AprosdokitosPenguinAgentRoomLightToggle/AnthropodyptesPenguinAgentRoomLightToggle/
+       PachydyptesPenguinAgentRoomLightToggle 專用鍵
+       （第 1686–1690 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換維曼企鵝屬代理室燈/直翼企鵝屬代理室燈/
+       意外企鵝屬代理室燈/人形企鵝屬代理室燈/厚企鵝屬代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='wimanornispenguinagentroomlighttoggle'||
+      k==='orthopteryxpenguinagentroomlighttoggle'||
+      k==='aprosdokitospenguinagentroomlighttoggle'||
+      k==='anthropodyptespenguinagentroomlighttoggle'||
+      k==='pachydyptespenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* TereingaornisPenguinAgentRoomLightToggle/MarplesornisPenguinAgentRoomLightToggle/
+       PetradyptesPenguinAgentRoomLightToggle/WaiparadyptesPenguinAgentRoomLightToggle/
+       MoerakiPenguinAgentRoomLightToggle 專用鍵
+       （第 1691–1695 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換特雷因加企鵝屬代理室燈/馬普爾斯鳥企鵝屬代理室燈/
+       佩特拉企鵝屬代理室燈/懷帕拉企鵝屬代理室燈/莫埃拉基企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='tereingaornispenguinagentroomlighttoggle'||
+      k==='marplesornispenguinagentroomlighttoggle'||
+      k==='petradyptespenguinagentroomlighttoggle'||
+      k==='waiparadyptespenguinagentroomlighttoggle'||
+      k==='moerakipenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* SpheniscornisPenguinAgentRoomLightToggle/AntarctornisPenguinAgentRoomLightToggle/
+       PerispheniscusPenguinAgentRoomLightToggle/TonniornisMesetaPenguinAgentRoomLightToggle/
+       DuntroonornisParvusPenguinAgentRoomLightToggle 專用鍵
+       （第 1696–1700 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換斯芬企鵝屬代理室燈/南極鳥企鵝屬代理室燈/
+       近環企鵝屬代理室燈/托尼梅塞塔企鵝代理室燈/鄧特倫小企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='spheniscornispenguinagentroomlighttoggle'||
+      k==='antarctornispenguinagentroomlighttoggle'||
+      k==='perispheniscuspenguinagentroomlighttoggle'||
+      k==='tonniornismesetapenguinagentroomlighttoggle'||
+      k==='duntroonornisparvuspenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* KumimanuBiceaePenguinAgentRoomLightToggle/CrossvalliaWaiparensisPenguinAgentRoomLightToggle/
+       PalaeeudyptesAntarcticusPenguinAgentRoomLightToggle/AnthropornisNordenskjoeldiPenguinAgentRoomLightToggle/
+       IcadyptesSalasiPenguinAgentRoomLightToggle 專用鍵
+       （第 1701–1705 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換庫米馬努比斯企鵝代理室燈/克羅斯瓦利懷帕拉企鵝代理室燈/
+       古南極企鵝代理室燈/諾登斯基爾德人企鵝代理室燈/薩拉斯印加企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='kumimanubiceaepenguinagentroomlighttoggle'||
+      k==='crossvalliawaiparensispenguinagentroomlighttoggle'||
+      k==='palaeeudyptesantarcticuspenguinagentroomlighttoggle'||
+      k==='anthropornisnordenskjoeldipenguinagentroomlighttoggle'||
+      k==='icadyptessalasipenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* PerudyptesDevriesiPenguinAgentRoomLightToggle/InkayacuParacasensisPenguinAgentRoomLightToggle/
+       MadrynornisMirandusPenguinAgentRoomLightToggle/ParaptenodytesAntarcticusPenguinAgentRoomLightToggle/
+       PalaeospheniscusBergiPenguinAgentRoomLightToggle 專用鍵
+       （第 1706–1710 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換德弗里斯秘魯企鵝代理室燈/帕拉卡斯水王企鵝代理室燈/奇妙馬德林企鵝代理室燈/南極副王企鵝代理室燈/貝爾格古環企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='perudyptesdevriesipenguinagentroomlighttoggle'||
+      k==='inkayacuparacasensispenguinagentroomlighttoggle'||
+      k==='madrynornismiranduspenguinagentroomlighttoggle'||
+      k==='paraptenodytesantarcticuspenguinagentroomlighttoggle'||
+      k==='palaeospheniscusbergipenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* EretiscusTonniPenguinAgentRoomLightToggle/PalaeospheniscusPatagonicusPenguinAgentRoomLightToggle/
+       PalaeospheniscusGracilisPenguinAgentRoomLightToggle/PalaeospheniscusBiloculataPenguinAgentRoomLightToggle/
+       PalaeospheniscusWimaniPenguinAgentRoomLightToggle 專用鍵
+       （第 1711–1715 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換托尼埃雷蒂企鵝代理室燈/巴塔哥尼亞古環企鵝代理室燈/纖細古環企鵝代理室燈/雙腔古環企鵝代理室燈/維曼古環企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='eretiscustonnipenguinagentroomlighttoggle'||
+      k==='palaeospheniscuspatagonicuspenguinagentroomlighttoggle'||
+      k==='palaeospheniscusgracilispenguinagentroomlighttoggle'||
+      k==='palaeospheniscusbiloculatapenguinagentroomlighttoggle'||
+      k==='palaeospheniscuswimanipenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* SpheniscusMuizoniPenguinAgentRoomLightToggle/SpheniscusUrbaniPenguinAgentRoomLightToggle/
+       SpheniscusMegaramphusPenguinAgentRoomLightToggle/PygoscelisGrandisPenguinAgentRoomLightToggle/
+       PygoscelisTyreeiPenguinAgentRoomLightToggle 專用鍵
+       （第 1716–1720 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換穆伊松環企鵝代理室燈/烏爾巴尼環企鵝代理室燈/
+       巨喙環企鵝代理室燈/大阿德利企鵝代理室燈/泰里阿德利企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='spheniscusmuizonipenguinagentroomlighttoggle'||
+      k==='spheniscusurbanipenguinagentroomlighttoggle'||
+      k==='spheniscusmegaramphuspenguinagentroomlighttoggle'||
+      k==='pygoscelisgrandispenguinagentroomlighttoggle'||
+      k==='pygoscelistyreeipenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* EudyptesAtavusPenguinAgentRoomLightToggle/EudyptesCalauinaPenguinAgentRoomLightToggle/
+       MegadyptesAntipodesPenguinAgentRoomLightToggle/PygoscelisCalderensisPenguinAgentRoomLightToggle/
+       SpheniscusChilensisPenguinAgentRoomLightToggle 專用鍵
+       （第 1721–1725 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換阿塔夫冠企鵝代理室燈/卡勞伊納冠企鵝代理室燈/
+       安蒂波德斯黃眼企鵝代理室燈/卡爾德拉阿德利企鵝代理室燈/智利環企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='eudyptesatavuspenguinagentroomlighttoggle'||
+      k==='eudyptescalauinapenguinagentroomlighttoggle'||
+      k==='megadyptesantipodespenguinagentroomlighttoggle'||
+      k==='pygosceliscalderensispenguinagentroomlighttoggle'||
+      k==='spheniscuschilensispenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* SpheniscusPredemersusPenguinAgentRoomLightToggle/PalaeeudyptesKlekowskiiPenguinAgentRoomLightToggle/
+       AnthropornisGrandisPenguinAgentRoomLightToggle/WaimanuTuatahiPenguinAgentRoomLightToggle/
+       SequiwaimanuRosieaePenguinAgentRoomLightToggle 專用鍵
+       （第 1726–1730 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換前非洲環企鵝代理室燈/克萊科夫斯基古企鵝代理室燈/大人企鵝代理室燈/圖阿塔希懷馬努企鵝代理室燈/羅西塞奎懷馬努企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='spheniscuspredemersuspenguinagentroomlighttoggle'||
+      k==='palaeeudyptesklekowskiipenguinagentroomlighttoggle'||
+      k==='anthropornisgrandispenguinagentroomlighttoggle'||
+      k==='waimanutuatahipenguinagentroomlighttoggle'||
+      k==='sequiwaimanurosieaepenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* KupoupouStilwelliPenguinAgentRoomLightToggle/KaiikaMaxwelliPenguinAgentRoomLightToggle/
+       PakudyptesHakatarameaPenguinAgentRoomLightToggle/ArchaeospheniscusLoweiPenguinAgentRoomLightToggle/
+       DelphinornisGracilisPenguinAgentRoomLightToggle 專用鍵
+       （第 1731–1735 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換庫波烏波烏斯蒂爾韋爾企鵝代理室燈/凱伊卡馬克斯韋爾企鵝代理室燈/帕庫哈卡塔拉梅阿企鵝代理室燈/阿爾凱洛韋企鵝代理室燈/海豚纖細企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='kupoupoustilwellipenguinagentroomlighttoggle'||
+      k==='kaiikamaxwellipenguinagentroomlighttoggle'||
+      k==='pakudypteshakatarameapenguinagentroomlighttoggle'||
+      k==='archaeospheniscusloweipenguinagentroomlighttoggle'||
+      k==='delphinornisgracilispenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* MarambiornisExilisPenguinAgentRoomLightToggle/MesetaornisPolarisPenguinAgentRoomLightToggle/
+       TonniornisMinimumPenguinAgentRoomLightToggle/ChubutodyptesBiloculataPenguinAgentRoomLightToggle/
+       InguzaPredemersusPenguinAgentRoomLightToggle 專用鍵
+       （第 1736–1740 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換馬蘭比纖細企鵝代理室燈/極地梅塞塔企鵝代理室燈/最小托尼企鵝代理室燈/雙腔丘布特企鵝代理室燈/前非洲因古扎企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='marambiornisexilispenguinagentroomlighttoggle'||
+      k==='mesetaornispolarispenguinagentroomlighttoggle'||
+      k==='tonniornisminimumpenguinagentroomlighttoggle'||
+      k==='chubutodyptesbiloculatapenguinagentroomlighttoggle'||
+      k==='inguzapredemersuspenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* NucleornisInsolitusPenguinAgentRoomLightToggle/TasidyptesBrevirostrisPenguinAgentRoomLightToggle/
+       WimanornisPatagonicusPenguinAgentRoomLightToggle/OrthopteryxGiganteusPenguinAgentRoomLightToggle/
+       AprosdokitosMicroterusPenguinAgentRoomLightToggle 專用鍵
+       （第 1741–1745 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換核奇特企鵝代理室燈/塔西短喙企鵝代理室燈/維曼巴塔哥尼亞企鵝代理室燈/直翼巨型企鵝代理室燈/意外小翼企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='nucleornisinsolituspenguinagentroomlighttoggle'||
+      k==='tasidyptesbrevirostrispenguinagentroomlighttoggle'||
+      k==='wimanornispatagonicuspenguinagentroomlighttoggle'||
+      k==='orthopteryxgiganteuspenguinagentroomlighttoggle'||
+      k==='aprosdokitosmicroteruspenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* PachydyptesSimpsoniPenguinAgentRoomLightToggle/TereingaornisWaitahaPenguinAgentRoomLightToggle/
+       MarplesornisNovaraePenguinAgentRoomLightToggle/PetradyptesStonehouseiPenguinAgentRoomLightToggle/
+       WaiparadyptesHakatarameaPenguinAgentRoomLightToggle 專用鍵
+       （第 1746–1750 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換辛普森厚企鵝代理室燈/懷塔哈特雷因加企鵝代理室燈/諾瓦拉馬普爾斯鳥企鵝代理室燈/斯通豪斯佩特拉企鵝代理室燈/哈卡塔拉梅阿懷帕拉企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='pachydyptessimpsonipenguinagentroomlighttoggle'||
+      k==='tereingaorniswaitahapenguinagentroomlighttoggle'||
+      k==='marplesornisnovaraepenguinagentroomlighttoggle'||
+      k==='petradyptesstonehouseipenguinagentroomlighttoggle'||
+      k==='waiparadypteshakatarameapenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* SpheniscornisGouldiPenguinAgentRoomLightToggle/AntarctornisSeymourensisPenguinAgentRoomLightToggle/
+       PerispheniscusWimaniPenguinAgentRoomLightToggle/TonniornisImperatorPenguinAgentRoomLightToggle/
+       DuntroonornisTenuisPenguinAgentRoomLightToggle 專用鍵
+       （第 1751–1755 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換古爾德南極鳥企鵝代理室燈/西摩島南極鳥企鵝代理室燈/維曼近環企鵝代理室燈/皇帝托尼企鵝代理室燈/纖細鄧特倫企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='spheniscornisgouldipenguinagentroomlighttoggle'||
+      k==='antarctornisseymourensispenguinagentroomlighttoggle'||
+      k==='perispheniscuswimanipenguinagentroomlighttoggle'||
+      k==='tonniornisimperatorpenguinagentroomlighttoggle'||
+      k==='duntroonornistenuispenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* KororaOliveriPenguinAgentRoomLightToggle/MuriwaimanuTuatahiPenguinAgentRoomLightToggle/
+       SequiwaimanuTenuisPenguinAgentRoomLightToggle/KupoupouMinorPenguinAgentRoomLightToggle/
+       KaiikaMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1756–1760 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換奧利弗科羅拉企鵝代理室燈/圖阿塔希穆里懷馬努企鵝代理室燈/纖細塞奎懷馬努企鵝代理室燈/小庫波烏波烏企鵝代理室燈/小凱伊卡企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='kororaoliveripenguinagentroomlighttoggle'||
+      k==='muriwaimanutuatahipenguinagentroomlighttoggle'||
+      k==='sequiwaimanutenuispenguinagentroomlighttoggle'||
+      k==='kupoupouminorpenguinagentroomlighttoggle'||
+      k==='kaiikaminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* PakudyptesMinorPenguinAgentRoomLightToggle/ArchaeospheniscusMinorPenguinAgentRoomLightToggle/
+       DelphinornisMinorPenguinAgentRoomLightToggle/MarambiornisMinorPenguinAgentRoomLightToggle/
+       MesetaornisMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1761–1765 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小帕庫企鵝代理室燈/小阿爾凱企鵝代理室燈/小海豚企鵝代理室燈/小馬蘭比企鵝代理室燈/小梅塞塔企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='pakudyptesminorpenguinagentroomlighttoggle'||
+      k==='archaeospheniscusminorpenguinagentroomlighttoggle'||
+      k==='delphinornisminorpenguinagentroomlighttoggle'||
+      k==='marambiornisminorpenguinagentroomlighttoggle'||
+      k==='mesetaornisminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* TonniornisMinorPenguinAgentRoomLightToggle/ChubutodyptesMinorPenguinAgentRoomLightToggle/
+       InguzaMinorPenguinAgentRoomLightToggle/NucleornisMinorPenguinAgentRoomLightToggle/
+       TasidyptesMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1766–1770 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小托尼企鵝代理室燈/小丘布特企鵝代理室燈/小因古扎企鵝代理室燈/小核企鵝代理室燈/小塔西企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='tonniornisminorpenguinagentroomlighttoggle'||
+      k==='chubutodyptesminorpenguinagentroomlighttoggle'||
+      k==='inguzaminorpenguinagentroomlighttoggle'||
+      k==='nucleornisminorpenguinagentroomlighttoggle'||
+      k==='tasidyptesminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* WimanornisMinorPenguinAgentRoomLightToggle/OrthopteryxMinorPenguinAgentRoomLightToggle/
+       AprosdokitosMinorPenguinAgentRoomLightToggle/PachydyptesMinorPenguinAgentRoomLightToggle/
+       TereingaornisMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1771–1775 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小維曼企鵝代理室燈/小直翼企鵝代理室燈/小意外企鵝代理室燈/小厚企鵝代理室燈/小特雷因加企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='wimanornisminorpenguinagentroomlighttoggle'||
+      k==='orthopteryxminorpenguinagentroomlighttoggle'||
+      k==='aprosdokitosminorpenguinagentroomlighttoggle'||
+      k==='pachydyptesminorpenguinagentroomlighttoggle'||
+      k==='tereingaornisminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* MarplesornisMinorPenguinAgentRoomLightToggle/PetradyptesMinorPenguinAgentRoomLightToggle/
+       WaiparadyptesMinorPenguinAgentRoomLightToggle/SpheniscornisMinorPenguinAgentRoomLightToggle/
+       AntarctornisMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1776–1780 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小馬普爾斯鳥企鵝代理室燈/小佩特拉企鵝代理室燈/小懷帕拉企鵝代理室燈/小斯芬企鵝代理室燈/小南極鳥企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='marplesornisminorpenguinagentroomlighttoggle'||
+      k==='petradyptesminorpenguinagentroomlighttoggle'||
+      k==='waiparadyptesminorpenguinagentroomlighttoggle'||
+      k==='spheniscornisminorpenguinagentroomlighttoggle'||
+      k==='antarctornisminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* PerispheniscusMinorPenguinAgentRoomLightToggle/DuntroonornisMinorPenguinAgentRoomLightToggle/
+       KororaMinorPenguinAgentRoomLightToggle/MuriwaimanuMinorPenguinAgentRoomLightToggle/
+       SequiwaimanuMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1781–1785 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小近環企鵝代理室燈/小鄧特倫企鵝代理室燈/小科羅拉企鵝代理室燈/小穆里懷馬努企鵝代理室燈/小塞奎懷馬努企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='perispheniscusminorpenguinagentroomlighttoggle'||
+      k==='duntroonornisminorpenguinagentroomlighttoggle'||
+      k==='kororaminorpenguinagentroomlighttoggle'||
+      k==='muriwaimanuminorpenguinagentroomlighttoggle'||
+      k==='sequiwaimanuminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* EretiscusMinorPenguinAgentRoomLightToggle/PseudaptenodytesMinorPenguinAgentRoomLightToggle/
+       PlatydyptesMinorPenguinAgentRoomLightToggle/AnthropodyptesMinorPenguinAgentRoomLightToggle/
+       DegeMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1786–1790 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小埃雷蒂企鵝代理室燈/小假王企鵝代理室燈/小扁企鵝代理室燈/小人形企鵝代理室燈/小德格企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='eretiscusminorpenguinagentroomlighttoggle'||
+      k==='pseudaptenodytesminorpenguinagentroomlighttoggle'||
+      k==='platydyptesminorpenguinagentroomlighttoggle'||
+      k==='anthropodyptesminorpenguinagentroomlighttoggle'||
+      k==='degeminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* KumimanuMinorPenguinAgentRoomLightToggle/CrossvalliaMinorPenguinAgentRoomLightToggle/
+       PalaeeudyptesMinorPenguinAgentRoomLightToggle/AnthropornisMinorPenguinAgentRoomLightToggle/
+       IcadyptesMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1791–1795 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小庫米馬努企鵝代理室燈/小克羅斯瓦利企鵝代理室燈/小古企鵝代理室燈/小人企鵝代理室燈/小印加企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='kumimanuminorpenguinagentroomlighttoggle'||
+      k==='crossvalliaminorpenguinagentroomlighttoggle'||
+      k==='palaeeudyptesminorpenguinagentroomlighttoggle'||
+      k==='anthropornisminorpenguinagentroomlighttoggle'||
+      k==='icadyptesminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* PerudyptesMinorPenguinAgentRoomLightToggle/InkayacuMinorPenguinAgentRoomLightToggle/
+       MadrynornisMinorPenguinAgentRoomLightToggle/ParaptenodytesMinorPenguinAgentRoomLightToggle/
+       PalaeospheniscusMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1796–1800 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小秘魯企鵝代理室燈/小水王企鵝代理室燈/小馬德林企鵝代理室燈/小副王企鵝代理室燈/小古環企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='perudyptesminorpenguinagentroomlighttoggle'||
+      k==='inkayacuminorpenguinagentroomlighttoggle'||
+      k==='madrynornisminorpenguinagentroomlighttoggle'||
+      k==='paraptenodytesminorpenguinagentroomlighttoggle'||
+      k==='palaeospheniscusminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* WaitahaMinorPenguinAgentRoomLightToggle/MarplesiMinorPenguinAgentRoomLightToggle/
+       RidgeniMinorPenguinAgentRoomLightToggle/KairukuMinorPenguinAgentRoomLightToggle/
+       WaimanuMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1801–1805 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小懷塔哈企鵝代理室燈/小馬普爾斯企鵝代理室燈/小里奇企鵝代理室燈/小凱魯庫企鵝代理室燈/小懷馬努企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='waitahaminorpenguinagentroomlighttoggle'||
+      k==='marplesiminorpenguinagentroomlighttoggle'||
+      k==='ridgeniminorpenguinagentroomlighttoggle'||
+      k==='kairukuminorpenguinagentroomlighttoggle'||
+      k==='waimanuminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* MegadyptesMinorPenguinAgentRoomLightToggle/SpheniscidaeMinorPenguinAgentRoomLightToggle/
+       SphenisciformesMinorPenguinAgentRoomLightToggle/ForsteriMinorPenguinAgentRoomLightToggle/
+       PatagonicusMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1806–1810 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小黃眼企鵝代理室燈/小企鵝科代理室燈/小企鵝目代理室燈/小福斯特企鵝代理室燈/小巴塔哥尼亞企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='megadyptesminorpenguinagentroomlighttoggle'||
+      k==='spheniscidaeminorpenguinagentroomlighttoggle'||
+      k==='sphenisciformesminorpenguinagentroomlighttoggle'||
+      k==='forsteriminorpenguinagentroomlighttoggle'||
+      k==='patagonicusminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* ChrysolophusMinorPenguinAgentRoomLightToggle/SchlegeliMinorPenguinAgentRoomLightToggle/
+       PachyrhynchusMinorPenguinAgentRoomLightToggle/RobustusMinorPenguinAgentRoomLightToggle/
+       FilholiMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1811–1815 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小金冠企鵝代理室燈/小史氏企鵝代理室燈/小厚嘴企鵝代理室燈/小強壯企鵝代理室燈/小菲氏企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='chrysolophusminorpenguinagentroomlighttoggle'||
+      k==='schlegeliminorpenguinagentroomlighttoggle'||
+      k==='pachyrhynchusminorpenguinagentroomlighttoggle'||
+      k==='robustusminorpenguinagentroomlighttoggle'||
+      k==='filholiminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* ChrysocomeMinorPenguinAgentRoomLightToggle/AntarcticaMinorPenguinAgentRoomLightToggle/
+       PapuaMinorPenguinAgentRoomLightToggle/AdeliaeMinorPenguinAgentRoomLightToggle/
+       DemersusMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1816–1820 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小金眉企鵝代理室燈/小南極種企鵝代理室燈/小巴布亞種企鵝代理室燈/小阿德利種企鵝代理室燈/小非洲種企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='chrysocomeminorpenguinagentroomlighttoggle'||
+      k==='antarcticaminorpenguinagentroomlighttoggle'||
+      k==='papuaminorpenguinagentroomlighttoggle'||
+      k==='adeliaeminorpenguinagentroomlighttoggle'||
+      k==='demersusminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* HumboldtiMinorPenguinAgentRoomLightToggle/MagellanicusMinorPenguinAgentRoomLightToggle/
+       MendiculusMinorPenguinAgentRoomLightToggle/MinorMinorPenguinAgentRoomLightToggle/
+       AlbosignataMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1821–1825 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小洪堡種企鵝代理室燈/小麥哲倫種企鵝代理室燈/小加拉巴哥種企鵝代理室燈/小小藍種企鵝代理室燈/小白鰭種企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='humboldtiminorpenguinagentroomlighttoggle'||
+      k==='magellanicusminorpenguinagentroomlighttoggle'||
+      k==='mendiculusminorpenguinagentroomlighttoggle'||
+      k==='minorminorpenguinagentroomlighttoggle'||
+      k==='albosignataminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* VariabilisMinorPenguinAgentRoomLightToggle/IredaleiMinorPenguinAgentRoomLightToggle/
+       NovaehollandiaeMinorPenguinAgentRoomLightToggle/UndinaMinorPenguinAgentRoomLightToggle/
+       AntipodesMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1826–1830 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小變異種企鵝代理室燈/小伊雷代爾種企鵝代理室燈/小新荷蘭種企鵝代理室燈/小烏迪納種企鵝代理室燈/小對蹠種企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='variabilisminorpenguinagentroomlighttoggle'||
+      k==='iredaleiminorpenguinagentroomlighttoggle'||
+      k==='novaehollandiaeminorpenguinagentroomlighttoggle'||
+      k==='undinaminorpenguinagentroomlighttoggle'||
+      k==='antipodesminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* MoseleyiMinorPenguinAgentRoomLightToggle/SclateriMinorPenguinAgentRoomLightToggle/
+       ChathamensisMinorPenguinAgentRoomLightToggle/WaitahaensisMinorPenguinAgentRoomLightToggle/
+       HoihoiMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1831–1835 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小莫斯利種企鵝代理室燈/小史克拉特種企鵝代理室燈/小查塔姆種企鵝代理室燈/小懷塔哈種企鵝代理室燈/小黃眼種企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='moseleyiminorpenguinagentroomlighttoggle'||
+      k==='sclateriminorpenguinagentroomlighttoggle'||
+      k==='chathamensisminorpenguinagentroomlighttoggle'||
+      k==='waitahaensisminorpenguinagentroomlighttoggle'||
+      k==='hoihoiminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* AptenodytesMinorPenguinAgentRoomLightToggle/PygoscelisMinorPenguinAgentRoomLightToggle/
+       SpheniscusMinorPenguinAgentRoomLightToggle/EudyptulaMinorPenguinAgentRoomLightToggle/
+       EudyptesMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1836–1840 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小王企鵝屬代理室燈/小阿德利企鵝屬代理室燈/小環企鵝屬代理室燈/小小企鵝屬代理室燈/小冠企鵝屬代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='aptenodytesminorpenguinagentroomlighttoggle'||
+      k==='pygoscelisminorpenguinagentroomlighttoggle'||
+      k==='spheniscusminorpenguinagentroomlighttoggle'||
+      k==='eudyptulaminorpenguinagentroomlighttoggle'||
+      k==='eudyptesminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* SpheniscinaeMinorPenguinAgentRoomLightToggle/AptenodytinaeMinorPenguinAgentRoomLightToggle/
+       PygoscelinaeMinorPenguinAgentRoomLightToggle/EudyptinaeMinorPenguinAgentRoomLightToggle/
+       SphenisciniMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1841–1845 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小企鵝亞科代理室燈/小王企鵝亞科代理室燈/小阿德利企鵝亞科代理室燈/小冠企鵝亞科代理室燈/小企鵝族代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='spheniscinaeminorpenguinagentroomlighttoggle'||
+      k==='aptenodytinaeminorpenguinagentroomlighttoggle'||
+      k==='pygoscelinaeminorpenguinagentroomlighttoggle'||
+      k==='eudyptinaeminorpenguinagentroomlighttoggle'||
+      k==='sphenisciniminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* AptenodytiniMinorPenguinAgentRoomLightToggle/PygosceliniMinorPenguinAgentRoomLightToggle/
+       EudyptiniMinorPenguinAgentRoomLightToggle/EudyptuliniMinorPenguinAgentRoomLightToggle/
+       MegadyptiniMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1846–1850 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小王企鵝族代理室燈/小阿德利企鵝族代理室燈/小冠企鵝族代理室燈/小小企鵝族代理室燈/小黃眼企鵝族代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='aptenodytiniminorpenguinagentroomlighttoggle'||
+      k==='pygosceliniminorpenguinagentroomlighttoggle'||
+      k==='eudyptiniminorpenguinagentroomlighttoggle'||
+      k==='eudyptuliniminorpenguinagentroomlighttoggle'||
+      k==='megadyptiniminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* SpheniscinaMinorPenguinAgentRoomLightToggle/AptenodytinaMinorPenguinAgentRoomLightToggle/
+       PygoscelinaMinorPenguinAgentRoomLightToggle/EudyptinaMinorPenguinAgentRoomLightToggle/
+       EudyptulinaMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1851–1855 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小企鵝亞族代理室燈/小王企鵝亞族代理室燈/小阿德利企鵝亞族代理室燈/小冠企鵝亞族代理室燈/小小企鵝亞族代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='spheniscinaminorpenguinagentroomlighttoggle'||
+      k==='aptenodytinaminorpenguinagentroomlighttoggle'||
+      k==='pygoscelinaminorpenguinagentroomlighttoggle'||
+      k==='eudyptinaminorpenguinagentroomlighttoggle'||
+      k==='eudyptulinaminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* MegadyptinaMinorPenguinAgentRoomLightToggle/SpheniscoideaMinorPenguinAgentRoomLightToggle/
+       AptenodytoideaMinorPenguinAgentRoomLightToggle/PygosceloideaMinorPenguinAgentRoomLightToggle/
+       EudyptoideaMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1856–1860 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小黃眼企鵝亞族代理室燈/小企鵝總科代理室燈/小王企鵝總科代理室燈/小阿德利企鵝總科代理室燈/小冠企鵝總科代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='megadyptinaminorpenguinagentroomlighttoggle'||
+      k==='spheniscoideaminorpenguinagentroomlighttoggle'||
+      k==='aptenodytoideaminorpenguinagentroomlighttoggle'||
+      k==='pygosceloideaminorpenguinagentroomlighttoggle'||
+      k==='eudyptoideaminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* EudyptuloideaMinorPenguinAgentRoomLightToggle/MegadyptoideaMinorPenguinAgentRoomLightToggle/
+       SpheniscimorphaeMinorPenguinAgentRoomLightToggle/AptenodytimorphaeMinorPenguinAgentRoomLightToggle/
+       PygoscelimorphaeMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1861–1865 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小小企鵝總科代理室燈/小黃眼企鵝總科代理室燈/小企鵝下目代理室燈/小王企鵝下目代理室燈/小阿德利企鵝下目代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='eudyptuloideaminorpenguinagentroomlighttoggle'||
+      k==='megadyptoideaminorpenguinagentroomlighttoggle'||
+      k==='spheniscimorphaeminorpenguinagentroomlighttoggle'||
+      k==='aptenodytimorphaeminorpenguinagentroomlighttoggle'||
+      k==='pygoscelimorphaeminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* EudyptimorphaeMinorPenguinAgentRoomLightToggle/EudyptulimorphaeMinorPenguinAgentRoomLightToggle/
+       MegadyptimorphaeMinorPenguinAgentRoomLightToggle/SpheniscidesMinorPenguinAgentRoomLightToggle/
+       AptenodytidesMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1866–1870 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小冠企鵝下目代理室燈/小小企鵝下目代理室燈/小黃眼企鵝下目代理室燈/小企鵝派代理室燈/小王企鵝派代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='eudyptimorphaeminorpenguinagentroomlighttoggle'||
+      k==='eudyptulimorphaeminorpenguinagentroomlighttoggle'||
+      k==='megadyptimorphaeminorpenguinagentroomlighttoggle'||
+      k==='spheniscidesminorpenguinagentroomlighttoggle'||
+      k==='aptenodytidesminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* PygoscelidesMinorPenguinAgentRoomLightToggle/EudyptidesMinorPenguinAgentRoomLightToggle/
+       EudyptulidesMinorPenguinAgentRoomLightToggle/MegadyptidesMinorPenguinAgentRoomLightToggle/
+       SpheniscanaMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1871–1875 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小阿德利企鵝派代理室燈/小冠企鵝派代理室燈/小小企鵝派代理室燈/小黃眼企鵝派代理室燈/小企鵝類群代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='pygoscelidesminorpenguinagentroomlighttoggle'||
+      k==='eudyptidesminorpenguinagentroomlighttoggle'||
+      k==='eudyptulidesminorpenguinagentroomlighttoggle'||
+      k==='megadyptidesminorpenguinagentroomlighttoggle'||
+      k==='spheniscanaminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* AptenodytanaMinorPenguinAgentRoomLightToggle/PygoscelanaMinorPenguinAgentRoomLightToggle/EudyptanaMinorPenguinAgentRoomLightToggle/EudyptulanaMinorPenguinAgentRoomLightToggle/MegadyptanaMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1876–1880 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小王企鵝類群代理室燈/小阿德利企鵝類群代理室燈/小冠企鵝類群代理室燈/小小企鵝類群代理室燈/小黃眼企鵝類群代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='aptenodytanaminorpenguinagentroomlighttoggle'||
+      k==='pygoscelanaminorpenguinagentroomlighttoggle'||
+      k==='eudyptanaminorpenguinagentroomlighttoggle'||
+      k==='eudyptulanaminorpenguinagentroomlighttoggle'||
+      k==='megadyptanaminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* SpheniscoideiMinorPenguinAgentRoomLightToggle/AptenodytoideiMinorPenguinAgentRoomLightToggle/PygosceloideiMinorPenguinAgentRoomLightToggle/EudyptoideiMinorPenguinAgentRoomLightToggle/EudyptuloideiMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1881–1885 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小企鵝亞目代理室燈/小王企鵝亞目代理室燈/小阿德利企鵝亞目代理室燈/小冠企鵝亞目代理室燈/小小企鵝亞目代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='spheniscoideiminorpenguinagentroomlighttoggle'||
+      k==='aptenodytoideiminorpenguinagentroomlighttoggle'||
+      k==='pygosceloideiminorpenguinagentroomlighttoggle'||
+      k==='eudyptoideiminorpenguinagentroomlighttoggle'||
+      k==='eudyptuloideiminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* MegadyptoideiMinorPenguinAgentRoomLightToggle/SpheniscoideaeMinorPenguinAgentRoomLightToggle/AptenodytoideaeMinorPenguinAgentRoomLightToggle/PygosceloideaeMinorPenguinAgentRoomLightToggle/EudyptoideaeMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1886–1890 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小黃眼企鵝亞目代理室燈/小企鵝亞總科代理室燈/小王企鵝亞總科代理室燈/小阿德利企鵝亞總科代理室燈/小冠企鵝亞總科代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='megadyptoideiminorpenguinagentroomlighttoggle'||
+      k==='spheniscoideaeminorpenguinagentroomlighttoggle'||
+      k==='aptenodytoideaeminorpenguinagentroomlighttoggle'||
+      k==='pygosceloideaeminorpenguinagentroomlighttoggle'||
+      k==='eudyptoideaeminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* EudyptuloideaeMinorPenguinAgentRoomLightToggle/MegadyptoideaeMinorPenguinAgentRoomLightToggle/SpheniscoideinaMinorPenguinAgentRoomLightToggle/AptenodytoideinaMinorPenguinAgentRoomLightToggle/PygosceloideinaMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1891–1895 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小小企鵝亞總科代理室燈/小黃眼企鵝亞總科代理室燈/小企鵝下總科代理室燈/小王企鵝下總科代理室燈/小阿德利企鵝下總科代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='eudyptuloideaeminorpenguinagentroomlighttoggle'||
+      k==='megadyptoideaeminorpenguinagentroomlighttoggle'||
+      k==='spheniscoideinaminorpenguinagentroomlighttoggle'||
+      k==='aptenodytoideinaminorpenguinagentroomlighttoggle'||
+      k==='pygosceloideinaminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* EudyptoideinaMinorPenguinAgentRoomLightToggle/EudyptuloideinaMinorPenguinAgentRoomLightToggle/MegadyptoideinaMinorPenguinAgentRoomLightToggle/SpheniscoideanaMinorPenguinAgentRoomLightToggle/AptenodytoideanaMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1896–1900 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小冠企鵝下總科代理室燈/小小企鵝下總科代理室燈/小黃眼企鵝下總科代理室燈/小企鵝總科類群代理室燈/小王企鵝總科類群代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='eudyptoideinaminorpenguinagentroomlighttoggle'||
+      k==='eudyptuloideinaminorpenguinagentroomlighttoggle'||
+      k==='megadyptoideinaminorpenguinagentroomlighttoggle'||
+      k==='spheniscoideanaminorpenguinagentroomlighttoggle'||
+      k==='aptenodytoideanaminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* PygosceloideanaMinorPenguinAgentRoomLightToggle/EudyptoideanaMinorPenguinAgentRoomLightToggle/EudyptuloideanaMinorPenguinAgentRoomLightToggle/MegadyptoideanaMinorPenguinAgentRoomLightToggle/SpheniscoideidesMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1901–1905 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小阿德利企鵝總科類群代理室燈/小冠企鵝總科類群代理室燈/小小企鵝總科類群代理室燈/小黃眼企鵝總科類群代理室燈/小企鵝總科派代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='pygosceloideanaminorpenguinagentroomlighttoggle'||
+      k==='pygosceloideanaminorpenguinagentroomlighttoggle'||
+      k==='eudyptoideanaminorpenguinagentroomlighttoggle'||
+      k==='eudyptuloideanaminorpenguinagentroomlighttoggle'||
+      k==='megadyptoideanaminorpenguinagentroomlighttoggle'||
+      k==='spheniscoideidesminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* AptenodytoideidesMinorPenguinAgentRoomLightToggle/PygosceloideidesMinorPenguinAgentRoomLightToggle/EudyptoideidesMinorPenguinAgentRoomLightToggle/EudyptuloideidesMinorPenguinAgentRoomLightToggle/MegadyptoideidesMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1906–1910 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小王企鵝總科派代理室燈/小阿德利企鵝總科派代理室燈/小冠企鵝總科派代理室燈/小小企鵝總科派代理室燈/小黃眼企鵝總科派代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='aptenodytoideidesminorpenguinagentroomlighttoggle'||
+      k==='aptenodytoideidesminorpenguinagentroomlighttoggle'||
+      k==='pygosceloideidesminorpenguinagentroomlighttoggle'||
+      k==='eudyptoideidesminorpenguinagentroomlighttoggle'||
+      k==='eudyptuloideidesminorpenguinagentroomlighttoggle'||
+      k==='megadyptoideidesminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* SpheniscoideinaeMinorPenguinAgentRoomLightToggle/AptenodytoideinaeMinorPenguinAgentRoomLightToggle/PygosceloideinaeMinorPenguinAgentRoomLightToggle/EudyptoideinaeMinorPenguinAgentRoomLightToggle/EudyptuloideinaeMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1911–1915 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小企鵝總科亞科代理室燈/小王企鵝總科亞科代理室燈/小阿德利企鵝總科亞科代理室燈/小冠企鵝總科亞科代理室燈/小小企鵝總科亞科代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='spheniscoideinaeminorpenguinagentroomlighttoggle'||
+      k==='spheniscoideinaeminorpenguinagentroomlighttoggle'||
+      k==='aptenodytoideinaeminorpenguinagentroomlighttoggle'||
+      k==='pygosceloideinaeminorpenguinagentroomlighttoggle'||
+      k==='eudyptoideinaeminorpenguinagentroomlighttoggle'||
+      k==='eudyptuloideinaeminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* MegadyptoideinaeMinorPenguinAgentRoomLightToggle/SpheniscoideiniMinorPenguinAgentRoomLightToggle/AptenodytoideiniMinorPenguinAgentRoomLightToggle/PygosceloideiniMinorPenguinAgentRoomLightToggle/EudyptoideiniMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1916–1920 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小黃眼企鵝總科亞科代理室燈/小企鵝總科族代理室燈/小王企鵝總科族代理室燈/小阿德利企鵝總科族代理室燈/小冠企鵝總科族代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(
+      k==='megadyptoideinaeminorpenguinagentroomlighttoggle'||
+      k==='megadyptoideinaeminorpenguinagentroomlighttoggle'||
+      k==='spheniscoideiniminorpenguinagentroomlighttoggle'||
+      k==='aptenodytoideiniminorpenguinagentroomlighttoggle'||
+      k==='pygosceloideiniminorpenguinagentroomlighttoggle'||
+      k==='eudyptoideiniminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* EudyptuloideiniMinorPenguinAgentRoomLightToggle/MegadyptoideiniMinorPenguinAgentRoomLightToggle/SpheniscoideininaMinorPenguinAgentRoomLightToggle/AptenodytoideininaMinorPenguinAgentRoomLightToggle/PygosceloideininaMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1921–1925 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小小企鵝總科族代理室燈/小黃眼企鵝總科族代理室燈/小企鵝總科亞族代理室燈/小王企鵝總科亞族代理室燈/小阿德利企鵝總科亞族代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(
+      k==='eudyptuloideiniminorpenguinagentroomlighttoggle'||
+      k==='eudyptuloideiniminorpenguinagentroomlighttoggle'||
+      k==='megadyptoideiniminorpenguinagentroomlighttoggle'||
+      k==='spheniscoideininaminorpenguinagentroomlighttoggle'||
+      k==='aptenodytoideininaminorpenguinagentroomlighttoggle'||
+      k==='pygosceloideininaminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* EudyptoideininaMinorPenguinAgentRoomLightToggle/EudyptuloideininaMinorPenguinAgentRoomLightToggle/MegadyptoideininaMinorPenguinAgentRoomLightToggle/SpheniscoideinidesMinorPenguinAgentRoomLightToggle/AptenodytoideinidesMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1926–1930 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小冠企鵝總科亞族代理室燈/小小企鵝總科亞族代理室燈/小黃眼企鵝總科亞族代理室燈/小企鵝總科亞族派代理室燈/小王企鵝總科亞族派代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(
+      k==='eudyptoideininaminorpenguinagentroomlighttoggle'||
+      k==='eudyptoideininaminorpenguinagentroomlighttoggle'||
+      k==='eudyptuloideininaminorpenguinagentroomlighttoggle'||
+      k==='megadyptoideininaminorpenguinagentroomlighttoggle'||
+      k==='spheniscoideinidesminorpenguinagentroomlighttoggle'||
+      k==='aptenodytoideinidesminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* PygosceloideinidesMinorPenguinAgentRoomLightToggle/EudyptoideinidesMinorPenguinAgentRoomLightToggle/EudyptuloideinidesMinorPenguinAgentRoomLightToggle/MegadyptoideinidesMinorPenguinAgentRoomLightToggle/SpheniscoideininaeMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1931–1935 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小阿德利企鵝總科亞族派代理室燈/小冠企鵝總科亞族派代理室燈/小小企鵝總科亞族派代理室燈/小黃眼企鵝總科亞族派代理室燈/小企鵝總科亞族亞科代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(
+      k==='pygosceloideinidesminorpenguinagentroomlighttoggle'||
+      k==='pygosceloideinidesminorpenguinagentroomlighttoggle'||
+      k==='eudyptoideinidesminorpenguinagentroomlighttoggle'||
+      k==='eudyptuloideinidesminorpenguinagentroomlighttoggle'||
+      k==='megadyptoideinidesminorpenguinagentroomlighttoggle'||
+      k==='spheniscoideininaeminorpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* AptenodytoideininaeMinorPenguinAgentRoomLightToggle/PygosceloideininaeMinorPenguinAgentRoomLightToggle/EudyptoideininaeMinorPenguinAgentRoomLightToggle/EudyptuloideininaeMinorPenguinAgentRoomLightToggle/MegadyptoideininaeMinorPenguinAgentRoomLightToggle 專用鍵
+       （第 1936–1940 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小王企鵝總科亞族亞科代理室燈/小阿德利企鵝總科亞族亞科代理室燈/小冠企鵝總科亞族亞科代理室燈/小小企鵝總科亞族亞科代理室燈/小黃眼企鵝總科亞族亞科代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(
+      k==='aptenodytoideininaeminorpenguinagentroomlighttoggle'||
+      k==='aptenodytoideininaeminorpenguinagentroomlighttoggle'||
+      k==='pygosceloideininaeminorpenguinagentroomlighttoggle'||
+      k==='eudyptoideininaeminorpenguinagentroomlighttoggle'||
+      k==='eudyptuloideininaeminorpenguinagentroomlighttoggle'||
+      k==='megadyptoideininaeminorpenguinagentroomlighttoggle'))
       e.preventDefault();
     /* Menu 鍵（ContextMenu，就在右 Ctrl 旁邊）遊玩中誤按會跳出
        右鍵選單蓋住戰場、焦點被搶走，敵機照樣開火（canvas 的
