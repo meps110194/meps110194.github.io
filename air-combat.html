@@ -1341,7 +1341,36 @@ const KEY_CODES={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyP:'p',KeyM:'m',
      重新整理不碰）：老鍵盤玩家直覺按它們停住畫面，原本完全
      沒反應。對到 f2/f8，處理同 P/Esc 暫停/繼續，repeat 已擋
      按住不來回切換；選單不誤開新局 */
-  F1:'f1',F2:'f2',F3:'f3',F4:'f4',F6:'f6',F7:'f7',F8:'f8',F9:'f9',F10:'f10',F11:'f11',F12:'f12',Backspace:'backspace',Tab:'tab'};
+  F1:'f1',F2:'f2',F3:'f3',F4:'f4',F6:'f6',F7:'f7',F8:'f8',F9:'f9',F10:'f10',F11:'f11',F12:'f12',Backspace:'backspace',Tab:'tab',
+  /* 媒體播放/暫停鍵（第 507 輪）：鍵盤最上面一排或筆電 Fn 組合的
+     ▶/❚❚ 鍵，玩家直覺按它停住遊戲，原本完全沒反應。對到
+     mediaplaypause，處理同 P/Esc 暫停/繼續，repeat 已擋按住
+     不來回切換；選單/結束畫面不誤開新局（無 code 時 e.key
+     本來就是 MediaPlayPause、轉小寫一樣對得上） */
+  MediaPlayPause:'mediaplaypause',
+  /* 瀏覽器上一頁/下一頁/首頁專用鍵（第 508–510 輪）：部分鍵盤
+     有 BrowserBack/BrowserForward/BrowserHome 實體鍵，遊玩中
+     誤按直接離開遊戲整局不見（同滑鼠側鍵、Alt+←/→/Home）。
+     對到 browserback/browserforward/browserhome，遊玩中在
+     preventKeyDefault 擋下；選單/暫停/結束畫面照常可用 */
+  BrowserBack:'browserback',BrowserForward:'browserforward',BrowserHome:'browserhome',
+  /* 音量靜音專用鍵（第 511 輪）：鍵盤最上面一排的靜音鍵，玩家
+     直覺按它關遊戲聲音，原本完全沒反應、要改按 M。對到
+     audiovolumemute，keydown 處理同 M 切換靜音，repeat 已擋
+     按住不來回開關（無 code 時 e.key 本來就是 AudioVolumeMute、
+     轉小寫一樣對得上） */
+  AudioVolumeMute:'audiovolumemute',
+  /* 媒體停止鍵（第 512 輪）：▶/❚❚ 旁邊的 ■ 鍵，玩家直覺按它
+     停住遊戲，原本完全沒反應。對到 mediastop，遊玩中暫停；
+     暫停/選單/結束畫面按它不繼續、不開新局（停止就是停住） */
+  MediaStop:'mediastop',
+  /* 瀏覽器搜尋/我的最愛專用鍵與郵件鍵（第 513–515 輪）：部分
+     鍵盤有 BrowserSearch/BrowserFavorites/LaunchMail 實體鍵，
+     遊玩中誤按跳出搜尋/書籤面板或開啟郵件程式蓋住戰場、
+     焦點被搶走，敵機照樣開火。對到 browsersearch/
+     browserfavorites/launchmail，遊玩中在 preventKeyDefault
+     擋下；選單/暫停/結束畫面照常可用 */
+  BrowserSearch:'browsersearch',BrowserFavorites:'browserfavorites',LaunchMail:'launchmail'};
 const keyName=e=>KEY_CODES[e.code]||(e.key||'').toLowerCase();
 window.addEventListener('keydown',e=>{
   /* 輸入法組字中（注音/拼音選字）的按鍵是給輸入法的：按空白選字不要開火/開新局、
@@ -1388,10 +1417,17 @@ window.addEventListener('keydown',e=>{
      Alt+Y 同樣是選單加速鍵（第 497 輪，Y 是機炮鍵）、
      Alt+U 同樣是選單加速鍵（第 498 輪，U 是 IJKL 機炮鍵）、
      Alt+O 同樣是選單加速鍵（第 499 輪，O 是 IJKL 飛彈鍵）、
-     Alt+N 同樣是選單加速鍵（第 500 輪，N 是飛彈鍵），
+     Alt+N 同樣是選單加速鍵（第 500 輪，N 是飛彈鍵）、
+     Alt+G 同樣是選單加速鍵（第 501 輪，G 是飛彈鍵）、
+     Alt+I 同樣是選單加速鍵（第 502 輪，I 是 IJKL 上移鍵）、
+     Alt+J 同樣是選單加速鍵（第 503 輪，J 是 IJKL 左移鍵）、
+     Alt+K 同樣是選單加速鍵（第 504 輪，K 是 IJKL 下移鍵）、
+     Alt+L 同樣是選單加速鍵（第 505 輪，L 是 IJKL 右移鍵）、
+     Alt+R 同樣是選單加速鍵（第 506 輪，R 是結束畫面再飛一次
+     的鍵，26 顆字母的 Alt 組合至此全擋齊），
      手滑多按 Alt 一樣選單蓋戰場搶焦點、敵機照樣開火，
-     同 Alt+F/E 一併擋下；單按 A/C/M/P/Z/X/Y/U/O/N
-     照常左移/開火/靜音/暫停/射飛彈。
+     同 Alt+F/E 一併擋下；單按 A/C/M/P/Z/X/Y/U/O/N/G/I/J/K/L/R
+     照常左移/開火/靜音/暫停/射飛彈/移動/再飛一次。
      遊玩中擋下預設導覽/選單；選單/暫停/結束畫面照常可用 */
   if(state==='playing'&&e.altKey&&
      (e.code==='ArrowLeft'||e.code==='ArrowRight'||e.code==='Home'||
@@ -1402,9 +1438,10 @@ window.addEventListener('keydown',e=>{
       e.code==='KeyA'||e.code==='KeyC'||e.code==='KeyM'||
       e.code==='KeyP'||e.code==='KeyZ'||e.code==='KeyX'||
       e.code==='KeyY'||e.code==='KeyU'||e.code==='KeyO'||
-      e.code==='KeyN'||
+      e.code==='KeyN'||e.code==='KeyG'||e.code==='KeyI'||
+      e.code==='KeyJ'||e.code==='KeyK'||e.code==='KeyL'||e.code==='KeyR'||
       e.key==='ArrowLeft'||e.key==='ArrowRight'||e.key==='Home'||
-      ['d','f','e','v','t','h','s','b','w','q',' ','enter','a','c','m','p','z','x','y','u','o','n'].includes((e.key||'').toLowerCase()))){
+      ['d','f','e','v','t','h','s','b','w','q',' ','enter','a','c','m','p','z','x','y','u','o','n','g','i','j','k','l','r'].includes((e.key||'').toLowerCase()))){
     e.preventDefault(); return;
   }
   /* Ctrl/Cmd/Alt 組合鍵是瀏覽器/系統快捷鍵（Ctrl+P 列印、Ctrl+F 尋找、Ctrl+M 等），
@@ -1544,6 +1581,16 @@ window.addEventListener('keydown',e=>{
        照常可以 Tab 到按鈕（鍵盤/閱讀器操作不受影響） */
     else if(state==='playing'&&k==='tab')
       e.preventDefault();
+    /* BrowserBack/BrowserForward/BrowserHome 專用鍵（第 508–510 輪）：
+       遊玩中誤按直接上一頁/下一頁/回瀏覽器首頁離開遊戲整局不見
+       （同滑鼠側鍵）。遊玩中擋下；選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='browserback'||k==='browserforward'||k==='browserhome'))
+      e.preventDefault();
+    /* BrowserSearch/BrowserFavorites/LaunchMail 專用鍵（第 513–515 輪）：
+       遊玩中誤按跳出搜尋/書籤面板或開啟郵件程式蓋住戰場、
+       焦點被搶走。遊玩中擋下；選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='browsersearch'||k==='browserfavorites'||k==='launchmail'))
+      e.preventDefault();
     /* Menu 鍵（ContextMenu，就在右 Ctrl 旁邊）遊玩中誤按會跳出
        右鍵選單蓋住戰場、焦點被搶走，敵機照樣開火（canvas 的
        contextmenu 擋的是滑鼠右鍵、擋不住這顆鍵的預設行為）。
@@ -1580,10 +1627,13 @@ window.addEventListener('keydown',e=>{
     if(k==='enter'&&state!=='playing'){ suppressEnter=true; keys.enter=false; }
     return;
   }
-  /* Pause/Break/PrintScreen 鍵同 P/Esc：戰鬥中暫停、暫停畫面繼續（repeat 已在
+  /* Pause/Break/PrintScreen/媒體播放暫停鍵同 P/Esc：戰鬥中暫停、暫停畫面繼續（repeat 已在
      上面擋掉，按住不會來回切換）；選單/結束畫面按它不開新局 */
-  if(k==='p'||k==='escape'||k==='pause'||k==='insert'||k==='delete'||k==='scrolllock'||k==='capslock'||k==='numlock'||k==='printscreen'||k==='f2'||k==='f8'){ if(state==='playing')pauseGame(); else if(state==='paused')resumeGame(); }
-  if(k==='m') toggleMuted();
+  if(k==='p'||k==='escape'||k==='pause'||k==='insert'||k==='delete'||k==='scrolllock'||k==='capslock'||k==='numlock'||k==='printscreen'||k==='f2'||k==='f8'||k==='mediaplaypause'){ if(state==='playing')pauseGame(); else if(state==='paused')resumeGame(); }
+  if(k==='m'||k==='audiovolumemute') toggleMuted(); /* 音量靜音鍵同 M（第 511 輪） */
+  /* 媒體停止鍵（第 512 輪）：遊玩中暫停；暫停/選單/結束畫面
+     按它不繼續、不開新局，停止就是停住（repeat 已擋不來回切） */
+  if(k==='mediastop'&&state==='playing') pauseGame();
   /* 結束畫面按 R 直接再飛一次：鍵盤玩家墜落後直覺按 R 重開，
      原本完全沒反應、要改按空白/Enter 或伸手點按鈕。只在結束
      畫面認 R，戰鬥/暫停中按到不會誤重開整局 */
