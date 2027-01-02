@@ -1104,7 +1104,7 @@ function pollGamepad(){
   /* Y（button 3，上方那顆）也要能射飛彈：A 機炮、B/X 飛彈都認了，
      唯獨 Y 按了完全沒反應，玩家直覺按上方按鈕放飛彈像手把壞了 */
   if((edge(1)||edge(2)||edge(3)||edge(4)||edge(5)||edge(6)||edge(7))&&state==='playing'&&!padSuppressed) fireMissile();
-  if(padX||padY||padFire||edge(0)||edge(1)||edge(2)||edge(3)||edge(4)||edge(5)||edge(6)||edge(7)||edge(8)||edge(9)||edge(10)||edge(11)||edge(16)||edge(17)) padUsed=true;
+  if(padX||padY||padFire||edge(0)||edge(1)||edge(2)||edge(3)||edge(4)||edge(5)||edge(6)||edge(7)||edge(8)||edge(9)||edge(10)||edge(11)||edge(12)||edge(13)||edge(14)||edge(15)||edge(16)||edge(17)) padUsed=true;
   /* A 鍵是手把的「確認」：選單/結束畫面按 A 開始、暫停畫面按 A 繼續，
      原本只有 Start 能做，玩家拿著手把在選單按 A 完全沒反應、還要伸手
      摸鍵盤/滑鼠。開始/繼續後 A 還按著不要變成按住機炮：同暫停抑制，
@@ -1136,6 +1136,15 @@ function pollGamepad(){
      遊玩中肩鍵/扳機照常射飛彈、不受影響 */
   if((edge(4)||edge(5)||edge(6)||edge(7))&&state!=='playing'&&!padConfirm){
     padConfirm=true; padSuppressed=true; padFire=false;
+    if(state==='paused') resumeGame(); else startGame();
+  }
+  /* 十字鍵（button 12–15）非戰鬥畫面也要能當確認鍵：十字鍵遊玩中
+     能移動，但選單/暫停畫面按下去原本完全沒反應，習慣用十字鍵的
+     玩家拿著手把按了像手把壞了。跟 X/Y 同理開始/繼續，還按著的
+     輸入等全部放開再接手（padX/padY 一併清掉，不要繼續那一幀
+     戰機就往十字鍵方向自己飛）；遊玩中十字鍵照常移動 */
+  if((edge(12)||edge(13)||edge(14)||edge(15))&&state!=='playing'&&!padConfirm){
+    padConfirm=true; padSuppressed=true; padFire=false; padX=0; padY=0;
     if(state==='paused') resumeGame(); else startGame();
   }
   if(edge(0)&&state!=='playing'){
@@ -1206,6 +1215,10 @@ const KEY_CODES={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyP:'p',KeyM:'m',
      鍵盤移動/開火的玩家小指正旁邊就是 +，原本按下去完全沒反應、
      飛彈還要伸手按小數點。邊緣觸發不連發（見下方飛彈條件） */
   NumpadAdd:'numpadadd',
+  /* 數字鍵盤上方那顆大 -（NumpadSubtract）也要能射飛彈：就在大 +
+     正旁邊，右手放數字鍵盤的玩家順手按到原本完全沒反應。
+     主鍵盤的 -（Minus）對到 minus 跟它分開，不要連帶變成飛彈鍵 */
+  NumpadSubtract:'numpadsubtract',Minus:'minus',
   /* 數字鍵盤正中央的 5 也要能開火：右手放數字鍵盤移動（8/2/4/6）時
      食指/中指正下方就是 5，原本按下去完全沒反應、還要伸到 0 或 Enter。
      對到空白鍵，按住連射與開始/繼續後抑制邏輯全部共用 */
@@ -1257,15 +1270,17 @@ window.addEventListener('keydown',e=>{
      下載頁（第 408 輪，J 是 IJKL 左移鍵、跳出一整頁下載清單蓋
      戰場）、Ctrl/Cmd+I 是書籤側欄/頁面資訊（第 409 輪，I 是 IJKL
      上移鍵、側欄跳出來擠壓戰場版面）。IJKL 四顆移動鍵的 Ctrl 組合
-     至此全擋齊。
+     至此全擋齊。Ctrl/Cmd+E 是搜尋/網址列（第 411 輪，E 是 WASD
+     手型的飛彈鍵、手滑多按 Ctrl 焦點就被搜尋搶走）、Ctrl/Cmd+H
+     是歷史紀錄頁（第 412 輪，跳出一整頁歷史蓋住戰場、整局沒了）。
      只在遊玩中擋；選單/暫停/結束畫面照常可以存檔/尋找/開檔/加書籤/列印/全選/看原始碼/用網址列/看下載/開側欄。
      認實體鍵位 e.code，非 QWERTY 配置也擋得到；沒有 code 退回 e.key */
   if((e.ctrlKey||e.metaKey)&&state==='playing'&&
      (e.code==='KeyS'||e.code==='KeyF'||e.code==='KeyG'||
       e.code==='KeyO'||e.code==='KeyD'||e.code==='KeyP'||e.code==='KeyA'||
       e.code==='KeyU'||e.code==='KeyL'||e.code==='KeyK'||
-      e.code==='KeyJ'||e.code==='KeyI'||
-      ['s','f','g','o','d','p','a','u','l','k','j','i'].includes((e.key||'').toLowerCase()))){
+      e.code==='KeyJ'||e.code==='KeyI'||e.code==='KeyE'||e.code==='KeyH'||
+      ['s','f','g','o','d','p','a','u','l','k','j','i','e','h'].includes((e.key||'').toLowerCase()))){
     e.preventDefault(); return;
   }
   if(e.ctrlKey||e.metaKey||e.altKey) return;
@@ -1357,10 +1372,10 @@ window.addEventListener('keydown',e=>{
      右手不用離開 IJKL 就能機炮/飛彈；原本 IJKL 能移動卻沒開火鍵，
      還要伸手去按空白/Shift。U 同 Z 按住連射，O 同 X 邊緣觸發不連發 */
   /* Q/E 同理給 WASD 左手：E/Q 就在移動鍵正旁邊，不用離開 WASD
-     伸手按 Shift/F；數字鍵盤大 + 給右手放數字鍵盤的玩家。
+     伸手按 Shift/F；數字鍵盤大 + 與大 - 給右手放數字鍵盤的玩家。
      全部邊緣觸發（repeat 已在上面擋掉），按住不連發 */
   if((k==='shift'||k==='f'||k==='x'||k==='o'||k==='q'||k==='e'||
-      k==='numpadadd'||k==='+')&&state==='playing') fireMissile();
+      k==='numpadadd'||k==='+'||k==='numpadsubtract')&&state==='playing') fireMissile();
   /* 空白鍵/Enter 在選單與結束畫面開始、暫停畫面繼續（按住射擊的重複觸發已在上面擋掉，不會誤開新局） */
   /* 但焦點在按鈕/連結上時（例如 Tab 到靜音鈕或回首頁），Enter 是要按那顆按鈕，不要同時開新局 */
   /* 焦點在按鈕/連結上時空白鍵是「按那顆按鈕」，但 keys[' '] 上面已經先設成 true，
@@ -1406,8 +1421,10 @@ window.addEventListener('mousedown',e=>{
     mouse.active=false; mouse.lastMove=-9; return;
   }
   /* 中鍵在戰場上不要觸發瀏覽器自動捲動游標：按下去畫面出現捲動圖示、
-     移動滑鼠還會捲頁面，跟準星打架；選單畫面不擋 */
-  if(e.button===1){ if(state==='playing') e.preventDefault(); return; }
+     移動滑鼠還會捲頁面，跟準星打架；選單畫面不擋。
+     中鍵（壓下滾輪）也要能射飛彈：左鍵機炮、右鍵飛彈都認了，
+     唯獨中鍵按下去完全沒反應，滑鼠玩家直覺壓滾輪放飛彈像滑鼠壞了 */
+  if(e.button===1){ if(state==='playing'){ e.preventDefault(); audio(); fireMissile(); } return; }
   /* 滑鼠側鍵（上一頁/下一頁）在戰鬥中誤按會直接離開遊戲頁面，
      打到一半整局不見；遊玩中擋掉，選單/暫停/結束畫面照常可用 */
   if(e.button===3||e.button===4){ if(state==='playing') e.preventDefault(); return; }
