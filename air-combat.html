@@ -2186,7 +2186,215 @@ const KEY_CODES={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyP:'p',KeyM:'m',
   CoolerToggle:'coolertoggle',
   RadiatorToggle:'radiatortoggle',
   PumpToggle:'pumptoggle',
-  ReservoirToggle:'reservoirtoggle'};
+  ReservoirToggle:'reservoirtoggle',
+  /* 散熱片/RGB燈/燈光/LED燈/背光專用鍵
+     （第 796–800 輪）：HeatsinkToggle/RgbToggle/
+     LightingToggle/LedToggle/BacklightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換散熱片/RGB燈/燈光/LED燈/背光改變畫面，
+     焦點被搶走，敵機照樣開火，同 ReservoirToggle。
+     對到 heatsinktoggle/rgbtoggle/
+     lightingtoggle/ledtoggle/backlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  HeatsinkToggle:'heatsinktoggle',
+  RgbToggle:'rgbtoggle',
+  LightingToggle:'lightingtoggle',
+  LedToggle:'ledtoggle',
+  BacklightToggle:'backlighttoggle',
+  /* 調光/發光/霓虹燈/光環/光暈專用鍵
+     （第 801–805 輪）：DimToggle/GlowToggle/
+     NeonToggle/AuraToggle/HaloToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換調光/發光/霓虹燈/光環/光暈改變畫面，
+     焦點被搶走，敵機照樣開火，同 BacklightToggle。
+     對到 dimtoggle/glowtoggle/
+     neontoggle/auratoggle/halotoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  DimToggle:'dimtoggle',
+  GlowToggle:'glowtoggle',
+  NeonToggle:'neontoggle',
+  AuraToggle:'auratoggle',
+  HaloToggle:'halotoggle',
+  /* 閃耀/閃爍/閃光/頻閃/雷射專用鍵
+     （第 806–810 輪）：ShineToggle/SparkleToggle/
+     FlashToggle/StrobeToggle/LaserToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換閃耀/閃爍/閃光/頻閃/雷射改變畫面，
+     焦點被搶走，敵機照樣開火，同 HaloToggle。
+     對到 shinetoggle/sparkletoggle/
+     flashtoggle/strobetoggle/lasertoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ShineToggle:'shinetoggle',
+  SparkleToggle:'sparkletoggle',
+  FlashToggle:'flashtoggle',
+  StrobeToggle:'strobetoggle',
+  LaserToggle:'lasertoggle',
+  /* 光束/泛光燈/頭燈/燈籠/火炬專用鍵
+     （第 811–815 輪）：BeamToggle/FloodlightToggle/
+     HeadlampToggle/LanternToggle/TorchToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換光束/泛光燈/頭燈/燈籠/火炬改變畫面，
+     焦點被搶走，敵機照樣開火，同 LaserToggle。
+     對到 beamtoggle/floodlighttoggle/
+     headlamptoggle/lanterntoggle/torchtoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  BeamToggle:'beamtoggle',
+  FloodlightToggle:'floodlighttoggle',
+  HeadlampToggle:'headlamptoggle',
+  LanternToggle:'lanterntoggle',
+  TorchToggle:'torchtoggle',
+  /* 蠟燭/檯燈/燈泡/吊燈/壁燈專用鍵
+     （第 816–820 輪）：CandleToggle/LampToggle/
+     BulbToggle/ChandelierToggle/SconceToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換蠟燭/檯燈/燈泡/吊燈/壁燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 TorchToggle。
+     對到 candletoggle/lamptoggle/
+     bulbtoggle/chandeliertoggle/sconcetoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  CandleToggle:'candletoggle',
+  LampToggle:'lamptoggle',
+  BulbToggle:'bulbtoggle',
+  ChandelierToggle:'chandeliertoggle',
+  SconceToggle:'sconcetoggle',
+  /* 夜燈/桌燈/立燈/吊墜燈/燈串專用鍵
+     （第 821–825 輪）：NightlightToggle/DeskLampToggle/
+     FloorLampToggle/PendantToggle/StringLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換夜燈/桌燈/立燈/吊墜燈/燈串改變畫面，
+     焦點被搶走，敵機照樣開火，同 SconceToggle。
+     對到 nightlighttoggle/desklamptoggle/
+     floorlamptoggle/pendanttoggle/stringlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  NightlightToggle:'nightlighttoggle',
+  DeskLampToggle:'desklamptoggle',
+  FloorLampToggle:'floorlamptoggle',
+  PendantToggle:'pendanttoggle',
+  StringLightToggle:'stringlighttoggle',
+  /* 仙女燈/燈條/天花燈/軌道燈/門廊燈專用鍵
+     （第 826–830 輪）：FairyLightToggle/StripLightToggle/
+     CeilingLightToggle/TrackLightToggle/PorchLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換仙女燈/燈條/天花燈/軌道燈/門廊燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 StringLightToggle。
+     對到 fairylighttoggle/striplighttoggle/
+     ceilinglighttoggle/tracklighttoggle/porchlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  FairyLightToggle:'fairylighttoggle',
+  StripLightToggle:'striplighttoggle',
+  CeilingLightToggle:'ceilinglighttoggle',
+  TrackLightToggle:'tracklighttoggle',
+  PorchLightToggle:'porchlighttoggle',
+  /* 花園燈/路燈/太陽能燈/感應燈/保全燈專用鍵
+     （第 831–835 輪）：GardenLightToggle/StreetLightToggle/
+     SolarLightToggle/MotionLightToggle/SecurityLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換花園燈/路燈/太陽能燈/感應燈/保全燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 PorchLightToggle。
+     對到 gardenlighttoggle/streetlighttoggle/
+     solarlighttoggle/motionlighttoggle/securitylighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  GardenLightToggle:'gardenlighttoggle',
+  StreetLightToggle:'streetlighttoggle',
+  SolarLightToggle:'solarlighttoggle',
+  MotionLightToggle:'motionlighttoggle',
+  SecurityLightToggle:'securitylighttoggle',
+  /* 嵌燈/上照燈/牆燈/泳池燈/櫥櫃燈專用鍵
+     （第 836–840 輪）：DownlightToggle/UplightToggle/
+     WallLightToggle/PoolLightToggle/CabinetLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換嵌燈/上照燈/牆燈/泳池燈/櫥櫃燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 SecurityLightToggle。
+     對到 downlighttoggle/uplighttoggle/
+     walllighttoggle/poollighttoggle/cabinetlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  DownlightToggle:'downlighttoggle',
+  UplightToggle:'uplighttoggle',
+  WallLightToggle:'walllighttoggle',
+  PoolLightToggle:'poollighttoggle',
+  CabinetLightToggle:'cabinetlighttoggle',
+  /* 化妝台燈/鏡燈/衣櫃燈/樓梯燈/甲板燈專用鍵
+     （第 841–845 輪）：VanityLightToggle/MirrorLightToggle/
+     ClosetLightToggle/StairLightToggle/DeckLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換化妝台燈/鏡燈/衣櫃燈/樓梯燈/甲板燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 CabinetLightToggle。
+     對到 vanitylighttoggle/mirrorlighttoggle/
+     closetlighttoggle/stairlighttoggle/decklighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  VanityLightToggle:'vanitylighttoggle',
+  MirrorLightToggle:'mirrorlighttoggle',
+  ClosetLightToggle:'closetlighttoggle',
+  StairLightToggle:'stairlighttoggle',
+  DeckLightToggle:'decklighttoggle',
+  /* 露台燈/車庫燈/閣樓燈/地下室燈/廚房燈專用鍵
+     （第 846–850 輪）：PatioLightToggle/GarageLightToggle/
+     AtticLightToggle/BasementLightToggle/KitchenLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換露台燈/車庫燈/閣樓燈/地下室燈/廚房燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 DeckLightToggle。
+     對到 patiolighttoggle/garagelighttoggle/
+     atticlighttoggle/basementlighttoggle/kitchenlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  PatioLightToggle:'patiolighttoggle',
+  GarageLightToggle:'garagelighttoggle',
+  AtticLightToggle:'atticlighttoggle',
+  BasementLightToggle:'basementlighttoggle',
+  KitchenLightToggle:'kitchenlighttoggle',
+  /* 浴室燈/臥室燈/客廳燈/餐廳燈/走廊燈專用鍵
+     （第 851–855 輪）：BathroomLightToggle/BedroomLightToggle/
+     LivingRoomLightToggle/DiningLightToggle/HallwayLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換浴室燈/臥室燈/客廳燈/餐廳燈/走廊燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 KitchenLightToggle。
+     對到 bathroomlighttoggle/bedroomlighttoggle/
+     livingroomlighttoggle/dininglighttoggle/hallwaylighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  BathroomLightToggle:'bathroomlighttoggle',
+  BedroomLightToggle:'bedroomlighttoggle',
+  LivingRoomLightToggle:'livingroomlighttoggle',
+  DiningLightToggle:'dininglighttoggle',
+  HallwayLightToggle:'hallwaylighttoggle',
+  /* 玄關燈/陽台燈/書房燈/嬰兒房燈/洗衣房燈專用鍵
+     （第 856–860 輪）：EntrywayLightToggle/BalconyLightToggle/
+     StudyLightToggle/NurseryLightToggle/LaundryLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換玄關燈/陽台燈/書房燈/嬰兒房燈/洗衣房燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 HallwayLightToggle。
+     對到 entrywaylighttoggle/balconylighttoggle/
+     studylighttoggle/nurserylighttoggle/laundrylighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  EntrywayLightToggle:'entrywaylighttoggle',
+  BalconyLightToggle:'balconylighttoggle',
+  StudyLightToggle:'studylighttoggle',
+  NurseryLightToggle:'nurserylighttoggle',
+  LaundryLightToggle:'laundrylighttoggle'};
 const keyName=e=>KEY_CODES[e.code]||(e.key||'').toLowerCase();
 window.addEventListener('keydown',e=>{
   /* 輸入法組字中（注音/拼音選字）的按鍵是給輸入法的：按空白選字不要開火/開新局、
@@ -2913,6 +3121,136 @@ window.addEventListener('keydown',e=>{
     else if(state==='playing'&&(k==='fantoggle'||
       k==='coolertoggle'||k==='radiatortoggle'||
       k==='pumptoggle'||k==='reservoirtoggle'))
+      e.preventDefault();
+    /* HeatsinkToggle/RgbToggle/LightingToggle/
+       LedToggle/BacklightToggle 專用鍵
+       （第 796–800 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換散熱片/RGB燈/燈光/LED燈/
+       背光改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='heatsinktoggle'||
+      k==='rgbtoggle'||k==='lightingtoggle'||
+      k==='ledtoggle'||k==='backlighttoggle'))
+      e.preventDefault();
+    /* DimToggle/GlowToggle/NeonToggle/
+       AuraToggle/HaloToggle 專用鍵
+       （第 801–805 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換調光/發光/霓虹燈/光環/
+       光暈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='dimtoggle'||
+      k==='glowtoggle'||k==='neontoggle'||
+      k==='auratoggle'||k==='halotoggle'))
+      e.preventDefault();
+    /* ShineToggle/SparkleToggle/FlashToggle/
+       StrobeToggle/LaserToggle 專用鍵
+       （第 806–810 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換閃耀/閃爍/閃光/頻閃/
+       雷射改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='shinetoggle'||
+      k==='sparkletoggle'||k==='flashtoggle'||
+      k==='strobetoggle'||k==='lasertoggle'))
+      e.preventDefault();
+    /* BeamToggle/FloodlightToggle/HeadlampToggle/
+       LanternToggle/TorchToggle 專用鍵
+       （第 811–815 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換光束/泛光燈/頭燈/燈籠/
+       火炬改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='beamtoggle'||
+      k==='floodlighttoggle'||k==='headlamptoggle'||
+      k==='lanterntoggle'||k==='torchtoggle'))
+      e.preventDefault();
+    /* CandleToggle/LampToggle/BulbToggle/
+       ChandelierToggle/SconceToggle 專用鍵
+       （第 816–820 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換蠟燭/檯燈/燈泡/吊燈/
+       壁燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='candletoggle'||
+      k==='lamptoggle'||k==='bulbtoggle'||
+      k==='chandeliertoggle'||k==='sconcetoggle'))
+      e.preventDefault();
+    /* NightlightToggle/DeskLampToggle/FloorLampToggle/
+       PendantToggle/StringLightToggle 專用鍵
+       （第 821–825 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換夜燈/桌燈/立燈/吊墜燈/
+       燈串改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='nightlighttoggle'||
+      k==='desklamptoggle'||k==='floorlamptoggle'||
+      k==='pendanttoggle'||k==='stringlighttoggle'))
+      e.preventDefault();
+    /* FairyLightToggle/StripLightToggle/CeilingLightToggle/
+       TrackLightToggle/PorchLightToggle 專用鍵
+       （第 826–830 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換仙女燈/燈條/天花燈/軌道燈/
+       門廊燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='fairylighttoggle'||
+      k==='striplighttoggle'||k==='ceilinglighttoggle'||
+      k==='tracklighttoggle'||k==='porchlighttoggle'))
+      e.preventDefault();
+    /* GardenLightToggle/StreetLightToggle/SolarLightToggle/
+       MotionLightToggle/SecurityLightToggle 專用鍵
+       （第 831–835 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換花園燈/路燈/太陽能燈/感應燈/
+       保全燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='gardenlighttoggle'||
+      k==='streetlighttoggle'||k==='solarlighttoggle'||
+      k==='motionlighttoggle'||k==='securitylighttoggle'))
+      e.preventDefault();
+    /* DownlightToggle/UplightToggle/WallLightToggle/
+       PoolLightToggle/CabinetLightToggle 專用鍵
+       （第 836–840 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換嵌燈/上照燈/牆燈/泳池燈/
+       櫥櫃燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='downlighttoggle'||
+      k==='uplighttoggle'||k==='walllighttoggle'||
+      k==='poollighttoggle'||k==='cabinetlighttoggle'))
+      e.preventDefault();
+    /* VanityLightToggle/MirrorLightToggle/ClosetLightToggle/
+       StairLightToggle/DeckLightToggle 專用鍵
+       （第 841–845 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換化妝台燈/鏡燈/衣櫃燈/樓梯燈/
+       甲板燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='vanitylighttoggle'||
+      k==='mirrorlighttoggle'||k==='closetlighttoggle'||
+      k==='stairlighttoggle'||k==='decklighttoggle'))
+      e.preventDefault();
+    /* PatioLightToggle/GarageLightToggle/AtticLightToggle/
+       BasementLightToggle/KitchenLightToggle 專用鍵
+       （第 846–850 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換露台燈/車庫燈/閣樓燈/地下室燈/
+       廚房燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='patiolighttoggle'||
+      k==='garagelighttoggle'||k==='atticlighttoggle'||
+      k==='basementlighttoggle'||k==='kitchenlighttoggle'))
+      e.preventDefault();
+    /* BathroomLightToggle/BedroomLightToggle/LivingRoomLightToggle/
+       DiningLightToggle/HallwayLightToggle 專用鍵
+       （第 851–855 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換浴室燈/臥室燈/客廳燈/餐廳燈/
+       走廊燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='bathroomlighttoggle'||
+      k==='bedroomlighttoggle'||k==='livingroomlighttoggle'||
+      k==='dininglighttoggle'||k==='hallwaylighttoggle'))
+      e.preventDefault();
+    /* EntrywayLightToggle/BalconyLightToggle/StudyLightToggle/
+       NurseryLightToggle/LaundryLightToggle 專用鍵
+       （第 856–860 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換玄關燈/陽台燈/書房燈/嬰兒房燈/
+       洗衣房燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='entrywaylighttoggle'||
+      k==='balconylighttoggle'||k==='studylighttoggle'||
+      k==='nurserylighttoggle'||k==='laundrylighttoggle'))
       e.preventDefault();
     /* Menu 鍵（ContextMenu，就在右 Ctrl 旁邊）遊玩中誤按會跳出
        右鍵選單蓋住戰場、焦點被搶走，敵機照樣開火（canvas 的
