@@ -26,7 +26,7 @@
   .stats{display:flex;gap:10px;flex-wrap:wrap}
   .stat{
     background:var(--panel);border:1px solid var(--line);border-radius:14px;
-    padding:8px 14px;min-width:92px;backdrop-filter:blur(6px);
+    padding:8px 14px;min-width:92px;
   }
   .stat small{display:block;color:var(--muted);font-size:12px;letter-spacing:.12em}
   .stat b{font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums}
@@ -78,7 +78,7 @@
   .card{
     max-width:560px;width:100%;text-align:center;background:var(--panel);
     border:1px solid var(--line);border-radius:24px;padding:34px 30px 30px;
-    box-shadow:0 24px 60px rgba(0,0,0,.6);backdrop-filter:blur(8px);
+    box-shadow:0 24px 60px rgba(0,0,0,.6);
   }
   .kicker{color:var(--cyan);letter-spacing:.35em;font-size:13px;font-weight:700}
   h1{
@@ -196,9 +196,9 @@ const $ = id => document.getElementById(id);
 const els = { speed:$("speed"), score:$("score"), dist:$("dist"), hearts:$("hearts"),
   toast:$("toast"), nitro:$("nitrofill"), start:$("startScreen"), end:$("endScreen") };
 
-let W=0,H=0,DPR=1;
+let W=0,H=0,DPR=1,lowQ=false;
 function resize(){
-  DPR = Math.min(window.devicePixelRatio||1, 2);
+  DPR = Math.min(window.devicePixelRatio||1, lowQ?1:1.25);
   W = window.innerWidth; H = window.innerHeight;
   canvas.width = W*DPR; canvas.height = H*DPR;
   ctx.setTransform(DPR,0,0,DPR,0,0);
@@ -261,6 +261,7 @@ window.addEventListener("keydown",e=>{
   if((e.key==="Escape"||e.key.toLowerCase()==="p") && (G.mode==="playing"||G.mode==="paused")) togglePause();
 });
 window.addEventListener("keyup",e=>{ keys[e.key.toLowerCase()]=false; });
+window.addEventListener("blur",()=>{ for(const k in keys) keys[k]=false; });
 function bindHold(id,key){
   const el=$(id);
   const on=e=>{ e.preventDefault(); keys[key]=true; };
@@ -290,7 +291,7 @@ function toast(text){
 
 function startRace(){
   initAudio();
-  Object.assign(G,{mode:"playing",t:0,speed:0,dist:0,score:0,coins:0,hearts:3,
+  Object.assign(G,{mode:"playing",t:0,speed:42,dist:0,score:0,coins:0,hearts:3,
     playerX:0,steer:0,nitro:50,boosting:false,invincible:0,shake:0,
     curve:0,curveTarget:0,curveTimer:0,traffic:[],coinsArr:[],spawnT:0.8,coinT:1.2,roadOffset:0});
   els.start.hidden=true; els.end.hidden=true;
@@ -331,10 +332,10 @@ function update(dt){
   else G.nitro=Math.min(100,G.nitro+3.2*dt);
 
   const maxSpeed = G.boosting ? 265 : 185;
-  if(up) G.speed += 62*dt;
+  if(up) G.speed += 85*dt;
   else if(down) G.speed -= 130*dt;
-  else G.speed += (G.boosting?70:26)*dt;           // 自動前進，不按也跑
-  if(!up && !G.boosting) G.speed -= 9*dt;           // 自然阻力
+  else G.speed += (G.boosting?80:44)*dt;           // 自動前進，不按也跑
+  if(!up && !G.boosting) G.speed -= 5*dt;           // 自然阻力
   G.speed = clamp(G.speed, 0, maxSpeed);
   if(G.boosting) G.speed = Math.min(maxSpeed, G.speed + 95*dt);
 
@@ -454,7 +455,7 @@ function drawCar(x,y,w,color,isPlayer,tilt){
   }
   // 尾燈
   ctx.save();
-  ctx.shadowColor="#ff2d55"; ctx.shadowBlur=w*0.14;
+  ctx.shadowColor="#ff2d55"; ctx.shadowBlur=lowQ?0:Math.min(10,w*0.08);
   ctx.fillStyle="#ff2d55";
   roundRect(-w*0.44,h*0.14,w*0.30,h*0.11,w*0.04); ctx.fill();
   roundRect( w*0.14,h*0.14,w*0.30,h*0.11,w*0.04); ctx.fill();
@@ -485,7 +486,7 @@ function roundRect(x,y,w,h,r){
   ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
   ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
 }
-const stars=Array.from({length:110},()=>({x:Math.random(),y:Math.random()*0.38,r:rand(0.6,1.9),tw:rand(0,6.28)}));
+const stars=Array.from({length:70},()=>({x:Math.random(),y:Math.random()*0.38,r:rand(0.6,1.9),tw:rand(0,6.28)}));
 function draw(){
   const shakeX = G.shake>0 ? rand(-1,1)*G.shake*9 : 0;
   const shakeY = G.shake>0 ? rand(-1,1)*G.shake*6 : 0;
@@ -500,7 +501,7 @@ function draw(){
     ctx.fillStyle="#dcecff"; ctx.beginPath(); ctx.arc(s.x*W,s.y*H,s.r,0,Math.PI*2); ctx.fill();
   }
   ctx.globalAlpha=1;
-  ctx.save(); ctx.shadowColor="#ffe9a8"; ctx.shadowBlur=42;
+  ctx.save(); ctx.shadowColor="#ffe9a8"; ctx.shadowBlur=lowQ?0:24;
   ctx.fillStyle="#ffedb5"; ctx.beginPath(); ctx.arc(W*0.82,H*0.13,Math.min(34,W*0.045),0,Math.PI*2); ctx.fill();
   ctx.restore();
   // 遠山與城市剪影
@@ -519,7 +520,7 @@ function draw(){
   ctx.fillStyle=gnd; ctx.fillRect(-20,H*0.40,W+40,H*0.62);
 
   // 路面（分段畫，帶彎道）
-  const SEG=42;
+  const SEG=lowQ?22:30;
   for(let i=SEG-1;i>=0;i--){
     const z1=i/SEG, z2=(i+1)/SEG;
     const a=project(0,z1), b=project(0,z2);
@@ -546,7 +547,7 @@ function draw(){
         const poleH=H*0.16*s+2;
         ctx.strokeStyle="rgba(160,190,235,.75)"; ctx.lineWidth=Math.max(1,3.4*s);
         ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p.x,p.y-poleH); ctx.stroke();
-        ctx.save(); ctx.shadowColor="#38e1ff"; ctx.shadowBlur=16*s+2;
+        ctx.save(); ctx.shadowColor="#38e1ff"; ctx.shadowBlur=lowQ?0:Math.min(10,12*s);
         ctx.fillStyle="#bffbff"; ctx.beginPath(); ctx.arc(p.x,p.y-poleH,Math.max(1.2,4.6*s),0,Math.PI*2); ctx.fill();
         ctx.restore();
       }
@@ -562,7 +563,7 @@ function draw(){
     const p=project(coin.x,coin.z), r=Math.max(1.5,26*p.s);
     const squash=Math.abs(Math.cos(G.t*5+coin.z*9))*0.75+0.25;
     ctx.save(); ctx.translate(p.x,p.y-r*1.15); ctx.scale(squash,1);
-    ctx.shadowColor="#f2c14e"; ctx.shadowBlur=r*0.8;
+    ctx.shadowColor="#f2c14e"; ctx.shadowBlur=lowQ?0:Math.min(8,r*0.5);
     ctx.fillStyle="#ffd97a"; ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2); ctx.fill();
     ctx.shadowBlur=0; ctx.strokeStyle="#b9821e"; ctx.lineWidth=Math.max(1,r*0.14);
     ctx.beginPath(); ctx.arc(0,0,r*0.72,0,Math.PI*2); ctx.stroke();
@@ -586,7 +587,7 @@ function draw(){
   // 氮氣速度線
   if(G.boosting && G.mode==="playing"){
     ctx.strokeStyle="rgba(160,230,255,.5)"; ctx.lineWidth=2;
-    for(let i=0;i<16;i++){
+    for(let i=0;i<10;i++){
       const x=Math.random()*W, y=Math.random()*H, len=rand(40,130);
       ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x,y+len); ctx.stroke();
     }
@@ -598,9 +599,15 @@ function draw(){
   ctx.fillStyle=vg; ctx.fillRect(0,0,W,H);
 }
 
-let last=performance.now();
+let last=performance.now(), frameEMA=16, slowTime=0;
 function frame(now){
-  const dt=Math.min(0.05,(now-last)/1000); last=now;
+  const rawDt=(now-last)/1000;
+  const dt=Math.min(0.05,rawDt); last=now;
+  frameEMA=frameEMA*0.95+Math.min(100,rawDt*1000)*0.05;
+  if(G.mode==="playing" && !lowQ){
+    if(frameEMA>26){ slowTime+=rawDt; if(slowTime>1.6){ lowQ=true; resize(); } }
+    else slowTime=0;
+  }
   if(G.mode==="playing") update(dt);
   else { G.t+=dt; G.roadOffset=(G.roadOffset+dt*0.05)%1; }
   draw();
