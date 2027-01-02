@@ -1658,7 +1658,71 @@ const KEY_CODES={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyP:'p',KeyM:'m',
   DoNotDisturbToggle:'donotdisturbtoggle',
   AirplaneModeToggle:'airplanemodetoggle',
   TouchpadToggle:'touchpadtoggle',
-  DisplayToggle:'displaytoggle'};
+  DisplayToggle:'displaytoggle',
+  /* 鍵盤背光亮度上/下、WiFi/藍牙/夜間模式專用鍵
+     （第 631–635 輪）：KeyboardBrightnessUp/
+     KeyboardBrightnessDown/WiFiToggle/BluetoothToggle/
+     NightModeToggle 實體鍵遊玩中誤按會跳背光、無線或
+     顯示設定面板蓋住戰場、焦點被搶走，敵機照樣開火，
+     同 DisplayToggle。對到 keyboardbrightnessup/
+     keyboardbrightnessdown/wifitoggle/bluetoothtoggle/
+     nightmodetoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來
+     就是這些名字、轉小寫一樣對得上） */
+  KeyboardBrightnessUp:'keyboardbrightnessup',
+  KeyboardBrightnessDown:'keyboardbrightnessdown',
+  WiFiToggle:'wifitoggle',
+  BluetoothToggle:'bluetoothtoggle',
+  NightModeToggle:'nightmodetoggle',
+  /* 省電模式/閱讀模式/旋轉鎖定/鍵盤配置切換/輸入法切換
+     專用鍵（第 636–640 輪）：BatterySaverToggle/
+     ReadingModeToggle/RotationLockToggle/
+     KeyboardLayoutSwitch/InputMethodSwitch 實體鍵遊玩中
+     誤按會跳省電、顯示或輸入設定面板蓋住戰場、甚至切換
+     鍵盤配置或輸入法讓移動開火鍵全錯位，焦點被搶走，
+     敵機照樣開火，同 NightModeToggle。對到
+     batterysavertoggle/readingmodetoggle/
+     rotationlocktoggle/keyboardlayoutswitch/
+     inputmethodswitch，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來
+     就是這些名字、轉小寫一樣對得上） */
+  BatterySaverToggle:'batterysavertoggle',
+  ReadingModeToggle:'readingmodetoggle',
+  RotationLockToggle:'rotationlocktoggle',
+  KeyboardLayoutSwitch:'keyboardlayoutswitch',
+  InputMethodSwitch:'inputmethodswitch',
+  /* 隱私螢幕/無障礙/放大鏡/朗讀程式/高對比專用鍵
+     （第 641–645 輪）：PrivacyScreenToggle/
+     AccessibilityToggle/MagnifierToggle/NarratorToggle/
+     HighContrastToggle 實體鍵遊玩中誤按會跳隱私、無障礙
+     或顯示設定面板蓋住戰場、甚至切換高對比讓畫面變色，
+     焦點被搶走，敵機照樣開火，同 InputMethodSwitch。
+     對到 privacyscreentoggle/accessibilitytoggle/
+     magnifiertoggle/narratortoggle/highcontrasttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  PrivacyScreenToggle:'privacyscreentoggle',
+  AccessibilityToggle:'accessibilitytoggle',
+  MagnifierToggle:'magnifiertoggle',
+  NarratorToggle:'narratortoggle',
+  HighContrastToggle:'highcontrasttoggle',
+  /* 色彩濾鏡/黏滯鍵/篩選鍵/滑鼠鍵/語音存取專用鍵
+     （第 646–650 輪）：ColorFilterToggle/StickyKeysToggle/
+     FilterKeysToggle/MouseKeysToggle/VoiceAccessToggle
+     實體鍵遊玩中誤按會跳無障礙設定面板蓋住戰場、甚至
+     切換色彩濾鏡讓畫面變色或改變按鍵行為讓操作錯位，
+     焦點被搶走，敵機照樣開火，同 HighContrastToggle。
+     對到 colorfiltertoggle/stickykeystoggle/
+     filterkeystoggle/mousekeystoggle/voiceaccesstoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ColorFilterToggle:'colorfiltertoggle',
+  StickyKeysToggle:'stickykeystoggle',
+  FilterKeysToggle:'filterkeystoggle',
+  MouseKeysToggle:'mousekeystoggle',
+  VoiceAccessToggle:'voiceaccesstoggle'};
 const keyName=e=>KEY_CODES[e.code]||(e.key||'').toLowerCase();
 window.addEventListener('keydown',e=>{
   /* 輸入法組字中（注音/拼音選字）的按鍵是給輸入法的：按空白選字不要開火/開新局、
@@ -2058,6 +2122,43 @@ window.addEventListener('keydown',e=>{
     else if(state==='playing'&&(k==='flashlighttoggle'||
       k==='donotdisturbtoggle'||k==='airplanemodetoggle'||
       k==='touchpadtoggle'||k==='displaytoggle'))
+      e.preventDefault();
+    /* KeyboardBrightnessUp/KeyboardBrightnessDown/WiFiToggle/
+       BluetoothToggle/NightModeToggle 專用鍵（第 631–635 輪）：
+       遊玩中誤按跳背光、無線或顯示設定面板蓋住戰場、
+       焦點被搶走。遊玩中擋下；選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='keyboardbrightnessup'||
+      k==='keyboardbrightnessdown'||k==='wifitoggle'||
+      k==='bluetoothtoggle'||k==='nightmodetoggle'))
+      e.preventDefault();
+    /* BatterySaverToggle/ReadingModeToggle/RotationLockToggle/
+       KeyboardLayoutSwitch/InputMethodSwitch 專用鍵
+       （第 636–640 輪）：遊玩中誤按跳省電、顯示或輸入
+       設定面板蓋住戰場、或切換鍵盤配置/輸入法讓按鍵
+       錯位、焦點被搶走。遊玩中擋下；選單/暫停/結束
+       畫面照常可用 */
+    else if(state==='playing'&&(k==='batterysavertoggle'||
+      k==='readingmodetoggle'||k==='rotationlocktoggle'||
+      k==='keyboardlayoutswitch'||k==='inputmethodswitch'))
+      e.preventDefault();
+    /* PrivacyScreenToggle/AccessibilityToggle/MagnifierToggle/
+       NarratorToggle/HighContrastToggle 專用鍵
+       （第 641–645 輪）：遊玩中誤按跳隱私、無障礙或顯示
+       設定面板蓋住戰場、或切換高對比讓畫面變色、焦點被
+       搶走。遊玩中擋下；選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='privacyscreentoggle'||
+      k==='accessibilitytoggle'||k==='magnifiertoggle'||
+      k==='narratortoggle'||k==='highcontrasttoggle'))
+      e.preventDefault();
+    /* ColorFilterToggle/StickyKeysToggle/FilterKeysToggle/
+       MouseKeysToggle/VoiceAccessToggle 專用鍵
+       （第 646–650 輪）：遊玩中誤按跳無障礙設定面板
+       蓋住戰場、或切換色彩濾鏡/按鍵行為讓畫面變色
+       操作錯位、焦點被搶走。遊玩中擋下；選單/暫停/
+       結束畫面照常可用 */
+    else if(state==='playing'&&(k==='colorfiltertoggle'||
+      k==='stickykeystoggle'||k==='filterkeystoggle'||
+      k==='mousekeystoggle'||k==='voiceaccesstoggle'))
       e.preventDefault();
     /* Menu 鍵（ContextMenu，就在右 Ctrl 旁邊）遊玩中誤按會跳出
        右鍵選單蓋住戰場、焦點被搶走，敵機照樣開火（canvas 的
