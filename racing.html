@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>霓虹疾風賽車｜互動實驗 03</title>
+<meta name="description" content="在霓虹夜色公路上閃避車流、收集金幣、用氮氣加速衝出最高分。鍵盤與觸控都能玩。">
+<style>
+  :root{
+    --ink:#eef4ff; --muted:#a9bce0; --gold:#f2c14e; --cyan:#38e1ff; --pink:#ff4fd8;
+    --panel:rgba(8,18,40,.82); --line:rgba(242,193,78,.55);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    background:#050b1d;color:var(--ink);overflow:hidden;
+    height:100dvh;
+  }
+  #game{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .hud{
+    position:fixed;top:max(12px,env(safe-area-inset-top));left:0;right:0;
+    display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+    padding:0 16px;pointer-events:none;z-index:5;
+  }
+  .stats{display:flex;gap:10px;flex-wrap:wrap}
+  .stat{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:8px 14px;min-width:92px;backdrop-filter:blur(6px);
+  }
+  .stat small{display:block;color:var(--muted);font-size:12px;letter-spacing:.12em}
+  .stat b{font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums}
+  .stat b em{font-style:normal;font-size:13px;color:var(--muted)}
+  #hearts{color:#ff6b81;letter-spacing:2px}
+  .topbtns{display:flex;gap:10px;pointer-events:auto}
+  .iconbtn{
+    width:48px;height:48px;border-radius:50%;border:1px solid var(--line);
+    background:var(--panel);color:var(--gold);font-size:20px;cursor:pointer;
+  }
+  .iconbtn:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+  /* 左下角兩個按鈕：回首頁 / 回實驗室（分開、不連在一起） */
+  .navbtns{
+    position:fixed;left:max(14px,env(safe-area-inset-left));
+    bottom:max(14px,env(safe-area-inset-bottom));z-index:6;
+    display:flex;align-items:center;gap:12px;
+  }
+  .homebtn{
+    width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(160deg,#12315e,#081a38);border:2px solid var(--gold);
+    color:var(--gold);text-decoration:none;font-size:24px;box-shadow:0 6px 18px rgba(0,0,0,.5);
+  }
+  .labbtn{
+    display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 20px;border-radius:999px;
+    background:linear-gradient(160deg,#12315e,#081a38);border:2px solid var(--gold);
+    color:var(--gold);text-decoration:none;font-weight:700;font-size:17px;letter-spacing:.06em;
+    box-shadow:0 6px 18px rgba(0,0,0,.5);
+  }
+  .homebtn:hover,.labbtn:hover{filter:brightness(1.25)}
+  /* 觸控操作（右下，與左下導覽分開） */
+  .touch{
+    position:fixed;right:max(14px,env(safe-area-inset-right));
+    bottom:max(14px,env(safe-area-inset-bottom));z-index:6;
+    display:none;gap:14px;align-items:flex-end;
+  }
+  body.playing .touch{display:flex}
+  .tbtn{
+    width:68px;height:68px;border-radius:50%;border:2px solid rgba(56,225,255,.7);
+    background:rgba(8,26,56,.75);color:var(--cyan);font-size:28px;cursor:pointer;
+    touch-action:none;user-select:none;
+  }
+  .tbtn.nitro{border-color:var(--pink);color:#ffb3ec;font-size:15px;font-weight:800;width:76px;height:76px}
+  .tbtn:active{filter:brightness(1.6)}
+  .overlay{
+    position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:20px;
+    background:radial-gradient(ellipse at 50% 35%,rgba(18,49,94,.35),rgba(3,7,20,.78) 75%);
+  }
+  .overlay[hidden]{display:none}
+  .card{
+    max-width:560px;width:100%;text-align:center;background:var(--panel);
+    border:1px solid var(--line);border-radius:24px;padding:34px 30px 30px;
+    box-shadow:0 24px 60px rgba(0,0,0,.6);backdrop-filter:blur(8px);
+  }
+  .kicker{color:var(--cyan);letter-spacing:.35em;font-size:13px;font-weight:700}
+  h1{
+    margin:10px 0 6px;font-size:clamp(38px,8vw,58px);line-height:1.1;
+    background:linear-gradient(90deg,var(--cyan),#fff 45%,var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{color:var(--muted);font-size:17px;line-height:1.7;margin:8px 0 4px}
+  .how{
+    display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0 6px;
+  }
+  .how span{
+    border:1px solid rgba(169,188,224,.4);border-radius:999px;padding:7px 14px;
+    font-size:15px;color:var(--ink);background:rgba(255,255,255,.04);
+  }
+  .btn{
+    margin-top:22px;border:0;cursor:pointer;border-radius:999px;
+    padding:16px 44px;font-size:21px;font-weight:800;letter-spacing:.08em;color:#231600;
+    background:linear-gradient(180deg,#ffd97a,var(--gold));
+    box-shadow:0 10px 26px rgba(242,193,78,.35);
+  }
+  .btn:hover{filter:brightness(1.07)}
+  .best{margin-top:16px;color:var(--muted);font-size:15px}
+  .best b{color:var(--gold)}
+  #toast{
+    position:fixed;left:50%;top:22%;transform:translate(-50%,-50%);z-index:7;
+    font-size:clamp(26px,5vw,42px);font-weight:900;letter-spacing:.1em;color:#fff;
+    text-shadow:0 0 18px var(--cyan),0 3px 0 rgba(0,0,0,.4);opacity:0;pointer-events:none;
+    transition:opacity .18s;
+  }
+  #toast.show{opacity:1}
+  .nitrobar{
+    position:fixed;left:50%;transform:translateX(-50%);
+    bottom:max(16px,env(safe-area-inset-bottom));z-index:5;width:min(300px,44vw);
+    pointer-events:none;
+  }
+  .nitrobar small{display:block;text-align:center;color:#ffb3ec;font-size:12px;letter-spacing:.3em;margin-bottom:5px}
+  .nitrotrack{height:12px;border-radius:999px;border:1px solid rgba(255,79,216,.65);background:rgba(0,0,0,.45);overflow:hidden}
+  #nitrofill{height:100%;width:50%;border-radius:999px;background:linear-gradient(90deg,var(--pink),#ffb3ec)}
+  @media (max-width:640px){
+    .stat{min-width:74px;padding:6px 10px}
+    .stat b{font-size:18px}
+    .labbtn{height:48px;padding:0 14px;font-size:15px}
+    .homebtn{width:48px;height:48px}
+    .nitrobar{bottom:104px;width:min(240px,52vw)}
+    .card{padding:26px 20px 24px}
+  }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="霓虹疾風賽車遊戲畫面"></canvas>
+
+<div class="hud" aria-live="off">
+  <div class="stats">
+    <div class="stat"><small>速度 SPEED</small><b><span id="speed">0</span> <em>km/h</em></b></div>
+    <div class="stat"><small>分數 SCORE</small><b id="score">0</b></div>
+    <div class="stat"><small>距離 DIST</small><b><span id="dist">0</span> <em>m</em></b></div>
+    <div class="stat"><small>愛心 LIFE</small><b id="hearts">♥♥♥</b></div>
+  </div>
+  <div class="topbtns">
+    <button class="iconbtn" id="soundBtn" type="button" aria-label="開關音效">🔊</button>
+    <button class="iconbtn" id="pauseBtn" type="button" aria-label="暫停或繼續">⏸</button>
+  </div>
+</div>
+
+<div id="toast" aria-hidden="true"></div>
+
+<div class="nitrobar" aria-hidden="true">
+  <small>NITRO 氮氣</small>
+  <div class="nitrotrack"><div id="nitrofill"></div></div>
+</div>
+
+<nav class="navbtns" aria-label="網站導覽">
+  <a class="homebtn" href="https://meps110194.github.io/" aria-label="回首頁" title="回首頁">⌂</a>
+  <a class="labbtn" href="experiments.html">← 實驗室 POLIK</a>
+</nav>
+
+<div class="touch" aria-label="觸控操作">
+  <button class="tbtn" id="btnLeft" type="button" aria-label="向左">◀</button>
+  <button class="tbtn" id="btnRight" type="button" aria-label="向右">▶</button>
+  <button class="tbtn nitro" id="btnNitro" type="button" aria-label="氮氣加速">氮氣</button>
+</div>
+
+<div class="overlay" id="startScreen">
+  <div class="card">
+    <div class="kicker">INTERACTIVE LAB · 03</div>
+    <h1>霓虹疾風賽車</h1>
+    <p class="sub">在霓虹夜色公路上閃避車流、收集金幣，<br>用氮氣衝出你的最高分！</p>
+    <div class="how">
+      <span>⬅ ➡ 或 A / D 移動</span>
+      <span>⬆ / W 加速</span>
+      <span>⬇ / S 煞車</span>
+      <span>空白鍵 氮氣</span>
+    </div>
+    <button class="btn" id="startBtn" type="button">開始比賽</button>
+    <div class="best">最高分 <b id="bestStart">0</b></div>
+  </div>
+</div>
+
+<div class="overlay" id="endScreen" hidden>
+  <div class="card">
+    <div class="kicker">RACE OVER</div>
+    <h1 id="endTitle">比賽結束</h1>
+    <p class="sub" id="endText"></p>
+    <button class="btn" id="againBtn" type="button">再來一場</button>
+    <div class="best">最高分 <b id="bestEnd">0</b></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+const $ = id => document.getElementById(id);
+const els = { speed:$("speed"), score:$("score"), dist:$("dist"), hearts:$("hearts"),
+  toast:$("toast"), nitro:$("nitrofill"), start:$("startScreen"), end:$("endScreen") };
+
+let W=0,H=0,DPR=1;
+function resize(){
+  DPR = Math.min(window.devicePixelRatio||1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = W*DPR; canvas.height = H*DPR;
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+window.addEventListener("resize", resize); resize();
+
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rand=(a,b)=>a+Math.random()*(b-a);
+const LANES=[-0.62,0,0.62];
+
+const G = {
+  mode:"menu", // menu | playing | paused | over
+  t:0, speed:0, dist:0, score:0, coins:0, hearts:3,
+  playerX:0, steer:0, nitro:50, boosting:false,
+  invincible:0, shake:0, curve:0, curveTarget:0, curveTimer:0,
+  traffic:[], coinsArr:[], spawnT:0, coinT:0, roadOffset:0,
+  best:Number(localStorage.getItem("neon-racer-best")||0),
+  sound:true,
+};
+$("bestStart").textContent = G.best.toLocaleString();
+
+/* ---------- 音效（Web Audio 即時合成） ---------- */
+let AC=null, engineOsc=null, engineGain=null;
+function initAudio(){
+  if(AC) { if(AC.state==="suspended") AC.resume(); return; }
+  try{
+    AC = new (window.AudioContext||window.webkitAudioContext)();
+    engineOsc = AC.createOscillator(); engineOsc.type="sawtooth"; engineOsc.frequency.value=55;
+    const filter = AC.createBiquadFilter(); filter.type="lowpass"; filter.frequency.value=420;
+    engineGain = AC.createGain(); engineGain.gain.value=0;
+    engineOsc.connect(filter).connect(engineGain).connect(AC.destination);
+    engineOsc.start();
+  }catch(e){ AC=null; }
+}
+function beep(freq,dur,type,vol,slideTo){
+  if(!AC || !G.sound) return;
+  const o=AC.createOscillator(), g=AC.createGain(), now=AC.currentTime;
+  o.type=type||"sine"; o.frequency.setValueAtTime(freq,now);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo,now+dur);
+  g.gain.setValueAtTime(vol||0.12,now);
+  g.gain.exponentialRampToValueAtTime(0.0001,now+dur);
+  o.connect(g).connect(AC.destination); o.start(now); o.stop(now+dur);
+}
+function crashSound(){
+  if(!AC || !G.sound) return;
+  const len=AC.sampleRate*0.35, buf=AC.createBuffer(1,len,AC.sampleRate), d=buf.getChannelData(0);
+  for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
+  const src=AC.createBufferSource(); src.buffer=buf;
+  const g=AC.createGain(); g.gain.value=0.35;
+  const f=AC.createBiquadFilter(); f.type="lowpass"; f.frequency.value=900;
+  src.connect(f).connect(g).connect(AC.destination); src.start();
+}
+
+/* ---------- 輸入 ---------- */
+const keys={};
+window.addEventListener("keydown",e=>{
+  if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].includes(e.key)) e.preventDefault();
+  keys[e.key.toLowerCase()]=true;
+  if(e.key===" " && G.mode==="menu") startRace();
+  if((e.key==="Escape"||e.key.toLowerCase()==="p") && (G.mode==="playing"||G.mode==="paused")) togglePause();
+});
+window.addEventListener("keyup",e=>{ keys[e.key.toLowerCase()]=false; });
+function bindHold(id,key){
+  const el=$(id);
+  const on=e=>{ e.preventDefault(); keys[key]=true; };
+  const off=e=>{ e.preventDefault(); keys[key]=false; };
+  el.addEventListener("pointerdown",on);
+  el.addEventListener("pointerup",off);
+  el.addEventListener("pointerleave",off);
+  el.addEventListener("pointercancel",off);
+}
+bindHold("btnLeft","arrowleft"); bindHold("btnRight","arrowright"); bindHold("btnNitro"," ");
+
+$("startBtn").addEventListener("click",startRace);
+$("againBtn").addEventListener("click",startRace);
+$("pauseBtn").addEventListener("click",()=>{ if(G.mode==="playing"||G.mode==="paused") togglePause(); });
+$("soundBtn").addEventListener("click",()=>{
+  G.sound=!G.sound;
+  $("soundBtn").textContent = G.sound ? "🔊" : "🔇";
+  if(engineGain) engineGain.gain.value = 0;
+});
+
+let toastTimer=0;
+function toast(text){
+  els.toast.textContent=text; els.toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>els.toast.classList.remove("show"),1100);
+}
+
+function startRace(){
+  initAudio();
+  Object.assign(G,{mode:"playing",t:0,speed:0,dist:0,score:0,coins:0,hearts:3,
+    playerX:0,steer:0,nitro:50,boosting:false,invincible:0,shake:0,
+    curve:0,curveTarget:0,curveTimer:0,traffic:[],coinsArr:[],spawnT:0.8,coinT:1.2,roadOffset:0});
+  els.start.hidden=true; els.end.hidden=true;
+  document.body.classList.add("playing");
+  $("pauseBtn").textContent="⏸";
+  toast("出發！");
+}
+function togglePause(){
+  if(G.mode==="playing"){ G.mode="paused"; $("pauseBtn").textContent="▶"; toast("暫停"); }
+  else if(G.mode==="paused"){ G.mode="playing"; $("pauseBtn").textContent="⏸"; }
+  if(engineGain) engineGain.gain.value=0;
+}
+function gameOver(){
+  G.mode="over";
+  document.body.classList.remove("playing");
+  if(engineGain) engineGain.gain.value=0;
+  const finalScore=Math.floor(G.score);
+  const isBest = finalScore>G.best;
+  if(isBest){ G.best=finalScore; localStorage.setItem("neon-racer-best",String(G.best)); }
+  $("endTitle").textContent = isBest ? "新紀錄！" : "比賽結束";
+  $("endText").innerHTML = "分數 <b style='color:var(--gold)'>"+finalScore.toLocaleString()+"</b>　·　距離 "+
+    Math.floor(G.dist).toLocaleString()+" m　·　金幣 "+G.coins+" 枚";
+  $("bestEnd").textContent = G.best.toLocaleString();
+  $("bestStart").textContent = G.best.toLocaleString();
+  els.end.hidden=false;
+  beep(660,.18,"triangle",.14); setTimeout(()=>beep(880,.22,"triangle",.14),160);
+  setTimeout(()=>beep(1320,.3,"triangle",.14),340);
+}
+
+/* ---------- 遊戲更新 ---------- */
+function update(dt){
+  G.t+=dt;
+  const left = keys["arrowleft"]||keys["a"], right = keys["arrowright"]||keys["d"];
+  const up = keys["arrowup"]||keys["w"], down = keys["arrowdown"]||keys["s"];
+  const wantBoost = keys[" "] && G.nitro>0 && G.speed>40;
+  G.boosting = !!wantBoost;
+  if(G.boosting) G.nitro=Math.max(0,G.nitro-32*dt);
+  else G.nitro=Math.min(100,G.nitro+3.2*dt);
+
+  const maxSpeed = G.boosting ? 265 : 185;
+  if(up) G.speed += 62*dt;
+  else if(down) G.speed -= 130*dt;
+  else G.speed += (G.boosting?70:26)*dt;           // 自動前進，不按也跑
+  if(!up && !G.boosting) G.speed -= 9*dt;           // 自然阻力
+  G.speed = clamp(G.speed, 0, maxSpeed);
+  if(G.boosting) G.speed = Math.min(maxSpeed, G.speed + 95*dt);
+
+  const steerInput = (right?1:0)-(left?1:0);
+  G.steer += (steerInput-G.steer)*Math.min(1,dt*10);
+  const latSpeed = 1.55*(0.45+G.speed/220);
+  G.playerX = clamp(G.playerX + G.steer*latSpeed*dt - G.curve*dt*(G.speed/240), -1.12, 1.12);
+
+  // 彎道緩慢變化
+  G.curveTimer-=dt;
+  if(G.curveTimer<=0){ G.curveTarget=rand(-0.85,0.85); G.curveTimer=rand(2.6,5); }
+  G.curve += (G.curveTarget-G.curve)*Math.min(1,dt*0.55);
+
+  const v = G.speed/3.6; // m/s
+  G.dist += v*dt;
+  G.score += v*dt*(G.boosting?2.2:1)*0.9;
+  G.roadOffset = (G.roadOffset + v*dt*0.055) % 1;
+  if(G.invincible>0) G.invincible-=dt;
+  if(G.shake>0) G.shake=Math.max(0,G.shake-dt*2.2);
+
+  // 生成車流
+  G.spawnT-=dt*(0.55+G.speed/170);
+  if(G.spawnT<=0){
+    G.spawnT = rand(0.85,1.7) * clamp(150/(G.speed+60),0.62,1.25);
+    const lane = LANES[Math.floor(Math.random()*3)];
+    if(!G.traffic.some(c=>c.z>0.86 && Math.abs(c.x-lane)<0.4)){
+      G.traffic.push({x:lane, z:1, speed:rand(52,96),
+        color:["#ff5470","#38e1ff","#b78bff","#7dff8a","#ffb84f","#f2f5ff"][Math.floor(Math.random()*6)],
+        passed:false});
+    }
+  }
+  // 生成金幣串
+  G.coinT-=dt;
+  if(G.coinT<=0){
+    G.coinT=rand(1.6,3.2);
+    const lane=LANES[Math.floor(Math.random()*3)];
+    for(let i=0;i<5;i++) G.coinsArr.push({x:lane, z:1+i*0.045, taken:false});
+  }
+
+  const rel = c => (G.speed - c.speed)/3.6; // 相對速度 m/s
+  for(const c of G.traffic){
+    c.z -= rel(c)*dt/95;
+    if(!c.passed && c.z<0.055){
+      c.passed=true;
+      const gap=Math.abs(c.x-G.playerX);
+      if(gap>0.34 && gap<0.78 && G.speed>110){ // 近距離超車
+        G.score+=150; G.nitro=Math.min(100,G.nitro+14);
+        toast("漂亮超車 +150"); beep(980,.12,"sine",.1,1560);
+      } else if(gap>=0.34){ G.score+=40; }
+    }
+    // 碰撞
+    if(G.invincible<=0 && c.z>0.015 && c.z<0.085 && Math.abs(c.x-G.playerX)<0.34){
+      G.hearts--; G.invincible=1.6; G.shake=1; G.speed*=0.38; c.z=-1;
+      crashSound(); toast(G.hearts>0 ? "撞到了！" : "車子壞了！");
+      if(navigator.vibrate) navigator.vibrate(120);
+      if(G.hearts<=0){ gameOver(); return; }
+    }
+  }
+  G.traffic = G.traffic.filter(c=>c.z>-0.08 && c.z<1.6);
+
+  for(const coin of G.coinsArr){
+    coin.z -= (G.speed/3.6)*dt/95;
+    if(!coin.taken && coin.z>0.01 && coin.z<0.075 && Math.abs(coin.x-G.playerX)<0.3){
+      coin.taken=true; G.coins++; G.score+=60;
+      G.nitro=Math.min(100,G.nitro+7);
+      beep(1320,.09,"sine",.09,1980);
+    }
+  }
+  G.coinsArr = G.coinsArr.filter(c=>!c.taken && c.z>-0.05);
+
+  if(engineOsc && G.sound){
+    engineOsc.frequency.value = 52 + G.speed*0.62 + (G.boosting?26:0);
+    engineGain.gain.value = G.mode==="playing" ? 0.028+G.speed/9000 : 0;
+  }
+  els.speed.textContent = Math.round(G.speed);
+  els.score.textContent = Math.floor(G.score).toLocaleString();
+  els.dist.textContent = Math.floor(G.dist).toLocaleString();
+  els.hearts.textContent = "♥".repeat(Math.max(0,G.hearts)) + "♡".repeat(3-Math.max(0,G.hearts));
+  els.nitro.style.width = G.nitro+"%";
+}
+
+/* ---------- 繪圖 ---------- */
+function project(x,z){
+  // z: 0=玩家處, 1=遠方；回傳螢幕座標與縮放
+  const horizon = H*0.40;
+  const p = 1-Math.pow(1-z,2.6);            // 透視
+  const y = horizon + (H*0.985-horizon)*p;
+  const roadHalf = (W*0.045) + (Math.min(W*0.46,560)-W*0.045)*p;
+  const curveShift = G.curve * Math.pow(z,1.7) * W*0.34;
+  const cx = W/2 + curveShift - G.playerX*roadHalf*0.92*(1-z*0.55);
+  return { x: cx + x*roadHalf, y, s:p, roadHalf, cx };
+}
+function drawCar(x,y,w,color,isPlayer,tilt){
+  const h=w*0.52;
+  ctx.save(); ctx.translate(x,y); ctx.rotate(tilt||0);
+  // 影子
+  ctx.fillStyle="rgba(0,0,0,.45)";
+  ctx.beginPath(); ctx.ellipse(0,h*0.34,w*0.52,h*0.20,0,0,Math.PI*2); ctx.fill();
+  // 車身
+  const grad=ctx.createLinearGradient(0,-h,0,h*0.4);
+  grad.addColorStop(0,color); grad.addColorStop(1,"#101b33");
+  ctx.fillStyle=grad;
+  roundRect(-w/2,-h*0.42,w,h*0.78,w*0.16); ctx.fill();
+  // 車頂
+  ctx.fillStyle="rgba(10,18,38,.92)";
+  roundRect(-w*0.34,-h*0.86,w*0.68,h*0.52,w*0.14); ctx.fill();
+  ctx.fillStyle="rgba(120,220,255,.75)";
+  roundRect(-w*0.28,-h*0.80,w*0.56,h*0.30,w*0.10); ctx.fill();
+  // 尾翼
+  ctx.fillStyle="#0b152c";
+  roundRect(-w*0.54,-h*0.30,w*1.08,h*0.13,w*0.05); ctx.fill();
+  ctx.fillStyle=color; ctx.fillRect(-w*0.54,-h*0.30,w*1.08,h*0.045);
+  // 輪胎
+  ctx.fillStyle="#05070d";
+  for(const sx of [-1,1]){
+    roundRect(sx*w*0.50-w*0.07,-h*0.05,w*0.14,h*0.42,w*0.05); ctx.fill();
+  }
+  // 尾燈
+  ctx.save();
+  ctx.shadowColor="#ff2d55"; ctx.shadowBlur=w*0.14;
+  ctx.fillStyle="#ff2d55";
+  roundRect(-w*0.44,h*0.14,w*0.30,h*0.11,w*0.04); ctx.fill();
+  roundRect( w*0.14,h*0.14,w*0.30,h*0.11,w*0.04); ctx.fill();
+  ctx.restore();
+  if(isPlayer){
+    // 排氣火焰
+    if(G.boosting){
+      for(const sx of [-0.22,0.22]){
+        const fl=h*(0.55+Math.random()*0.5);
+        const fg=ctx.createLinearGradient(0,h*0.36,0,h*0.36+fl);
+        fg.addColorStop(0,"rgba(160,240,255,.95)");
+        fg.addColorStop(0.45,"rgba(56,150,255,.8)");
+        fg.addColorStop(1,"rgba(255,79,216,0)");
+        ctx.fillStyle=fg;
+        ctx.beginPath();
+        ctx.moveTo(sx*w-w*0.07,h*0.36); ctx.lineTo(sx*w+w*0.07,h*0.36);
+        ctx.lineTo(sx*w,h*0.36+fl); ctx.closePath(); ctx.fill();
+      }
+    }
+    ctx.fillStyle="rgba(242,193,78,.95)";
+    ctx.fillRect(-w*0.05,-h*0.42,w*0.10,h*0.78);
+  }
+  ctx.restore();
+}
+function roundRect(x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+const stars=Array.from({length:110},()=>({x:Math.random(),y:Math.random()*0.38,r:rand(0.6,1.9),tw:rand(0,6.28)}));
+function draw(){
+  const shakeX = G.shake>0 ? rand(-1,1)*G.shake*9 : 0;
+  const shakeY = G.shake>0 ? rand(-1,1)*G.shake*6 : 0;
+  ctx.save(); ctx.translate(shakeX,shakeY);
+  // 天空
+  const sky=ctx.createLinearGradient(0,0,0,H*0.45);
+  sky.addColorStop(0,"#03061a"); sky.addColorStop(0.65,"#0a1c44"); sky.addColorStop(1,"#274b8f");
+  ctx.fillStyle=sky; ctx.fillRect(-20,-20,W+40,H*0.46+20);
+  // 星星與月亮
+  for(const s of stars){
+    ctx.globalAlpha=0.45+0.4*Math.sin(G.t*2+s.tw);
+    ctx.fillStyle="#dcecff"; ctx.beginPath(); ctx.arc(s.x*W,s.y*H,s.r,0,Math.PI*2); ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  ctx.save(); ctx.shadowColor="#ffe9a8"; ctx.shadowBlur=42;
+  ctx.fillStyle="#ffedb5"; ctx.beginPath(); ctx.arc(W*0.82,H*0.13,Math.min(34,W*0.045),0,Math.PI*2); ctx.fill();
+  ctx.restore();
+  // 遠山與城市剪影
+  ctx.fillStyle="#0a1836";
+  ctx.beginPath(); ctx.moveTo(0,H*0.40);
+  for(let i=0;i<=10;i++) ctx.lineTo(W*i/10, H*0.40 - (Math.sin(i*2.3+G.curve)*0.5+0.5)*H*0.075 - H*0.012);
+  ctx.lineTo(W,H*0.40); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="rgba(56,225,255,.5)";
+  for(let i=0;i<46;i++){
+    const bx=(i*97.3)%W, by=H*0.40-((i*53.7)%(H*0.055))-4;
+    ctx.fillRect(bx,by,2.4,2.4);
+  }
+  // 地面
+  const gnd=ctx.createLinearGradient(0,H*0.40,0,H);
+  gnd.addColorStop(0,"#0b2a33"); gnd.addColorStop(1,"#04140f");
+  ctx.fillStyle=gnd; ctx.fillRect(-20,H*0.40,W+40,H*0.62);
+
+  // 路面（分段畫，帶彎道）
+  const SEG=42;
+  for(let i=SEG-1;i>=0;i--){
+    const z1=i/SEG, z2=(i+1)/SEG;
+    const a=project(0,z1), b=project(0,z2);
+    const band=Math.floor((z1*14)+G.roadOffset*14)%2===0;
+    // 路肩
+    ctx.fillStyle=band?"#e8ecf4":"#d6455b";
+    quad(a.cx-a.roadHalf*1.10,a.y, a.cx+a.roadHalf*1.10,a.y, b.cx+b.roadHalf*1.10,b.y, b.cx-b.roadHalf*1.10,b.y);
+    // 柏油
+    ctx.fillStyle=band?"#232c42":"#1d2538";
+    quad(a.cx-a.roadHalf,a.y, a.cx+a.roadHalf,a.y, b.cx+b.roadHalf,b.y, b.cx-b.roadHalf,b.y);
+    // 車道線
+    if(band){
+      ctx.fillStyle="rgba(255,240,190,.92)";
+      for(const lx of [-0.31,0.31]){
+        const la=project(lx,z1), lb=project(lx,z2);
+        const wa=Math.max(1,a.roadHalf*0.018), wb=Math.max(0.5,b.roadHalf*0.018);
+        quad(la.x-wa,a.y, la.x+wa,a.y, lb.x+wb,b.y, lb.x-wb,b.y);
+      }
+    }
+    // 路燈
+    if(i%6===0){
+      for(const sx of [-1.28,1.28]){
+        const p=project(sx,z1), s=p.s;
+        const poleH=H*0.16*s+2;
+        ctx.strokeStyle="rgba(160,190,235,.75)"; ctx.lineWidth=Math.max(1,3.4*s);
+        ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p.x,p.y-poleH); ctx.stroke();
+        ctx.save(); ctx.shadowColor="#38e1ff"; ctx.shadowBlur=16*s+2;
+        ctx.fillStyle="#bffbff"; ctx.beginPath(); ctx.arc(p.x,p.y-poleH,Math.max(1.2,4.6*s),0,Math.PI*2); ctx.fill();
+        ctx.restore();
+      }
+    }
+  }
+  function quad(x1,y1,x2,y2,x3,y3,x4,y4){
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.lineTo(x3,y3); ctx.lineTo(x4,y4);
+    ctx.closePath(); ctx.fill();
+  }
+
+  // 金幣
+  for(const coin of [...G.coinsArr].sort((a,b)=>b.z-a.z)){
+    const p=project(coin.x,coin.z), r=Math.max(1.5,26*p.s);
+    const squash=Math.abs(Math.cos(G.t*5+coin.z*9))*0.75+0.25;
+    ctx.save(); ctx.translate(p.x,p.y-r*1.15); ctx.scale(squash,1);
+    ctx.shadowColor="#f2c14e"; ctx.shadowBlur=r*0.8;
+    ctx.fillStyle="#ffd97a"; ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2); ctx.fill();
+    ctx.shadowBlur=0; ctx.strokeStyle="#b9821e"; ctx.lineWidth=Math.max(1,r*0.14);
+    ctx.beginPath(); ctx.arc(0,0,r*0.72,0,Math.PI*2); ctx.stroke();
+    ctx.fillStyle="#b9821e"; ctx.font="900 "+(r*1.05)+"px sans-serif";
+    ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText("$",0,r*0.05);
+    ctx.restore();
+  }
+  // 車流（遠到近）
+  for(const c of [...G.traffic].sort((a,b)=>b.z-a.z)){
+    const p=project(c.x,c.z);
+    const w=Math.max(4,Math.min(W*0.30,300)*p.s);
+    drawCar(p.x,p.y,w,c.color,false,0);
+  }
+  // 玩家車
+  const blink = G.invincible>0 && Math.floor(G.t*12)%2===0;
+  if(!blink){
+    const pw=Math.min(W*0.34,320);
+    const px=W/2 + G.steer*pw*0.05, py=H*0.905;
+    drawCar(px,py,pw,"#f2c14e",true,G.steer*0.055);
+  }
+  // 氮氣速度線
+  if(G.boosting && G.mode==="playing"){
+    ctx.strokeStyle="rgba(160,230,255,.5)"; ctx.lineWidth=2;
+    for(let i=0;i<16;i++){
+      const x=Math.random()*W, y=Math.random()*H, len=rand(40,130);
+      ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x,y+len); ctx.stroke();
+    }
+  }
+  ctx.restore();
+  // 暗角
+  const vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.42,W/2,H/2,Math.max(W,H)*0.78);
+  vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,10,.42)");
+  ctx.fillStyle=vg; ctx.fillRect(0,0,W,H);
+}
+
+let last=performance.now();
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000); last=now;
+  if(G.mode==="playing") update(dt);
+  else { G.t+=dt; G.roadOffset=(G.roadOffset+dt*0.05)%1; }
+  draw();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
