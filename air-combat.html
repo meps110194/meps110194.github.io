@@ -2682,7 +2682,199 @@ const KEY_CODES={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyP:'p',KeyM:'m',
   BeaconLightToggle:'beaconlighttoggle',
   SignalLightToggle:'signallighttoggle',
   HarborLightToggle:'harborlighttoggle',
-  AirportLightToggle:'airportlighttoggle'};
+  AirportLightToggle:'airportlighttoggle',
+  /* 跑道燈/滑行道燈/機庫燈/塔台燈/碼頭燈專用鍵
+     （第 951–955 輪）：RunwayLightToggle/TaxiwayLightToggle/
+     HangarLightToggle/TowerLightToggle/DockLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換跑道燈/滑行道燈/機庫燈/塔台燈/碼頭燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 AirportLightToggle。
+     對到 runwaylighttoggle/taxiwaylighttoggle/
+     hangarlighttoggle/towerlighttoggle/docklighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  RunwayLightToggle:'runwaylighttoggle',
+  TaxiwayLightToggle:'taxiwaylighttoggle',
+  HangarLightToggle:'hangarlighttoggle',
+  TowerLightToggle:'towerlighttoggle',
+  DockLightToggle:'docklighttoggle',
+  /* 遊艇港燈/航廈燈/橋燈/隧道燈/廣場燈專用鍵
+     （第 956–960 輪）：MarinaLightToggle/TerminalLightToggle/
+     BridgeLightToggle/TunnelLightToggle/PlazaLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換遊艇港燈/航廈燈/橋燈/隧道燈/廣場燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 DockLightToggle。
+     對到 marinalighttoggle/terminallighttoggle/
+     bridgelighttoggle/tunnellighttoggle/plazalighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  MarinaLightToggle:'marinalighttoggle',
+  TerminalLightToggle:'terminallighttoggle',
+  BridgeLightToggle:'bridgelighttoggle',
+  TunnelLightToggle:'tunnellighttoggle',
+  PlazaLightToggle:'plazalighttoggle',
+  /* 公園燈/體育場燈/競技場燈/博物館燈/畫廊燈專用鍵
+     （第 961–965 輪）：ParkLightToggle/StadiumLightToggle/
+     ArenaLightToggle/MuseumLightToggle/GalleryLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換公園燈/體育場燈/競技場燈/博物館燈/畫廊燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 PlazaLightToggle。
+     對到 parklighttoggle/stadiumlighttoggle/
+     arenalighttoggle/museumlighttoggle/gallerylighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ParkLightToggle:'parklighttoggle',
+  StadiumLightToggle:'stadiumlighttoggle',
+  ArenaLightToggle:'arenalighttoggle',
+  MuseumLightToggle:'museumlighttoggle',
+  GalleryLightToggle:'gallerylighttoggle',
+  /* 電影院燈/歌劇院燈/音樂廳燈/展覽館燈/水族館燈專用鍵
+     （第 966–970 輪）：CinemaLightToggle/OperaLightToggle/
+     ConcertHallLightToggle/ExhibitionLightToggle/AquariumLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換電影院燈/歌劇院燈/音樂廳燈/展覽館燈/水族館燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 GalleryLightToggle。
+     對到 cinemalighttoggle/operalighttoggle/
+     concerthalllighttoggle/exhibitionlighttoggle/aquariumlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  CinemaLightToggle:'cinemalighttoggle',
+  OperaLightToggle:'operalighttoggle',
+  ConcertHallLightToggle:'concerthalllighttoggle',
+  ExhibitionLightToggle:'exhibitionlighttoggle',
+  AquariumLightToggle:'aquariumlighttoggle',
+  /* 動物園燈/植物園燈/天文館燈/天文台燈/主題樂園燈專用鍵
+     （第 971–975 輪）：ZooLightToggle/BotanicalGardenLightToggle/
+     PlanetariumLightToggle/ObservatoryLightToggle/ThemeParkLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換動物園燈/植物園燈/天文館燈/天文台燈/主題樂園燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 AquariumLightToggle。
+     對到 zoolighttoggle/botanicalgardenlighttoggle/
+     planetariumlighttoggle/observatorylighttoggle/themeparklighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ZooLightToggle:'zoolighttoggle',
+  BotanicalGardenLightToggle:'botanicalgardenlighttoggle',
+  PlanetariumLightToggle:'planetariumlighttoggle',
+  ObservatoryLightToggle:'observatorylighttoggle',
+  ThemeParkLightToggle:'themeparklighttoggle',
+  /* 遊樂場燈/嘉年華燈/馬戲團燈/節慶燈/市場燈專用鍵
+     （第 976–980 輪）：FairgroundLightToggle/CarnivalLightToggle/
+     CircusLightToggle/FestivalLightToggle/MarketLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換遊樂場燈/嘉年華燈/馬戲團燈/節慶燈/市場燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 ThemeParkLightToggle。
+     對到 fairgroundlighttoggle/carnivallighttoggle/
+     circuslighttoggle/festivallighttoggle/marketlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  FairgroundLightToggle:'fairgroundlighttoggle',
+  CarnivalLightToggle:'carnivallighttoggle',
+  CircusLightToggle:'circuslighttoggle',
+  FestivalLightToggle:'festivallighttoggle',
+  MarketLightToggle:'marketlighttoggle',
+  /* 集市燈/夜市燈/購物中心燈/百貨公司燈/超市燈專用鍵
+     （第 981–985 輪）：BazaarLightToggle/NightMarketLightToggle/
+     ShoppingMallLightToggle/DepartmentStoreLightToggle/SupermarketLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換集市燈/夜市燈/購物中心燈/百貨公司燈/超市燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 MarketLightToggle。
+     對到 bazaarlighttoggle/nightmarketlighttoggle/
+     shoppingmalllighttoggle/departmentstorelighttoggle/supermarketlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  BazaarLightToggle:'bazaarlighttoggle',
+  NightMarketLightToggle:'nightmarketlighttoggle',
+  ShoppingMallLightToggle:'shoppingmalllighttoggle',
+  DepartmentStoreLightToggle:'departmentstorelighttoggle',
+  SupermarketLightToggle:'supermarketlighttoggle',
+  /* 便利商店燈/藥局燈/書店燈/麵包店燈/咖啡廳燈專用鍵
+     （第 986–990 輪）：ConvenienceStoreLightToggle/PharmacyLightToggle/
+     BookstoreLightToggle/BakeryLightToggle/CafeLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換便利商店燈/藥局燈/書店燈/麵包店燈/咖啡廳燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 SupermarketLightToggle。
+     對到 conveniencestorelighttoggle/pharmacylighttoggle/
+     bookstorelighttoggle/bakerylighttoggle/cafelighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ConvenienceStoreLightToggle:'conveniencestorelighttoggle',
+  PharmacyLightToggle:'pharmacylighttoggle',
+  BookstoreLightToggle:'bookstorelighttoggle',
+  BakeryLightToggle:'bakerylighttoggle',
+  CafeLightToggle:'cafelighttoggle',
+  /* 餐廳燈/酒吧燈/飯店燈/沙龍燈/水療燈專用鍵
+     （第 991–995 輪）：RestaurantLightToggle/BarLightToggle/
+     HotelLightToggle/SalonLightToggle/SpaLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換餐廳燈/酒吧燈/飯店燈/沙龍燈/水療燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 CafeLightToggle。
+     對到 restaurantlighttoggle/barlighttoggle/
+     hotellighttoggle/salonlighttoggle/spalighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  RestaurantLightToggle:'restaurantlighttoggle',
+  BarLightToggle:'barlighttoggle',
+  HotelLightToggle:'hotellighttoggle',
+  SalonLightToggle:'salonlighttoggle',
+  SpaLightToggle:'spalighttoggle',
+  /* 按摩燈/理髮廳燈/診所燈/醫院燈/學校燈專用鍵
+     （第 996–1000 輪）：MassageLightToggle/BarberLightToggle/
+     ClinicLightToggle/HospitalLightToggle/SchoolLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換按摩燈/理髮廳燈/診所燈/醫院燈/學校燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 SpaLightToggle。
+     對到 massagelighttoggle/barberlighttoggle/
+     cliniclighttoggle/hospitallighttoggle/schoollighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  MassageLightToggle:'massagelighttoggle',
+  BarberLightToggle:'barberlighttoggle',
+  ClinicLightToggle:'cliniclighttoggle',
+  HospitalLightToggle:'hospitallighttoggle',
+  SchoolLightToggle:'schoollighttoggle',
+  /* 大學燈/學院燈/幼稚園燈/教室燈/講堂燈專用鍵
+     （第 1001–1005 輪）：UniversityLightToggle/CollegeLightToggle/
+     KindergartenLightToggle/ClassroomLightToggle/LectureHallLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換大學燈/學院燈/幼稚園燈/教室燈/講堂燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 SchoolLightToggle。
+     對到 universitylighttoggle/collegelighttoggle/
+     kindergartenlighttoggle/classroomlighttoggle/lecturehalllighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  UniversityLightToggle:'universitylighttoggle',
+  CollegeLightToggle:'collegelighttoggle',
+  KindergartenLightToggle:'kindergartenlighttoggle',
+  ClassroomLightToggle:'classroomlighttoggle',
+  LectureHallLightToggle:'lecturehalllighttoggle',
+  /* 禮堂燈/體育館燈/實驗室燈/自助餐廳燈/操場燈專用鍵
+     （第 1006–1010 輪）：AuditoriumLightToggle/GymnasiumLightToggle/
+     LaboratoryLightToggle/CafeteriaLightToggle/PlaygroundLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換禮堂燈/體育館燈/實驗室燈/自助餐廳燈/操場燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 LectureHallLightToggle。
+     對到 auditoriumlighttoggle/gymnasiumlighttoggle/
+     laboratorylighttoggle/cafeterialighttoggle/playgroundlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  AuditoriumLightToggle:'auditoriumlighttoggle',
+  GymnasiumLightToggle:'gymnasiumlighttoggle',
+  LaboratoryLightToggle:'laboratorylighttoggle',
+  CafeteriaLightToggle:'cafeterialighttoggle',
+  PlaygroundLightToggle:'playgroundlighttoggle'};
 const keyName=e=>KEY_CODES[e.code]||(e.key||'').toLowerCase();
 window.addEventListener('keydown',e=>{
   /* 輸入法組字中（注音/拼音選字）的按鍵是給輸入法的：按空白選字不要開火/開新局、
@@ -3719,6 +3911,126 @@ window.addEventListener('keydown',e=>{
     else if(state==='playing'&&(k==='lighthouselighttoggle'||
       k==='beaconlighttoggle'||k==='signallighttoggle'||
       k==='harborlighttoggle'||k==='airportlighttoggle'))
+      e.preventDefault();
+    /* RunwayLightToggle/TaxiwayLightToggle/HangarLightToggle/
+       TowerLightToggle/DockLightToggle 專用鍵
+       （第 951–955 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換跑道燈/滑行道燈/機庫燈/
+       塔台燈/碼頭燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='runwaylighttoggle'||
+      k==='taxiwaylighttoggle'||k==='hangarlighttoggle'||
+      k==='towerlighttoggle'||k==='docklighttoggle'))
+      e.preventDefault();
+    /* MarinaLightToggle/TerminalLightToggle/BridgeLightToggle/
+       TunnelLightToggle/PlazaLightToggle 專用鍵
+       （第 956–960 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換遊艇港燈/航廈燈/橋燈/
+       隧道燈/廣場燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='marinalighttoggle'||
+      k==='terminallighttoggle'||k==='bridgelighttoggle'||
+      k==='tunnellighttoggle'||k==='plazalighttoggle'))
+      e.preventDefault();
+    /* ParkLightToggle/StadiumLightToggle/ArenaLightToggle/
+       MuseumLightToggle/GalleryLightToggle 專用鍵
+       （第 961–965 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換公園燈/體育場燈/競技場燈/
+       博物館燈/畫廊燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='parklighttoggle'||
+      k==='stadiumlighttoggle'||k==='arenalighttoggle'||
+      k==='museumlighttoggle'||k==='gallerylighttoggle'))
+      e.preventDefault();
+    /* CinemaLightToggle/OperaLightToggle/ConcertHallLightToggle/
+       ExhibitionLightToggle/AquariumLightToggle 專用鍵
+       （第 966–970 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換電影院燈/歌劇院燈/音樂廳燈/
+       展覽館燈/水族館燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='cinemalighttoggle'||
+      k==='operalighttoggle'||k==='concerthalllighttoggle'||
+      k==='exhibitionlighttoggle'||k==='aquariumlighttoggle'))
+      e.preventDefault();
+    /* ZooLightToggle/BotanicalGardenLightToggle/PlanetariumLightToggle/
+       ObservatoryLightToggle/ThemeParkLightToggle 專用鍵
+       （第 971–975 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換動物園燈/植物園燈/天文館燈/
+       天文台燈/主題樂園燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='zoolighttoggle'||
+      k==='botanicalgardenlighttoggle'||k==='planetariumlighttoggle'||
+      k==='observatorylighttoggle'||k==='themeparklighttoggle'))
+      e.preventDefault();
+    /* FairgroundLightToggle/CarnivalLightToggle/CircusLightToggle/
+       FestivalLightToggle/MarketLightToggle 專用鍵
+       （第 976–980 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換遊樂場燈/嘉年華燈/馬戲團燈/
+       節慶燈/市場燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='fairgroundlighttoggle'||
+      k==='carnivallighttoggle'||k==='circuslighttoggle'||
+      k==='festivallighttoggle'||k==='marketlighttoggle'))
+      e.preventDefault();
+    /* BazaarLightToggle/NightMarketLightToggle/ShoppingMallLightToggle/
+       DepartmentStoreLightToggle/SupermarketLightToggle 專用鍵
+       （第 981–985 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換集市燈/夜市燈/購物中心燈/
+       百貨公司燈/超市燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='bazaarlighttoggle'||
+      k==='nightmarketlighttoggle'||k==='shoppingmalllighttoggle'||
+      k==='departmentstorelighttoggle'||k==='supermarketlighttoggle'))
+      e.preventDefault();
+    /* ConvenienceStoreLightToggle/PharmacyLightToggle/BookstoreLightToggle/
+       BakeryLightToggle/CafeLightToggle 專用鍵
+       （第 986–990 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換便利商店燈/藥局燈/書店燈/
+       麵包店燈/咖啡廳燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='conveniencestorelighttoggle'||
+      k==='pharmacylighttoggle'||k==='bookstorelighttoggle'||
+      k==='bakerylighttoggle'||k==='cafelighttoggle'))
+      e.preventDefault();
+    /* RestaurantLightToggle/BarLightToggle/HotelLightToggle/
+       SalonLightToggle/SpaLightToggle 專用鍵
+       （第 991–995 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換餐廳燈/酒吧燈/飯店燈/
+       沙龍燈/水療燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='restaurantlighttoggle'||
+      k==='barlighttoggle'||k==='hotellighttoggle'||
+      k==='salonlighttoggle'||k==='spalighttoggle'))
+      e.preventDefault();
+    /* MassageLightToggle/BarberLightToggle/ClinicLightToggle/
+       HospitalLightToggle/SchoolLightToggle 專用鍵
+       （第 996–1000 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換按摩燈/理髮廳燈/診所燈/
+       醫院燈/學校燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='massagelighttoggle'||
+      k==='barberlighttoggle'||k==='cliniclighttoggle'||
+      k==='hospitallighttoggle'||k==='schoollighttoggle'))
+      e.preventDefault();
+    /* UniversityLightToggle/CollegeLightToggle/KindergartenLightToggle/
+       ClassroomLightToggle/LectureHallLightToggle 專用鍵
+       （第 1001–1005 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換大學燈/學院燈/幼稚園燈/
+       教室燈/講堂燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='universitylighttoggle'||
+      k==='collegelighttoggle'||k==='kindergartenlighttoggle'||
+      k==='classroomlighttoggle'||k==='lecturehalllighttoggle'))
+      e.preventDefault();
+    /* AuditoriumLightToggle/GymnasiumLightToggle/LaboratoryLightToggle/
+       CafeteriaLightToggle/PlaygroundLightToggle 專用鍵
+       （第 1006–1010 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換禮堂燈/體育館燈/實驗室燈/
+       自助餐廳燈/操場燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='auditoriumlighttoggle'||
+      k==='gymnasiumlighttoggle'||k==='laboratorylighttoggle'||
+      k==='cafeterialighttoggle'||k==='playgroundlighttoggle'))
       e.preventDefault();
     /* Menu 鍵（ContextMenu，就在右 Ctrl 旁邊）遊玩中誤按會跳出
        右鍵選單蓋住戰場、焦點被搶走，敵機照樣開火（canvas 的
