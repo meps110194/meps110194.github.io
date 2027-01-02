@@ -529,6 +529,24 @@
   .diffbtn[aria-pressed="true"]{border-color:var(--gold);background:rgba(242,193,78,.12);box-shadow:0 0 0 2px rgba(242,193,78,.35)}
   .diffbtn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
   #difficultyStatus{margin-top:9px;color:#cfdce8;font-size:14.5px;font-weight:700;line-height:1.55}
+  /* 第82–84輪：手動換檔觸控鈕／坡道狀態／三圈 HUD（深藍金，不擋左下導覽） */
+  .gearstack{display:none;flex-direction:column;gap:10px}
+  body.manual-gear .gearstack{display:flex}
+  .tbtn.gear{width:56px;height:56px;font-size:15px;font-weight:900;letter-spacing:.02em}
+  #gradeText{border-left:1px solid rgba(201,162,39,.55);padding-left:9px;color:#e0c476}
+  #gradeText.down{color:#a9bfa0}
+  #lapHud{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+    z-index:7;display:none;align-items:center;gap:8px;padding:9px 18px;border-radius:6px;
+    border:1px solid #c9a227;background:rgba(5,13,28,.92);color:#e0c476;
+    font-size:19px;font-weight:900;letter-spacing:.06em;white-space:nowrap}
+  #lapHud.show{display:flex}
+  #lapHud.final{border-color:#e0c476;box-shadow:0 0 0 2px rgba(201,162,39,.30)}
+  body.duo #lapHud{display:none!important}
+  .lapinfo,.driveinfo{margin-top:16px;border:1px solid rgba(201,162,39,.62);border-radius:6px;
+    padding:14px 18px;background:linear-gradient(160deg,rgba(18,49,94,.62),rgba(4,10,24,.88));
+    font-size:16px;line-height:1.75}
+  .lapinfo[hidden],.driveinfo[hidden]{display:none}
+  .lapinfo b,.driveinfo b{color:#e0c476}
   @media (max-width:980px){
     #gripHud{top:154px}
     #leadHud{top:196px}
@@ -589,6 +607,9 @@
     .duostat b{font-size:28px}
     .practiceinfo,.challenge,.challengeinfo{font-size:14.5px;padding:12px 14px}
     #timeHud{top:154px;font-size:16.5px;padding:8px 15px}
+    #lapHud{top:154px;font-size:16.5px;padding:8px 15px}
+    .tbtn.gear{width:52px;height:52px;font-size:14px}
+    #gradeText{padding-left:7px}
     .timeattackinfo,.savebox{font-size:14.5px;padding:12px 14px}
     .savebtn{font-size:14.5px;padding:10px 16px}
     .dailyhistory{padding:12px 10px 10px}
@@ -662,7 +683,7 @@
   .labbtn{border-radius:6px}
   .modebtn,.diffbtn,.cartypebtn,.teambtn,.upcard,.badge,.endstat,.duostat,.appgroup,
   .daily,.forecast,.challenge,.challengeinfo,.savebox,.coach,.tournamentinfo,.practiceinfo,
-  .timeattackinfo,.dailyhistory,.lbrow{border-radius:6px;border-color:rgba(201,162,39,.38);
+  .timeattackinfo,.dailyhistory,.lbrow,.lapinfo,.driveinfo{border-radius:6px;border-color:rgba(201,162,39,.38);
     background:linear-gradient(180deg,rgba(16,32,62,.55),rgba(6,13,28,.65))}
   .modebtn[aria-pressed="true"],.diffbtn[aria-pressed="true"],.cartypebtn[aria-pressed="true"],
   .teambtn[aria-pressed="true"],.appbtn[aria-pressed="true"],.badge.on,.lbrow.fresh,.duostat.winner{
@@ -1125,6 +1146,7 @@
 </div>
 
 <div id="timeHud" aria-label="極速挑戰剩餘時間"><span id="timeLeft">60</span> 秒</div>
+<div id="lapHud" aria-label="三圈完賽目前圈數"><span id="lapText">第 1 / 3 圈</span></div>
 <div id="toast" aria-hidden="true"></div>
 <div id="tutorialGuide" hidden aria-live="polite" aria-label="新手教學">
   <div id="tutorialText"><small>新手教學 1 / 3</small>先試著左右移動</div>
@@ -1135,7 +1157,7 @@
 <div id="horn" aria-hidden="true">♪</div>
 <div id="drift" aria-hidden="true">漂移 +0</div>
 <div id="missions" aria-label="本局小任務"><small>本局任務</small><div id="missionRows"></div><div class="chainrow" id="chainRow"></div><div id="sectorRow" aria-label="分段計時">分段 <b>S1</b> 0.0 秒</div></div>
-<div id="gripHud" aria-label="目前輪胎抓地狀態"><span id="gripText">抓地：穩</span><span class="griptrack"><span id="gripFill" style="display:block"></span></span></div>
+<div id="gripHud" aria-label="目前輪胎抓地與賽道坡道狀態"><span id="gripText">抓地：穩</span><span class="griptrack"><span id="gripFill" style="display:block"></span></span><span id="gradeText">— 平路</span></div>
 <div id="tireHud" aria-label="輪胎、煞車碟溫度與車損狀態">
   <span class="vehrow"><span id="tireText">輪胎 100%</span><span class="tiretrack"><span id="tireFill"></span></span></span>
   <span class="vehrow" id="brakeHud"><span id="brakeText">碟溫 220°C · 煞停0m · 損0%</span><span class="braketrack"><span id="brakeFill"></span></span></span>
@@ -1194,7 +1216,7 @@
   </div>
   <div class="gauge rpmgauge" id="rpmGauge">
     <div class="gtitle">RPM</div><div class="gneedle" id="rpmNeedle"></div><div class="ghub"></div>
-    <div class="gread"><span id="dashRpm">0.9</span><small>×1000 · <span id="dashGear">N</span> 檔</small></div>
+    <div class="gread"><span id="dashRpm">0.9</span><small>×1000 · <span id="dashGear">N</span> 檔 · <span id="dashTrans">AUTO</span></small></div>
   </div>
 </div>
 
@@ -1223,6 +1245,10 @@
 </nav>
 
 <div class="touch" aria-label="觸控操作">
+  <div class="gearstack" aria-label="手動換檔">
+    <button class="tbtn gear" id="btnGearUp" type="button" aria-label="升檔 E">E＋</button>
+    <button class="tbtn gear" id="btnGearDown" type="button" aria-label="降檔 Q">Q－</button>
+  </div>
   <button class="tbtn" id="btnLeft" type="button" aria-label="向左">◀</button>
   <button class="tbtn" id="btnRight" type="button" aria-label="向右">▶</button>
   <button class="tbtn nitro" id="btnNitro" type="button" aria-label="氮氣加速">氮氣</button>
@@ -1305,6 +1331,9 @@
       <span>煞車碟會升溫，太熱煞車距離變長；放開煞車靠氣流冷卻</span>
       <span>每 500m 分段計時 S1／S2／S3，結算看三段最佳</span>
       <span>撞車車身會有刮痕並冒煙，靠右進站選全套維修可修復</span>
+      <span>換檔：設定列或比賽中按 T 切換自動／手動；手動時 Q 降檔、E 升檔，低檔加速快但有檔位極速</span>
+      <span>賽道有上坡與下坡：上坡會掉速、下坡會加速，看左上坡道提示與地平線變化</span>
+      <span>三圈完賽：每圈 1500m，跑滿 3 圈共 4500m 衝過終點線自動結算</span>
     </div>
     <div class="modepick">
       <small>選比賽模式</small>
@@ -1323,6 +1352,9 @@
         </button>
         <button class="modebtn" type="button" data-mode="timeattack" aria-pressed="false">
           <b>極速挑戰</b><span>限時 60 秒衝最高分<br>時間到自動結算</span>
+        </button>
+        <button class="modebtn" type="button" data-mode="laps" aria-pressed="false">
+          <b>三圈完賽</b><span>每圈 1500m · 共 4500m<br>衝過終點線自動結算</span>
         </button>
       </div>
       <div class="tournamentstatus" id="tournamentStatus" aria-live="polite"></div>
@@ -1439,6 +1471,7 @@
         <button class="setbtn" id="setVoice" type="button" aria-pressed="false">語音播報：關</button>
         <button class="setbtn" id="setWiper" type="button" aria-pressed="true">雨刷雨滴：開</button>
         <button class="setbtn" id="setTutorial" type="button">重看新手教學</button>
+        <button class="setbtn" id="setTransmission" type="button" aria-pressed="false">換檔：自動</button>
       </div>
       <div class="keybindrow" aria-label="自訂按鍵">
         <button class="keybindbtn" id="keyLeft" type="button">左移：<b>←</b></button>
@@ -1551,6 +1584,8 @@
     <div class="tournamentinfo" id="tournamentInfo" aria-live="polite" hidden></div>
     <div class="practiceinfo" id="practiceInfo" aria-live="polite" hidden></div>
     <div class="timeattackinfo" id="timeAttackInfo" aria-live="polite" hidden></div>
+    <div class="lapinfo" id="lapInfo" aria-live="polite" hidden></div>
+    <div class="driveinfo" id="driveInfo" aria-live="polite" hidden></div>
     <div class="challengeinfo" id="challengeInfo" aria-live="polite"></div>
     <div class="coach" id="endCoach" aria-live="polite"></div>
     <div class="leaderboard">
@@ -1610,7 +1645,8 @@ const els = { speed:$("speed"), score:$("score"), dist:$("dist"), hearts:$("hear
   tempRow:$("tempRow"), tempFill:$("tempfill"), tempText:$("tempText"), // 第65輪：引擎溫度
   trackMap:$("trackMap"), trackMapCanvas:$("trackMapCanvas"), trackMapLegend:$("trackMapLegend"), // 第64輪
   timeHud:$("timeHud"), timeLeft:$("timeLeft"), // 第53輪：極速挑戰 HUD
-  dashSpeed:$("dashSpeed"), dashRpm:$("dashRpm"), dashGear:$("dashGear"),
+  lapHud:$("lapHud"), lapText:$("lapText"), gradeText:$("gradeText"), // 第83／84輪
+  dashSpeed:$("dashSpeed"), dashRpm:$("dashRpm"), dashGear:$("dashGear"), dashTrans:$("dashTrans"),
   speedNeedle:$("speedNeedle"), rpmNeedle:$("rpmNeedle"),
   tickerTrack:$("tickerTrack"), tickerTextA:$("tickerTextA"), tickerTextB:$("tickerTextB"), // 第58–59輪：儀表板／賽事播報
   pitStrategy:$("pitStrategy"), pitStrategyStatus:$("pitStrategyStatus"), // 第70輪
@@ -1661,6 +1697,9 @@ const G = {
   sectorLap:1, sectorIndex:0, sectorStartDist:0, sectorStartT:0, nextSectorAt:500,
   sectorLast:[null,null,null], sectorBest:[null,null,null], sectorCount:0, sectorHudCache:"", // 第80輪：分段計時
   damage:0, damagePeak:0, damageSmokeT:0, damageRepairs:0, // 第81輪：車損外觀
+  gear:1, gearShiftT:0, gearShiftCount:0, gearPerfectCount:0, gearHudCache:"", // 第82輪：手動換檔
+  grade:0, elevation:0, gradeHudCache:"", // 第83輪：賽道海拔坡道
+  lap:1, lapStartT:0, lapTimes:[], lapsFinished:false, lapsBestTime:0, lapsNewBest:false, lapHudCache:"", // 第84輪：三圈完賽
   curvePhase:"straight", curveDir:0, curveStrength:0, nextCurveAt:650, curveEndAt:0,
   curveSigns:[], curveClean:true, curveCount:0, cleanCurveCount:0, slide:0, gripText:"", // 第28–29輪：彎道與抓地；第33輪漂亮過彎計數
   tunnel:null, nextTunnelAt:1800, tunnelDark:0, tunnelCount:0, // 第31輪：夜間燈光與隧道
@@ -1821,6 +1860,7 @@ function seasonInfo(date){
 }
 const isPractice=()=>G.raceMode==="practice"; // 第47輪
 const isTimeAttack=()=>G.raceMode==="timeattack"; // 第53輪
+const isLaps=()=>G.raceMode==="laps"; // 第84輪：三圈完賽
 try{ G.timeAttackBest=Math.max(0,Math.floor(Number(localStorage.getItem("neon-racer-timeattack-best")||0))||0); }catch(e){}
 
 /* 第56輪：難度選擇——簡單車流少／車慢、困難車流密／車快，獎勵倍率跟著變；普通＝原本數值 */
@@ -2129,6 +2169,14 @@ window.addEventListener("keydown",e=>{
   if(!e.repeat && (G.mode==="countdown"||G.mode==="playing") &&
      ["arrowup","w"," "].includes(e.key.toLowerCase())) noteLaunchInput();
   if(e.key===" " && G.mode==="menu"){ if(G.raceMode==="duo") startDuoRace(); else if(G.raceMode==="tournament") startTournament(); else startRace(); }
+  /* 第82輪：手動換檔 Q 降／E 升；T 切換自動／手動（輸入框打字時不觸發） */
+  const keyLower=e.key.toLowerCase();
+  const typing=e.target && ["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName);
+  if(!typing && !e.repeat && G.raceMode!=="duo" && (G.mode==="playing"||G.mode==="countdown")){
+    if(keyLower==="t") setTransmission(settings.transmission==="manual"?"auto":"manual",true);
+    else if(keyLower==="q") shiftGear(-1);
+    else if(keyLower==="e") shiftGear(1);
+  }
   if(e.key.toLowerCase()==="h" && !e.repeat) horn();   // 第5輪：H 按喇叭
   if(G.mode==="playing" && !e.repeat && ["1","2","3"].includes(e.key)) // 第70輪：進站策略快捷鍵
     setPitStrategy(e.key==="1"?"tires":e.key==="2"?"fuel":"full",true);
@@ -2173,10 +2221,10 @@ canvas.addEventListener("pointercancel",dragEnd);
 window.addEventListener("blur",()=>{ dragState.id=null; dragState.steer=0; });
 
 /* 第27輪：無障礙與操作設定（音效／畫面震動／說明字體，存 localStorage） */
-const settings={sound:true,shake:true,helpLarge:false,voice:false,wiper:true,musicStyle:"electro", // 第51輪語音預設關；第67輪雨刷預設開
+const settings={sound:true,shake:true,helpLarge:false,voice:false,wiper:true,musicStyle:"electro",transmission:"auto", // 第51輪語音預設關；第67輪雨刷預設開；第82輪換檔預設自動
   keybinds:{left:"arrowleft",right:"arrowright",nitro:" "}}; // 第39輪音樂；第45輪自訂按鍵
 const KEYBIND_DEFAULTS={left:"arrowleft",right:"arrowright",nitro:" "};
-const KEYBIND_RESERVED=new Set(["a","d","w","s","h","p","escape","enter","arrowup","arrowdown","tab","shift","control","alt","meta"]);
+const KEYBIND_RESERVED=new Set(["a","d","w","s","h","p","q","e","t","escape","enter","arrowup","arrowdown","tab","shift","control","alt","meta"]); // 第82輪：Q/E/T 保留給換檔
 let keybindListening=null; // 第45輪：目前正在等哪一個動作按鍵
 function normalizeKeyName(key){ return String(key||"").toLowerCase(); }
 function validKeybinds(kb){
@@ -2201,6 +2249,7 @@ try{ const st=JSON.parse(localStorage.getItem("neon-racer-settings")||"{}");
   if(typeof st.voice==="boolean") settings.voice=st.voice; // 第51輪
   if(typeof st.wiper==="boolean") settings.wiper=st.wiper; // 第67輪
   if(["electro","rock","chill"].includes(st.musicStyle)) settings.musicStyle=st.musicStyle; // 第39輪
+  if(["auto","manual"].includes(st.transmission)) settings.transmission=st.transmission; // 第82輪
   const savedKeys=validKeybinds(st.keybinds); if(savedKeys) settings.keybinds=savedKeys; // 第45輪：壞掉/衝突的存檔不採用
 }catch(e){}
 function saveSettings(){ try{ localStorage.setItem("neon-racer-settings",JSON.stringify(settings)); }catch(e){} }
@@ -2219,6 +2268,10 @@ function renderSettings(){
   $("setVoice").setAttribute("aria-pressed",String(settings.voice));
   $("setWiper").textContent=settings.wiper?"雨刷雨滴：開":"雨刷雨滴：關"; // 第67輪
   $("setWiper").setAttribute("aria-pressed",String(settings.wiper));
+  const manual=settings.transmission==="manual"; // 第82輪
+  $("setTransmission").textContent=manual?"換檔：手動 Q/E":"換檔：自動";
+  $("setTransmission").setAttribute("aria-pressed",String(manual));
+  document.body.classList.toggle("manual-gear",manual);
   renderKeybinds(); // 第45輪
 }
 function renderKeybinds(){
@@ -2322,6 +2375,13 @@ $("setWiper").addEventListener("click",()=>{ // 第67輪：雨天玻璃水滴＋
   settings.wiper=!settings.wiper; saveSettings(); renderSettings();
   initAudio(); beep(settings.wiper?880:587,.09,"sine",.09,settings.wiper?1320:880);
 });
+$("setTransmission").addEventListener("click",()=>{ // 第82輪：自動／手動換檔切換並存檔
+  initAudio();
+  setTransmission(settings.transmission==="manual"?"auto":"manual",true);
+});
+for(const [id,delta] of [["btnGearUp",1],["btnGearDown",-1]]){ // 第82輪：觸控升／降檔
+  $(id).addEventListener("pointerdown",e=>{ e.preventDefault(); shiftGear(delta); });
+}
 
 /* 第69輪：車手名與賽車編號（存 localStorage；顯示車身、展示間、排行榜與成績圖） */
 function cleanDriverName(value){
@@ -2422,7 +2482,7 @@ $("practiceEndBtn").addEventListener("click",()=>{ // 第47輪：練習隨時結
 $("downloadBtn").addEventListener("click",downloadScoreCard); // 第24輪：下載成績圖
 $("endMenuBtn").addEventListener("click",()=>{ // 第43輪：離開結算回選單；未跑完錦標賽視為放棄並重置
   if(G.tournament.active){ G.tournament.active=false; G.tournament.leg=0; G.tournament.scores=[]; G.tournament.total=0; G.tournament.rewarded=false; }
-  $("againBtn").textContent="再來一場"; $("tournamentInfo").hidden=true; $("timeAttackInfo").hidden=true;
+  $("againBtn").textContent="再來一場"; $("tournamentInfo").hidden=true; $("timeAttackInfo").hidden=true; $("lapInfo").hidden=true; $("driveInfo").hidden=true;
   els.end.hidden=true; els.start.hidden=false; G.mode="menu";
   $("practiceEndBtn").hidden=true; // 第47輪
   document.body.classList.remove("playing","duo"); renderTournamentStatus(); renderGarage(); renderChallenge();
@@ -3080,29 +3140,144 @@ function buildGaugeTicks(id,max,minor,labelStep){
 }
 buildGaugeTicks("speedGauge",320,20,60);
 buildGaugeTicks("rpmGauge",8,0.5,1);
-function dashboardState(speed,boosting){
+/* 第82輪：換檔——自動依車速選檔；手動 Q/E 換檔，低檔加速快但有檔位極速，高檔極速高但加速慢 */
+const GEAR_BOUNDS=[0,45,75,110,150,195,999];
+const GEAR_LIMITS=[0,58,88,126,168,214,999];
+const GEAR_ACCEL=[0,1.20,1.10,1.00,0.92,0.85,0.79];
+function autoGearForSpeed(speed){
   const spd=clamp(Number.isFinite(speed)?speed:0,0,340);
-  const bounds=[0,45,75,110,150,195,999];
-  let gear=0;
-  if(spd>=3){
-    gear=1;
-    while(gear<6 && spd>=bounds[gear]) gear++;
+  if(spd<3) return 1;
+  let gear=1;
+  while(gear<6 && spd>=GEAR_BOUNDS[gear]) gear++;
+  return gear;
+}
+function currentGear(){
+  return clamp(Math.floor(Number.isFinite(G.gear)?G.gear:1),1,6);
+}
+function setTransmission(mode,announce=false){
+  settings.transmission=mode==="manual"?"manual":"auto";
+  if(settings.transmission==="manual") G.gear=autoGearForSpeed(G.speed);
+  else G.gear=autoGearForSpeed(G.speed);
+  G.gearShiftT=0; G.dashCache="";
+  saveSettings(); renderSettings();
+  if(announce){
+    toast(settings.transmission==="manual"
+      ? "手動換檔：Q 降檔、E 升檔，目前第 "+G.gear+" 檔"
+      : "自動換檔：系統會依車速選檔",1700);
+    initAudio(); beep(settings.transmission==="manual"?784:659,.11,"triangle",.10);
   }
+  return settings.transmission;
+}
+function shiftGear(delta){
+  if(settings.transmission!=="manual" || G.raceMode==="duo" ||
+     !(G.mode==="playing"||G.mode==="countdown")) return false;
+  const from=currentGear(), to=clamp(from+(delta>0?1:-1),1,6);
+  if(to===from){
+    toast(delta>0?"已經是第 6 檔，不能再升":"已經是第 1 檔，不能再降",900);
+    beep(220,.10,"square",.08);
+    return false;
+  }
+  if(delta<0 && G.speed>GEAR_LIMITS[to]+28){ // 降檔保護：車速太高硬降會爆轉，先煞車
+    toast("車速太高，不能降到第 "+to+" 檔，先煞車再按 Q",1300);
+    beep(196,.14,"square",.10,165);
+    return false;
+  }
+  const rpmBefore=dashboardState(G.speed,G.boosting||G.padBoostT>0,from).rpm;
+  G.gear=to; G.gearShiftT=0.18; G.gearShiftCount++;
+  G.dashCache="";
+  const perfect=delta>0 && rpmBefore>=6.15;
+  if(perfect){
+    G.gearPerfectCount++;
+    const pts=award(30);
+    G.speed=Math.min(G.speed+5,340);
+    toast("完美升檔！第 "+to+" 檔 +"+pts,1100);
+    beep(1174,.13,"triangle",.11,1568);
+  }else{
+    toast((delta>0?"升檔":"降檔")+"：第 "+to+" 檔",760);
+    beep(delta>0?880:587,.09,"triangle",.09,delta>0?1174:440);
+  }
+  syncHUD();
+  return true;
+}
+/* 第83輪：賽道海拔坡道——以距離決定坡度；上坡掉速、下坡加速，視覺地平線與遠方路面跟著起伏 */
+function elevationGradeAt(dist){
+  const d=Math.max(0,Number.isFinite(dist)?dist:0);
+  const ramp=clamp((d-380)/520,0,1);
+  const smooth=ramp*ramp*(3-2*ramp);
+  const wave=Math.sin((d-380)/610)*0.62+Math.sin((d-380)/1580+1.15)*0.38;
+  return clamp(wave,-1,1)*smooth;
+}
+function gradeLabel(grade){
+  const g=Number.isFinite(grade)?grade:0;
+  if(g>=0.55) return "↗ 陡上坡";
+  if(g>=0.20) return "↗ 上坡";
+  if(g<=-0.55) return "↘ 陡下坡";
+  if(g<=-0.20) return "↘ 下坡";
+  return "— 平路";
+}
+/* 第84輪：三圈完賽——每圈 1500m，跑滿 3 圈衝線自動結算；圈速與最佳總時間存本機 */
+const LAP_LENGTH=1500, LAP_TOTAL=3, LAP_DISTANCE=LAP_LENGTH*LAP_TOTAL;
+function formatLapTime(sec){
+  if(!Number.isFinite(sec)||sec<=0) return "—";
+  const m=Math.floor(sec/60), s=sec-m*60;
+  return m>0 ? m+"分"+s.toFixed(1).padStart(4,"0")+"秒" : s.toFixed(1)+"秒";
+}
+function updateLaps(){
+  if(!isLaps() || G.lapsFinished) return false;
+  while(G.dist>=G.lap*LAP_LENGTH){
+    const lapTime=Math.max(0,G.raceT-G.lapStartT);
+    G.lapTimes.push(lapTime);
+    if(G.lap>=LAP_TOTAL){
+      G.lapsFinished=true;
+      const pts=award(1000);
+      bank+=30; saveBank(); renderGarage();
+      const total=G.raceT;
+      G.lapsNewBest=false;
+      if(!G.lapsBestTime || total<G.lapsBestTime){
+        G.lapsBestTime=total; G.lapsNewBest=true;
+        try{ localStorage.setItem("neon-racer-laps-best-time",String(total)); }catch(e){}
+      }
+      toast("衝過終點線！三圈完賽 "+formatLapTime(total)+" · 完賽獎勵 +"+pts+" · 金幣 +30",2600);
+      beep(1046,.18,"triangle",.14); setTimeout(()=>beep(1318,.2,"triangle",.14),150);
+      setTimeout(()=>beep(1568,.34,"triangle",.14),320);
+      speakVoice("三圈完賽，總時間"+formatLapTime(total),true);
+      syncHUD(); gameOver();
+      return true;
+    }
+    const doneLap=G.lap;
+    G.lap++; G.lapStartT=G.raceT;
+    const pts=award(300);
+    G.nitro=Math.min(nitroMax(),G.nitro+25);
+    toast("第 "+doneLap+" 圈完成 "+formatLapTime(lapTime)+"！進入第 "+G.lap+" / "+LAP_TOTAL+" 圈 · +"+pts+
+      (G.lap===LAP_TOTAL?" · 最後一圈！":""),2200);
+    beep(880,.15,"triangle",.12); setTimeout(()=>beep(1174,.2,"triangle",.12),130);
+    speakVoice("第"+doneLap+"圈完成，進入第"+G.lap+"圈"+(G.lap===LAP_TOTAL?"，最後一圈":""));
+  }
+  return false;
+}
+function dashboardState(speed,boosting,forcedGear){
+  const spd=clamp(Number.isFinite(speed)?speed:0,0,340);
+  const bounds=GEAR_BOUNDS; // 第82輪：儀表與手動檔共用檔位界線
+  const forced=clamp(Math.floor(Number(forcedGear)||0),0,6);
+  let gear=forced||0;
+  if(!gear && spd>=3) gear=autoGearForSpeed(spd);
   let rpm=0.9;
   if(gear>0){
     const lo=bounds[gear-1], hi=Math.min(bounds[gear],285);
     const frac=clamp((spd-lo)/Math.max(1,hi-lo),0,1);
-    rpm=1.75+frac*4.85+(boosting?0.55:0);
+    const overRev=forced&&spd>GEAR_LIMITS[gear] ? clamp((spd-GEAR_LIMITS[gear])/45,0,1)*0.85 : 0;
+    rpm=1.75+frac*4.85+(boosting?0.55:0)+overRev;
   }else if(boosting) rpm=1.35;
-  rpm=clamp(rpm,0.8,7.35);
+  rpm=clamp(rpm,0.8,7.85);
   return {speed:Math.round(spd),rpm,gear:gear===0?"N":String(gear),
     speedAngle:-120+clamp(spd/320,0,1)*240,
     rpmAngle:-120+clamp(rpm/8,0,1)*240};
 }
 function renderDashboard(){
   try{
-    const d=dashboardState(G.speed,G.boosting||G.padBoostT>0);
-    const key=d.speed+"|"+d.rpm.toFixed(1)+"|"+d.gear;
+    const manual=settings.transmission==="manual"; // 第82輪：手動時儀表顯示玩家選的檔
+    const d=dashboardState(G.speed,G.boosting||G.padBoostT>0,manual?currentGear():0);
+    const key=d.speed+"|"+d.rpm.toFixed(1)+"|"+d.gear+"|"+settings.transmission;
     if(key===G.dashCache) return;
     G.dashCache=key;
     if(els.speedNeedle) els.speedNeedle.style.transform="translateX(-50%) rotate("+d.speedAngle.toFixed(1)+"deg)";
@@ -3110,6 +3285,7 @@ function renderDashboard(){
     if(els.dashSpeed) els.dashSpeed.textContent=d.speed;
     if(els.dashRpm) els.dashRpm.textContent=d.rpm.toFixed(1);
     if(els.dashGear) els.dashGear.textContent=d.gear;
+    if(els.dashTrans) els.dashTrans.textContent=manual?"MANUAL":"AUTO";
   }catch(e){}
 }
 
@@ -3572,13 +3748,14 @@ function recordTournamentLeg(finalScore){
   return {leg:t.leg,scores:[...t.scores],total:t.total,finished:t.leg>=3,reward,grade:tournamentGrade(t.total)};
 }
 function setRaceMode(mode){
-  G.raceMode=["duo","tournament","practice","timeattack"].includes(mode)?mode:"single"; // 第43／47／53輪
+  G.raceMode=["duo","tournament","practice","timeattack","laps"].includes(mode)?mode:"single"; // 第43／47／53／84輪
   document.querySelectorAll(".modebtn").forEach(b=>
     b.setAttribute("aria-pressed",String(b.dataset.mode===G.raceMode)));
   $("startBtn").textContent=G.raceMode==="duo"?"開始雙人比賽":
     G.raceMode==="tournament"?"開始錦標賽（連跑3場）":
     G.raceMode==="practice"?"開始練習（無限愛心）":
-    G.raceMode==="timeattack"?"開始極速挑戰（60秒）":"開始比賽"; // 第53輪
+    G.raceMode==="timeattack"?"開始極速挑戰（60秒）":
+    G.raceMode==="laps"?"開始三圈完賽（4500m）":"開始比賽"; // 第53／84輪
   renderTournamentStatus();
   try{ renderBriefing(); }catch(e){} // 第61輪：換模式簡報目標跟著變（初始化時略過）
 }
@@ -3600,7 +3777,7 @@ function startDuoRace(){
     p2:newDuoPlayer("P2","#7fa3c4",{left:"a",right:"d",up:"w",down:"s",boost:" "})};
   if(G.carColor==="#7fa3c4") G.duo.p2.color="#c9a227";
   else G.duo.p1.color=G.carColor;
-  G.mode="duo-countdown"; G.theme=G.forecastTheme; G.weather=G.forecastWeather;
+  G.mode="duo-countdown"; G.theme=G.forecastTheme; G.weather=G.forecastWeather; G.grade=0; // 第83輪：雙人不套單人坡道投影
   G.fogAlpha=G.weather==="fog"?1:0; G.rainAlpha=G.weather==="rain"?1:0;
   rollForecast();
   G.tutorial.active=false; renderTutorial(); // 第55輪：雙人不跳教學
@@ -3932,6 +4109,7 @@ function briefingObjective(){
   if(G.raceMode==="duo") return "雙人對決：先跑滿 <b>2500m</b>，或讓對方愛心歸零";
   if(isPractice()) return "練習目標：練漂移與彎道，<b>不扣愛心、不進排行榜</b>";
   if(isTimeAttack()) return "限時目標：<b>60 秒</b>內衝出最高分";
+  if(isLaps()) return "完賽目標：每圈 <b>1500m</b>，跑滿 <b>3 圈共 4500m</b> 衝過終點線";
   if(G.raceMode==="tournament") return "錦標賽：連跑 <b>3 場</b>累積總分，爭總冠軍獎勵";
   if(G.challengeTarget) return "挑戰目標：跑出 <b>"+G.challengeTarget.score.toLocaleString()+" 分</b>贏過朋友";
   return "本局目標：第 8 名起跑，超越前方對手，<b>衝上第 1 名並守住</b>";
@@ -3951,7 +4129,9 @@ function renderBriefing(){
     '<div class="briefcell"><small>賽道與天氣 CONDITIONS</small><b>'+TH.name+"</b> · <b>"+Wx.name+
       "</b>（"+Wx.note+"）<br>"+grip.label+" · 難度 <b>"+d.name+"</b>（獎勵 x"+d.reward+
       "）<br>輪胎會磨損，每 4000m 靠右進維修站<br>進站策略：<b>"+pitStrategyOf(G.pitStrategy).name+
-      "</b>（停站 "+pitStrategyOf(G.pitStrategy).time.toFixed(1)+" 秒，站前按 1／2／3 可改）</div></div>"+
+      "</b>（停站 "+pitStrategyOf(G.pitStrategy).time.toFixed(1)+" 秒，站前按 1／2／3 可改）<br>"+
+      "換檔：<b>"+(settings.transmission==="manual"?"手動（Q 降檔／E 升檔）":"自動")+
+      "</b>（比賽中按 T 切換）· 賽道有上坡／下坡，坡度會影響速度</div></div>"+
     '<div class="briefrivals"><small>對手名單 RIVALS（依序超越）</small><div class="rivalgrid">'+
     G.briefingRivals.map(r=>{ const t=RIVAL_TYPES[r.personality]||RIVAL_TYPES.steady;
       return '<div class="rivalrow"><span class="rnum">#'+r.num+'</span>'+
@@ -4009,6 +4189,9 @@ function startRace(){
     sectorLap:1,sectorIndex:0,sectorStartDist:0,sectorStartT:0,nextSectorAt:500,
     sectorLast:[null,null,null],sectorCount:0,sectorHudCache:"", // 第80輪（sectorBest 保留歷史最佳）
     damage:0,damagePeak:0,damageSmokeT:0,damageRepairs:0, // 第81輪
+    gear:1,gearShiftT:0,gearShiftCount:0,gearPerfectCount:0,gearHudCache:"", // 第82輪
+    grade:0,elevation:0,gradeHudCache:"", // 第83輪
+    lap:1,lapStartT:0,lapTimes:[],lapsFinished:false,lapsNewBest:false,lapHudCache:"", // 第84輪（lapsBestTime 保留）
     curvePhase:"straight",curveDir:0,curveStrength:0,nextCurveAt:650,curveEndAt:0,
     curveSigns:[],curveClean:true,curveCount:0,cleanCurveCount:0,slide:0,gripText:"",
     tunnel:null,nextTunnelAt:1800,tunnelDark:0,tunnelCount:0, // 第31輪：隧道重置
@@ -4034,7 +4217,7 @@ function startRace(){
     weather:G.forecastWeather});                          // 第26輪：照預告卡的天氣開局
   $("replayBar").hidden=true;
   if(isPractice()){ G.tournament.active=false; G.hearts=3; G.fuel=100; } // 第47輪：練習不混錦標賽
-  if(isTimeAttack()) G.tournament.active=false; // 第53輪：極速挑戰不混錦標賽
+  if(isTimeAttack()||isLaps()) G.tournament.active=false; // 第53／84輪：極速／三圈不混錦標賽
   $("practiceEndBtn").hidden=!isPractice();
   G.activeRivals=(G.briefingRivals&&G.briefingRivals.length?G.briefingRivals:rollBriefingRivals())
     .map(r=>({...r})); // 第61輪：本局對手照簡報名單（rollForecast 會抽下一局名單）
@@ -4042,7 +4225,7 @@ function startRace(){
   if(G.missionsUsed) pickMissions();                              // 第17輪：新的一局抽新任務
   G.missionsUsed=true; renderMissions();
   els.warn.hidden=true; els.drift.classList.remove("show"); els.horn.classList.remove("show");
-  els.start.hidden=true; els.end.hidden=true; $("tournamentInfo").hidden=true; $("practiceInfo").hidden=true; $("timeAttackInfo").hidden=true; // 第43／47／53輪
+  els.start.hidden=true; els.end.hidden=true; $("tournamentInfo").hidden=true; $("practiceInfo").hidden=true; $("timeAttackInfo").hidden=true; $("lapInfo").hidden=true; $("driveInfo").hidden=true; // 第43／47／53／84輪
   document.body.classList.add("playing"); document.body.classList.remove("duo");
   $("pauseBtn").textContent="⏸";
   els.countdown.hidden=false; els.countdown.classList.remove("go");
@@ -4052,6 +4235,7 @@ function startRace(){
   const TH=themeOf();
   const grip0=gripInfo();
   toast((isTimeAttack()?"極速挑戰：60 秒衝最高分！ · ":
+        isLaps()?"三圈完賽：每圈 1500m，跑滿 4500m 衝線！ · ":
         isPractice()?"🧪 練習模式：無限愛心，專練漂移／彎道 · ":
         G.challengeTarget&&G.raceMode==="single"?"🔐 挑戰目標 "+G.challengeTarget.score.toLocaleString()+" 分 · ":"")+
         (G.tournament.active?"🏆 錦標賽第 "+G.tournament.leg+"/3 場（已累積 "+G.tournament.total.toLocaleString()+" 分）· ":"")+
@@ -4230,6 +4414,7 @@ function updateRadio(dt){
 /* 第75輪：賽道紀錄牆——各模式最佳紀錄集中在開始畫面（深藍金卡片） */
 try{ G.bestLaunchMs=clamp(Math.floor(Number(localStorage.getItem("neon-racer-best-launch-ms")||0))||0,0,5000); }catch(e){}
 try{ G.practiceBestDist=Math.max(0,Math.floor(Number(localStorage.getItem("neon-racer-practice-best-dist")||0))||0); }catch(e){}
+try{ G.lapsBestTime=clamp(Number(localStorage.getItem("neon-racer-laps-best-time")||0)||0,0,3600); }catch(e){} // 第84輪
 function renderRecordWall(){
   const grid=$("recordGrid"), note=$("recordNote");
   if(!grid) return;
@@ -4240,6 +4425,7 @@ function renderRecordWall(){
     ["雙人對戰",(G.duoWins.p1+G.duoWins.p2)>0?("P1 "+G.duoWins.p1+" · P2 "+G.duoWins.p2):"—","累積勝場"],
     ["練習模式",G.practiceBestDist>0?G.practiceBestDist.toLocaleString()+"m":"—","最長練習距離"],
     ["起跑反應",G.bestLaunchMs>0?G.bestLaunchMs+"ms":"—","GO 最快反應"],
+    ["三圈完賽",G.lapsBestTime>0?formatLapTime(G.lapsBestTime):"—","4500m 最快總時間"],
   ];
   grid.innerHTML=cards.map(c=>'<div class="recordcard"><small>'+c[0]+'</small><b>'+c[1]+'</b><span>'+c[2]+'</span></div>').join("");
   const filled=cards.filter(c=>c[1]!=="—").length;
@@ -4584,6 +4770,7 @@ function startReplay(){
   G.replaySaved={playerX:G.playerX,steer:G.steer,speed:G.speed,dist:G.dist,curve:G.curve,
     weather:G.weather,fogAlpha:G.fogAlpha,rainAlpha:G.rainAlpha,score:G.score,rank:G.rank,
     hearts:G.hearts,level:G.level,combo:G.combo,boosting:G.boosting,roadOffset:G.roadOffset,
+    grade:G.grade,gear:G.gear,lap:G.lap,
     traffic:G.traffic};
   G.mode="replay";
   G.replayT=G.replayData[0].t;
@@ -4609,6 +4796,8 @@ function applyReplayFrame(){
   G.score=mix(a.score,b.score); G.rank=k<0.5?a.rank:b.rank;
   G.hearts=k<0.5?a.hearts:b.hearts; G.level=k<0.5?a.level:b.level;
   G.combo=k<0.5?a.combo:b.combo; G.boosting=k<0.5?a.boosting:b.boosting;
+  G.grade=mix(Number.isFinite(a.grade)?a.grade:0,Number.isFinite(b.grade)?b.grade:0); // 第83輪回放坡道
+  G.gear=k<0.5?(a.gear||G.gear):(b.gear||G.gear); G.lap=k<0.5?(a.lap||G.lap):(b.lap||G.lap);
   G.traffic=a.traffic.map((c,j)=>{
     const d=b.traffic[j];
     return d&&d.color===c.color ? {x:mix(c.x,d.x),z:mix(c.z,d.z),color:c.color,
@@ -4736,7 +4925,9 @@ function gameOver(){
       seasonResult.label+"累積 <b>"+seasonResult.total.toLocaleString()+" 分</b>，目前賽季第 <b>"+
       seasonResult.position+" 名</b>（已跑 "+seasonResult.races+" 場）。";
   }
-  $("endTitle").textContent = practice ? "🧪 練習完成" : timeAttack
+  const lapsMode=isLaps(); // 第84輪
+  $("endTitle").textContent = practice ? "🧪 練習完成" : lapsMode
+    ? (G.lapsFinished ? "三圈完賽！" : "三圈挑戰結束") : timeAttack
     ? (G.timeLeft<=0 ? "時間到！極速挑戰完成" : "極速挑戰提早結束") : tourney
     ? (tourney.finished ? "🏆 錦標賽總冠軍！" : "🏆 錦標賽第 "+tourney.leg+" 場小結算")
     : (isBest ? "新紀錄！" : (lbEntry ? "進排行榜了！" : "比賽結束"));
@@ -4776,6 +4967,31 @@ function gameOver(){
                            : "極速挑戰最佳分 <b>"+G.timeAttackBest.toLocaleString()+" 分</b>，再衝一次打破它！");
     $("againBtn").textContent="再衝一次 60 秒";
   }else taInfo.hidden=true;
+  /* 第84輪：三圈結算（每圈圈速／總時間／最佳總時間） */
+  const lapInfo=$("lapInfo");
+  if(lapsMode){
+    lapInfo.hidden=false;
+    const lapRows=G.lapTimes.map((t,i)=>"第"+(i+1)+"圈 <b>"+formatLapTime(t)+"</b>").join(" · ");
+    lapInfo.innerHTML=G.lapsFinished
+      ? "<b>三圈完賽</b><br>"+lapRows+"<br>總時間 <b>"+formatLapTime(G.raceT)+"</b> · "+
+        (G.lapsNewBest ? "新的三圈最佳總時間！" :
+          "三圈最佳總時間 <b>"+formatLapTime(G.lapsBestTime)+"</b>")+
+        "<br>完賽獎勵已加入分數，金幣銀行 +30 枚。"
+      : "<b>三圈挑戰</b><br>跑到第 <b>"+G.lap+" / "+LAP_TOTAL+" 圈</b>，距離 <b>"+
+        Math.floor(G.dist).toLocaleString()+" / "+LAP_DISTANCE.toLocaleString()+"m</b>"+
+        (lapRows?"<br>"+lapRows:"")+"<br>愛心用完提早結束，再跑一次衝過 4500m 終點線！";
+    $("againBtn").textContent="再跑三圈";
+  }else lapInfo.hidden=true;
+  /* 第82／83輪：換檔與坡道結算摘要 */
+  const driveInfo=$("driveInfo");
+  driveInfo.hidden=false;
+  driveInfo.innerHTML="<b>駕駛摘要</b><br>換檔：<b>"+
+    (settings.transmission==="manual"?"手動 Q/E":"自動")+"</b>"+
+    (settings.transmission==="manual"
+      ? " · 換檔 <b>"+G.gearShiftCount+" 次</b> · 完美升檔 <b>"+G.gearPerfectCount+" 次</b>"
+      : " · 系統依車速選檔")+
+    "<br>賽道海拔變化約 <b>"+(G.elevation>=0?"+":"")+Math.round(G.elevation)+"m</b> · 結束時"+
+    gradeLabel(G.grade)+"（上坡掉速、下坡加速）";
   /* 第48輪：結算顯示自己的挑戰碼＋朋友挑戰結果 */
   const ownCode=makeChallengeCode(finalScore,G.dist,G.rank);
   const cInfo=$("challengeInfo");
@@ -4839,7 +5055,11 @@ function gameOver(){
     drsOpens:G.drsOpens,drsTime:Math.round(G.drsTime*10)/10,trackWet:Math.round(G.trackWet),radioCount:G.radioCount,
     brakePeak:Math.round(G.brakePeak),brakeFadeCount:G.brakeFadeCount,
     sectorBest:[...G.sectorBest],sectorLast:[...G.sectorLast],sectorCount:G.sectorCount,
-    damage:Math.round(G.damage),damagePeak:Math.round(G.damagePeak),damageRepairs:G.damageRepairs}; // 第47–48／52–53／62–66／70–81輪
+    damage:Math.round(G.damage),damagePeak:Math.round(G.damagePeak),damageRepairs:G.damageRepairs,
+    transmission:settings.transmission,gearShiftCount:G.gearShiftCount,gearPerfectCount:G.gearPerfectCount,
+    elevation:Math.round(G.elevation),grade:Math.round(G.grade*100)/100,
+    laps:lapsMode,lapsFinished:G.lapsFinished,lap:G.lap,lapTimes:[...G.lapTimes],
+    lapsBestTime:G.lapsBestTime,lapsNewBest:G.lapsNewBest}; // 第47–48／52–53／62–66／70–84輪
   renderSpeedChart(); // 第66輪：結算速度曲線
   renderSectorBoard(); // 第80輪：結算 S1／S2／S3 最佳
   pickMissions(); G.missionsUsed=false; renderGarage(); renderChallenge(); renderForecast(); // 下一局的新任務／挑戰狀態先更新
@@ -4881,6 +5101,7 @@ function update(dt){
     G.replayBuf.push({t:G.raceT,dist:G.dist,x:G.playerX,steer:G.steer,speed:G.speed,
       curve:G.curve,weather:G.weather,fog:G.fogAlpha,rain:G.rainAlpha,score:G.score,
       rank:G.rank,hearts:G.hearts,level:G.level,combo:G.combo,boosting:G.boosting,
+      grade:G.grade,gear:G.gear,lap:G.lap,
       traffic:G.traffic.map(c=>({x:c.x,z:c.z,color:c.color,rival:c.rival||0,
         personality:c.personality||null,targetX:(c.targetX!==undefined?c.targetX:c.x)}))});
     while(G.replayBuf.length && G.replayBuf[0].t<G.raceT-12) G.replayBuf.shift();
@@ -4920,21 +5141,36 @@ function update(dt){
   updateLaunch(dt);      // 第73輪：起跑反應計時／搶跑鎖定倒數
   updateSlipstream(dt);  // 第74輪：尾流累積（要在算速度上限前）
   updateDRS(dt);         // 第76輪：DRS 直路開／彎道關（要在算速度上限前）
+  /* 第82／83輪：檔位與坡道（要在算速度上限與加速前） */
+  if(G.gearShiftT>0) G.gearShiftT=Math.max(0,G.gearShiftT-dt);
+  if(settings.transmission!=="manual") G.gear=autoGearForSpeed(G.speed);
+  const gearNow=currentGear();
+  const gearAccel=GEAR_ACCEL[gearNow]*(G.gearShiftT>0?0.45:1);
+  const gradeTarget=elevationGradeAt(G.dist);
+  G.grade+=(gradeTarget-G.grade)*Math.min(1,dt*1.8);
   const ct=carType(); // 第37輪：車型性能微差
   const levelTop = 185 + Math.min(42,(G.level-1)*6) + upgrades.engine*8 + ct.top; // 第3輪升級最高速＋第16輪引擎升級＋第37輪車型
   let maxSpeed = (G.boosting ? levelTop+80 : levelTop) + (G.padBoostT>0 ? 58 : 0)
-    + (G.slipActive ? 22*G.slipStrength : 0) + (G.drsOpen ? 18 : 0); // 第20輪衝刺上限；第74輪尾流／第76輪 DRS 提高上限
+    + (G.slipActive ? 22*G.slipStrength : 0) + (G.drsOpen ? 18 : 0)
+    - G.grade*16; // 第20輪衝刺上限；第74／76輪尾流／DRS；第83輪上坡上限降、下坡升
+  if(settings.transmission==="manual") // 第82輪：手動低檔有檔位極速，氮氣／加速帶可短暫突破
+    maxSpeed=Math.min(maxSpeed,GEAR_LIMITS[gearNow]+(G.boosting?28:0)+(G.padBoostT>0?20:0));
   if(safetyOn) maxSpeed=Math.min(maxSpeed,SAFETY_CAR_SPEED); // 第71輪：安全車限速
   if(inPit) G.speed += (55-G.speed)*Math.min(1,dt*1.8); // 第25輪：進站減速，掉一點時間
   else if(safetyOn) G.speed += (SAFETY_CAR_SPEED-G.speed)*Math.min(1,dt*1.45); // 第71輪：跟著安全車慢行
   else if(G.launchLockT>0) G.speed += 10*dt; // 第73輪：搶跑罰期間加速被鎖住
-  else if(up) G.speed += 85*ct.accel*dt; // 第37輪：車型加速微差
+  else if(up) G.speed += 85*ct.accel*gearAccel*dt; // 第37輪車型；第82輪檔位加速
   else if(down) G.speed -= 130*(0.72+0.28*gripNow.grip)*brakeF*dt; // 第79輪：熱衰減時煞車距離變長
-  else G.speed += (G.boosting?80:44*ct.accel)*dt;  // 自動前進，不按也跑（第37輪車型加速）
+  else G.speed += (G.boosting?80*gearAccel:44*ct.accel*gearAccel)*dt;  // 自動前進（第37／82輪）
   if(G.slipActive && !inPit && !safetyOn) G.speed += 30*G.slipStrength*dt; // 第74輪：尾流推力
   if(G.drsOpen && !inPit && !safetyOn) G.speed += 16*dt; // 第76輪：DRS 減阻推力
   if(!up && !G.boosting) G.speed -= 5*dt;           // 自然阻力
-  G.speed = clamp(G.speed, 0, maxSpeed);
+  if(!inPit && !safetyOn) G.speed -= G.grade*15*dt; // 第83輪：上坡重力拖慢、下坡重力加速
+  if(G.speed>maxSpeed){ // 第82輪：降檔／氮氣結束不瞬間砍速，引擎煞車慢慢掉回上限
+    const decay=settings.transmission==="manual"&&G.speed>GEAR_LIMITS[gearNow]+12?72:190;
+    G.speed=Math.max(maxSpeed,G.speed-decay*dt);
+  }
+  G.speed = clamp(G.speed, 0, 360);
   if(G.boosting) G.speed = Math.min(maxSpeed, G.speed + 95*dt);
   if(G.padBoostT>0 && !safetyOn) G.speed = Math.min(maxSpeed, G.speed + 130*dt); // 第20輪加速帶推力；第71輪安全車期間不推
   if(G.fuel<=0 && !inPit){ // 第32輪：沒油慢慢掉到 68 km/h，不會突然停住
@@ -4958,6 +5194,7 @@ function update(dt){
 
   const v = G.speed/3.6; // m/s
   G.dist += v*dt;
+  G.elevation += G.grade*v*dt*0.045; // 第83輪：累積海拔變化（公尺，結算顯示）
   updateSectors(); // 第80輪：跨過 500m 分段線就結算該段時間
   G.score += v*dt*(G.boosting?2.2:1)*0.9*comboMult()*difficultyOf().reward; // 第2／56輪：距離分吃連擊與難度倍率
   updateWeather(dt);                                     // 第34／77輪：天氣轉變＋賽道濕度
@@ -5436,6 +5673,7 @@ function update(dt){
   for(const m of G.skids){ m.y+=(G.speed/3.6)*dt*7.5; m.x-=G.steer*46*dt; m.life-=dt*0.55; }
   G.skids=G.skids.filter(m=>m.life>0 && m.y<H+30);
 
+  if(updateLaps()) return; // 第84輪：衝過 4500m 終點線已結算，不再跑本幀後續
   updateLead(dt);      // 第30輪：守住第1名壓力與獎勵
   if(!isPractice()){   // 第47輪：練習不領任務／每日／成就獎勵
     checkMissions();     // 第17輪：小任務達成當下打勾給獎勵
@@ -5590,15 +5828,43 @@ function syncHUD(){
     els.timeLeft.textContent=Math.max(0,Math.ceil(G.timeLeft));
     els.timeHud.classList.toggle("danger",G.timeLeft<=10.05);
   }
+  /* 第83輪：坡道狀態（文字變化才更新 DOM） */
+  if(els.gradeText){
+    const label=gradeLabel(G.grade);
+    if(label!==G.gradeHudCache){
+      G.gradeHudCache=label;
+      els.gradeText.textContent=label;
+      els.gradeText.className=G.grade<=-0.20?"down":"";
+    }
+  }
+  /* 第84輪：三圈 HUD（圈數／本圈距離／總剩餘；最後一圈金框） */
+  if(els.lapHud){
+    const showLap=isLaps() && (G.mode==="playing"||G.mode==="countdown"||G.mode==="paused"||G.mode==="over");
+    els.lapHud.classList.toggle("show",showLap);
+    els.lapHud.classList.toggle("final",showLap && G.lap>=LAP_TOTAL && !G.lapsFinished);
+    if(showLap){
+      const lapDist=clamp(G.dist-(G.lap-1)*LAP_LENGTH,0,LAP_LENGTH);
+      const remain=Math.max(0,LAP_DISTANCE-G.dist);
+      const key=G.lap+"|"+Math.floor(lapDist/10)+"|"+Math.floor(remain/10)+"|"+G.lapsFinished;
+      if(key!==G.lapHudCache){
+        G.lapHudCache=key;
+        els.lapText.textContent=G.lapsFinished
+          ? "三圈完賽 · "+formatLapTime(G.raceT)
+          : "第 "+G.lap+" / "+LAP_TOTAL+" 圈 · "+Math.floor(lapDist)+"m · 終點剩 "+Math.ceil(remain)+"m";
+      }
+    }
+  }
 }
 
 /* ---------- 繪圖 ---------- */
 function project(x,z){
   x=Number.isFinite(x)?x:0; z=clamp(Number.isFinite(z)?z:1,-0.08,1.05); // 碰撞修復：z=-1 的已撞車輛不產生極端座標
   // z: 0=玩家處, 1=遠方；回傳螢幕座標與縮放
-  const horizon = H*0.40;
+  const gradeNow=clamp(Number.isFinite(G.grade)?G.grade:0,-1,1); // 第83輪
+  const horizon = H*(0.40+gradeNow*0.038);
   const p = 1-Math.pow(1-z,2.6);            // 透視
-  const y = horizon + (H*0.985-horizon)*p;
+  const gradeAhead=elevationGradeAt((Number.isFinite(G.dist)?G.dist:0)+z*95);
+  const y = horizon + (H*0.985-horizon)*p - gradeAhead*Math.pow(z,1.65)*H*0.052;
   const roadHalf = (W*0.045) + (Math.min(W*0.46,560)-W*0.045)*p;
   const curveShift = G.curve * Math.pow(z,1.7) * W*0.34;
   const cx = W/2 + curveShift - G.playerX*roadHalf*0.92*(1-z*0.55);
@@ -5896,10 +6162,11 @@ function draw(){
   const shakeY = (settings.shake && G.shake>0) ? rand(-1,1)*G.shake*6 : 0;
   ctx.save(); ctx.translate(shakeX,shakeY);
   const TH=themeOf(); // 第19輪：本局主題配色
+  const horizonY=H*(0.40+clamp(Number.isFinite(G.grade)?G.grade:0,-1,1)*0.038); // 第83輪：坡道地平線
   // 天空
-  const sky=ctx.createLinearGradient(0,0,0,H*0.45);
+  const sky=ctx.createLinearGradient(0,0,0,horizonY+H*0.05);
   sky.addColorStop(0,TH.sky[0]); sky.addColorStop(0.65,TH.sky[1]); sky.addColorStop(1,TH.sky[2]);
-  ctx.fillStyle=sky; ctx.fillRect(-20,-20,W+40,H*0.46+20);
+  ctx.fillStyle=sky; ctx.fillRect(-20,-20,W+40,horizonY+H*0.06+20);
   // 星星（夕陽幾乎看不到，雪地略淡）
   for(const s of stars){
     ctx.globalAlpha=(0.45+0.4*Math.sin(G.t*2+s.tw))*(1-0.65*Math.max(G.fogAlpha,G.rainAlpha))*TH.star; // 第34輪
@@ -5909,7 +6176,7 @@ function draw(){
   if(TH.orb==="sun"){ // 夕陽貼著地平線
     ctx.save(); ctx.shadowColor="#ff9a56"; ctx.shadowBlur=lowQ?0:30;
     ctx.fillStyle=TH.orbColor; ctx.beginPath();
-    ctx.arc(W*0.5,H*0.375,Math.min(56,W*0.07),0,Math.PI*2); ctx.fill();
+    ctx.arc(W*0.5,horizonY-H*0.025,Math.min(56,W*0.07),0,Math.PI*2); ctx.fill();
     ctx.restore();
   }else{
     ctx.save(); ctx.shadowColor="#ffe9a8"; ctx.shadowBlur=lowQ?0:24;
@@ -5940,25 +6207,25 @@ function draw(){
   }
   // 遠山與城市剪影
   ctx.fillStyle=TH.hill;
-  ctx.beginPath(); ctx.moveTo(0,H*0.40);
-  for(let i=0;i<=10;i++) ctx.lineTo(W*i/10, H*0.40 - (Math.sin(i*2.3+G.curve)*0.5+0.5)*H*0.075 - H*0.012);
-  ctx.lineTo(W,H*0.40); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(0,horizonY);
+  for(let i=0;i<=10;i++) ctx.lineTo(W*i/10, horizonY - (Math.sin(i*2.3+G.curve)*0.5+0.5)*H*0.075 - H*0.012);
+  ctx.lineTo(W,horizonY); ctx.closePath(); ctx.fill();
   ctx.fillStyle=TH.city;
   for(let i=0;i<46;i++){
-    const bx=(i*97.3)%W, by=H*0.40-((i*53.7)%(H*0.055))-4;
+    const bx=(i*97.3)%W, by=horizonY-((i*53.7)%(H*0.055))-4;
     ctx.fillRect(bx,by,2.4,2.4);
   }
   // 地面
-  const gnd=ctx.createLinearGradient(0,H*0.40,0,H);
+  const gnd=ctx.createLinearGradient(0,horizonY,0,H);
   gnd.addColorStop(0,TH.ground[0]); gnd.addColorStop(1,TH.ground[1]);
-  ctx.fillStyle=gnd; ctx.fillRect(-20,H*0.40,W+40,H*0.62);
+  ctx.fillStyle=gnd; ctx.fillRect(-20,horizonY,W+40,H-horizonY+20);
   if(G.theme==="sunset"){ // 海面反光帶
     ctx.fillStyle="rgba(46,140,170,.55)";
-    ctx.fillRect(-20,H*0.40,W+40,H*0.055);
+    ctx.fillRect(-20,horizonY,W+40,H*0.055);
     ctx.fillStyle="rgba(255,209,102,.5)";
     for(let i=0;i<(lowQ?8:18);i++){
       const sx=((i*173.3+G.t*14)%(W+40))-20;
-      ctx.fillRect(sx,H*0.405+(i%4)*H*0.012,14+(i%3)*10,2);
+      ctx.fillRect(sx,horizonY+H*0.005+(i%4)*H*0.012,14+(i%3)*10,2);
     }
   }
 
@@ -6093,6 +6360,41 @@ function draw(){
       ctx.fillText(label,(L.x+R.x)/2,topY+beamH+4*s+beamH*0.46);
     }
     ctx.restore();
+  }
+  /* 第84輪：圈線／終點線——三圈模式每 1500m 黑白格線＋金色牌，最後一圈標 FINISH */
+  if(isLaps() && !G.lapsFinished){
+    const boundary=G.lap*LAP_LENGTH, remain=boundary-G.dist;
+    if(remain<=95 && remain>-12){
+      const z=clamp(1-remain/95,0,1), zFar=Math.min(1,z+0.035);
+      const nl=project(-1,z), nr=project(1,z), fl=project(-1,zFar), fr=project(1,zFar);
+      const cells=lowQ?8:12;
+      ctx.save();
+      ctx.globalAlpha=clamp((remain+12)/18,0,1);
+      for(let i=0;i<cells;i++){
+        const x0=-1+2*i/cells, x1=-1+2*(i+1)/cells;
+        const a=project(x0,z), b=project(x1,z), c=project(x1,zFar), d=project(x0,zFar);
+        ctx.fillStyle=i%2?"#0b152c":"#eef4ff";
+        quad(a.x,a.y,b.x,b.y,c.x,c.y,d.x,d.y);
+        const midZ=Math.min(1,z+0.0175), a2=project(x0,midZ), b2=project(x1,midZ);
+        ctx.fillStyle=i%2?"#eef4ff":"#0b152c";
+        quad(a2.x,a2.y,b2.x,b2.y,c.x,c.y,d.x,d.y);
+      }
+      ctx.strokeStyle="#c9a227"; ctx.lineWidth=Math.max(1.5,4*nl.s);
+      ctx.beginPath(); ctx.moveTo(nl.x,nl.y); ctx.lineTo(nr.x,nr.y); ctx.stroke();
+      if(nl.s>0.06){
+        const label=G.lap>=LAP_TOTAL?"FINISH 終點":"LAP "+(G.lap+1)+" 第"+(G.lap+1)+"圈";
+        ctx.font="900 "+Math.max(12,34*nl.s)+"px sans-serif";
+        const tw=ctx.measureText(label).width+24*nl.s+12, th=Math.max(22,48*nl.s);
+        const cx=(nl.x+nr.x)/2, cy=Math.min(fl.y,fr.y)-th*0.85;
+        ctx.fillStyle="rgba(5,13,28,.94)";
+        roundRect(cx-tw/2,cy-th/2,tw,th,Math.max(3,8*nl.s)); ctx.fill();
+        ctx.strokeStyle="#c9a227"; ctx.lineWidth=Math.max(1,2.4*nl.s);
+        roundRect(cx-tw/2,cy-th/2,tw,th,Math.max(3,8*nl.s)); ctx.stroke();
+        ctx.fillStyle="#e0c476"; ctx.textAlign="center"; ctx.textBaseline="middle";
+        ctx.fillText(label,cx,cy);
+      }
+      ctx.restore();
+    }
   }
   /* 第10輪：距離牌（每 500m 一塊） */
   for(const bd of [...G.boards].sort((a,b)=>b.z-a.z)){
@@ -6880,6 +7182,21 @@ function sanitizeRaceState(){
   G.damage=num(G.damage,0,0,100); G.damagePeak=num(G.damagePeak,0,0,100); // 第81輪
   G.damageSmokeT=num(G.damageSmokeT,0,0,5);
   G.damageRepairs=clamp(Math.floor(Number(G.damageRepairs)||0),0,9999);
+  G.gear=clamp(Math.floor(Number(G.gear)||1),1,6); // 第82輪
+  G.gearShiftT=num(G.gearShiftT,0,0,1);
+  G.gearShiftCount=clamp(Math.floor(Number(G.gearShiftCount)||0),0,99999);
+  G.gearPerfectCount=clamp(Math.floor(Number(G.gearPerfectCount)||0),0,99999);
+  if(typeof G.gearHudCache!=="string") G.gearHudCache="";
+  G.grade=num(G.grade,0,-1,1); G.elevation=num(G.elevation,0,-100000,100000); // 第83輪
+  if(typeof G.gradeHudCache!=="string") G.gradeHudCache="";
+  G.lap=clamp(Math.floor(Number(G.lap)||1),1,LAP_TOTAL); // 第84輪
+  G.lapStartT=num(G.lapStartT,0,0,1e9);
+  if(!Array.isArray(G.lapTimes)) G.lapTimes=[];
+  G.lapTimes=G.lapTimes.filter(t=>Number.isFinite(t)&&t>=0&&t<3600).slice(0,LAP_TOTAL);
+  G.lapsFinished=!!G.lapsFinished;
+  G.lapsBestTime=num(G.lapsBestTime,0,0,3600);
+  G.lapsNewBest=!!G.lapsNewBest;
+  if(typeof G.lapHudCache!=="string") G.lapHudCache="";
   if(!Array.isArray(G.speedSamples)) G.speedSamples=[]; // 第66輪
   G.speedSamples=G.speedSamples.filter(s=>s&&Number.isFinite(s.t)&&Number.isFinite(s.speed)).slice(-900);
   if(!Array.isArray(G.briefingRivals)) G.briefingRivals=[];
@@ -6928,7 +7245,7 @@ function frame(now){
     frameErrorCount++;
     console.error("racing frame recovered",err);
     sanitizeRaceState();
-    G.invincible=0; G.shake=0; G.boosting=false; G.slipActive=false; G.slipStrength=0; G.drsOpen=false; G.drsCharge=0; // 第74／76輪
+    G.invincible=0; G.shake=0; G.boosting=false; G.slipActive=false; G.slipStrength=0; G.drsOpen=false; G.drsCharge=0; G.gearShiftT=0; // 第74／76／82輪
     if(frameErrorCount>=2){ // 連續出錯就清掉最可能壞掉的暫時物件，保留比賽進度繼續開
       G.traffic=[]; G.roadworks=[]; G.smoke=[]; G.skids=[]; G.replayBuf=[]; G.landmarks=[]; G.markets=[];
       G.tunnel=null; G.tunnelDark=0; ghost=null;
