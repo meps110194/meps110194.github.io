@@ -753,6 +753,13 @@ window.addEventListener('mousedown',e=>{
   if(e.button===0) mouse.down=true;
 });
 window.addEventListener('mouseup',()=>{ mouse.down=false; });
+/* 按住左鍵把游標拖出視窗外再放開，mouseup 收不到、視窗也沒有失焦，
+   mouse.down 會一直停在 true，戰機自己一直開火停不下來（update 還會因為
+   按住射擊一直刷新瞄準有效時間，準星也黏在視窗邊緣）。游標離開文件就
+   放開射擊與跟隨，下一次真的移動滑鼠才重新接手 */
+const onMouseLeave=()=>{ mouse.down=false; mouse.active=false; mouse.lastMove=-9; };
+document.addEventListener('mouseleave',onMouseLeave);
+window.addEventListener('mouseout',e=>{ if(!e.relatedTarget) onMouseLeave(); });
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 /* 右鍵是射飛彈：游標剛好在暫停/靜音/導覽/觸控按鈕上時，事件不在 canvas 上，
    瀏覽器選單會跳出來擋住戰場；遊玩中整頁都擋，選單/暫停畫面照常可用右鍵 */
@@ -1114,8 +1121,15 @@ function updateStep(dt){
   if(waveState==='fight'&&!player.dead){
     if(spawnLeft>0){
       spawnTimer-=dt;
-      if(spawnTimer<=0){ spawnEnemy(); spawnLeft--;
-        spawnTimer=Math.max(0.45,1.5-wave*0.11)*rand(0.7,1.25); }
+      if(spawnTimer<=0){
+        /* 同場敵機要有上限：後期波次出生間隔封底、敵機飛完整程要好幾秒，
+           不打的話同場會堆到 15 架以上一起開火，彈幕密到沒得閃、
+           繪圖與判定也跟著吃力。滿 12 架先等一下，少一架再補，
+           這一波總數與獎勵比例不變 */
+        if(enemies.length>=12){ spawnTimer=0.25; }
+        else{ spawnEnemy(); spawnLeft--;
+          spawnTimer=Math.max(0.45,1.5-wave*0.11)*rand(0.7,1.25); }
+      }
     }else if(enemies.every(e=>e.dead)){
       waveState='clear'; waveTimer=2.2;
       /* 清波後把還在飛的敵彈清掉：都跳「第 X 波清除」了，
@@ -1277,6 +1291,9 @@ function updateStep(dt){
       explode(m.x,m.y,m.z,true); sBoom();
       if(hitE.hp<=0) killEnemy(hitE);
     }else if(!(t&&!t.dead)) m.vz=Math.min(900,m.vz+dt*700);
+    /* 已經爆炸的飛彈不要再往前飛、也不要再噴尾煙：原本命中後照樣移動
+       並補噴尾煙，爆炸點後面還拖出一小截煙，像飛彈穿過去還在飛 */
+    if(!hitE){
     m.x+=m.vx*dt; m.y+=m.vy*dt; m.z+=m.vz*dt;
     /* 尾煙計時要把多等的時間扣回來（同第 147 輪機炮射速）：直接重設 0.03 的話，
        20fps 時每幀只噴 1 顆、密度掉四成，尾煙斷斷續續；補噴的顆粒沿飛行路徑
@@ -1291,6 +1308,7 @@ function updateStep(dt){
         life:.85,max:.85,size:4.4,hue:'trail'});
     }
     if(m.trail<=-0.03) m.trail=0.03;
+    }
   }
   /* 飛彈飛到壽命結束還沒打中就自爆給你看：原本直接消失，
      玩家不知道那枚飛彈是打中了、飛走了還是憑空不見 */
@@ -1757,11 +1775,17 @@ function drawWorld(){
   /* 暫停時 update 不跑、shake 不會衰減，若照樣震，暫停卡片後面的畫面會一直抖個不停 */
   if(shake>0&&!REDUCED&&state!=='paused') ctx.translate(rand(-shake,shake),rand(-shake,shake));
   drawSky();
-  /* 遠到近排序繪製，營造深度；原地排序就好，不要每幀複製兩份新陣列增加垃圾回收 */
+  /* 遠到近排序繪製，營造深度；原地排序就好，不要每幀複製兩份新陣列增加垃圾回收。
+     雲與敵機要合併依深度畫：原本雲分遠（z>500）近兩批，z=450 的雲
+     明明在 z=200 敵機後面，卻被排到近雲批、畫在敵機前面把敵機蓋住；
+     反過來近雲也該擋住遠處敵機。兩份都已排序，用雙指標合併不另配陣列 */
   clouds.sort((a,b)=>b.z-a.z);
-  for(const c of clouds) if(c.z>500) drawCloud(c);
   enemies.sort((a,b)=>b.z-a.z);
-  for(const e of enemies) drawEnemy(e);
+  for(let ci=0,ei=0;ci<clouds.length||ei<enemies.length;){
+    if(ei>=enemies.length||(ci<clouds.length&&clouds[ci].z>=enemies[ei].z))
+      drawCloud(clouds[ci++]);
+    else drawEnemy(enemies[ei++]);
+  }
   for(const p of pickups) drawPickup(p);
   for(const b of bullets) drawTracer(b,'rgba(238,213,154,.92)','rgba(238,213,154,.28)',3.0);
   for(const b of ebullets) drawTracer(b,'rgba(196,92,76,.92)','rgba(196,92,76,.28)',3.4);
@@ -1823,7 +1847,6 @@ function drawWorld(){
       }
     }
   }
-  for(const c of clouds) if(c.z<=500) drawCloud(c);
   /* 速度線 */
   if(state==='playing'&&!REDUCED){
     ctx.strokeStyle='rgba(240,230,220,.20)'; ctx.lineWidth=2;
@@ -2008,7 +2031,10 @@ let workEma=0.008;
 function frame(now){
   requestAnimationFrame(frame);
   const rawDt=(now-lastT)/1000; lastT=now;
-  let dt=Math.min(rawDt,0.05);     /* dt 上限，避免切換分頁後跳躍 */
+  /* dt 夾在 0–0.05：上限避免切換分頁後跳躍；下限擋第一幀 rAF 時間戳
+     比 script 載入時記的 lastT 還早（或系統時鐘微調）的負值，
+     不然 time 會倒退一截，計時器與動畫相位全跟著亂跳 */
+  let dt=clamp(rawDt,0,0.05);
   /* 自動畫質看「更新+繪圖實際花多久」，不要看幀間隔：30Hz 螢幕/省電模式
      幀間隔天生 33ms，裝置明明很順也會被誤判成卡、畫質永遠降在低檔；
      反過來高更新率螢幕幀間隔短，也不代表繪圖不吃力 */
