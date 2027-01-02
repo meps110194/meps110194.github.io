@@ -691,6 +691,114 @@
   .endstat b{font-family:"Noto Serif TC",serif}
   :focus-visible{outline-color:#c9a227!important}
   @media (max-width:640px){.card{padding:26px 18px 24px}.swatch{width:42px;height:32px}}
+
+  /* 第58輪：成熟汽車儀表板（深藍金圓表＋轉速表，右下觸控上方） */
+  #dashHud{position:fixed;right:max(16px,env(safe-area-inset-right));
+    bottom:calc(max(14px,env(safe-area-inset-bottom)) + 92px);z-index:6;
+    width:242px;height:172px;display:none;pointer-events:none;
+    filter:drop-shadow(0 14px 24px rgba(0,0,0,.55))}
+  body.playing #dashHud{display:block}
+  body.duo #dashHud{display:none!important}
+  .gauge{position:absolute;border-radius:50%;box-sizing:border-box;
+    background:radial-gradient(circle at 50% 42%,#162c52 0,#0a1a36 48%,#040b1c 78%);
+    border:2px solid rgba(201,162,39,.82);
+    box-shadow:inset 0 0 0 5px rgba(2,6,16,.88),inset 0 0 0 6px rgba(224,196,118,.28),0 8px 22px rgba(0,0,0,.5)}
+  .gauge::after{content:"";position:absolute;inset:9px;border-radius:50%;
+    border:1px solid rgba(127,163,196,.28);pointer-events:none}
+  .speedgauge{left:0;bottom:0;width:154px;height:154px;--tick-r:66px;--label-r:51px;z-index:1}
+  .rpmgauge{right:0;bottom:0;width:116px;height:116px;--tick-r:48px;--label-r:36px;z-index:2}
+  .gtick{position:absolute;left:50%;top:50%;width:2px;height:8px;border-radius:2px;
+    background:rgba(236,229,211,.72);transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--tick-r) * -1))}
+  .gtick.major{height:12px;background:#e0c476}
+  .gtick.red{background:#b04a56}
+  .glabel{position:absolute;left:50%;top:50%;color:#ece5d3;font-family:"Noto Sans TC",sans-serif;
+    font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;
+    transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--label-r) * -1)) rotate(calc(var(--a) * -1))}
+  .rpmgauge .glabel{font-size:10px}
+  .gneedle{position:absolute;left:50%;bottom:50%;width:4px;height:39%;border-radius:4px 4px 2px 2px;
+    background:linear-gradient(180deg,#f3e5bb,#c9a227);transform-origin:50% 100%;
+    transform:translateX(-50%) rotate(-120deg);box-shadow:0 0 8px rgba(201,162,39,.55);z-index:3}
+  .rpmgauge .gneedle{width:3px}
+  .ghub{position:absolute;left:50%;top:50%;width:17px;height:17px;border-radius:50%;z-index:4;
+    transform:translate(-50%,-50%);background:radial-gradient(circle at 38% 32%,#e0c476,#8a6d14 62%,#3d2f08);
+    border:1px solid rgba(243,229,187,.75);box-shadow:0 2px 7px rgba(0,0,0,.65)}
+  .rpmgauge .ghub{width:13px;height:13px}
+  .gread{position:absolute;left:50%;bottom:17px;transform:translateX(-50%);z-index:4;
+    text-align:center;color:#f3e5bb;font-family:"Noto Serif TC","Songti TC",serif;
+    font-size:24px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .gread small{display:block;margin-top:3px;color:#9aa7bd;font-family:"Noto Sans TC",sans-serif;
+    font-size:9.5px;font-weight:700;letter-spacing:.16em}
+  .rpmgauge .gread{bottom:13px;font-size:17px}
+  .rpmgauge .gread small{font-size:8.5px;letter-spacing:.08em}
+  .gtitle{position:absolute;left:50%;top:25px;transform:translateX(-50%);z-index:4;
+    color:#c9a227;font-family:"Noto Sans TC",sans-serif;font-size:9px;font-weight:800;letter-spacing:.28em}
+  .rpmgauge .gtitle{top:20px;font-size:8px;letter-spacing:.18em}
+
+  /* 第59輪：賽事播報欄（右上新聞字幕，深藍底＋金色欄標） */
+  #raceTicker{position:fixed;top:164px;right:max(16px,env(safe-area-inset-right));z-index:6;
+    width:min(372px,42vw);height:38px;display:none;align-items:stretch;overflow:hidden;
+    background:rgba(4,11,26,.94);border:1px solid rgba(201,162,39,.68);border-radius:4px;
+    box-shadow:0 10px 26px rgba(0,0,0,.48);pointer-events:none;color:#ece5d3}
+  body.playing #raceTicker{display:flex}
+  body.duo #raceTicker{display:none!important}
+  #raceTicker .tickerlabel{flex:0 0 auto;display:flex;align-items:center;padding:0 12px;
+    background:linear-gradient(180deg,#16305c,#081a38);border-right:1px solid rgba(201,162,39,.72);
+    color:#e0c476;font-family:"Noto Serif TC","Songti TC",serif;font-size:14px;font-weight:900;letter-spacing:.18em}
+  #raceTicker .tickerlabel::before{content:"";width:7px;height:7px;border-radius:50%;margin-right:8px;
+    background:#b04a56;box-shadow:0 0 8px rgba(176,74,86,.85)}
+  .tickerwindow{position:relative;flex:1;overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+  .tickertrack{position:absolute;left:0;top:50%;display:flex;width:max-content;white-space:nowrap;
+    transform:translateY(-50%);animation:raceTickerScroll 18s linear infinite;will-change:transform}
+  .tickertrack span{padding-right:44px;font-family:"Noto Sans TC",sans-serif;font-size:14.5px;
+    font-weight:700;letter-spacing:.04em}
+  @keyframes raceTickerScroll{from{transform:translate(0,-50%)}to{transform:translate(-50%,-50%)}}
+  @media (prefers-reduced-motion:reduce){.tickertrack{animation:none}}
+
+  /* 第60輪：車庫展示間（大圖展示台＋規格表，深藍金展廳） */
+  .showroom{margin-top:22px;text-align:left;border:1px solid rgba(201,162,39,.58);border-radius:6px;
+    background:linear-gradient(180deg,rgba(13,29,58,.72),rgba(4,10,24,.88));padding:18px}
+  .showroom>small{display:block;color:#c9a227;font-size:13px;font-weight:800;letter-spacing:.28em;margin-bottom:12px}
+  .showroomgrid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(190px,.92fr);gap:18px;align-items:stretch}
+  .showstage{position:relative;min-height:196px;overflow:hidden;border:1px solid rgba(127,163,196,.34);
+    border-radius:4px;background:
+      radial-gradient(ellipse at 50% 88%,rgba(201,162,39,.24),transparent 46%),
+      linear-gradient(180deg,rgba(22,48,92,.62),rgba(3,8,20,.96) 72%)}
+  .showstage::before{content:"";position:absolute;inset:18px 34px 42px;border:1px solid rgba(201,162,39,.34);
+    border-bottom:0;border-radius:120px 120px 0 0;pointer-events:none}
+  #showroomCanvas{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:640/300}
+  .showspecs{display:flex;flex-direction:column;justify-content:center;min-width:0}
+  .showspecs h2{margin:0;color:#e0c476;font-family:"Noto Serif TC","Songti TC",serif;
+    font-size:27px;letter-spacing:.12em;line-height:1.25}
+  #showroomMeta{margin:7px 0 16px;color:#9aa7bd;font-size:13.5px;line-height:1.65}
+  .specrow{display:grid;grid-template-columns:52px 1fr 76px;gap:10px;align-items:center;margin-top:11px;
+    color:#ddd6c2;font-size:14px;font-weight:700}
+  .specrow b{text-align:right;color:#f3e5bb;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .spectrack{height:8px;overflow:hidden;border:1px solid rgba(201,162,39,.45);border-radius:2px;
+    background:rgba(2,6,16,.82)}
+  .specfill{display:block;height:100%;width:0;border-radius:1px;
+    background:linear-gradient(90deg,#5f7a96,#c9a227 72%,#e0c476);transition:width .28s ease}
+  #showroomNote{margin-top:15px;padding-top:12px;border-top:1px solid rgba(201,162,39,.28);
+    color:#9aa7bd;font-size:13px;line-height:1.65}
+  @media (max-width:980px){
+    #dashHud{transform:scale(.84);transform-origin:bottom right}
+    #raceTicker{width:min(340px,46vw)}
+  }
+  @media (max-width:640px){
+    #dashHud{right:max(8px,env(safe-area-inset-right));
+      bottom:calc(max(14px,env(safe-area-inset-bottom)) + 164px);
+      transform:scale(.68);transform-origin:bottom right}
+    #raceTicker{top:262px;left:max(12px,env(safe-area-inset-left));
+      right:max(12px,env(safe-area-inset-right));width:auto;height:36px}
+    #raceTicker .tickerlabel{padding:0 9px;font-size:12.5px;letter-spacing:.1em}
+    .tickertrack span{font-size:13.5px}
+    .showroom{padding:14px}
+    .showroomgrid{grid-template-columns:1fr;gap:14px}
+    .showstage{min-height:168px}
+    .showspecs h2{font-size:24px}
+    .specrow{grid-template-columns:48px 1fr 70px;gap:8px;font-size:13.5px}
+  }
 </style>
 </head>
 <body>
@@ -727,6 +835,22 @@
 <div id="leadHud" aria-label="守住第一名壓力">
   <div class="leadtop"><span>◆ 守住第 1 名</span><span class="leadstate" id="leadState">後車還有一段距離</span></div>
   <div class="leadtrack"><div id="leadFill"></div></div>
+</div>
+
+<div id="raceTicker" aria-label="賽事播報">
+  <div class="tickerlabel">賽事</div>
+  <div class="tickerwindow"><div class="tickertrack" id="tickerTrack"><span id="tickerTextA">賽事播報準備中，超車、檢查點與天氣變化將即時更新</span><span id="tickerTextB" aria-hidden="true">賽事播報準備中，超車、檢查點與天氣變化將即時更新</span></div></div>
+</div>
+
+<div id="dashHud" aria-label="汽車儀表板">
+  <div class="gauge speedgauge" id="speedGauge">
+    <div class="gtitle">SPEED</div><div class="gneedle" id="speedNeedle"></div><div class="ghub"></div>
+    <div class="gread"><span id="dashSpeed">0</span><small>KM/H</small></div>
+  </div>
+  <div class="gauge rpmgauge" id="rpmGauge">
+    <div class="gtitle">RPM</div><div class="gneedle" id="rpmNeedle"></div><div class="ghub"></div>
+    <div class="gread"><span id="dashRpm">0.9</span><small>×1000 · <span id="dashGear">N</span> 檔</small></div>
+  </div>
 </div>
 
 <div class="nitrobar" aria-hidden="true">
@@ -802,6 +926,9 @@
       <span>第一次玩有新手教學：左右移動／氮氣／吃金幣，可跳過</span>
       <span>🎚️ 難度可選簡單／普通／困難，車流與獎勵跟著變</span>
       <span>🏮 偶爾經過夜市段，燈串攤販旁有小獎勵</span>
+      <span>右下儀表板：圓形速度表與轉速表即時顯示</span>
+      <span>右上賽事播報：超車、檢查點與天氣變化即時滾動</span>
+      <span>車庫展示間：大圖看車，規格表比較極速、加速與操控</span>
     </div>
     <div class="modepick">
       <small>選比賽模式</small>
@@ -867,6 +994,20 @@
         </button>
       </div>
     </div>
+    <section class="showroom" aria-label="車庫展示間">
+      <small>車庫展示間 SHOWROOM</small>
+      <div class="showroomgrid">
+        <div class="showstage"><canvas id="showroomCanvas" width="640" height="300" aria-label="目前選擇的賽車展示圖"></canvas></div>
+        <div class="showspecs">
+          <h2 id="showroomName">跑車</h2>
+          <div id="showroomMeta">金色 · 金色閃電隊</div>
+          <div class="specrow"><span>極速</span><span class="spectrack"><span class="specfill" id="specTopBar"></span></span><b id="specTopVal">185 km/h</b></div>
+          <div class="specrow"><span>加速</span><span class="spectrack"><span class="specfill" id="specAccelBar"></span></span><b id="specAccelVal">標準</b></div>
+          <div class="specrow"><span>操控</span><span class="spectrack"><span class="specfill" id="specHandlingBar"></span></span><b id="specHandlingVal">標準</b></div>
+          <div id="showroomNote">規格會跟著車型、引擎與輪胎升級即時更新；外觀與車隊徽章也會反映在展示車上。</div>
+        </div>
+      </div>
+    </section>
     <div class="teampick">
       <small>選你的車隊</small>
       <div class="teamrow" role="group" aria-label="選你的車隊">
@@ -1046,7 +1187,10 @@ const els = { speed:$("speed"), score:$("score"), dist:$("dist"), hearts:$("hear
   gripHud:$("gripHud"), gripText:$("gripText"), gripFill:$("gripFill"),
   leadHud:$("leadHud"), leadState:$("leadState"), leadFill:$("leadFill"),
   fuelRow:$("fuelRow"), fuelFill:$("fuelfill"), fuelText:$("fuelText"),
-  timeHud:$("timeHud"), timeLeft:$("timeLeft") }; // 第53輪：極速挑戰 HUD
+  timeHud:$("timeHud"), timeLeft:$("timeLeft"), // 第53輪：極速挑戰 HUD
+  dashSpeed:$("dashSpeed"), dashRpm:$("dashRpm"), dashGear:$("dashGear"),
+  speedNeedle:$("speedNeedle"), rpmNeedle:$("rpmNeedle"),
+  tickerTrack:$("tickerTrack"), tickerTextA:$("tickerTextA"), tickerTextB:$("tickerTextB") }; // 第58–59輪：儀表板／賽事播報
 
 let W=0,H=0,DPR=1,lowQ=false;
 function resize(){
@@ -1098,6 +1242,7 @@ const G = {
   tutorial:{active:false,step:0,timer:0}, // 第55輪：新手教學
   markets:[],nextMarketAt:1700,marketCount:0, // 第57輪：夜市段
   challengeTarget:null,lastChallengeResult:null, // 第48輪：朋友挑戰碼目標／本場比對結果
+  raceTicker:[],dashCache:"", // 第58–59輪：儀表板快取／賽事播報佇列
   forecastTheme:["neon","sunset","snow"][Math.floor(Math.random()*3)],   // 第26輪：下一局預告
   forecastWeather:["clear","rain","fog"][Math.floor(Math.random()*3)],
   best:Number(localStorage.getItem("neon-racer-best")||0),
@@ -1282,6 +1427,7 @@ function setCarColor(color,save){
   els.carPreview.style.background =
     "radial-gradient(ellipse at 50% 70%, "+G.carColor+" 0%, rgba(8,18,40,.9) 72%)";
   if(save) localStorage.setItem("neon-racer-color", G.carColor);
+  try{ renderShowroom(); }catch(e){} // 第60輪：展示車同步車色（初始化未就緒時略過）
 }
 setCarColor(localStorage.getItem("neon-racer-color")||CAR_COLORS[0], false);
 document.querySelectorAll(".swatch").forEach(b=>{
@@ -1301,6 +1447,7 @@ function setCarType(type,save){
     b.setAttribute("aria-pressed", String(b.dataset.cartype===G.carType)));
   els.carPreview.textContent = carType().icon;
   if(save) try{ localStorage.setItem("neon-racer-cartype", G.carType); }catch(e){}
+  try{ renderShowroom(); }catch(e){} // 第60輪：展示車同步車型
 }
 setCarType(localStorage.getItem("neon-racer-cartype")||"sport", false);
 document.querySelectorAll(".cartypebtn").forEach(b=>{
@@ -1638,6 +1785,7 @@ function setTeam(id,save){
   if(el) el.innerHTML="目前車隊：<b>"+teamOf().badge+" "+teamOf().name+"</b>，比賽時隊友幽靈車會在旁邊陪跑加油。";
   if(save) try{ localStorage.setItem("neon-racer-team",currentTeam); }catch(e){}
   try{ renderForecast(); }catch(e){} // 初始化時 forecast 尚未定義就略過
+  try{ renderShowroom(); }catch(e){} // 第60輪：展示間同步車隊
 }
 setTeam(currentTeam,false);
 document.querySelectorAll(".teambtn").forEach(b=>{
@@ -1961,7 +2109,91 @@ function toast(text,dur){
   els.toast.textContent=text; els.toast.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer=setTimeout(()=>els.toast.classList.remove("show"),dur||1100);
+  /* 第59輪：重要賽事同步進右上播報欄（不新增玩法，只整理既有事件） */
+  if((G.mode==="playing"||G.mode==="countdown"||G.mode==="paused") && G.raceMode!=="duo" &&
+     /超|第\s*[0-9]\s*名|檢查點|天氣|下雨|起霧|雨停|霧散|LEVEL|維修|守住|後車|隧道|彎|施工|地標|夜市|任務|成就|每日|油量|沒油|加速帶|氮氣罐|油桶|漂亮|漂移|連擊|愛心|撞|極速挑戰剩|本局賽道|錦標賽|練習/.test(String(text||"")))
+    pushRaceEvent(text);
 }
+
+/* 第58輪：儀表板刻度與指針（速度表 0–320、轉速表 0–8；只在數值改變時更新 DOM） */
+function buildGaugeTicks(id,max,minor,labelStep){
+  const gauge=$(id); if(!gauge || gauge.dataset.ticksBuilt) return;
+  gauge.dataset.ticksBuilt="1";
+  let html="";
+  for(let v=0;v<=max+0.0001;v+=minor){
+    const angle=-120+(v/max)*240;
+    const major=v===0||Math.abs(v-max)<0.0001||Math.abs(v/labelStep-Math.round(v/labelStep))<0.0001;
+    const red=(id==="rpmGauge" && v>=6.5) || (id==="speedGauge" && v>=260);
+    html+='<i class="gtick'+(major?" major":"")+(red?" red":"")+'" style="--a:'+angle.toFixed(2)+'deg"></i>';
+    if(major) html+='<span class="glabel" style="--a:'+angle.toFixed(2)+'deg">'+
+      (id==="rpmGauge"?Math.round(v):Math.round(v))+'</span>';
+  }
+  gauge.insertAdjacentHTML("afterbegin",html);
+}
+buildGaugeTicks("speedGauge",320,20,60);
+buildGaugeTicks("rpmGauge",8,0.5,1);
+function dashboardState(speed,boosting){
+  const spd=clamp(Number.isFinite(speed)?speed:0,0,340);
+  const bounds=[0,45,75,110,150,195,999];
+  let gear=0;
+  if(spd>=3){
+    gear=1;
+    while(gear<6 && spd>=bounds[gear]) gear++;
+  }
+  let rpm=0.9;
+  if(gear>0){
+    const lo=bounds[gear-1], hi=Math.min(bounds[gear],285);
+    const frac=clamp((spd-lo)/Math.max(1,hi-lo),0,1);
+    rpm=1.75+frac*4.85+(boosting?0.55:0);
+  }else if(boosting) rpm=1.35;
+  rpm=clamp(rpm,0.8,7.35);
+  return {speed:Math.round(spd),rpm,gear:gear===0?"N":String(gear),
+    speedAngle:-120+clamp(spd/320,0,1)*240,
+    rpmAngle:-120+clamp(rpm/8,0,1)*240};
+}
+function renderDashboard(){
+  try{
+    const d=dashboardState(G.speed,G.boosting||G.padBoostT>0);
+    const key=d.speed+"|"+d.rpm.toFixed(1)+"|"+d.gear;
+    if(key===G.dashCache) return;
+    G.dashCache=key;
+    if(els.speedNeedle) els.speedNeedle.style.transform="translateX(-50%) rotate("+d.speedAngle.toFixed(1)+"deg)";
+    if(els.rpmNeedle) els.rpmNeedle.style.transform="translateX(-50%) rotate("+d.rpmAngle.toFixed(1)+"deg)";
+    if(els.dashSpeed) els.dashSpeed.textContent=d.speed;
+    if(els.dashRpm) els.dashRpm.textContent=d.rpm.toFixed(1);
+    if(els.dashGear) els.dashGear.textContent=d.gear;
+  }catch(e){}
+}
+
+/* 第59輪：賽事播報欄（最近 6 則新聞字幕式滾動；文字去除 emoji，保持沉穩） */
+function cleanRaceTickerText(text){
+  return String(text||"")
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu,"")
+    .replace(/[◆◇▦▬▲⏩⏱⛓️]/g,"")
+    .replace(/\s+/g," ").trim();
+}
+function renderRaceTicker(){
+  try{
+    const items=Array.isArray(G.raceTicker)&&G.raceTicker.length?G.raceTicker:
+      ["賽事播報準備中，超車、檢查點與天氣變化將即時更新"];
+    const text=items.join("　◆　")+"　◆　";
+    if(els.tickerTextA) els.tickerTextA.textContent=text;
+    if(els.tickerTextB) els.tickerTextB.textContent=text;
+    if(els.tickerTrack) els.tickerTrack.style.animationDuration=
+      clamp(text.length*0.42,10,34).toFixed(1)+"s";
+  }catch(e){}
+}
+function pushRaceEvent(text){
+  const clean=cleanRaceTickerText(text);
+  if(!clean) return;
+  if(!Array.isArray(G.raceTicker)) G.raceTicker=[];
+  if(G.raceTicker[G.raceTicker.length-1]===clean) return;
+  G.raceTicker.push(clean);
+  G.raceTicker=G.raceTicker.slice(-6);
+  renderRaceTicker();
+}
+renderRaceTicker();
+renderDashboard();
 
 
 /* 第16輪：車庫升級——金幣銀行＋引擎/輪胎/氮氣各 3 級，買了立刻生效並存檔 */
@@ -1989,6 +2221,7 @@ function renderGarage(){
       (lv>=3?"，已滿級":"，需要"+UP_PRICES[lv]+"枚金幣"));
   });
   try{ renderAppearance(); }catch(e){} // 第41輪：金幣變動時外觀卡同步（初始化前略過）
+  try{ renderShowroom(); }catch(e){} // 第60輪：升級後規格表同步（初始化前略過）
 }
 document.querySelectorAll(".upcard").forEach(card=>{
   card.addEventListener("click",()=>{
@@ -2073,6 +2306,151 @@ function renderAppearance(){
   }));
 }
 renderAppearance();
+
+/* 第60輪：車庫展示間——大圖展示台＋規格表（跟著車色／車型／外觀／升級／車隊更新） */
+const CAR_COLOR_NAMES={"#c9a227":"金色","#b04a56":"紅色","#7fa3c4":"藍色","#7e86a8":"紫色","#93a98d":"綠色"};
+function showroomSpecs(){
+  const ct=carType();
+  const top=185+upgrades.engine*8+ct.top; // 與 update() 第1級最高速公式一致，不含氮氣
+  const accel=ct.accel;
+  const handling=ct.steer*(1+upgrades.tires*0.07);
+  return {top,accel,handling,
+    topPct:clamp((top-160)/(235-160)*100,4,100),
+    accelPct:clamp((accel-0.82)/(1.22-0.82)*100,4,100),
+    handlingPct:clamp((handling-0.78)/(1.38-0.78)*100,4,100)};
+}
+function sRoundRect(c,x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r);
+  c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath();
+}
+function drawShowroomCar(){
+  const cv=$("showroomCanvas"); if(!cv||!cv.getContext) return;
+  const c=cv.getContext("2d"); if(!c) return;
+  const W2=cv.width||640,H2=cv.height||300,color=G.carColor||"#c9a227",type=G.carType||"sport";
+  const team=teamOf(), accent=team&&team.color?team.color:"#c9a227";
+  c.clearRect(0,0,W2,H2);
+  // 展廳燈光、地面與展示台
+  const glow=c.createRadialGradient(W2/2,92,12,W2/2,150,330);
+  glow.addColorStop(0,"rgba(224,196,118,.28)"); glow.addColorStop(.55,"rgba(127,163,196,.10)");
+  glow.addColorStop(1,"rgba(0,0,0,0)"); c.fillStyle=glow; c.fillRect(0,0,W2,H2);
+  c.strokeStyle="rgba(201,162,39,.34)"; c.lineWidth=1.5;
+  c.beginPath(); c.ellipse(W2/2,252,248,34,0,0,Math.PI*2); c.stroke();
+  c.strokeStyle="rgba(127,163,196,.24)";
+  c.beginPath(); c.ellipse(W2/2,252,205,25,0,0,Math.PI*2); c.stroke();
+  c.fillStyle="rgba(2,6,16,.72)";
+  c.beginPath(); c.ellipse(W2/2,252,232,29,0,0,Math.PI*2); c.fill();
+  c.fillStyle="rgba(201,162,39,.16)";
+  c.beginPath(); c.ellipse(W2/2,246,218,24,0,0,Math.PI*2); c.fill();
+  // 車影
+  c.fillStyle="rgba(0,0,0,.52)";
+  c.beginPath(); c.ellipse(W2/2,238,218,22,0,0,Math.PI*2); c.fill();
+
+  const bodyGrad=c.createLinearGradient(0,92,0,232);
+  bodyGrad.addColorStop(0,color); bodyGrad.addColorStop(.58,color); bodyGrad.addColorStop(1,"#0b152c");
+  c.lineJoin="round"; c.lineCap="round";
+  if(type==="f1"){
+    // 方程式：低車身、長鼻錐、Halo、大尾翼與外露輪胎
+    c.fillStyle="#0b152c"; sRoundRect(c,78,82,92,16,5); c.fill();
+    c.fillStyle="#c9a227"; c.fillRect(78,82,92,5);
+    c.fillRect(132,96,12,58);
+    c.fillStyle=bodyGrad;
+    c.beginPath(); c.moveTo(112,204); c.lineTo(176,164); c.lineTo(292,150); c.lineTo(402,158);
+    c.lineTo(548,190); c.lineTo(580,210); c.lineTo(548,222); c.lineTo(142,222); c.closePath(); c.fill();
+    c.fillStyle="rgba(10,18,38,.96)";
+    c.beginPath(); c.moveTo(252,151); c.quadraticCurveTo(302,104,366,132); c.lineTo(402,157);
+    c.lineTo(292,160); c.closePath(); c.fill();
+    c.strokeStyle=color; c.lineWidth=9;
+    c.beginPath(); c.moveTo(274,146); c.quadraticCurveTo(330,92,392,140); c.stroke();
+    c.fillStyle="#e0c476"; c.fillRect(112,196,438,5);
+  }else if(type==="pickup"){
+    // 皮卡：高車廂、後貨斗、車頂燈
+    c.fillStyle=bodyGrad;
+    c.beginPath(); c.moveTo(92,218); c.lineTo(104,154); c.lineTo(268,146); c.lineTo(318,104);
+    c.lineTo(452,104); c.lineTo(500,150); c.lineTo(552,166); c.lineTo(566,218); c.closePath(); c.fill();
+    c.fillStyle="rgba(6,12,26,.92)"; sRoundRect(c,116,158,164,42,5); c.fill();
+    c.strokeStyle="rgba(224,196,118,.75)"; c.lineWidth=2; sRoundRect(c,116,158,164,42,5); c.stroke();
+    c.fillStyle="rgba(90,120,150,.82)";
+    c.beginPath(); c.moveTo(338,116); c.lineTo(438,116); c.lineTo(476,148); c.lineTo(322,148); c.closePath(); c.fill();
+    c.fillStyle="#ffe9a8";
+    for(const lx of [356,394,432]){ c.beginPath(); c.arc(lx,98,7,0,Math.PI*2); c.fill(); }
+    c.fillStyle="#e0c476"; c.fillRect(100,202,452,5);
+  }else{
+    // 跑車：低伏雙門輪廓與流線車頂
+    c.fillStyle=bodyGrad;
+    c.beginPath(); c.moveTo(82,216); c.quadraticCurveTo(96,176,170,162);
+    c.quadraticCurveTo(238,104,348,104); c.quadraticCurveTo(452,106,510,158);
+    c.quadraticCurveTo(566,174,574,206); c.lineTo(548,224); c.lineTo(116,224); c.closePath(); c.fill();
+    c.fillStyle="rgba(90,120,150,.86)";
+    c.beginPath(); c.moveTo(238,154); c.quadraticCurveTo(282,118,350,117);
+    c.quadraticCurveTo(420,118,466,154); c.closePath(); c.fill();
+    c.strokeStyle="rgba(236,229,211,.72)"; c.lineWidth=3;
+    c.beginPath(); c.moveTo(352,118); c.lineTo(350,154); c.stroke();
+    c.fillStyle="#e0c476"; c.fillRect(104,202,448,5);
+    c.fillStyle="rgba(243,229,187,.94)"; c.fillRect(300,158,18,58);
+  }
+  // 外觀：尾翼
+  if(appearance.selected.spoiler==="gt" && type!=="f1"){
+    c.fillStyle="#0b152c"; sRoundRect(c,66,104,118,15,5); c.fill();
+    c.fillStyle="#c9a227"; c.fillRect(66,104,118,5);
+    c.fillStyle="#0b152c"; c.fillRect(132,118,11,48); c.fillRect(164,118,11,42);
+  }else if(appearance.selected.spoiler==="duck" && type!=="f1"){
+    c.fillStyle=color; sRoundRect(c,82,146,104,14,7); c.fill();
+    c.fillStyle="rgba(243,229,187,.9)"; c.fillRect(82,146,104,4);
+  }
+  // 外觀：貼紙（幾何圖形，不用 emoji）
+  if(appearance.selected.sticker==="bolt"){
+    c.fillStyle="#f3e5bb";
+    c.beginPath(); c.moveTo(392,166); c.lineTo(350,202); c.lineTo(382,202);
+    c.lineTo(356,226); c.lineTo(424,188); c.lineTo(390,188); c.closePath(); c.fill();
+  }else if(appearance.selected.sticker==="flame"){
+    c.fillStyle="#b04a56";
+    c.beginPath(); c.moveTo(342,218); c.quadraticCurveTo(382,176,366,154);
+    c.quadraticCurveTo(408,184,398,218); c.closePath(); c.fill();
+    c.fillStyle="#e0c476";
+    c.beginPath(); c.moveTo(360,218); c.quadraticCurveTo(382,194,378,176);
+    c.quadraticCurveTo(398,198,390,218); c.closePath(); c.fill();
+  }
+  // 車燈與車隊徽章牌
+  c.fillStyle="#f3e5bb"; sRoundRect(c,528,184,34,10,4); c.fill();
+  c.fillStyle="#a63a44"; sRoundRect(c,88,188,30,10,4); c.fill();
+  c.fillStyle="rgba(4,11,26,.92)"; sRoundRect(c,282,226,76,24,3); c.fill();
+  c.strokeStyle=accent; c.lineWidth=1.5; sRoundRect(c,282,226,76,24,3); c.stroke();
+  c.fillStyle=accent; c.font="900 15px sans-serif"; c.textAlign="center"; c.textBaseline="middle";
+  c.fillText(team.badge||"◆",320,239);
+  // 輪胎與輪框
+  const wheels=type==="f1"?[[164,218,43],[492,218,43]]:[[164,220,40],[492,220,40]];
+  for(const [x,y,r] of wheels){
+    c.fillStyle="#05070d"; c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fill();
+    c.strokeStyle="rgba(236,229,211,.24)"; c.lineWidth=3; c.stroke();
+    const rim=appearance.selected.rims==="gold"?"#c9a227":
+      appearance.selected.rims==="neon"?"#7fa3c4":"#8d99b0";
+    c.strokeStyle=rim; c.lineWidth=5;
+    c.beginPath(); c.arc(x,y,r*.58,0,Math.PI*2); c.stroke();
+    c.lineWidth=4;
+    for(let i=0;i<5;i++){
+      const a=-Math.PI/2+i*Math.PI*2/5;
+      c.beginPath(); c.moveTo(x,y); c.lineTo(x+Math.cos(a)*r*.55,y+Math.sin(a)*r*.55); c.stroke();
+    }
+    c.fillStyle=rim; c.beginPath(); c.arc(x,y,7,0,Math.PI*2); c.fill();
+  }
+}
+function renderShowroom(){
+  const nameEl=$("showroomName"); if(!nameEl) return;
+  const ct=carType(), spec=showroomSpecs(), team=teamOf();
+  nameEl.textContent=ct.name;
+  $("showroomMeta").textContent=(CAR_COLOR_NAMES[G.carColor]||"自選色")+" · "+team.name+" · "+appearanceLabel();
+  $("specTopVal").textContent=spec.top+" km/h";
+  $("specAccelVal").textContent=spec.accel.toFixed(2)+"×";
+  $("specHandlingVal").textContent=spec.handling.toFixed(2)+"×";
+  $("specTopBar").style.width=spec.topPct.toFixed(1)+"%";
+  $("specAccelBar").style.width=spec.accelPct.toFixed(1)+"%";
+  $("specHandlingBar").style.width=spec.handlingPct.toFixed(1)+"%";
+  $("showroomNote").textContent="目前升級：引擎 "+upgrades.engine+" 級、輪胎 "+upgrades.tires+
+    " 級、氮氣 "+upgrades.nitro+" 級。極速不含氮氣衝刺；換車型、顏色、外觀或升級，展示車與規格會立刻更新。";
+  drawShowroomCar();
+}
+renderShowroom();
 
 /* 第54輪：存檔匯出／匯入——金幣／成就／升級／外觀／最高分編成文字碼＋檢查碼，純本機 */
 function saveChecksum(text){
@@ -2642,6 +3020,7 @@ function startRace(){
     landmarks:[],nextLandmarkAt:1200,landmarkIndex:0,landmarkSeen:0, // 第52輪：地標重置
     timeLeft:60,timeWarned:0,timeAttackNewBest:false, // 第53輪：極速挑戰 60 秒重置
     tutorial:{active:false,step:0,timer:0},markets:[],nextMarketAt:1700,marketCount:0, // 第55／57輪重置
+    raceTicker:[],dashCache:"", // 第58–59輪：每局重置播報與儀表
     theme:G.forecastTheme,                                // 第26輪：照預告卡的主題開局
     weather:G.forecastWeather});                          // 第26輪：照預告卡的天氣開局
   $("replayBar").hidden=true;
@@ -2669,6 +3048,7 @@ function startRace(){
         (G.weather==="rain" ? "🌧 小雨" :
          G.weather==="fog"  ? "🌫 薄霧，遠方看不清" : "天氣晴朗")+
         " · "+grip0.icon+" "+grip0.label,2300);
+  pushRaceEvent("賽事開始 · 第 8 名起跑，超越前方對手提升名次"); // 第59輪
   startTutorialIfNeeded(); // 第55輪：第一次玩才引導
   syncHUD();
 }
@@ -3657,6 +4037,7 @@ function update(dt){
   syncHUD();
 }
 function syncHUD(){
+  renderDashboard(); // 第58輪：圓表指針與轉速同步
   els.speed.textContent = Math.round(G.speed);
   els.score.textContent = Math.floor(G.score).toLocaleString();
   els.dist.textContent = Math.floor(G.dist).toLocaleString();
@@ -4727,6 +5108,8 @@ function sanitizeRaceState(){
   if(!Array.isArray(G.smoke)) G.smoke=[];
   if(!Array.isArray(G.skids)) G.skids=[];
   if(!Array.isArray(G.replayBuf)) G.replayBuf=[];
+  if(!Array.isArray(G.raceTicker)) G.raceTicker=[]; // 第59輪：播報佇列消毒
+  G.raceTicker=G.raceTicker.filter(x=>typeof x==="string").slice(-6);
 }
 function frame(now){
   requestAnimationFrame(frame); // 先排下一幀：本幀即使出錯，迴圈也不會死掉
