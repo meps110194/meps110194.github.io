@@ -231,7 +231,7 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 const rand=(a,b)=>a+Math.random()*(b-a);
 const TAU=Math.PI*2;
 
-let W=0,H=0,DPR=1,skyGrad=null,seaGrad=null;
+let W=0,H=0,DPR=1,skyGrad=null,seaGrad=null,wingGrad=null,bodyGrad=null,canopyGrad=null;
 function resize(){
   DPR=Math.min(window.devicePixelRatio||1,2);
   W=window.innerWidth; H=window.innerHeight;
@@ -245,6 +245,14 @@ function resize(){
   seaGrad=ctx.createLinearGradient(0,hy,0,H);
   seaGrad.addColorStop(0,'#7fc6e8'); seaGrad.addColorStop(0.12,'#2a7ab5');
   seaGrad.addColorStop(1,'#0a3568');
+  /* 玩家戰機漸層只跟機身尺寸有關，一併快取，不要每幀重建三組 */
+  const s=Math.min(W,H)*0.30;
+  wingGrad=ctx.createLinearGradient(0,-0.2*s,0,0.6*s);
+  wingGrad.addColorStop(0,'#3d6fb4'); wingGrad.addColorStop(1,'#173a68');
+  bodyGrad=ctx.createLinearGradient(-0.2*s,0,0.2*s,0);
+  bodyGrad.addColorStop(0,'#2a5290'); bodyGrad.addColorStop(0.5,'#7fb2e8'); bodyGrad.addColorStop(1,'#2a5290');
+  canopyGrad=ctx.createLinearGradient(0,-0.62*s,0,-0.05*s);
+  canopyGrad.addColorStop(0,'#dff6ff'); canopyGrad.addColorStop(1,'#2e7fc4');
 }
 window.addEventListener('resize',resize); resize();
 
@@ -303,7 +311,7 @@ let bestAtStart=best; /* 開局時的最高分：判斷這局有沒有破紀錄�
 let combo=0,comboTimer=0;      /* 連擊：3 秒內連續擊落有加成分數 */
 let time=0,shake=0,hurtFlash=0,toastTimer=0,hitMark=0;
 const player={x:0,y:-0.15,vx:0,vy:0,roll:0,hp:100,invuln:0,
-              fireCd:0,missileCd:0,missiles:6,regen:0,dead:0};
+              fireCd:0,missileCd:0,missiles:6,regen:0,dead:0,denyCd:0};
 let enemies=[],bullets=[],ebullets=[],missiles=[],parts=[],clouds=[],pickups=[],floaters=[];
 let spawnLeft=0,spawnTimer=0,waveState='fight',waveTimer=0;
 const MAXMISSILE=6;
@@ -354,7 +362,7 @@ function resetGame(){
   score=0;kills=0;wave=1;time=0;shake=0;hurtFlash=0;combo=0;comboTimer=0;
   bestAtStart=best;
   Object.assign(player,{x:0,y:-0.15,vx:0,vy:0,roll:0,hp:100,invuln:0,
-    fireCd:0,missileCd:0,missiles:MAXMISSILE,regen:0,dead:0});
+    fireCd:0,missileCd:0,missiles:MAXMISSILE,regen:0,dead:0,denyCd:0});
   enemies=[];bullets=[];ebullets=[];missiles=[];parts=[];pickups=[];floaters=[];
   startWave(1);
   updateHUD();
@@ -367,10 +375,12 @@ function startWave(n){
 }
 function spawnEnemy(){
   const roll=Math.random();
-  let type='normal',hp=2,speed=rand(105,135)+wave*7,scoreV=100,r=0.17;
-  if(wave>=2&&roll<0.30){ type='fast'; hp=1; speed=rand(165,200)+wave*8; scoreV=150; r=0.15; }
-  else if(wave>=3&&roll<0.52){ type='armor'; hp=5; speed=rand(80,100)+wave*5; scoreV=300; r=0.21; }
-  else if(wave>=4&&roll<0.60){ type='ace'; hp=8; speed=rand(120,145)+wave*6; scoreV=600; r=0.20; }
+  /* 速度成長在第 12 波封頂：之後靠數量與射速變難，不要快到人類反應不及 */
+  const wv=Math.min(wave,12);
+  let type='normal',hp=2,speed=rand(105,135)+wv*7,scoreV=100,r=0.17;
+  if(wave>=2&&roll<0.30){ type='fast'; hp=1; speed=rand(165,200)+wv*8; scoreV=150; r=0.15; }
+  else if(wave>=3&&roll<0.52){ type='armor'; hp=5; speed=rand(80,100)+wv*5; scoreV=300; r=0.21; }
+  else if(wave>=4&&roll<0.60){ type='ace'; hp=8; speed=rand(120,145)+wv*6; scoreV=600; r=0.20; }
   enemies.push({
     x:rand(-0.95,0.95), y:rand(-0.55,0.95), z:rand(1050,1250),
     baseX:0, phase:rand(0,TAU), weave:rand(0.35,0.8)+wave*0.03,
@@ -464,7 +474,8 @@ function clearInputs(){
   for(const k in keys) keys[k]=false;
   mouse.down=false; touchFire=false; touchMove=null;
 }
-window.addEventListener('blur',clearInputs);
+/* 失焦（點到其他視窗/Alt+Tab）也要自動暫停，不然回來時戰機已被打爆 */
+window.addEventListener('blur',()=>{ clearInputs(); if(state==='playing') pauseGame(); });
 
 /* ---------- 戰鬥 ---------- */
 function aimPoint(){
@@ -493,7 +504,13 @@ function lockTarget(){
   return bestE;
 }
 function fireMissile(){
-  if(player.dead||player.missileCd>0) return;
+  if(player.dead) return;
+  if(player.missileCd>0){ /* 裝填中要有回饋，但節流避免連按洗版 */
+    if(player.denyCd<=0){ player.denyCd=0.8;
+      floater(player.x,player.y+0.3,30,'飛彈裝填中','#ffb35e');
+      tone(262,.09,'square',.05,196); }
+    return;
+  }
   if(player.missiles<=0){ toast('飛彈用完了，等待補充'); tone(196,.16,'square',.08,130); return; }
   const target=lockTarget();
   if(!target){ toast('沒有可鎖定的敵機'); return; }
@@ -575,7 +592,7 @@ function update(dt){
   }
   player.roll=lerp(player.roll,clamp(-player.vx*0.42,-0.95,0.95),1-Math.pow(0.0005,dt));
   player.invuln=Math.max(0,player.invuln-dt);
-  player.fireCd-=dt; player.missileCd-=dt;
+  player.fireCd-=dt; player.missileCd-=dt; player.denyCd-=dt;
   if(player.missiles<MAXMISSILE){
     player.regen+=dt;
     if(player.regen>=4){ player.regen=0; player.missiles++; updateHUD(); }
@@ -629,8 +646,8 @@ function update(dt){
       if(e.type==='ace') ebullets.push({x:e.x,y:e.y-0.03,z:e.z,
         vx:(player.x-e.x)/t+rand(-0.16,0.16),vy:(player.y-e.y)/t+rand(-0.12,0.12),vz:-460});
     }
-    if(e.z<14){ /* 擦身而過：可能撞上 */
-      if(Math.hypot(e.x-player.x,e.y-player.y)<0.30&&!player.dead){
+    if(e.z<14){ /* 擦身而過：可能撞上（無敵中不算撞機，敵機直接突破，不要免費清掉一架） */
+      if(Math.hypot(e.x-player.x,e.y-player.y)<0.30&&!player.dead&&player.invuln<=0){
         damagePlayer(16); killEnemySilent(e);
       }else{ /* 突破防線：不扣血，但連擊中斷並跳提示，讓玩家知道漏了一架 */
         e.dead=true;
@@ -891,10 +908,8 @@ function drawPlayer(){
     }
   }
   /* 主翼（後掠翼） */
-  const wing=ctx.createLinearGradient(0,-0.2*s,0,0.6*s);
-  wing.addColorStop(0,'#3d6fb4'); wing.addColorStop(1,'#173a68');
-  poly([[-0.14*s,-0.10*s],[-1.02*s,0.34*s],[-0.98*s,0.50*s],[-0.20*s,0.34*s]],wing);
-  poly([[ 0.14*s,-0.10*s],[ 1.02*s,0.34*s],[ 0.98*s,0.50*s],[ 0.20*s,0.34*s]],wing);
+  poly([[-0.14*s,-0.10*s],[-1.02*s,0.34*s],[-0.98*s,0.50*s],[-0.20*s,0.34*s]],wingGrad);
+  poly([[ 0.14*s,-0.10*s],[ 1.02*s,0.34*s],[ 0.98*s,0.50*s],[ 0.20*s,0.34*s]],wingGrad);
   /* 翼面金色條紋 */
   poly([[-0.86*s,0.30*s],[-0.70*s,0.26*s],[-0.72*s,0.42*s],[-0.86*s,0.45*s]],'#f2c14e');
   poly([[ 0.86*s,0.30*s],[ 0.70*s,0.26*s],[ 0.72*s,0.42*s],[ 0.86*s,0.45*s]],'#f2c14e');
@@ -907,15 +922,11 @@ function drawPlayer(){
   poly([[-0.34*s,-0.34*s],[-0.20*s,-0.36*s],[-0.19*s,-0.24*s],[-0.31*s,-0.22*s]],'#f2c14e');
   poly([[ 0.34*s,-0.34*s],[ 0.20*s,-0.36*s],[ 0.19*s,-0.24*s],[ 0.31*s,-0.22*s]],'#f2c14e');
   /* 機身 */
-  const body=ctx.createLinearGradient(-0.2*s,0,0.2*s,0);
-  body.addColorStop(0,'#2a5290'); body.addColorStop(0.5,'#7fb2e8'); body.addColorStop(1,'#2a5290');
   poly([[0,-0.78*s],[0.15*s,-0.34*s],[0.20*s,0.28*s],[0.13*s,0.62*s],
-        [-0.13*s,0.62*s],[-0.20*s,0.28*s],[-0.15*s,-0.34*s]],body);
+        [-0.13*s,0.62*s],[-0.20*s,0.28*s],[-0.15*s,-0.34*s]],bodyGrad);
   /* 座艙 */
-  const can=ctx.createLinearGradient(0,-0.62*s,0,-0.05*s);
-  can.addColorStop(0,'#dff6ff'); can.addColorStop(1,'#2e7fc4');
   ctx.beginPath(); ctx.ellipse(0,-0.34*s,0.095*s,0.27*s,0,0,TAU);
-  ctx.fillStyle=can; ctx.fill();
+  ctx.fillStyle=canopyGrad; ctx.fill();
   ctx.beginPath(); ctx.ellipse(-0.03*s,-0.44*s,0.035*s,0.12*s,-0.2,0,TAU);
   ctx.fillStyle='rgba(255,255,255,.8)'; ctx.fill();
   /* 引擎噴口與火焰 */
