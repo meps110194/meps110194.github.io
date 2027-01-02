@@ -3990,7 +3990,367 @@ const KEY_CODES={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyP:'p',KeyM:'m',
   ClockInAgentRoomLightToggle:'clockinagentroomlighttoggle',
   ClockOutAgentRoomLightToggle:'clockoutagentroomlighttoggle',
   BreakAgentRoomLightToggle:'breakagentroomlighttoggle',
-  HolidayAgentRoomLightToggle:'holidayagentroomlighttoggle'};
+  HolidayAgentRoomLightToggle:'holidayagentroomlighttoggle',
+  /* 週末代理室燈/平日代理室燈/早晨代理室燈/傍晚代理室燈/
+     夜間代理室燈專用鍵（第 1331–1335 輪）：
+     WeekendAgentRoomLightToggle/WeekdayAgentRoomLightToggle/
+     MorningAgentRoomLightToggle/EveningAgentRoomLightToggle/
+     NightAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換週末代理室燈/平日代理室燈/早晨代理室燈/
+     傍晚代理室燈/夜間代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 HolidayAgentRoomLightToggle。
+     對到 weekendagentroomlighttoggle/weekdayagentroomlighttoggle/
+     morningagentroomlighttoggle/eveningagentroomlighttoggle/
+     nightagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  WeekendAgentRoomLightToggle:'weekendagentroomlighttoggle',
+  WeekdayAgentRoomLightToggle:'weekdayagentroomlighttoggle',
+  MorningAgentRoomLightToggle:'morningagentroomlighttoggle',
+  EveningAgentRoomLightToggle:'eveningagentroomlighttoggle',
+  NightAgentRoomLightToggle:'nightagentroomlighttoggle',
+  /* 下午代理室燈/中午代理室燈/午夜代理室燈/黎明代理室燈/
+     黃昏代理室燈專用鍵（第 1336–1340 輪）：
+     AfternoonAgentRoomLightToggle/NoonAgentRoomLightToggle/
+     MidnightAgentRoomLightToggle/DawnAgentRoomLightToggle/
+     DuskAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換下午代理室燈/中午代理室燈/午夜代理室燈/
+     黎明代理室燈/黃昏代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 NightAgentRoomLightToggle。
+     對到 afternoonagentroomlighttoggle/noonagentroomlighttoggle/
+     midnightagentroomlighttoggle/dawnagentroomlighttoggle/
+     duskagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  AfternoonAgentRoomLightToggle:'afternoonagentroomlighttoggle',
+  NoonAgentRoomLightToggle:'noonagentroomlighttoggle',
+  MidnightAgentRoomLightToggle:'midnightagentroomlighttoggle',
+  DawnAgentRoomLightToggle:'dawnagentroomlighttoggle',
+  DuskAgentRoomLightToggle:'duskagentroomlighttoggle',
+  /* 日出代理室燈/日落代理室燈/暮光代理室燈/破曉代理室燈/
+     入夜代理室燈專用鍵（第 1341–1345 輪）：
+     SunriseAgentRoomLightToggle/SunsetAgentRoomLightToggle/
+     TwilightAgentRoomLightToggle/DaybreakAgentRoomLightToggle/
+     NightfallAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換日出代理室燈/日落代理室燈/暮光代理室燈/
+     破曉代理室燈/入夜代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 DuskAgentRoomLightToggle。
+     對到 sunriseagentroomlighttoggle/sunsetagentroomlighttoggle/
+     twilightagentroomlighttoggle/daybreakagentroomlighttoggle/
+     nightfallagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SunriseAgentRoomLightToggle:'sunriseagentroomlighttoggle',
+  SunsetAgentRoomLightToggle:'sunsetagentroomlighttoggle',
+  TwilightAgentRoomLightToggle:'twilightagentroomlighttoggle',
+  DaybreakAgentRoomLightToggle:'daybreakagentroomlighttoggle',
+  NightfallAgentRoomLightToggle:'nightfallagentroomlighttoggle',
+  /* 春天代理室燈/夏天代理室燈/秋天代理室燈/冬天代理室燈/
+     季節代理室燈專用鍵（第 1346–1350 輪）：
+     SpringAgentRoomLightToggle/SummerAgentRoomLightToggle/
+     AutumnAgentRoomLightToggle/WinterAgentRoomLightToggle/
+     SeasonAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換春天代理室燈/夏天代理室燈/秋天代理室燈/
+     冬天代理室燈/季節代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 NightfallAgentRoomLightToggle。
+     對到 springagentroomlighttoggle/summeragentroomlighttoggle/
+     autumnagentroomlighttoggle/winteragentroomlighttoggle/
+     seasonagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SpringAgentRoomLightToggle:'springagentroomlighttoggle',
+  SummerAgentRoomLightToggle:'summeragentroomlighttoggle',
+  AutumnAgentRoomLightToggle:'autumnagentroomlighttoggle',
+  WinterAgentRoomLightToggle:'winteragentroomlighttoggle',
+  SeasonAgentRoomLightToggle:'seasonagentroomlighttoggle',
+  /* 雨天代理室燈/晴天代理室燈/陰天代理室燈/雪天代理室燈/
+     暴風代理室燈專用鍵（第 1351–1355 輪）：
+     RainyAgentRoomLightToggle/SunnyAgentRoomLightToggle/
+     CloudyAgentRoomLightToggle/SnowyAgentRoomLightToggle/
+     StormAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換雨天代理室燈/晴天代理室燈/陰天代理室燈/
+     雪天代理室燈/暴風代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 SeasonAgentRoomLightToggle。
+     對到 rainyagentroomlighttoggle/sunnyagentroomlighttoggle/
+     cloudyagentroomlighttoggle/snowyagentroomlighttoggle/
+     stormagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  RainyAgentRoomLightToggle:'rainyagentroomlighttoggle',
+  SunnyAgentRoomLightToggle:'sunnyagentroomlighttoggle',
+  CloudyAgentRoomLightToggle:'cloudyagentroomlighttoggle',
+  SnowyAgentRoomLightToggle:'snowyagentroomlighttoggle',
+  StormAgentRoomLightToggle:'stormagentroomlighttoggle',
+  /* 強風代理室燈/霧天代理室燈/雷聲代理室燈/閃電代理室燈/
+     冰雹代理室燈專用鍵（第 1356–1360 輪）：
+     WindyAgentRoomLightToggle/FoggyAgentRoomLightToggle/
+     ThunderAgentRoomLightToggle/LightningAgentRoomLightToggle/
+     HailAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換強風代理室燈/霧天代理室燈/雷聲代理室燈/
+     閃電代理室燈/冰雹代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 StormAgentRoomLightToggle。
+     對到 windyagentroomlighttoggle/foggyagentroomlighttoggle/
+     thunderagentroomlighttoggle/lightningagentroomlighttoggle/
+     hailagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  WindyAgentRoomLightToggle:'windyagentroomlighttoggle',
+  FoggyAgentRoomLightToggle:'foggyagentroomlighttoggle',
+  ThunderAgentRoomLightToggle:'thunderagentroomlighttoggle',
+  LightningAgentRoomLightToggle:'lightningagentroomlighttoggle',
+  HailAgentRoomLightToggle:'hailagentroomlighttoggle',
+  /* 毛毛雨代理室燈/傾盆大雨代理室燈/熱浪代理室燈/霜凍代理室燈/
+     暴風雪代理室燈專用鍵（第 1361–1365 輪）：
+     DrizzleAgentRoomLightToggle/DownpourAgentRoomLightToggle/
+     HeatwaveAgentRoomLightToggle/FrostAgentRoomLightToggle/
+     BlizzardAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換毛毛雨代理室燈/傾盆大雨代理室燈/熱浪代理室燈/
+     霜凍代理室燈/暴風雪代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 HailAgentRoomLightToggle。
+     對到 drizzleagentroomlighttoggle/downpouragentroomlighttoggle/
+     heatwaveagentroomlighttoggle/frostagentroomlighttoggle/
+     blizzardagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  DrizzleAgentRoomLightToggle:'drizzleagentroomlighttoggle',
+  DownpourAgentRoomLightToggle:'downpouragentroomlighttoggle',
+  HeatwaveAgentRoomLightToggle:'heatwaveagentroomlighttoggle',
+  FrostAgentRoomLightToggle:'frostagentroomlighttoggle',
+  BlizzardAgentRoomLightToggle:'blizzardagentroomlighttoggle',
+  /* 龍捲風代理室燈/颶風代理室燈/颱風代理室燈/季風代理室燈/
+     乾旱代理室燈專用鍵（第 1366–1370 輪）：
+     TornadoAgentRoomLightToggle/HurricaneAgentRoomLightToggle/
+     TyphoonAgentRoomLightToggle/MonsoonAgentRoomLightToggle/
+     DroughtAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換龍捲風代理室燈/颶風代理室燈/颱風代理室燈/
+     季風代理室燈/乾旱代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 BlizzardAgentRoomLightToggle。
+     對到 tornadoagentroomlighttoggle/hurricaneagentroomlighttoggle/
+     typhoonagentroomlighttoggle/monsoonagentroomlighttoggle/
+     droughtagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  TornadoAgentRoomLightToggle:'tornadoagentroomlighttoggle',
+  HurricaneAgentRoomLightToggle:'hurricaneagentroomlighttoggle',
+  TyphoonAgentRoomLightToggle:'typhoonagentroomlighttoggle',
+  MonsoonAgentRoomLightToggle:'monsoonagentroomlighttoggle',
+  DroughtAgentRoomLightToggle:'droughtagentroomlighttoggle',
+  /* 洪水代理室燈/山崩代理室燈/雪崩代理室燈/海嘯代理室燈/
+     火山代理室燈專用鍵（第 1371–1375 輪）：
+     FloodAgentRoomLightToggle/LandslideAgentRoomLightToggle/
+     AvalancheAgentRoomLightToggle/TsunamiAgentRoomLightToggle/
+     VolcanoAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換洪水代理室燈/山崩代理室燈/雪崩代理室燈/
+     海嘯代理室燈/火山代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 DroughtAgentRoomLightToggle。
+     對到 floodagentroomlighttoggle/landslideagentroomlighttoggle/
+     avalancheagentroomlighttoggle/tsunamiagentroomlighttoggle/
+     volcanoagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  FloodAgentRoomLightToggle:'floodagentroomlighttoggle',
+  LandslideAgentRoomLightToggle:'landslideagentroomlighttoggle',
+  AvalancheAgentRoomLightToggle:'avalancheagentroomlighttoggle',
+  TsunamiAgentRoomLightToggle:'tsunamiagentroomlighttoggle',
+  VolcanoAgentRoomLightToggle:'volcanoagentroomlighttoggle',
+  /* 地震代理室燈/野火代理室燈/沙塵暴代理室燈/土石流代理室燈/
+     天坑代理室燈專用鍵（第 1376–1380 輪）：
+     EarthquakeAgentRoomLightToggle/WildfireAgentRoomLightToggle/
+     SandstormAgentRoomLightToggle/MudslideAgentRoomLightToggle/
+     SinkholeAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換地震代理室燈/野火代理室燈/沙塵暴代理室燈/
+     土石流代理室燈/天坑代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 VolcanoAgentRoomLightToggle。
+     對到 earthquakeagentroomlighttoggle/wildfireagentroomlighttoggle/
+     sandstormagentroomlighttoggle/mudslideagentroomlighttoggle/
+     sinkholeagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  EarthquakeAgentRoomLightToggle:'earthquakeagentroomlighttoggle',
+  WildfireAgentRoomLightToggle:'wildfireagentroomlighttoggle',
+  SandstormAgentRoomLightToggle:'sandstormagentroomlighttoggle',
+  MudslideAgentRoomLightToggle:'mudslideagentroomlighttoggle',
+  SinkholeAgentRoomLightToggle:'sinkholeagentroomlighttoggle',
+  /* 侵蝕代理室燈/氣旋代理室燈/漩渦代理室燈/流沙代理室燈/
+     冰川代理室燈專用鍵（第 1381–1385 輪）：
+     ErosionAgentRoomLightToggle/CycloneAgentRoomLightToggle/
+     WhirlpoolAgentRoomLightToggle/QuicksandAgentRoomLightToggle/
+     GlacierAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換侵蝕代理室燈/氣旋代理室燈/漩渦代理室燈/
+     流沙代理室燈/冰川代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 SinkholeAgentRoomLightToggle。
+     對到 erosionagentroomlighttoggle/cycloneagentroomlighttoggle/
+     whirlpoolagentroomlighttoggle/quicksandagentroomlighttoggle/
+     glacieragentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ErosionAgentRoomLightToggle:'erosionagentroomlighttoggle',
+  CycloneAgentRoomLightToggle:'cycloneagentroomlighttoggle',
+  WhirlpoolAgentRoomLightToggle:'whirlpoolagentroomlighttoggle',
+  QuicksandAgentRoomLightToggle:'quicksandagentroomlighttoggle',
+  GlacierAgentRoomLightToggle:'glacieragentroomlighttoggle',
+  /* 冰山代理室燈/永凍土代理室燈/凍原代理室燈/沙漠代理室燈/
+     綠洲代理室燈專用鍵（第 1386–1390 輪）：
+     IcebergAgentRoomLightToggle/PermafrostAgentRoomLightToggle/
+     TundraAgentRoomLightToggle/DesertAgentRoomLightToggle/
+     OasisAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換冰山代理室燈/永凍土代理室燈/凍原代理室燈/
+     沙漠代理室燈/綠洲代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 GlacierAgentRoomLightToggle。
+     對到 icebergagentroomlighttoggle/permafrostagentroomlighttoggle/
+     tundraagentroomlighttoggle/desertagentroomlighttoggle/
+     oasisagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  IcebergAgentRoomLightToggle:'icebergagentroomlighttoggle',
+  PermafrostAgentRoomLightToggle:'permafrostagentroomlighttoggle',
+  TundraAgentRoomLightToggle:'tundraagentroomlighttoggle',
+  DesertAgentRoomLightToggle:'desertagentroomlighttoggle',
+  OasisAgentRoomLightToggle:'oasisagentroomlighttoggle',
+  /* 熱帶草原代理室燈/草原代理室燈/大草原代理室燈/濕地代理室燈/
+     紅樹林代理室燈專用鍵（第 1391–1395 輪）：
+     SavannaAgentRoomLightToggle/SteppeAgentRoomLightToggle/
+     PrairieAgentRoomLightToggle/WetlandAgentRoomLightToggle/
+     MangroveAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換熱帶草原代理室燈/草原代理室燈/大草原代理室燈/
+     濕地代理室燈/紅樹林代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 OasisAgentRoomLightToggle。
+     對到 savannaagentroomlighttoggle/steppeagentroomlighttoggle/
+     prairieagentroomlighttoggle/wetlandagentroomlighttoggle/
+     mangroveagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SavannaAgentRoomLightToggle:'savannaagentroomlighttoggle',
+  SteppeAgentRoomLightToggle:'steppeagentroomlighttoggle',
+  PrairieAgentRoomLightToggle:'prairieagentroomlighttoggle',
+  WetlandAgentRoomLightToggle:'wetlandagentroomlighttoggle',
+  MangroveAgentRoomLightToggle:'mangroveagentroomlighttoggle',
+  /* 雨林代理室燈/珊瑚礁代理室燈/河口代理室燈/潟湖代理室燈/
+     峽谷代理室燈專用鍵（第 1396–1400 輪）：
+     RainforestAgentRoomLightToggle/CoralReefAgentRoomLightToggle/
+     EstuaryAgentRoomLightToggle/LagoonAgentRoomLightToggle/
+     CanyonAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換雨林代理室燈/珊瑚礁代理室燈/河口代理室燈/
+     潟湖代理室燈/峽谷代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 MangroveAgentRoomLightToggle。
+     對到 rainforestagentroomlighttoggle/coralreefagentroomlighttoggle/
+     estuaryagentroomlighttoggle/lagoonagentroomlighttoggle/
+     canyonagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  RainforestAgentRoomLightToggle:'rainforestagentroomlighttoggle',
+  CoralReefAgentRoomLightToggle:'coralreefagentroomlighttoggle',
+  EstuaryAgentRoomLightToggle:'estuaryagentroomlighttoggle',
+  LagoonAgentRoomLightToggle:'lagoonagentroomlighttoggle',
+  CanyonAgentRoomLightToggle:'canyonagentroomlighttoggle',
+  /* 峽谷地代理室燈/高原代理室燈/山谷代理室燈/懸崖代理室燈/
+     沙丘代理室燈專用鍵（第 1401–1405 輪）：
+     GorgeAgentRoomLightToggle/PlateauAgentRoomLightToggle/
+     ValleyAgentRoomLightToggle/CliffAgentRoomLightToggle/
+     DuneAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換峽谷地代理室燈/高原代理室燈/山谷代理室燈/
+     懸崖代理室燈/沙丘代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 CanyonAgentRoomLightToggle。
+     對到 gorgeagentroomlighttoggle/plateauagentroomlighttoggle/
+     valleyagentroomlighttoggle/cliffagentroomlighttoggle/
+     duneagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  GorgeAgentRoomLightToggle:'gorgeagentroomlighttoggle',
+  PlateauAgentRoomLightToggle:'plateauagentroomlighttoggle',
+  ValleyAgentRoomLightToggle:'valleyagentroomlighttoggle',
+  CliffAgentRoomLightToggle:'cliffagentroomlighttoggle',
+  DuneAgentRoomLightToggle:'duneagentroomlighttoggle',
+  /* 方山代理室燈/孤峰代理室燈/山脊代理室燈/山峰代理室燈/
+     山頂代理室燈專用鍵（第 1406–1410 輪）：
+     MesaAgentRoomLightToggle/ButteAgentRoomLightToggle/
+     RidgeAgentRoomLightToggle/PeakAgentRoomLightToggle/
+     SummitAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換方山代理室燈/孤峰代理室燈/山脊代理室燈/
+     山峰代理室燈/山頂代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 DuneAgentRoomLightToggle。
+     對到 mesaagentroomlighttoggle/butteagentroomlighttoggle/
+     ridgeagentroomlighttoggle/peakagentroomlighttoggle/
+     summitagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  MesaAgentRoomLightToggle:'mesaagentroomlighttoggle',
+  ButteAgentRoomLightToggle:'butteagentroomlighttoggle',
+  RidgeAgentRoomLightToggle:'ridgeagentroomlighttoggle',
+  PeakAgentRoomLightToggle:'peakagentroomlighttoggle',
+  SummitAgentRoomLightToggle:'summitagentroomlighttoggle',
+  /* 山麓代理室燈/山坡代理室燈/斜坡代理室燈/盆地代理室燈/
+     平原代理室燈專用鍵（第 1411–1415 輪）：
+     FoothillAgentRoomLightToggle/HillsideAgentRoomLightToggle/
+     SlopeAgentRoomLightToggle/BasinAgentRoomLightToggle/
+     PlainAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換山麓代理室燈/山坡代理室燈/斜坡代理室燈/
+     盆地代理室燈/平原代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 SummitAgentRoomLightToggle。
+     對到 foothillagentroomlighttoggle/hillsideagentroomlighttoggle/
+     slopeagentroomlighttoggle/basinagentroomlighttoggle/
+     plainagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  FoothillAgentRoomLightToggle:'foothillagentroomlighttoggle',
+  HillsideAgentRoomLightToggle:'hillsideagentroomlighttoggle',
+  SlopeAgentRoomLightToggle:'slopeagentroomlighttoggle',
+  BasinAgentRoomLightToggle:'basinagentroomlighttoggle',
+  PlainAgentRoomLightToggle:'plainagentroomlighttoggle',
+  /* 高地代理室燈/低地代理室燈/三角洲代理室燈/半島代理室燈/
+     島嶼代理室燈專用鍵（第 1416–1420 輪）：
+     HighlandAgentRoomLightToggle/LowlandAgentRoomLightToggle/
+     DeltaAgentRoomLightToggle/PeninsulaAgentRoomLightToggle/
+     IslandAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換高地代理室燈/低地代理室燈/三角洲代理室燈/
+     半島代理室燈/島嶼代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 PlainAgentRoomLightToggle。
+     對到 highlandagentroomlighttoggle/lowlandagentroomlighttoggle/
+     deltaagentroomlighttoggle/peninsulaagentroomlighttoggle/
+     islandagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  HighlandAgentRoomLightToggle:'highlandagentroomlighttoggle',
+  LowlandAgentRoomLightToggle:'lowlandagentroomlighttoggle',
+  DeltaAgentRoomLightToggle:'deltaagentroomlighttoggle',
+  PeninsulaAgentRoomLightToggle:'peninsulaagentroomlighttoggle',
+  IslandAgentRoomLightToggle:'islandagentroomlighttoggle',
+  /* 群島代理室燈/環礁代理室燈/海角代理室燈/海灣代理室燈/
+     海峽代理室燈專用鍵（第 1421–1425 輪）：
+     ArchipelagoAgentRoomLightToggle/AtollAgentRoomLightToggle/
+     CapeAgentRoomLightToggle/BayAgentRoomLightToggle/
+     StraitAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換群島代理室燈/環礁代理室燈/海角代理室燈/
+     海灣代理室燈/海峽代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 IslandAgentRoomLightToggle。
+     對到 archipelagoagentroomlighttoggle/atollagentroomlighttoggle/
+     capeagentroomlighttoggle/bayagentroomlighttoggle/
+     straitagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ArchipelagoAgentRoomLightToggle:'archipelagoagentroomlighttoggle',
+  AtollAgentRoomLightToggle:'atollagentroomlighttoggle',
+  CapeAgentRoomLightToggle:'capeagentroomlighttoggle',
+  BayAgentRoomLightToggle:'bayagentroomlighttoggle',
+  StraitAgentRoomLightToggle:'straitagentroomlighttoggle',
+  /* 水道代理室燈/峽灣代理室燈/港灣代理室燈/小海灣代理室燈/
+     海汊代理室燈專用鍵（第 1426–1430 輪）：
+     ChannelAgentRoomLightToggle/FjordAgentRoomLightToggle/
+     HarborAgentRoomLightToggle/CoveAgentRoomLightToggle/
+     InletAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換水道代理室燈/峽灣代理室燈/港灣代理室燈/
+     小海灣代理室燈/海汊代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 StraitAgentRoomLightToggle。
+     對到 channelagentroomlighttoggle/fjordagentroomlighttoggle/
+     harboragentroomlighttoggle/coveagentroomlighttoggle/
+     inletagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ChannelAgentRoomLightToggle:'channelagentroomlighttoggle',
+  FjordAgentRoomLightToggle:'fjordagentroomlighttoggle',
+  HarborAgentRoomLightToggle:'harboragentroomlighttoggle',
+  CoveAgentRoomLightToggle:'coveagentroomlighttoggle',
+  InletAgentRoomLightToggle:'inletagentroomlighttoggle'};
 const keyName=e=>KEY_CODES[e.code]||(e.key||'').toLowerCase();
 window.addEventListener('keydown',e=>{
   /* 輸入法組字中（注音/拼音選字）的按鍵是給輸入法的：按空白選字不要開火/開新局、
@@ -5935,6 +6295,266 @@ window.addEventListener('keydown',e=>{
       k==='clockoutagentroomlighttoggle'||
       k==='breakagentroomlighttoggle'||
       k==='holidayagentroomlighttoggle'))
+      e.preventDefault();
+    /* WeekendAgentRoomLightToggle/WeekdayAgentRoomLightToggle/
+       MorningAgentRoomLightToggle/EveningAgentRoomLightToggle/
+       NightAgentRoomLightToggle 專用鍵
+       （第 1331–1335 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換週末代理室燈/平日代理室燈/早晨代理室燈/
+       傍晚代理室燈/夜間代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='weekendagentroomlighttoggle'||
+      k==='weekdayagentroomlighttoggle'||
+      k==='morningagentroomlighttoggle'||
+      k==='eveningagentroomlighttoggle'||
+      k==='nightagentroomlighttoggle'))
+      e.preventDefault();
+    /* AfternoonAgentRoomLightToggle/NoonAgentRoomLightToggle/
+       MidnightAgentRoomLightToggle/DawnAgentRoomLightToggle/
+       DuskAgentRoomLightToggle 專用鍵
+       （第 1336–1340 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換下午代理室燈/中午代理室燈/午夜代理室燈/
+       黎明代理室燈/黃昏代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='afternoonagentroomlighttoggle'||
+      k==='noonagentroomlighttoggle'||
+      k==='midnightagentroomlighttoggle'||
+      k==='dawnagentroomlighttoggle'||
+      k==='duskagentroomlighttoggle'))
+      e.preventDefault();
+    /* SunriseAgentRoomLightToggle/SunsetAgentRoomLightToggle/
+       TwilightAgentRoomLightToggle/DaybreakAgentRoomLightToggle/
+       NightfallAgentRoomLightToggle 專用鍵
+       （第 1341–1345 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換日出代理室燈/日落代理室燈/暮光代理室燈/
+       破曉代理室燈/入夜代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='sunriseagentroomlighttoggle'||
+      k==='sunsetagentroomlighttoggle'||
+      k==='twilightagentroomlighttoggle'||
+      k==='daybreakagentroomlighttoggle'||
+      k==='nightfallagentroomlighttoggle'))
+      e.preventDefault();
+    /* SpringAgentRoomLightToggle/SummerAgentRoomLightToggle/
+       AutumnAgentRoomLightToggle/WinterAgentRoomLightToggle/
+       SeasonAgentRoomLightToggle 專用鍵
+       （第 1346–1350 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換春天代理室燈/夏天代理室燈/秋天代理室燈/
+       冬天代理室燈/季節代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='springagentroomlighttoggle'||
+      k==='summeragentroomlighttoggle'||
+      k==='autumnagentroomlighttoggle'||
+      k==='winteragentroomlighttoggle'||
+      k==='seasonagentroomlighttoggle'))
+      e.preventDefault();
+    /* RainyAgentRoomLightToggle/SunnyAgentRoomLightToggle/
+       CloudyAgentRoomLightToggle/SnowyAgentRoomLightToggle/
+       StormAgentRoomLightToggle 專用鍵
+       （第 1351–1355 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換雨天代理室燈/晴天代理室燈/陰天代理室燈/
+       雪天代理室燈/暴風代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='rainyagentroomlighttoggle'||
+      k==='sunnyagentroomlighttoggle'||
+      k==='cloudyagentroomlighttoggle'||
+      k==='snowyagentroomlighttoggle'||
+      k==='stormagentroomlighttoggle'))
+      e.preventDefault();
+    /* WindyAgentRoomLightToggle/FoggyAgentRoomLightToggle/
+       ThunderAgentRoomLightToggle/LightningAgentRoomLightToggle/
+       HailAgentRoomLightToggle 專用鍵
+       （第 1356–1360 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換強風代理室燈/霧天代理室燈/雷聲代理室燈/
+       閃電代理室燈/冰雹代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='windyagentroomlighttoggle'||
+      k==='foggyagentroomlighttoggle'||
+      k==='thunderagentroomlighttoggle'||
+      k==='lightningagentroomlighttoggle'||
+      k==='hailagentroomlighttoggle'))
+      e.preventDefault();
+    /* DrizzleAgentRoomLightToggle/DownpourAgentRoomLightToggle/
+       HeatwaveAgentRoomLightToggle/FrostAgentRoomLightToggle/
+       BlizzardAgentRoomLightToggle 專用鍵
+       （第 1361–1365 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換毛毛雨代理室燈/傾盆大雨代理室燈/熱浪代理室燈/
+       霜凍代理室燈/暴風雪代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='drizzleagentroomlighttoggle'||
+      k==='downpouragentroomlighttoggle'||
+      k==='heatwaveagentroomlighttoggle'||
+      k==='frostagentroomlighttoggle'||
+      k==='blizzardagentroomlighttoggle'))
+      e.preventDefault();
+    /* TornadoAgentRoomLightToggle/HurricaneAgentRoomLightToggle/
+       TyphoonAgentRoomLightToggle/MonsoonAgentRoomLightToggle/
+       DroughtAgentRoomLightToggle 專用鍵
+       （第 1366–1370 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換龍捲風代理室燈/颶風代理室燈/颱風代理室燈/
+       季風代理室燈/乾旱代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='tornadoagentroomlighttoggle'||
+      k==='hurricaneagentroomlighttoggle'||
+      k==='typhoonagentroomlighttoggle'||
+      k==='monsoonagentroomlighttoggle'||
+      k==='droughtagentroomlighttoggle'))
+      e.preventDefault();
+    /* FloodAgentRoomLightToggle/LandslideAgentRoomLightToggle/
+       AvalancheAgentRoomLightToggle/TsunamiAgentRoomLightToggle/
+       VolcanoAgentRoomLightToggle 專用鍵
+       （第 1371–1375 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換洪水代理室燈/山崩代理室燈/雪崩代理室燈/
+       海嘯代理室燈/火山代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='floodagentroomlighttoggle'||
+      k==='landslideagentroomlighttoggle'||
+      k==='avalancheagentroomlighttoggle'||
+      k==='tsunamiagentroomlighttoggle'||
+      k==='volcanoagentroomlighttoggle'))
+      e.preventDefault();
+    /* EarthquakeAgentRoomLightToggle/WildfireAgentRoomLightToggle/
+       SandstormAgentRoomLightToggle/MudslideAgentRoomLightToggle/
+       SinkholeAgentRoomLightToggle 專用鍵
+       （第 1376–1380 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換地震代理室燈/野火代理室燈/沙塵暴代理室燈/
+       土石流代理室燈/天坑代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='earthquakeagentroomlighttoggle'||
+      k==='wildfireagentroomlighttoggle'||
+      k==='sandstormagentroomlighttoggle'||
+      k==='mudslideagentroomlighttoggle'||
+      k==='sinkholeagentroomlighttoggle'))
+      e.preventDefault();
+    /* ErosionAgentRoomLightToggle/CycloneAgentRoomLightToggle/
+       WhirlpoolAgentRoomLightToggle/QuicksandAgentRoomLightToggle/
+       GlacierAgentRoomLightToggle 專用鍵
+       （第 1381–1385 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換侵蝕代理室燈/氣旋代理室燈/漩渦代理室燈/
+       流沙代理室燈/冰川代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='erosionagentroomlighttoggle'||
+      k==='cycloneagentroomlighttoggle'||
+      k==='whirlpoolagentroomlighttoggle'||
+      k==='quicksandagentroomlighttoggle'||
+      k==='glacieragentroomlighttoggle'))
+      e.preventDefault();
+    /* IcebergAgentRoomLightToggle/PermafrostAgentRoomLightToggle/
+       TundraAgentRoomLightToggle/DesertAgentRoomLightToggle/
+       OasisAgentRoomLightToggle 專用鍵
+       （第 1386–1390 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換冰山代理室燈/永凍土代理室燈/凍原代理室燈/
+       沙漠代理室燈/綠洲代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='icebergagentroomlighttoggle'||
+      k==='permafrostagentroomlighttoggle'||
+      k==='tundraagentroomlighttoggle'||
+      k==='desertagentroomlighttoggle'||
+      k==='oasisagentroomlighttoggle'))
+      e.preventDefault();
+    /* SavannaAgentRoomLightToggle/SteppeAgentRoomLightToggle/
+       PrairieAgentRoomLightToggle/WetlandAgentRoomLightToggle/
+       MangroveAgentRoomLightToggle 專用鍵
+       （第 1391–1395 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換熱帶草原代理室燈/草原代理室燈/大草原代理室燈/
+       濕地代理室燈/紅樹林代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='savannaagentroomlighttoggle'||
+      k==='steppeagentroomlighttoggle'||
+      k==='prairieagentroomlighttoggle'||
+      k==='wetlandagentroomlighttoggle'||
+      k==='mangroveagentroomlighttoggle'))
+      e.preventDefault();
+    /* RainforestAgentRoomLightToggle/CoralReefAgentRoomLightToggle/
+       EstuaryAgentRoomLightToggle/LagoonAgentRoomLightToggle/
+       CanyonAgentRoomLightToggle 專用鍵
+       （第 1396–1400 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換雨林代理室燈/珊瑚礁代理室燈/河口代理室燈/
+       潟湖代理室燈/峽谷代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='rainforestagentroomlighttoggle'||
+      k==='coralreefagentroomlighttoggle'||
+      k==='estuaryagentroomlighttoggle'||
+      k==='lagoonagentroomlighttoggle'||
+      k==='canyonagentroomlighttoggle'))
+      e.preventDefault();
+    /* GorgeAgentRoomLightToggle/PlateauAgentRoomLightToggle/
+       ValleyAgentRoomLightToggle/CliffAgentRoomLightToggle/
+       DuneAgentRoomLightToggle 專用鍵
+       （第 1401–1405 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換峽谷地代理室燈/高原代理室燈/山谷代理室燈/
+       懸崖代理室燈/沙丘代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='gorgeagentroomlighttoggle'||
+      k==='plateauagentroomlighttoggle'||
+      k==='valleyagentroomlighttoggle'||
+      k==='cliffagentroomlighttoggle'||
+      k==='duneagentroomlighttoggle'))
+      e.preventDefault();
+    /* MesaAgentRoomLightToggle/ButteAgentRoomLightToggle/
+       RidgeAgentRoomLightToggle/PeakAgentRoomLightToggle/
+       SummitAgentRoomLightToggle 專用鍵
+       （第 1406–1410 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換方山代理室燈/孤峰代理室燈/山脊代理室燈/
+       山峰代理室燈/山頂代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='mesaagentroomlighttoggle'||
+      k==='butteagentroomlighttoggle'||
+      k==='ridgeagentroomlighttoggle'||
+      k==='peakagentroomlighttoggle'||
+      k==='summitagentroomlighttoggle'))
+      e.preventDefault();
+    /* FoothillAgentRoomLightToggle/HillsideAgentRoomLightToggle/
+       SlopeAgentRoomLightToggle/BasinAgentRoomLightToggle/
+       PlainAgentRoomLightToggle 專用鍵
+       （第 1411–1415 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換山麓代理室燈/山坡代理室燈/斜坡代理室燈/
+       盆地代理室燈/平原代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='foothillagentroomlighttoggle'||
+      k==='hillsideagentroomlighttoggle'||
+      k==='slopeagentroomlighttoggle'||
+      k==='basinagentroomlighttoggle'||
+      k==='plainagentroomlighttoggle'))
+      e.preventDefault();
+    /* HighlandAgentRoomLightToggle/LowlandAgentRoomLightToggle/
+       DeltaAgentRoomLightToggle/PeninsulaAgentRoomLightToggle/
+       IslandAgentRoomLightToggle 專用鍵
+       （第 1416–1420 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換高地代理室燈/低地代理室燈/三角洲代理室燈/
+       半島代理室燈/島嶼代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='highlandagentroomlighttoggle'||
+      k==='lowlandagentroomlighttoggle'||
+      k==='deltaagentroomlighttoggle'||
+      k==='peninsulaagentroomlighttoggle'||
+      k==='islandagentroomlighttoggle'))
+      e.preventDefault();
+    /* ArchipelagoAgentRoomLightToggle/AtollAgentRoomLightToggle/
+       CapeAgentRoomLightToggle/BayAgentRoomLightToggle/
+       StraitAgentRoomLightToggle 專用鍵
+       （第 1421–1425 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換群島代理室燈/環礁代理室燈/海角代理室燈/
+       海灣代理室燈/海峽代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='archipelagoagentroomlighttoggle'||
+      k==='atollagentroomlighttoggle'||
+      k==='capeagentroomlighttoggle'||
+      k==='bayagentroomlighttoggle'||
+      k==='straitagentroomlighttoggle'))
+      e.preventDefault();
+    /* ChannelAgentRoomLightToggle/FjordAgentRoomLightToggle/
+       HarborAgentRoomLightToggle/CoveAgentRoomLightToggle/
+       InletAgentRoomLightToggle 專用鍵
+       （第 1426–1430 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換水道代理室燈/峽灣代理室燈/港灣代理室燈/
+       小海灣代理室燈/海汊代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='channelagentroomlighttoggle'||
+      k==='fjordagentroomlighttoggle'||
+      k==='harboragentroomlighttoggle'||
+      k==='coveagentroomlighttoggle'||
+      k==='inletagentroomlighttoggle'))
       e.preventDefault();
     /* Menu 鍵（ContextMenu，就在右 Ctrl 旁邊）遊玩中誤按會跳出
        右鍵選單蓋住戰場、焦點被搶走，敵機照樣開火（canvas 的
