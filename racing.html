@@ -1563,6 +1563,34 @@
     color:#173a6b;font-size:17px;font-weight:1000;white-space:nowrap;box-shadow:0 5px 0 rgba(23,58,107,.30);
     transition:opacity .16s,transform .16s,visibility .16s}
   .kart-catchup.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  /* 第172／173輪：磁鐵／護盾啟動小藥丸——只在生效時出現，不塞 HUD */
+  .kart-power-pill{position:fixed;left:max(16px,env(safe-area-inset-left));top:calc(max(14px,env(safe-area-inset-top)) + 162px);z-index:7;
+    pointer-events:none;display:none;align-items:center;gap:8px;padding:6px 16px 7px 11px;border-radius:999px;
+    background:rgba(232,247,255,.97);border:4px solid #1597d6;color:#173a6b;
+    box-shadow:0 5px 0 rgba(23,58,107,.30);font-size:19px;font-weight:1000;white-space:nowrap}
+  .kart-power-pill.show{display:flex}
+  .kart-power-pill .pp-icon{font-size:28px;line-height:1}
+  .kart-power-pill.magnet{background:rgba(255,247,207,.97);border-color:#ffb400}
+  /* 第174輪：道具圖鑑（開始畫面）——六個道具大圖示＋一句話，開跑前先看懂 */
+  .item-dex{margin:16px auto 4px;max-width:760px;padding:14px 16px 16px;border:4px solid #173a6b;border-radius:26px;
+    background:linear-gradient(180deg,#ffffff,#eaf6ff);color:#173a6b;box-shadow:0 6px 0 rgba(23,58,107,.28)}
+  .item-dex>small{display:block;font-size:17px;font-weight:1000;letter-spacing:.14em;color:#287a3d}
+  .item-dex h2{margin:2px 0 12px;font-size:30px;line-height:1.1;font-weight:1000}
+  .item-dex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .dex-card{padding:12px 8px 11px;border:3px solid #173a6b;border-radius:20px;background:#fff7cf;text-align:center}
+  .dex-card .dex-icon{display:block;font-size:56px;line-height:1.05}
+  .dex-card b{display:block;margin-top:4px;font-size:20px;line-height:1.15;font-weight:1000}
+  .dex-card span{display:block;margin-top:3px;font-size:15px;line-height:1.35;font-weight:900;color:#33506f}
+  .dex-card.magnet{background:#fff3d6}.dex-card.shield{background:#e3f2ff}
+  @media (max-width:640px){
+    .kart-power-pill{left:max(10px,env(safe-area-inset-left));top:calc(max(12px,env(safe-area-inset-top)) + 130px);
+      font-size:16px;padding:5px 13px 6px 9px;border-width:3px}
+    .kart-power-pill .pp-icon{font-size:23px}
+    .item-dex{padding:11px 10px 12px;border-width:3px;border-radius:22px}
+    .item-dex h2{font-size:24px}.item-dex-grid{gap:8px}
+    .dex-card{padding:9px 5px 8px;border-width:2.5px;border-radius:16px}
+    .dex-card .dex-icon{font-size:42px}.dex-card b{font-size:16.5px}.dex-card span{font-size:13px}
+  }
   /* 第127輪：起跑燈號——紅→黃→綠大燈＋GO，一眼看懂何時起步 */
   .start-lights{position:fixed;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 86px);z-index:9;
     transform:translateX(-50%);pointer-events:none;text-align:center;
@@ -2239,6 +2267,38 @@
     .modebtn-big{min-height:126px}
   }
   @media (prefers-reduced-motion:reduce){.kart-star-music .star-music-icon{animation:none!important}}
+  /* 第171輪：暫停大按鈕選單——繼續／重來／回開始三顆大按鈕，彼此分開清楚 */
+  .pause-menu{position:fixed;inset:0;z-index:12;display:grid;place-items:center;
+    padding:18px 18px calc(max(14px,env(safe-area-inset-bottom)) + 196px);
+    background:rgba(23,58,107,.42);box-sizing:border-box}
+  .pause-menu[hidden]{display:none}
+  .pause-card{width:min(460px,calc(100vw - 36px));max-height:100%;overflow-y:auto;box-sizing:border-box;
+    text-align:center;padding:24px 26px 28px;border-radius:34px;color:#173a6b;
+    background:rgba(255,255,255,.98);border:5px solid #173a6b;
+    box-shadow:0 10px 0 rgba(23,58,107,.34),0 24px 50px rgba(23,58,107,.30)}
+  .pause-card .pause-icon{display:block;font-size:58px;line-height:1}
+  .pause-card h2{margin:6px 0 4px;font-size:42px;line-height:1.1;font-weight:1000}
+  .pause-card p{margin:0 0 20px;font-size:17px;font-weight:900;color:#33506f}
+  .pause-actions{display:grid;gap:16px}
+  .pause-btn{min-height:82px;border:5px solid #173a6b;border-radius:26px;cursor:pointer;
+    font-family:inherit;font-size:29px;font-weight:1000;line-height:1.15;color:#fff;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    padding:12px 18px;box-shadow:0 7px 0 rgba(23,58,107,.38)}
+  .pause-btn small{font-size:15px;font-weight:900;opacity:.94}
+  .pause-btn.resume{background:linear-gradient(180deg,#63d65a,#27a83e)}
+  .pause-btn.restart{background:linear-gradient(180deg,#ffb84f,#ff8a00)}
+  .pause-btn.tostart{background:linear-gradient(180deg,#8fd8ff,#35a7e8);color:#173a6b}
+  .pause-btn:hover{transform:translateY(-2px)}
+  .pause-btn:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(23,58,107,.38)}
+  .pause-btn:focus-visible{outline:5px solid #ffb400;outline-offset:4px}
+  @media (max-width:640px){
+    .pause-menu{padding:12px 12px calc(max(12px,env(safe-area-inset-bottom)) + 178px)}
+    .pause-card{padding:18px 18px 22px;border-width:4px;border-radius:28px}
+    .pause-card .pause-icon{font-size:46px}.pause-card h2{font-size:34px}
+    .pause-card p{font-size:15px;margin-bottom:16px}
+    .pause-actions{gap:13px}.pause-btn{min-height:72px;font-size:25px;border-width:4px;border-radius:22px}
+    .pause-btn small{font-size:13.5px}
+  }
 
 </style>
 </head>
@@ -2275,6 +2335,7 @@
   <div class="kart-speed"><span id="kartSpeed">0</span> km/h</div>
   <div class="kart-turn-guide" id="kartTurnGuide" aria-hidden="true"><span class="turn-arrow" id="kartTurnArrow">⬅</span><span><b id="kartTurnTitle">左轉</b><small id="kartTurnSub">前方左彎，跟著箭頭轉</small></span></div>
   <div class="kart-catchup" id="kartCatchup" aria-hidden="true">⭐ 追趕加速中</div>
+  <div class="kart-power-pill" id="kartPowerPill" aria-hidden="true"><span class="pp-icon" id="kartPowerIcon">🧲</span><span id="kartPowerText">金幣磁鐵</span></div>
   <div class="kart-star-music" id="kartStarMusic" aria-hidden="true"><span class="star-music-icon" aria-hidden="true">⭐🎵</span><span><b>星星無敵音樂中！</b><small id="kartStarMusicSub">彩虹拖尾 · 撞車也不怕</small><span class="star-meter" aria-hidden="true"><i></i></span></span></div>
   <div class="kart-drift-prompt" id="kartDriftPrompt" aria-hidden="true"><span class="drift-dot" id="kartDriftDot">🔵</span><span><b id="kartDriftTitle">藍火花：繼續漂移</b><small id="kartDriftSub">火花變橘色再放開</small><span class="drift-meter" aria-hidden="true"><i></i></span></span></div>
   <div class="kart-item-card" id="kartItemCard" aria-hidden="true"><span class="item-card-icon" id="kartItemCardIcon">🍄</span><span><b id="kartItemCardName">蘑菇加速</b><small id="kartItemCardHelp">按空白鍵，立刻加速衝刺！</small></span></div>
@@ -2410,6 +2471,19 @@
   </div>
 </section>
 
+<section class="pause-menu" id="pauseMenu" hidden aria-label="暫停選單" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+  <div class="pause-card">
+    <span class="pause-icon" aria-hidden="true">⏸️</span>
+    <h2 id="pauseTitle">暫停了</h2>
+    <p>選一個大按鈕：繼續開、重新開始，或回開始畫面。</p>
+    <div class="pause-actions">
+      <button class="pause-btn resume" id="pauseResumeBtn" type="button">▶ 繼續比賽<small>回到剛才的比賽</small></button>
+      <button class="pause-btn restart" id="pauseRestartBtn" type="button">↻ 重新開始<small>同一場從頭再跑</small></button>
+      <button class="pause-btn tostart" id="pauseStartBtn" type="button">🏁 回開始畫面<small>重新選賽道和模式</small></button>
+    </div>
+  </div>
+</section>
+
 <nav class="navbtns" aria-label="網站導覽">
   <a class="homebtn" href="https://meps110194.github.io/" aria-label="回首頁" title="回首頁">⌂</a>
   <a class="labbtn" href="experiments.html">← 實驗室 POLIK</a>
@@ -2437,6 +2511,18 @@
       <span>空白鍵 用道具 🎁</span>
       <span>Shift＋左右 漂移：🔵藍火花蓄力，🟠橘火花放開加速 💨</span>
     </div>
+    <section class="item-dex" id="itemDex" aria-label="道具圖鑑">
+      <small>🎁 道具圖鑑 · 吃「？道具箱」隨機拿到</small>
+      <h2>六個道具，一看就懂</h2>
+      <div class="item-dex-grid">
+        <div class="dex-card"><span class="dex-icon" aria-hidden="true">🍄</span><b>蘑菇加速</b><span>按空白鍵，立刻加速衝刺！</span></div>
+        <div class="dex-card"><span class="dex-icon" aria-hidden="true">⭐</span><b>星星無敵</b><span>6 秒無敵，撞車也不怕！</span></div>
+        <div class="dex-card"><span class="dex-icon" aria-hidden="true">🍌</span><b>香蕉皮</b><span>丟到後面，滑倒後面的車！</span></div>
+        <div class="dex-card"><span class="dex-icon" aria-hidden="true">🚀</span><b>飛彈</b><span>打前方那台車，讓他打滑！</span></div>
+        <div class="dex-card magnet"><span class="dex-icon" aria-hidden="true">🧲</span><b>金幣磁鐵</b><span>大圈圈把附近金幣吸過來！</span></div>
+        <div class="dex-card shield"><span class="dex-icon" aria-hidden="true">🛡️</span><b>護盾泡泡</b><span>藍色泡泡擋一次香蕉或飛彈！</span></div>
+      </div>
+    </section>
     <section class="weatherbig" id="weatherBigCard" data-weather="clear" aria-label="這一局天氣">
       <div class="wicon" id="weatherBigIcon" aria-hidden="true">☀️</div>
       <div><small>這一局天氣</small><b id="weatherBigName">晴天</b>
@@ -3160,6 +3246,7 @@ const G = {
   finishSlowT:0,finishSlowPending:false,finishSlowLabel:"", // 第160輪：衝線慢動作慶祝
   bestRank:0,bestRankNew:false,slipPromptCache:"", // 第161／162輪：最佳名次／尾流提示
   starMusicT:0,starMusicStep:0, // 第166輪：星星無敵音樂節奏
+  magnetT:0,magnetCoins:0,shieldOn:false,shieldBlocks:0,shieldPopT:0, // 第172／173輪：金幣磁鐵／護盾泡泡
 };
 try{ G.bestRank=clamp(Math.floor(Number(localStorage.getItem("neon-racer-best-rank")||0))||0,0,8); }catch(e){}
 $("bestStart").textContent = G.best.toLocaleString();
@@ -7390,7 +7477,7 @@ function startRace(){
     startLightState:"off",finalLapPopT:0,finishHudCache:"",
     rankPopT:0,rankPopRank:8,rankPopDir:0,lastRankSeen:8,falseStartShowT:0,falseStartSmokeT:0,coinPopT:0,coinHudCache:-1,
     enemyShellT:16,enemyShell:null,enemyShellDodges:0,enemyShellHits:0,grassActive:false,grassParticleT:0,
-    perfectStartT:0,perfectStartShowT:0,perfectStarts:0,passCombo:0,passComboAt:-99,comboPopT:0,comboPopN:0,maxPassCombo:0,itemChain:0,itemChainAt:-99,itemChainPopT:0,itemChainBonusPts:0,maxItemChain:0,crowdCheerT:0,crowdCheers:0,finishSlowT:0,finishSlowPending:false,finishSlowLabel:"",bestRankNew:false,slipPromptCache:"",starMusicT:0,starMusicStep:0}); // 卡丁道具／第124–129／148–166輪重置
+    perfectStartT:0,perfectStartShowT:0,perfectStarts:0,passCombo:0,passComboAt:-99,comboPopT:0,comboPopN:0,maxPassCombo:0,itemChain:0,itemChainAt:-99,itemChainPopT:0,itemChainBonusPts:0,maxItemChain:0,crowdCheerT:0,crowdCheers:0,finishSlowT:0,finishSlowPending:false,finishSlowLabel:"",bestRankNew:false,slipPromptCache:"",starMusicT:0,starMusicStep:0,magnetT:0,magnetCoins:0,shieldOn:false,shieldBlocks:0,shieldPopT:0}); // 卡丁道具／第124–129／148–166輪重置
   if(G.weatherRadar&&G.weatherRadar.sequence&&G.weatherRadar.sequence.length){
     G.weatherTimer=G.weatherRadar.sequence[0].eta; G.weatherPending=G.weatherRadar.sequence[0].weather;
   }
@@ -8281,17 +8368,55 @@ canvas.addEventListener("wheel",e=>{
   e.preventDefault(); zoomPhoto(e.deltaY<0?1.10:1/1.10);
 },{passive:false});
 
+/* 第171輪：暫停大按鈕選單——只在暫停時顯示，繼續／重來／回開始分開清楚 */
+function renderPauseMenu(){
+  const menu=$("pauseMenu"); if(!menu) return false;
+  const show=G.mode==="paused";
+  if(menu.hidden===show) menu.hidden=!show; // 只在狀態改變時寫 DOM
+  return show;
+}
+function restartFromPause(){
+  if(G.mode!=="paused") return false;
+  closePhotoMode(); renderPhotoBar();
+  if(G.raceMode==="duo"||G.pausedFrom==="duo"||G.pausedFrom==="duo-countdown") startDuoRace();
+  else startRace(); // 錦標賽重跑這一場，場次不跳號
+  renderPauseMenu();
+  return true;
+}
+function goToStartScreen(){
+  if(G.mode!=="paused" && G.mode!=="over" && G.mode!=="duo-over") return false;
+  closePhotoMode(); stopMusic(); stopVoice();
+  if(G.tournament&&G.tournament.active){ G.tournament.active=false; G.tournament.leg=0; G.tournament.scores=[]; G.tournament.total=0; G.tournament.rewarded=false; }
+  for(const k in keys) keys[k]=false;
+  els.end.hidden=true; els.start.hidden=false; G.mode="menu";
+  const duoEnd=$("duoEndScreen"); if(duoEnd) duoEnd.hidden=true;
+  const replay=$("replayBar"); if(replay) replay.hidden=true;
+  $("practiceEndBtn").hidden=true;
+  $("pauseBtn").textContent="⏸";
+  document.body.classList.remove("playing","duo"); applyDetailHudClass();
+  renderPhotoBar(); renderPauseMenu();
+  if(typeof renderTournamentStatus==="function") renderTournamentStatus();
+  if(typeof renderGarage==="function") renderGarage();
+  if(typeof renderChallenge==="function") renderChallenge();
+  return true;
+}
 function togglePause(){
   if(G.mode==="playing"||G.mode==="countdown"||G.mode==="duo"||G.mode==="duo-countdown"){
     G.pausedFrom=G.mode; G.mode="paused"; els.warn.hidden=true; G.warnText="";
     stopMusic(); stopVoice();                       // 第15輪暫停停音樂；第51輪暫停停語音
-    $("pauseBtn").textContent="▶"; toast(G.raceMode==="duo"?"暫停":"暫停 · 可開啟攝影模式拍照");
+    $("pauseBtn").textContent="▶"; toast(G.raceMode==="duo"?"暫停":"暫停 · 選大按鈕繼續、重來或回開始");
     renderPhotoBar(); // 第102輪：暫停顯示攝影列
+    renderPauseMenu(); // 第171輪
+    const resume=$("pauseResumeBtn");
+    if(resume&&typeof resume.focus==="function"){ try{ resume.focus({preventScroll:true}); }catch(e){} }
   }
-  else if(G.mode==="paused"){ closePhotoMode(); G.mode=G.pausedFrom; renderPhotoBar(); $("pauseBtn").textContent="⏸";
+  else if(G.mode==="paused"){ closePhotoMode(); G.mode=G.pausedFrom; renderPhotoBar(); renderPauseMenu(); $("pauseBtn").textContent="⏸";
     if(G.mode==="playing"||G.mode==="duo") startMusic(); } // 第15輪／第40輪：繼續比賽音樂回來；第102輪關攝影
   if(engineGain) engineGain.gain.value=0;
 }
+$("pauseResumeBtn").addEventListener("click",()=>{ if(G.mode==="paused") togglePause(); });
+$("pauseRestartBtn").addEventListener("click",restartFromPause);
+$("pauseStartBtn").addEventListener("click",goToStartScreen);
 /* 第1輪：切換分頁／視窗隱藏／失去焦點時自動暫停，回來不會已經撞車 */
 document.addEventListener("visibilitychange",()=>{
   if(document.hidden && G.mode==="replay") endReplay(); // 第36輪：切走就回結算
@@ -8744,7 +8869,7 @@ function gameOver(){
     checkAchievements(); // 第12輪：結束前補查成就
   }
   closePhotoMode(); renderPhotoBar(); // 第102輪：結算關攝影
-  G.mode="over"; G.drsOpen=false; G.drsCharge=0; G.radioT=0; els.countdown.hidden=true; hideStartLights(); G.rankPopT=0; G.finalLapPopT=0; G.playerSpinT=0; G.itemChainPopT=0; G.crowdCheerT=0; // 第76／78／158／159輪結算收起 els.warn.hidden=true; G.warnText="";
+  G.mode="over"; G.drsOpen=false; G.drsCharge=0; G.radioT=0; els.countdown.hidden=true; hideStartLights(); G.rankPopT=0; G.finalLapPopT=0; G.playerSpinT=0; G.magnetT=0; G.shieldOn=false; G.shieldPopT=0; G.itemChainPopT=0; G.crowdCheerT=0; // 第76／78／158／159輪結算收起 els.warn.hidden=true; G.warnText="";
   G.tutorial.active=false; renderTutorial(); // 第55輪：結算收起教學
   /* 第36輪：把最後 10 秒記錄凍結給結算回放用 */
   G.replayData=G.replayBuf.filter(f=>f.t>=G.raceT-10.05);
@@ -9174,6 +9299,8 @@ const KART_ITEMS={
   star:{icon:"⭐",name:"星星無敵",help:"按空白鍵，6 秒無敵撞車不怕！"},
   banana:{icon:"🍌",name:"香蕉皮",help:"按空白鍵，把香蕉皮丟到後面！"},
   shell:{icon:"🚀",name:"飛彈",help:"按空白鍵，飛彈會打前方車！"},
+  magnet:{icon:"🧲",name:"金幣磁鐵",help:"按空白鍵，大圈圈把附近金幣吸過來！"}, // 第172輪
+  shield:{icon:"🛡️",name:"護盾泡泡",help:"按空白鍵，藍色泡泡擋一次香蕉或飛彈！"}, // 第173輪
 };
 function giveKartItem(force,forceCount){
   const ids=Object.keys(KART_ITEMS);
@@ -9181,13 +9308,13 @@ function giveKartItem(force,forceCount){
   let id=force;
   if(!id){
     const r=Math.random();
-    id=G.rank>=6?(r<0.38?"star":r<0.72?"mushroom":r<0.88?"shell":"banana")
-      :G.rank>=3?(r<0.34?"mushroom":r<0.62?"shell":r<0.84?"banana":"star")
-      :(r<0.42?"banana":r<0.74?"shell":r<0.92?"mushroom":"star");
+    id=G.rank>=6?(r<0.30?"star":r<0.55?"mushroom":r<0.70?"magnet":r<0.82?"shield":r<0.93?"shell":"banana")
+      :G.rank>=3?(r<0.26?"mushroom":r<0.46?"shell":r<0.62?"banana":r<0.78?"magnet":r<0.90?"shield":"star")
+      :(r<0.30?"banana":r<0.52?"shell":r<0.68?"shield":r<0.82?"magnet":r<0.94?"mushroom":"star"); // 第172／173輪新道具入池
   }
   G.kartItem=id; G.kartBoxesGot++;
   // 第132輪：蘑菇／香蕉／飛彈有機會拿到 3 次，星星固定 1 次；剩餘次數大字顯示
-  G.kartItemCount=id==="star"?1:clamp(Math.floor(Number(forceCount)||0)||
+  G.kartItemCount=(id==="star"||id==="magnet"||id==="shield")?1:clamp(Math.floor(Number(forceCount)||0)||
     (Math.random()<0.30?3:1),1,3);
   G.kartItemCardId=id; G.kartItemCardT=2.6; // 第125輪：大圖示＋一句話，短暫顯示不擋路
   beep(880,.12,"triangle",.13,1320);
@@ -9218,9 +9345,50 @@ function bananaVisualState(hazard,scale,time,lowQuality){
     ring:hazard?0.72*pulse:0,innerRing:hazard?0.52*(2-pulse):0,
     badge:hazard?Math.max(15,34*p):0,label:hazard&&p>0.16};
 }
+/* 第169輪：蘑菇加速火焰大拖尾——三層大火焰＋火星，lowQ 減少火星不加陰影 */
+function mushroomFlameState(mushroomT,lowQuality,time){
+  const left=Math.max(0,Number(mushroomT)||0);
+  const flicker=lowQuality?1:1+Math.sin((Number(time)||0)*27)*0.09+Math.sin((Number(time)||0)*43)*0.04;
+  return {show:left>0,left,length:1.95*flicker,width:0.30,layers:3,
+    sparks:lowQuality?4:12,glow:!lowQuality};
+}
+/* 第170輪：飛彈鎖定——拿著飛彈或飛彈飛行中，框住前方最適合打的那台車 */
+function missileLockState(){
+  const holding=G.kartItem==="shell";
+  const flying=(G.shells||[]).find(sh=>sh&&!sh.dead);
+  if(G.mode!=="playing" || G.raceMode==="duo" || (!holding&&!flying))
+    return {show:false,target:null,ready:false,label:""};
+  if(flying&&flying.target&&(G.traffic||[]).includes(flying.target)&&flying.target.z>flying.z-0.05)
+    return {show:true,target:flying.target,ready:false,label:"🚀 鎖定中！"};
+  const fromX=flying?flying.x:G.playerX, fromZ=flying?flying.z:0.04;
+  const target=(G.traffic||[])
+    .filter(c=>c&&!c.passed&&!(c.spinT>0)&&c.z>fromZ+0.03&&c.z<0.98&&Math.abs(c.x-fromX)<=0.62)
+    .sort((a,b)=>(a.z+Math.abs(a.x-fromX)*0.35)-(b.z+Math.abs(b.x-fromX)*0.35))[0]||null;
+  return {show:!!target,target,ready:holding,
+    label:holding?"🎯 鎖定！按空白鍵發射":"🚀 鎖定中！"};
+}
+/* 第172輪：金幣磁鐵狀態——大圈半徑與剩餘時間共用判定，lowQ 只減火花 */
+function magnetState(magnetT,lowQuality){
+  const left=Math.max(0,Number(magnetT)||0);
+  return {show:left>0,left,pct:clamp(left/8*100,0,100),radiusX:0.92,radiusZ:0.62,
+    sparkles:lowQuality?4:10,icon:"🧲",title:"金幣磁鐵！",
+    sub:left>0?("附近金幣飛過來 · 還剩 "+Math.ceil(left)+" 秒"):""};
+}
+/* 第173輪：護盾泡泡——擋一次香蕉皮或後方飛彈；星星／無敵先擋，不浪費泡泡 */
+function consumeShield(kind){
+  if(!G.shieldOn) return false;
+  G.shieldOn=false; G.shieldBlocks=(G.shieldBlocks||0)+1; G.shieldPopT=0.65;
+  const pts=award(80);
+  toast("🛡️ 護盾泡泡擋下"+(kind==="shell"?"飛彈":"香蕉皮")+"！泡泡破了 +"+pts,1800);
+  beep(1174,.16,"triangle",.13,1760);
+  if(settings.shake && navigator.vibrate) navigator.vibrate(60);
+  syncKartHud();
+  return true;
+}
 function useKartItem(){
   if(G.mode!=="playing" || G.raceMode==="duo" || !G.kartItem) return false;
   const id=G.kartItem; G.kartItemUses++;
+  const shellLock=id==="shell"?missileLockState():null; // 第170輪：清道具格前先記住紅框目標
   /* 第158輪：5 秒內連用道具累積連用數，第 2 個起給獎勵並跳大字 */
   G.itemChain=(G.t-(G.itemChainAt||-99)<=5)?(G.itemChain||0)+1:1;
   G.itemChainAt=G.t; G.maxItemChain=Math.max(G.maxItemChain||0,G.itemChain);
@@ -9244,8 +9412,14 @@ function useKartItem(){
     G.bananas.push({x:G.playerX,z:-0.02,hit:false,hazard:false}); // 自己丟的在後面，不會害到自己
     toast("🍌 香蕉皮丟在後面了！",1400); beep(520,.12,"sine",.11,760);
   }else if(id==="shell"){
-    G.shells.push({x:G.playerX,z:0.10,speed:G.speed+150});
+    G.shells.push({x:G.playerX,z:0.10,speed:G.speed+150,target:(shellLock&&shellLock.target)||null});
     toast("🚀 飛彈發射！打前方車！",1400); beep(440,.18,"sawtooth",.10,1180);
+  }else if(id==="magnet"){ // 第172輪
+    G.magnetT=8;
+    toast("🧲 金幣磁鐵！附近金幣飛過來！",1800); beep(784,.16,"triangle",.13,1568);
+  }else if(id==="shield"){ // 第173輪
+    G.shieldOn=true;
+    toast("🛡️ 護盾泡泡包住車子了！擋一次香蕉或飛彈",1800); beep(988,.16,"sine",.12,1480);
   }
   if(settings.shake && navigator.vibrate) navigator.vibrate(45);
   syncKartHud();
@@ -9337,6 +9511,7 @@ function updateEnemyShell(dt){
   G.enemyShell=null; G.enemyShellT=rand(18,28); // 下一發至少隔 18 秒，不塞畫面
   if(G.starT>0 || G.invincible>0){
     const pts=award(80); toast("⭐ 擋下後面飛彈！+"+pts,1500); beep(1046,.14,"triangle",.12,1568);
+  }else if(Math.abs(G.playerX-sh.x)<0.38 && consumeShield("shell")){ // 第173輪：泡泡擋飛彈
   }else if(Math.abs(G.playerX-sh.x)>=0.38){
     G.enemyShellDodges++; const pts=award(100); bumpCombo();
     toast("🚀 閃開飛彈！漂亮 +"+pts,1600); beep(988,.13,"sine",.11,1480);
@@ -9366,6 +9541,19 @@ function updateKartItems(dt){
   G.playerSpinT=Math.max(0,(G.playerSpinT||0)-dt); // 第131輪：壓香蕉打滑計時
   G.starT=Math.max(0,(G.starT||0)-dt);
   G.mushroomT=Math.max(0,(G.mushroomT||0)-dt);
+  G.magnetT=Math.max(0,(G.magnetT||0)-dt); // 第172輪
+  G.shieldPopT=Math.max(0,(G.shieldPopT||0)-dt); // 第173輪泡泡破掉動畫
+  if(G.magnetT>0){ // 第172輪：大圈內的金幣飛向玩家，下一幀由金幣收集判定吃掉
+    const ms=magnetState(G.magnetT,lowQ);
+    for(const coin of G.coinsArr){
+      if(coin.taken || coin.z<-0.02 || coin.z>ms.radiusZ) continue;
+      if(Math.abs(coin.x-G.playerX)>ms.radiusX) continue;
+      coin.magnet=true;
+      coin.x+=(G.playerX-coin.x)*Math.min(1,dt*4.2);
+      coin.z+=(0.045-coin.z)*Math.min(1,dt*2.6);
+      if(Math.abs(coin.x-G.playerX)<0.05) coin.x=G.playerX;
+    }
+  }
   G.kartDriftBoostT=Math.max(0,(G.kartDriftBoostT||0)-dt);
   if(G.starT>0) G.invincible=Math.max(G.invincible,0.25);
   /* 第166輪：星星期間播放輕快五聲音階，和上方 ⭐🎵 圖示同步；關音效時只留圖示 */
@@ -9394,7 +9582,7 @@ function updateKartItems(dt){
       G.kartBoxRespawnTotal=Math.max(0.1,G.kartBoxT);
       G.kartBoxRespawnT=G.kartBoxRespawnTotal;
       if(!G.kartItem) giveKartItem();
-      else if(G.kartItem!=="star" && (G.kartItemCount||1)<3){ // 第132輪：同格補次數，最多 3 次
+      else if(!["star","magnet","shield"].includes(G.kartItem) && (G.kartItemCount||1)<3){ // 第132輪：同格補次數，最多 3 次
         G.kartItemCount=(G.kartItemCount||1)+1; G.kartBoxesGot++;
         toast(KART_ITEMS[G.kartItem].icon+" 道具補充！還可以用 "+G.kartItemCount+" 次",1400);
         beep(1046,.12,"triangle",.12,1568); syncKartHud();
@@ -9422,6 +9610,7 @@ function updateKartItems(dt){
         b.hit=true; b.passed=true;
         if(G.starT>0||G.invincible>0){
           const pts=award(80); toast("⭐ 撞飛香蕉皮！+"+pts,1400); beep(988,.12,"triangle",.12,1480);
+        }else if(consumeShield("banana")){ // 第173輪：泡泡擋香蕉皮，不打滑
         }else{
           G.bananaSlips++; G.playerSpinT=1.1; G.combo=0; G.shake=Math.max(G.shake,0.65);
           G.speed*=0.48; G.boostPressure*=0.4;
@@ -9448,8 +9637,10 @@ function updateKartItems(dt){
   // 飛彈往前飛，自動找同車道附近第一台車
   for(const sh of G.shells){
     sh.z+=((sh.speed-G.speed)/3.6)*dt/95+dt*0.55;
-    const target=G.traffic.filter(c=>c.z>sh.z-0.03&&c.z<sh.z+0.16&&Math.abs(c.x-sh.x)<0.55)
-      .sort((a,b)=>a.z-b.z)[0];
+    const target=(sh.target&&G.traffic.includes(sh.target)&&sh.target.z>sh.z-0.03&&sh.target.z<sh.z+0.30)
+      ? sh.target // 第170輪：優先追紅框鎖定的車
+      : G.traffic.filter(c=>c.z>sh.z-0.03&&c.z<sh.z+0.16&&Math.abs(c.x-sh.x)<0.55)
+        .sort((a,b)=>a.z-b.z)[0];
     if(target){
       sh.x+=(target.x-sh.x)*Math.min(1,dt*7);
       if(Math.abs(target.z-sh.z)<0.045 && Math.abs(target.x-sh.x)<0.36){
@@ -9829,6 +10020,21 @@ function syncKartHud(){
     starMusicEl.setAttribute("aria-hidden",showStarMusic?"false":"true");
     starMusicEl.style.setProperty("--star-left",starInfo.pct.toFixed(1)+"%");
     if(showStarMusic) document.getElementById("kartStarMusicSub").textContent=starInfo.sub;
+  }
+  /* 第172／173輪：磁鐵／護盾小藥丸，只在生效時出現 */
+  const powerEl=document.getElementById("kartPowerPill");
+  if(powerEl){
+    const ms=magnetState(G.magnetT,lowQ);
+    const showPower=G.mode==="playing" && G.raceMode!=="duo" && (ms.show||G.shieldOn);
+    powerEl.classList.toggle("show",!!showPower);
+    powerEl.classList.toggle("magnet",!!(showPower&&ms.show));
+    powerEl.setAttribute("aria-hidden",showPower?"false":"true");
+    if(showPower){
+      document.getElementById("kartPowerIcon").textContent=ms.show?"🧲":"🛡️";
+      document.getElementById("kartPowerText").textContent=ms.show
+        ?("金幣磁鐵 "+Math.ceil(ms.left)+" 秒")
+        :"護盾泡泡保護中";
+    }
   }
   /* 第145輪：漂移大提示——只在蓄力時出現，藍／橘一看就懂 */
   const driftPrompt=document.getElementById("kartDriftPrompt");
@@ -10477,7 +10683,7 @@ function update(dt){
       coin.counted=true; settleCoinRoute(coin,false);
     }
     if(!coin.taken && coin.z>0.01 && coin.z<0.075 && Math.abs(coin.x-G.playerX)<0.3){
-      coin.taken=true; coin.counted=true; G.coins++; G.coinPopT=0.38; bumpCombo(); // 第149輪：金幣藥丸跳動
+      coin.taken=true; coin.counted=true; G.coins++; if(coin.magnet) G.magnetCoins=(G.magnetCoins||0)+1; G.coinPopT=0.38; // 第172輪 bumpCombo(); // 第149輪：金幣藥丸跳動
       settleCoinRoute(coin,true); // 第130輪
       if(!isPractice()){ bank++; saveBank(); } // 第16輪金幣存銀行；第47輪練習不刷金幣
       if(G.rank===1) G.leadPressure=clamp(G.leadPressure-1.2,0,100);
@@ -10693,6 +10899,7 @@ function update(dt){
   syncHUD(); syncKartHud();
 }
 function syncHUD(){
+  renderPauseMenu(); // 第171輪：暫停選單跟著模式走，結算／重開自動收起
   if(detailHudVisible()) renderDashboard(); // 第58輪：圓表指針與轉速同步（簡潔模式不更新隱藏儀表）
   els.speed.textContent = Math.round(G.speed);
   els.score.textContent = Math.floor(G.score).toLocaleString();
@@ -10980,6 +11187,38 @@ function drawCar(x,y,w,color,isPlayer,tilt,type,boostOn,showIdentity){ // 第69�
         ctx.beginPath(); ctx.arc(0,-h*0.2,w*0.72,0,Math.PI*2); ctx.fill(); }
       ctx.restore();
     }
+    if(isPlayer && G.mushroomT>0){ // 第169輪：蘑菇大火焰拖尾（在車身後面畫，不擋前方賽道）
+      const mf=mushroomFlameState(G.mushroomT,lowQ,G.t);
+      ctx.save(); ctx.lineJoin="round";
+      if(mf.glow){ ctx.shadowColor="#ff8a00"; ctx.shadowBlur=Math.min(26,w*0.16); }
+      const flameLayers=[
+        {scale:1.00,color:"rgba(255,59,48,.92)"},
+        {scale:0.74,color:"rgba(255,138,0,.96)"},
+        {scale:0.46,color:"rgba(255,214,64,.98)"},
+        {scale:0.24,color:"rgba(255,255,230,.98)"}];
+      for(const layer of flameLayers){
+        const len=h*mf.length*layer.scale, wid=w*mf.width*layer.scale;
+        ctx.fillStyle=layer.color;
+        for(const sx of [-0.20,0,0.20]){
+          const sway=lowQ?0:Math.sin(G.t*24+sx*9)*w*0.035*layer.scale;
+          ctx.beginPath();
+          ctx.moveTo(sx*w-wid/2,h*0.34);
+          ctx.quadraticCurveTo(sx*w-wid*0.34,h*0.34+len*0.55,sx*w+sway,h*0.34+len);
+          ctx.quadraticCurveTo(sx*w+wid*0.34,h*0.34+len*0.55,sx*w+wid/2,h*0.34);
+          ctx.closePath(); ctx.fill();
+        }
+      }
+      ctx.shadowBlur=0;
+      for(let i=0;i<mf.sparks;i++){ // 火星往後飛，確定性位置不亂閃
+        const phase=((G.t*2.8+i/mf.sparks)%1);
+        const sx=Math.sin(i*2.71)*w*0.34*(0.4+phase);
+        const sy=h*0.48+phase*h*1.55, sr=Math.max(2,w*0.045*(1-phase*0.65));
+        ctx.fillStyle=i%3===0?"#fff3b0":(i%3===1?"#ffb400":"#ff6b35");
+        ctx.globalAlpha=1-phase*0.75;
+        ctx.beginPath(); ctx.arc(sx,sy,sr,0,Math.PI*2); ctx.fill();
+      }
+      ctx.globalAlpha=1; ctx.restore();
+    }
     // 大輪子
     for(const sx of [-1,1]){
       ctx.fillStyle="#151515";
@@ -11023,7 +11262,7 @@ function drawCar(x,y,w,color,isPlayer,tilt,type,boostOn,showIdentity){ // 第69�
       ctx.fillStyle="#90a4ae"; ctx.beginPath(); ctx.ellipse(sx*w,h*0.38,w*0.065,h*0.065,0,0,Math.PI*2); ctx.fill();
       ctx.fillStyle="#263238"; ctx.beginPath(); ctx.ellipse(sx*w,h*0.38,w*0.038,h*0.04,0,0,Math.PI*2); ctx.fill();
     }
-    if(isPlayer && (G.boosting||G.mushroomT>0||G.kartDriftBoostT>0||G.padBoostT>0||G.perfectStartT>0)){ // 第153輪完美起跑火焰
+    if(isPlayer && (G.boosting||G.kartDriftBoostT>0||G.padBoostT>0||G.perfectStartT>0)){ // 第153輪完美起跑火焰；蘑菇改第169輪大拖尾
       for(const sx of [-0.20,0.20]){
         const fl=h*(0.62+Math.random()*0.45);
         const fg=ctx.createLinearGradient(0,h*0.42,0,h*0.42+fl);
@@ -12527,6 +12766,7 @@ function draw(){
     ctx.restore();
   }
   // 車流（遠到近）
+  const missileLock=missileLockState(); // 第170輪：飛彈紅色鎖定框目標
   for(const c of [...G.traffic].sort((a,b)=>b.z-a.z)){
     const p=project(c.x,c.z);
     const w=Math.max(4,Math.min(W*0.36,340)*p.s);
@@ -12596,6 +12836,41 @@ function draw(){
         if(big){ ctx.fillStyle="#33506f"; ctx.font="900 "+(fs*0.78)+"px sans-serif";
           ctx.fillText(line2,lx+tw/2,ly+fs*1.78+0.5); }
       }
+    }
+    if(missileLock.show && c===missileLock.target && w>16){ // 第170輪：紅色四角鎖定框＋大字提示
+      const pulse=lowQ?1:1+Math.sin(G.t*7)*0.045;
+      const bw=w*1.34*pulse, bh=w*1.02*pulse, cx=p.x, cy=p.y-w*0.24;
+      const corner=Math.max(12,bw*0.24), lw=Math.max(4,w*0.045);
+      ctx.save(); ctx.lineCap="round"; ctx.lineJoin="round";
+      ctx.strokeStyle="#ffffff"; ctx.lineWidth=lw+5;
+      for(const [dx,dy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){
+        ctx.beginPath();
+        ctx.moveTo(cx+dx*bw/2-dx*corner,cy+dy*bh/2);
+        ctx.lineTo(cx+dx*bw/2,cy+dy*bh/2);
+        ctx.lineTo(cx+dx*bw/2,cy+dy*bh/2-dy*corner);
+        ctx.stroke();
+      }
+      ctx.strokeStyle="#e33b47"; ctx.lineWidth=lw;
+      if(!lowQ){ ctx.shadowColor="rgba(227,59,71,.75)"; ctx.shadowBlur=12; }
+      for(const [dx,dy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){
+        ctx.beginPath();
+        ctx.moveTo(cx+dx*bw/2-dx*corner,cy+dy*bh/2);
+        ctx.lineTo(cx+dx*bw/2,cy+dy*bh/2);
+        ctx.lineTo(cx+dx*bw/2,cy+dy*bh/2-dy*corner);
+        ctx.stroke();
+      }
+      ctx.shadowBlur=0;
+      if(w>52){
+        const fs=clamp(w*0.14,16,27);
+        ctx.font="1000 "+fs+"px sans-serif";
+        const tw=ctx.measureText(missileLock.label).width+fs*1.2, th=fs*1.65;
+        const lx=clamp(cx-tw/2,4,Math.max(4,W-tw-4)), ly=Math.max(4,cy-bh/2-th-8);
+        ctx.fillStyle="#fff1f2"; roundRect(lx,ly,tw,th,th/2); ctx.fill();
+        ctx.strokeStyle="#e33b47"; ctx.lineWidth=Math.max(3,fs*0.17); ctx.stroke();
+        ctx.fillStyle="#b42335"; ctx.textAlign="center"; ctx.textBaseline="middle";
+        ctx.fillText(missileLock.label,lx+tw/2,ly+th/2+1);
+      }
+      ctx.restore();
     }
   }
   // 第6輪：漂移煙霧
@@ -12784,9 +13059,52 @@ function draw(){
   {
     const pw=Math.min(W*0.44,390);
     const px=W/2 + G.steer*pw*0.05, py=H*0.885;
+    if(G.magnetT>0 && G.mode==="playing"){ // 第172輪：金幣磁鐵大圈（地面金色虛線圈＋🧲）
+      const ms=magnetState(G.magnetT,lowQ);
+      ctx.save(); ctx.translate(px,py-pw*0.06);
+      ctx.strokeStyle="rgba(255,180,0,.92)"; ctx.lineWidth=Math.max(4,pw*0.022); ctx.lineCap="round";
+      ctx.setLineDash(lowQ?[14,10]:[20,13]); ctx.lineDashOffset=lowQ?0:-G.t*70;
+      ctx.beginPath(); ctx.ellipse(0,0,pw*0.92,pw*0.44,0,0,Math.PI*2); ctx.stroke();
+      ctx.setLineDash([]); ctx.strokeStyle="rgba(255,214,64,.55)"; ctx.lineWidth=Math.max(2,pw*0.012);
+      ctx.beginPath(); ctx.ellipse(0,0,pw*0.74,pw*0.35,0,0,Math.PI*2); ctx.stroke();
+      ctx.fillStyle="#173a6b"; ctx.font="1000 "+Math.max(15,pw*0.075)+"px sans-serif";
+      ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText("🧲 "+Math.ceil(ms.left),0,-pw*0.52);
+      for(let i=0;i<ms.sparkles;i++){ // 金幣色火花沿圈跑，確定性位置
+        const a=G.t*2.4+i/ms.sparkles*Math.PI*2;
+        ctx.fillStyle=i%2?"#ffd23f":"#fff3b0";
+        ctx.beginPath(); ctx.arc(Math.cos(a)*pw*0.92,Math.sin(a)*pw*0.44,Math.max(2.5,pw*0.016),0,Math.PI*2); ctx.fill();
+      }
+      ctx.restore();
+    }
     ctx.save(); ctx.globalAlpha=blinkOff?0.35:1;
     drawCar(px,py,pw,G.carColor,true,G.steer*0.055+(G.playerSpinT>0?Math.sin(G.t*16)*0.38:0),G.carType); // 第37／131輪：玩家車＋打滑旋轉
     ctx.restore();
+    if((G.shieldOn||G.shieldPopT>0) && G.raceMode!=="duo"){ // 第173輪：藍色護盾泡泡包住整台車
+      const pop=G.shieldOn?0:clamp(1-(G.shieldPopT||0)/0.65,0,1);
+      const pulse=lowQ?1:1+Math.sin(G.t*4)*0.018;
+      const rx=pw*0.72*pulse*(1+pop*0.35), ry=pw*0.62*pulse*(1+pop*0.35);
+      ctx.save(); ctx.translate(px,py-pw*0.30);
+      ctx.globalAlpha=G.shieldOn?1:Math.max(0,1-pop);
+      const bg=ctx.createRadialGradient(-rx*0.35,-ry*0.45,4,0,0,rx);
+      bg.addColorStop(0,"rgba(255,255,255,.38)"); bg.addColorStop(0.55,"rgba(110,200,255,.16)");
+      bg.addColorStop(1,"rgba(40,140,255,.30)");
+      ctx.fillStyle=bg; ctx.beginPath(); ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle="rgba(70,170,255,.95)"; ctx.lineWidth=Math.max(3,pw*0.018); ctx.stroke();
+      ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.lineWidth=Math.max(2.5,pw*0.014); ctx.lineCap="round";
+      ctx.beginPath(); ctx.ellipse(0,0,rx*0.82,ry*0.82,0,Math.PI*1.08,Math.PI*1.52); ctx.stroke();
+      if(pop>0){ // 泡泡破掉：藍色小碎片往外飛
+        ctx.fillStyle="#7fd0ff";
+        for(let i=0;i<(lowQ?5:10);i++){
+          const a=i/10*Math.PI*2+0.4;
+          ctx.beginPath(); ctx.arc(Math.cos(a)*rx,Math.sin(a)*ry,Math.max(2,pw*0.018*(1-pop)),0,Math.PI*2); ctx.fill();
+        }
+      }else{
+        ctx.font=Math.max(18,pw*0.10)+"px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+        ctx.fillText("🛡️",rx*0.72,-ry*0.78);
+      }
+      ctx.restore();
+    }
   }
   /* 第74輪：尾流風線（前車後方的氣流往玩家兩側流；lowQ 減半） */
   if(G.slipActive && G.mode==="playing"){
@@ -13260,6 +13578,8 @@ function sanitizeRaceState(){
   G.starT=num(G.starT,0,0,10); G.mushroomT=num(G.mushroomT,0,0,5);
   G.starMusicT=num(G.starMusicT,0,0,2); // 第166輪
   G.starMusicStep=clamp(Math.floor(Number(G.starMusicStep)||0),0,99999);
+  G.magnetT=num(G.magnetT,0,0,12); G.magnetCoins=clamp(Math.floor(Number(G.magnetCoins)||0),0,99999); // 第172輪
+  G.shieldOn=!!G.shieldOn; G.shieldBlocks=clamp(Math.floor(Number(G.shieldBlocks)||0),0,9999); G.shieldPopT=num(G.shieldPopT,0,0,2); // 第173輪
   G.kartDriftCharge=num(G.kartDriftCharge,0,0,2); G.kartDriftBoostT=num(G.kartDriftBoostT,0,0,3);
   if(!Array.isArray(G.speedSamples)) G.speedSamples=[]; // 第66輪
   G.speedSamples=G.speedSamples.filter(s=>s&&Number.isFinite(s.t)&&Number.isFinite(s.speed)).slice(-900);
