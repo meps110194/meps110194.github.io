@@ -146,7 +146,7 @@
   <div class="stats">
     <div class="stat"><small>分數 <span class="en">SCORE</span></small><b id="score">0</b></div>
     <div class="stat"><small>波次 <span class="en">WAVE</span></small><b id="wave">1</b></div>
-    <div class="stat"><small>機體 HP</small><div class="bar" id="hpbar"><i id="hpfill"></i></div></div>
+    <div class="stat"><small>機體 HP <span id="hpnum">100</span></small><div class="bar" id="hpbar"><i id="hpfill"></i></div></div>
     <div class="stat"><small>飛彈 <span class="en">MISSILE</span></small><b id="missiles">◆◆◆◆◆◆</b></div>
   </div>
   <div class="topbtns">
@@ -155,7 +155,7 @@
   </div>
 </div>
 
-<div id="toast" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <nav class="navbtns" aria-label="網站導覽">
   <a class="homebtn" href="https://meps110194.github.io/" aria-label="回首頁" title="回首頁">⌂</a>
@@ -216,12 +216,13 @@ const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 const $ = id => document.getElementById(id);
 const els = {
-  score:$('score'), wave:$('wave'), hpbar:$('hpbar'), hpfill:$('hpfill'),
+  score:$('score'), wave:$('wave'), hpbar:$('hpbar'), hpfill:$('hpfill'), hpnum:$('hpnum'),
   missiles:$('missiles'), toast:$('toast'), menu:$('menu'), pause:$('pause'),
   over:$('over'), menubest:$('menubest'), finalscore:$('finalscore'),
   finalkills:$('finalkills'), finalwave:$('finalwave'), finalbest:$('finalbest'),
   newrecord:$('newrecord'), mutebtn:$('mutebtn')
 };
+const REDUCED=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const lerp=(a,b,t)=>a+(b-a)*t;
 const rand=(a,b)=>a+Math.random()*(b-a);
@@ -237,7 +238,12 @@ function resize(){
 window.addEventListener('resize',resize); resize();
 
 /* ---------- 音效（Web Audio 合成，無外部音檔） ---------- */
-let AC=null, muted=localStorage.getItem('aircombat-muted')==='1';
+/* 安全儲存：某些瀏覽器/內嵌環境封鎖 localStorage 時不能讓整個遊戲掛掉 */
+const store={
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+};
+let AC=null, muted=store.get('aircombat-muted')==='1';
 function audio(){
   if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
   if(AC&&AC.state==='suspended') AC.resume();
@@ -270,7 +276,7 @@ const sMissile=()=>{noise(.7,.16,2400);tone(420,.6,'sawtooth',.06,1250);};
 const sLock =()=>{tone(1560,.09,'square',.07);setTimeout(()=>tone(1560,.09,'square',.07),110);};
 const sPickup=()=>{tone(660,.12,'sine',.14);setTimeout(()=>tone(990,.16,'sine',.14),100);};
 function setMuted(m){
-  muted=m; localStorage.setItem('aircombat-muted',m?'1':'0');
+  muted=m; store.set('aircombat-muted',m?'1':'0');
   els.mutebtn.textContent=m?'🔇':'🔊';
 }
 setMuted(muted);
@@ -279,7 +285,8 @@ els.mutebtn.addEventListener('click',()=>{audio();setMuted(!muted);});
 /* ---------- 遊戲狀態 ---------- */
 const FOCAL=520;               /* 透視焦距：z 越大越遠、越小 */
 let state='menu';              /* menu | playing | paused | over */
-let score=0,kills=0,wave=1,best=+(localStorage.getItem('aircombat-best')||0);
+let score=0,kills=0,wave=1,best=+(store.get('aircombat-best')||0);
+let combo=0,comboTimer=0;      /* 連擊：3 秒內連續擊落有加成分數 */
 let time=0,shake=0,hurtFlash=0,toastTimer=0,hitMark=0;
 const player={x:0,y:-0.15,vx:0,vy:0,roll:0,hp:100,invuln:0,
               fireCd:0,missileCd:0,missiles:6,regen:0,dead:0};
@@ -319,13 +326,14 @@ function updateHUD(){
   els.wave.textContent=wave;
   const hp=clamp(player.hp,0,100);
   els.hpfill.style.width=hp+'%';
+  els.hpnum.textContent=Math.round(hp);
   els.hpbar.classList.toggle('low',hp<=30);
   let m=''; for(let i=0;i<MAXMISSILE;i++) m+= i<player.missiles?'◆':'◇';
   els.missiles.textContent=m;
 }
 
 function resetGame(){
-  score=0;kills=0;wave=1;time=0;shake=0;hurtFlash=0;
+  score=0;kills=0;wave=1;time=0;shake=0;hurtFlash=0;combo=0;comboTimer=0;
   Object.assign(player,{x:0,y:-0.15,vx:0,vy:0,roll:0,hp:100,invuln:0,
     fireCd:0,missileCd:0,missiles:MAXMISSILE,regen:0,dead:0});
   enemies=[];bullets=[];ebullets=[];missiles=[];parts=[];pickups=[];floaters=[];
@@ -428,6 +436,12 @@ function bindHold(id,on,off){
 }
 bindHold('tfire',()=>{touchFire=true;},()=>{touchFire=false;});
 bindHold('tmissile',()=>{ if(state==='playing')fireMissile(); });
+/* 視窗失焦時放開所有輸入，避免 keyup 收不到、戰機自己一直飛/一直射 */
+function clearInputs(){
+  for(const k in keys) keys[k]=false;
+  mouse.down=false; touchFire=false; touchMove=null;
+}
+window.addEventListener('blur',clearInputs);
 
 /* ---------- 戰鬥 ---------- */
 function aimPoint(){
@@ -456,7 +470,8 @@ function lockTarget(){
   return bestE;
 }
 function fireMissile(){
-  if(player.missileCd>0||player.missiles<=0||player.dead) return;
+  if(player.dead||player.missileCd>0) return;
+  if(player.missiles<=0){ toast('飛彈用完了，等待補充'); tone(196,.16,'square',.08,130); return; }
   const target=lockTarget();
   if(!target){ toast('沒有可鎖定的敵機'); return; }
   player.missiles--; player.missileCd=0.9;
@@ -475,9 +490,13 @@ function damagePlayer(dmg){
   }
 }
 function killEnemy(e){
-  e.dead=true; kills++; score+=e.scoreV;
+  e.dead=true; kills++;
+  combo=comboTimer>0?Math.min(10,combo+1):1; comboTimer=3;
+  const bonus=combo>=2?Math.round(e.scoreV*0.1*(combo-1)):0;
+  score+=e.scoreV+bonus;
   explode(e.x,e.y,e.z,e.type==='ace'||e.type==='armor');
-  floater(e.x,e.y+0.18,e.z,'+'+e.scoreV);
+  floater(e.x,e.y+0.18,e.z,'+'+(e.scoreV+bonus));
+  if(combo>=3) floater(e.x,e.y+0.42,e.z,'連擊 x'+combo+'！','#ff9de2');
   sBoom(); shake=Math.min(10,shake+2.5);
   if(Math.random()<0.20) spawnPickup(e.x,e.y,e.z);
   updateHUD();
@@ -490,6 +509,7 @@ function update(dt){
   shake=Math.max(0,shake-dt*26);
   hurtFlash=Math.max(0,hurtFlash-dt*2.2);
   hitMark=Math.max(0,hitMark-dt*5);
+  if(comboTimer>0){ comboTimer-=dt; if(comboTimer<=0) combo=0; }
 
   /* 雲層永遠流動（選單也有飛行感） */
   for(const c of clouds){ c.z-=dt*(state==='playing'?190:110); if(c.z<-60){Object.assign(c,{x:rand(-2.4,2.4),y:rand(-0.9,1.5),z:rand(1250,1450)});} }
@@ -618,6 +638,7 @@ function update(dt){
   /* 追蹤飛彈 */
   for(const m of missiles){
     m.life-=dt; m.trail-=dt;
+    if(!m.target||m.target.dead) m.target=lockTarget(); /* 目標先被打掉就重新鎖定，不要浪費飛彈 */
     const t=m.target;
     if(t&&!t.dead){
       const dx=t.x-m.x,dy=t.y-m.y,dz=t.z-m.z;
@@ -889,7 +910,7 @@ function drawPickup(p){
 }
 function drawWorld(){
   ctx.save();
-  if(shake>0) ctx.translate(rand(-shake,shake),rand(-shake,shake));
+  if(shake>0&&!REDUCED) ctx.translate(rand(-shake,shake),rand(-shake,shake));
   drawSky();
   /* 遠到近排序繪製，營造深度 */
   const sortedClouds=[...clouds].sort((a,b)=>b.z-a.z);
@@ -930,7 +951,7 @@ function drawWorld(){
   }
   for(const c of sortedClouds) if(c.z<=500) drawCloud(c);
   /* 速度線 */
-  if(state==='playing'){
+  if(state==='playing'&&!REDUCED){
     ctx.strokeStyle='rgba(220,242,255,.28)'; ctx.lineWidth=2;
     for(let i=0;i<14;i++){
       const a=(i/14)*TAU+Math.sin(i*7.3)*0.2;
@@ -1031,7 +1052,7 @@ function resumeGame(){
 function gameOver(){
   state='over';
   const isRecord=score>best;
-  if(isRecord){ best=score; localStorage.setItem('aircombat-best',String(best)); }
+  if(isRecord){ best=score; store.set('aircombat-best',String(best)); }
   els.finalscore.textContent=score;
   els.finalkills.textContent=kills;
   els.finalwave.textContent=wave;
@@ -1049,7 +1070,7 @@ $('pausebtn').addEventListener('click',()=>{
   if(state==='playing')pauseGame(); else if(state==='paused')resumeGame();
 });
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden&&state==='playing') pauseGame();
+  if(document.hidden){ clearInputs(); if(state==='playing') pauseGame(); }
 });
 els.menubest.textContent=best;
 updateHUD(); showOverlay('menu');
