@@ -2226,11 +2226,14 @@
   .dex-card.cat{background:linear-gradient(180deg,#fff7ed,#ffe4c7)}
   .dex-card.dog{background:linear-gradient(180deg,#fff7ed,#ffe9c7)}
   .dex-card.rabbit{background:linear-gradient(180deg,#ffffff,#ffe3f0)} /* 第248輪 */
+  .dex-card.cloud{background:linear-gradient(180deg,#ffffff,#dbeafe)} /* 第278輪 */
+  .dex-card.bubble{background:linear-gradient(135deg,#ecfeff,#fce7f3 55%,#dbeafe)} /* 第284輪 */
   .dex-card.penguin{background:linear-gradient(180deg,#ffffff,#dff6ff)} /* 第254輪 */
   .dex-card.polarbear{background:linear-gradient(180deg,#ffffff,#e0f2fe)} /* 第257輪 */
   .dex-card.meteor{background:linear-gradient(180deg,#eef2ff,#ddd6fe)} /* 第260輪 */
   .dex-card.astronaut{background:linear-gradient(180deg,#ffffff,#dbeafe)} /* 第263輪 */
   .dex-card.alien{background:linear-gradient(180deg,#ecfdf5,#bbf7d0)} /* 第266輪 */
+  .dex-card.sun{background:linear-gradient(180deg,#fffbeb,#fde68a)} /* 第272輪 */
   /* 第261輪：結算流星許願大卡——只在結算，星空紫＋金色星星，不擋按鈕 */
   .meteor-wish-card{margin:14px auto 2px;max-width:760px;padding:16px 18px 14px;border:5px solid #7c3aed;
     border-radius:26px;background:linear-gradient(180deg,#eef2ff,#ffffff 58%,#fff7cf);color:#173a6b;
@@ -2277,6 +2280,41 @@
   .sgp-how{display:block;margin-top:4px;font-size:17px;font-weight:1000;color:#4c1d95;line-height:1.5}
   .sgp-note{display:block;margin-top:2px;font-size:15px;font-weight:900;color:#6d28d9}
   @media (max-width:640px){.sgp-stars{font-size:44px}.start-galaxy-preview h2{font-size:23px}.sgp-how{font-size:15px}}
+  /* 第276輪：開始畫面太陽星星預覽——開跑前先看怎麼讓三顆太陽星亮起來，只在開始畫面 */
+  .start-sun-preview{margin:16px auto 4px;max-width:640px;padding:16px 18px 14px;border:4px solid #d97706;border-radius:26px;
+    background:linear-gradient(180deg,#fffbeb,#ffffff 60%,#fef3c7);box-shadow:0 7px 0 rgba(146,64,14,.28);text-align:center}
+  .start-sun-preview>small{display:block;color:#b45309;font-size:16px;font-weight:1000;letter-spacing:.1em}
+  .start-sun-preview h2{margin:4px 0 2px;font-size:27px;color:#92400e}
+  .ssp-stars{display:flex;justify-content:center;gap:12px;font-size:54px;line-height:1.15}
+  .ssp-stars .sstar{color:#d7dee8;text-shadow:0 3px 0 rgba(146,64,14,.16)}
+  .ssp-stars .sstar.on{color:#f59e0b;text-shadow:0 3px 0 #92400e,0 7px 16px rgba(245,158,11,.55)}
+  .ssp-how{display:block;margin-top:4px;font-size:17px;font-weight:1000;color:#92400e;line-height:1.5}
+  .ssp-note{display:block;margin-top:2px;font-size:15px;font-weight:900;color:#b45309}
+  @media (max-width:640px){.ssp-stars{font-size:44px}.start-sun-preview h2{font-size:23px}.ssp-how{font-size:15px}}
+/* 第282輪：開始畫面月亮星星預覽——開跑前先看怎麼讓三顆月亮星亮起來，只在開始畫面 */
+  .start-moon-preview{margin:16px auto 4px;max-width:640px;padding:16px 18px 14px;border:4px solid #2563eb;border-radius:26px;
+    background:linear-gradient(180deg,#eff6ff,#ffffff 60%,#dbeafe);box-shadow:0 7px 0 rgba(30,64,175,.28);text-align:center}
+  .start-moon-preview>small{display:block;color:#1d4ed8;font-size:16px;font-weight:1000;letter-spacing:.1em}
+  .start-moon-preview h2{margin:4px 0 2px;font-size:27px;color:#1e3a8a}
+  .smn-stars{display:flex;justify-content:center;gap:12px;font-size:54px;line-height:1.15}
+  .smn-stars .mnstar{color:#d7dee8;text-shadow:0 3px 0 rgba(30,64,175,.16)}
+  .smn-stars .mnstar.on{color:#3b82f6;text-shadow:0 3px 0 #1e3a8a,0 7px 16px rgba(59,130,246,.55)}
+  .smn-how{display:block;margin-top:4px;font-size:17px;font-weight:1000;color:#1e3a8a;line-height:1.5}
+  .smn-note{display:block;margin-top:2px;font-size:15px;font-weight:900;color:#1d4ed8}
+  @media (max-width:640px){.smn-stars{font-size:44px}.start-moon-preview h2{font-size:23px}.smn-how{font-size:15px}}
+/* 第288輪：開始畫面彩虹星星預覽——開跑前先看怎麼讓紅金藍三顆彩虹星亮起來，只在開始畫面 */
+  .start-rainbow-preview{margin:16px auto 4px;max-width:640px;padding:16px 18px 14px;border:4px solid #db2777;border-radius:26px;
+    background:linear-gradient(180deg,#fdf2f8,#ffffff 60%,#fce7f3);box-shadow:0 7px 0 rgba(190,24,93,.28);text-align:center}
+  .start-rainbow-preview>small{display:block;color:#be185d;font-size:16px;font-weight:1000;letter-spacing:.1em}
+  .start-rainbow-preview h2{margin:4px 0 2px;font-size:27px;color:#831843}
+  .srp-stars{display:flex;justify-content:center;gap:12px;font-size:54px;line-height:1.15}
+  .srp-stars .rpstar{color:#d7dee8;text-shadow:0 3px 0 rgba(131,24,67,.16)}
+  .srp-stars .rpstar.on:nth-child(1){color:#ef4444;text-shadow:0 3px 0 #991b1b,0 7px 16px rgba(239,68,68,.5)}
+  .srp-stars .rpstar.on:nth-child(2){color:#f59e0b;text-shadow:0 3px 0 #92400e,0 7px 16px rgba(245,158,11,.55)}
+  .srp-stars .rpstar.on:nth-child(3){color:#2563eb;text-shadow:0 3px 0 #1e3a8a,0 7px 16px rgba(37,99,235,.5)}
+  .srp-how{display:block;margin-top:4px;font-size:17px;font-weight:1000;color:#831843;line-height:1.5}
+  .srp-note{display:block;margin-top:2px;font-size:15px;font-weight:900;color:#be185d}
+  @media (max-width:640px){.srp-stars{font-size:44px}.start-rainbow-preview h2{font-size:23px}.srp-how{font-size:15px}}
 /* 第249輪：第250輪倒數徽章——只在開始畫面，進度條一眼看懂還剩1輪 */
   .round250-badge{display:inline-flex;align-items:center;gap:11px;margin:7px auto 2px;padding:9px 20px;
     border:4px solid #b7791f;border-radius:999px;background:linear-gradient(180deg,#ffffff,#fff3cf);
@@ -2510,6 +2548,36 @@
   .galaxy-star-note{display:block;margin-top:2px;font-size:17px;font-weight:1000;color:#6d28d9}
   @media (max-width:640px){.galaxy-star-icons{font-size:42px}.galaxy-star-note{font-size:15px}}
   @media (prefers-reduced-motion:reduce){.galaxy-star-icons .gstar.on{animation:none!important}}
+  /* 第273輪：結算太陽星星評分——金色太陽星一排，只在結算，不擋按鈕 */
+  .sun-star-row{margin-top:8px;padding-top:9px;border-top:3px dashed rgba(245,158,11,.5)}
+  .sun-star-row small{color:#b45309}
+  .sun-star-icons{display:flex;justify-content:center;gap:10px;line-height:1.15;font-size:52px}
+  .sun-star-icons .sstar{color:#d7dee8;text-shadow:0 3px 0 rgba(146,64,14,.16)}
+  .sun-star-icons .sstar.on{color:#f59e0b;text-shadow:0 3px 0 #92400e,0 7px 16px rgba(245,158,11,.55);animation:endstarpop .55s cubic-bezier(.2,.9,.3,1.45) both}
+  .sun-star-icons .sstar.on:nth-child(2){animation-delay:.14s}.sun-star-icons .sstar.on:nth-child(3){animation-delay:.28s}
+  .sun-star-note{display:block;margin-top:2px;font-size:17px;font-weight:1000;color:#b45309}
+  @media (max-width:640px){.sun-star-icons{font-size:42px}.sun-star-note{font-size:15px}}
+  @media (prefers-reduced-motion:reduce){.sun-star-icons .sstar.on{animation:none!important}}
+  /* 第279輪：結算月亮星星——銀藍月亮一顆顆亮，只在結算 */
+  .moon-star-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .moon-star-icons{display:flex;gap:4px;font-size:clamp(26px,6vw,40px);line-height:1}
+  .moon-star-icons .mstar2{color:#d7dee8;text-shadow:0 3px 0 rgba(30,58,138,.16)}
+  .moon-star-icons .mstar2.on{color:#2563eb;text-shadow:0 3px 0 #1e3a8a,0 7px 16px rgba(37,99,235,.5);animation:endstarpop .55s cubic-bezier(.2,.9,.3,1.45) both}
+  .moon-star-icons .mstar2.on:nth-child(2){animation-delay:.14s}.moon-star-icons .mstar2.on:nth-child(3){animation-delay:.28s}
+  .moon-star-note{font-weight:900;color:#1e3a8a;font-size:clamp(13px,3.4vw,16px)}
+  @media (prefers-reduced-motion:reduce){.moon-star-icons .mstar2.on{animation:none!important}}
+  /* 第285輪：結算彩虹星星——紅金藍三顆星一顆顆亮，只在結算，不擋按鈕 */
+  .rainbow-star-row{margin-top:8px;padding-top:9px;border-top:3px dashed rgba(219,39,119,.45)}
+  .rainbow-star-row small{color:#be185d}
+  .rainbow-star-icons{display:flex;justify-content:center;gap:10px;line-height:1.15;font-size:52px}
+  .rainbow-star-icons .rbstar{color:#d7dee8;text-shadow:0 3px 0 rgba(131,24,67,.16)}
+  .rainbow-star-icons .rbstar.on{animation:endstarpop .55s cubic-bezier(.2,.9,.3,1.45) both}
+  .rainbow-star-icons .rbstar.on:nth-child(1){color:#ef4444;text-shadow:0 3px 0 #991b1b,0 7px 16px rgba(239,68,68,.5)}
+  .rainbow-star-icons .rbstar.on:nth-child(2){color:#f59e0b;text-shadow:0 3px 0 #92400e,0 7px 16px rgba(245,158,11,.55);animation-delay:.14s}
+  .rainbow-star-icons .rbstar.on:nth-child(3){color:#2563eb;text-shadow:0 3px 0 #1e3a8a,0 7px 16px rgba(37,99,235,.5);animation-delay:.28s}
+  .rainbow-star-note{display:block;margin-top:2px;font-size:17px;font-weight:1000;color:#be185d}
+  @media (max-width:640px){.rainbow-star-icons{font-size:42px}.rainbow-star-note{font-size:15px}}
+  @media (prefers-reduced-motion:reduce){.rainbow-star-icons .rbstar.on{animation:none!important}}
   /* 第160輪：終點衝線慢動作慶祝——短暫大旗子＋彩帶，之後才進結算 */
   .kart-finish-celebration{position:fixed;left:50%;top:34%;z-index:12;pointer-events:none;text-align:center;
     transform:translate(-50%,-50%) scale(.82);opacity:0;visibility:hidden;max-width:calc(100vw - 28px);
@@ -2955,6 +3023,27 @@
       <span class="sgp-how">🌌 開過銀河賽道 ＋ 👨‍🚀 用太空人推開對手 ＋ 🏁 跑出好名次</span>
       <span class="sgp-note" id="startGalaxyNote">銀河賽道＋推開對手，銀河星星就滿格！</span>
     </section>
+    <section class="start-sun-preview" id="startSunPreview" aria-label="太陽星星預覽">
+      <small>☀️ 太陽星星 · 結算時會亮起來</small>
+      <h2>讓三顆太陽星都亮起來！</h2>
+      <div class="ssp-stars" id="startSunStars" aria-hidden="true"><span class="sstar">☀</span><span class="sstar">☀</span><span class="sstar">☀</span></div>
+      <span class="ssp-how">☀️ 開過太陽賽道 ＋ ☀️ 用太陽道具推開對手 ＋ 🏁 跑出好名次</span>
+      <span class="ssp-note" id="startSunNote">太陽賽道＋推開對手，太陽星星就滿格！</span>
+    </section>
+    <section class="start-moon-preview" id="startMoonPreview" aria-label="月亮星星預覽">
+      <small>🌙 月亮星星 · 結算時會亮起來</small>
+      <h2>讓三顆月亮星都亮起來！</h2>
+      <div class="smn-stars" id="startMoonStars" aria-hidden="true"><span class="mnstar">☾</span><span class="mnstar">☾</span><span class="mnstar">☾</span></div>
+      <span class="smn-how">🌙 開過月亮賽道 ＋ 🌙 用月亮道具推開對手 ＋ 🏁 跑出好名次</span>
+      <span class="smn-note" id="startMoonNote">月亮賽道＋推開對手，月亮星星就滿格！</span>
+    </section>
+    <section class="start-rainbow-preview" id="startRainbowPreview" aria-label="彩虹星星預覽">
+      <small>🌈 彩虹星星 · 結算時會亮起來</small>
+      <h2>讓紅、金、藍三顆彩虹星都亮起來！</h2>
+      <div class="srp-stars" id="startRainbowStars" aria-hidden="true"><span class="rpstar">★</span><span class="rpstar">★</span><span class="rpstar">★</span></div>
+      <span class="srp-how">🌈 開過彩虹橋 ＋ ☂️ 用雨傘推開對手 ＋ 🫧 泡泡包住對手</span>
+      <span class="srp-note" id="startRainbowNote">彩虹橋＋推開對手，彩虹星星就滿格！</span>
+    </section>
     <div><span class="best-score-badge none" id="bestScoreBadge" aria-label="最高分紀錄"><span class="bs-icon" id="bestScoreIcon" aria-hidden="true">🏆</span><span><small>🏆 我的最高分</small><span class="bs-num" id="bestScoreNum">還沒紀錄</span><span class="bs-tier" id="bestScoreTier">跑完一場正式比賽，就會把最高分記在這裡！</span></span></span></div>
     <div><span class="start-streak-badge none" id="startStreakBadge" aria-label="連勝紀錄"><span class="ss-icon" id="startStreakIcon" aria-hidden="true">🔥</span><span><small>🔥 目前連勝</small><span class="ss-num" id="startStreakNum">0 連勝</span><span class="ss-tier" id="startStreakTier">正式比賽拿第 1 名，就開始連勝！</span></span></span></div>
     <div><span class="best-rank-badge" id="bestRankBadge"><span class="best-rank-icon" id="bestRankIcon" aria-hidden="true">🏅</span><span><span id="bestRankTitle">最佳名次：還沒紀錄</span><small id="bestRankSub">跑完一場正式比賽，就會記住你的最佳名次</small></span></span></div>
@@ -2995,7 +3084,7 @@
     </div>
     <section class="item-dex" id="itemDex" aria-label="道具圖鑑">
       <small>🎁 道具圖鑑 · 吃「？道具箱」隨機拿到</small>
-      <h2>三十六個道具，一看就懂</h2>
+      <h2>四十一個道具，一看就懂</h2>
       <div class="item-dex-grid">
         <div class="dex-card"><span class="dex-icon" aria-hidden="true">🍄</span><b>蘑菇加速</b><span>按空白鍵，立刻加速衝刺！</span></div>
         <div class="dex-card"><span class="dex-icon" aria-hidden="true">⭐</span><b>星星無敵</b><span>6 秒無敵，撞車也不怕！</span></div>
@@ -3016,7 +3105,7 @@
         <div class="dex-card banana3"><span class="dex-icon" aria-hidden="true">🍌🍌🍌</span><b>香蕉串</b><span>一次丟三個香蕉皮，封住後面！</span></div>
         <div class="dex-card triplegreen"><span class="dex-icon" aria-hidden="true">🟢🟢🟢</span><b>三綠殼護身</b><span>三個綠殼繞著車，擋香蕉、飛彈和撞車！</span></div>
         <div class="dex-card triplered"><span class="dex-icon" aria-hidden="true">🔴🔴🔴</span><b>三紅殼環繞</b><span>三個紅殼繞著車，按空白鍵逐顆追前車！</span></div>
-        <div class="dex-card balloon"><span class="dex-icon" aria-hidden="true">🎈</span><b>氣球飛天</b><span>氣球把車拉上天，飛過障礙！</span></div>
+        <div class="dex-card balloon"><span class="dex-icon" aria-hidden="true">🎈</span><b>氣球飛天</b><span>氣球把車拉上天，飛過障礙、吸金幣、推開對手！</span></div>
         <div class="dex-card glider"><span class="dex-icon" aria-hidden="true">🪂</span><b>滑翔翼</b><span>張開大翅膀在空中滑翔，飛過障礙還加速！</span></div>
         <div class="dex-card tornado"><span class="dex-icon" aria-hidden="true">🌪️</span><b>沙漠龍捲風</b><span>放出大龍捲風往前捲，把對手捲到打滑！</span></div>
         <div class="dex-card pirate"><span class="dex-icon" aria-hidden="true">🏴‍☠️</span><b>海盜船大砲</b><span>海盜船開到旁邊，連射三發大砲彈打前車！</span></div>
@@ -3035,13 +3124,18 @@
         <div class="dex-card meteor"><span class="dex-icon" aria-hidden="true">☄️</span><b>流星雨</b><span>流星從天上掉下來，打前面對手！</span></div>
         <div class="dex-card astronaut"><span class="dex-icon" aria-hidden="true">👨‍🚀</span><b>太空人漂浮</b><span>太空人飄在旁邊，把對手推開讓路！</span></div>
         <div class="dex-card alien"><span class="dex-icon" aria-hidden="true">👽</span><b>外星人光波</b><span>外星人飄在旁邊，發光波把對手推開！</span></div>
+        <div class="dex-card sun"><span class="dex-icon" aria-hidden="true">☀️</span><b>太陽光芒</b><span>大太陽陪你跑，陽光把對手推開讓路！</span></div>
+        <div class="dex-card brightmoon"><span class="dex-icon" aria-hidden="true">🌙</span><b>月亮月光</b><span>大月亮陪你跑，月光把對手推開讓路！</span></div>
+        <div class="dex-card cloud"><span class="dex-icon" aria-hidden="true">☁️</span><b>雲朵彈跳</b><span>大雲朵在車底彈三下，跳過香蕉和路障！</span></div>
+        <div class="dex-card umbrella"><span class="dex-icon" aria-hidden="true">☂️</span><b>雨傘轉轉</b><span>大雨傘在頭上轉，把對手推開讓路！</span></div>
+        <div class="dex-card bubble"><span class="dex-icon" aria-hidden="true">🫧</span><b>泡泡包包</b><span>大泡泡把前面對手包起來，浮在空中慢慢飄！</span></div>
         <div class="dex-card goldbox"><span class="dex-icon" aria-hidden="true">👑？</span><b>金色道具箱</b><span>很少出現！吃到一定是稀有好道具！</span></div>
       </div>
       <div class="item-odds" aria-label="道具機率說明">
         <b>🎲 什麼名次，拿到什麼道具？</b>
         <span>🥇 前面（第 1–2 名）：🍌🚀🛡️🧲💣❄️ 防守道具比較多</span>
         <span>🏎️ 中間（第 3–5 名）：🍄🚀⭐🌟💣❄️ 加速和攻擊都有機會</span>
-        <span>🎈 氣球和 🪂 滑翔翼可以飛過香蕉和路障；💦 水上賽道濺水花、🏂 雪地滑雪板段滑行加速、🌋 火山熔岩段熱力加速、🌪️ 龍捲風、🏴‍☠️ 海盜船大砲和 🛸 UFO 飛碟打前面的對手；🌕 太空月球段低重力，車子會慢慢跳起來；🍭 糖果賽道段粉紅白條紋，開上去甜甜加速；🤖 機器人幫手把前面的對手推開讓路；🦕 恐龍賽道段有大恐龍和大腳印，開上去加速；⏪ 時光倒流可以在撞車後回到撞車前，愛心也回來；🏰 城堡賽道段有高塔和旗子，開上去加速；🪄 魔法杖把前面對手變成青蛙慢慢跳；🫧 海底賽道段有泡泡和魚，開上去加速；🦈 鯊魚道具會追前面對手；🌲 森林賽道段有螢火蟲飛來飛去，開上去加速；🦄 獨角獸道具彩虹衝刺，撞車也不怕；🌸 櫻花賽道段粉紅花瓣飄下來，開上去加速；🐼 熊貓道具往前滾，把對手推開讓路；🍁 楓葉賽道段橘紅楓葉飄下來，開上去加速；🐱 貓咪道具帶車跳起來，跳過障礙；🎋 竹林賽道段翠綠竹子兩邊排，開上去加速；🐶 狗狗道具追球，把對手推開讓路；♨️ 溫泉賽道段蒸氣飄上來，開上去暖暖加速；🐰 兔子道具帶車連跳三下，跳過障礙；🐧 企鵝道具在冰道上滑，帶車快速滑過香蕉和路障；🌌 北極光賽道段有彩色光帶，開上去加速；🐻‍❄️ 北極熊道具跑在旁邊把對手推開；🌠 流星雨賽道段有流星劃過天空，開上去許願加速；☄️ 流星道具讓流星打前面對手；🌌 銀河賽道段有星星漩渦，開上去加速；👨‍🚀 太空人道具飄在旁邊把對手推開；☄️ 彗星賽道段有長長的尾巴，開上去加速；👽 外星人道具發光波把對手推開；🕳️ 黑洞賽道段會把金幣吸過來，開上去吃金幣加速；🚀 火箭飛的時候也會吸金幣、推開對手；💎 看到鑽石加速門連續穿過去，獎勵越來越大！</span>
+        <span>🎈 氣球和 🪂 滑翔翼可以飛過香蕉和路障；💦 水上賽道濺水花、🏂 雪地滑雪板段滑行加速、🌋 火山熔岩段熱力加速、🌪️ 龍捲風、🏴‍☠️ 海盜船大砲和 🛸 UFO 飛碟打前面的對手；🌕 太空月球段低重力，車子會慢慢跳起來；🍭 糖果賽道段粉紅白條紋，開上去甜甜加速；🤖 機器人幫手把前面的對手推開讓路；🦕 恐龍賽道段有大恐龍和大腳印，開上去加速；⏪ 時光倒流可以在撞車後回到撞車前，愛心也回來；🏰 城堡賽道段有高塔和旗子，開上去加速；🪄 魔法杖把前面對手變成青蛙慢慢跳；🫧 海底賽道段有泡泡和魚，開上去加速；🦈 鯊魚道具會追前面對手；🌲 森林賽道段有螢火蟲飛來飛去，開上去加速；🦄 獨角獸道具彩虹衝刺，撞車也不怕；🌸 櫻花賽道段粉紅花瓣飄下來，開上去加速；🐼 熊貓道具往前滾，把對手推開讓路；🍁 楓葉賽道段橘紅楓葉飄下來，開上去加速；🐱 貓咪道具帶車跳起來，跳過障礙；🎋 竹林賽道段翠綠竹子兩邊排，開上去加速；🐶 狗狗道具追球，把對手推開讓路；♨️ 溫泉賽道段蒸氣飄上來，開上去暖暖加速；🐰 兔子道具帶車連跳三下，跳過障礙；🐧 企鵝道具在冰道上滑，帶車快速滑過香蕉和路障；🌌 北極光賽道段有彩色光帶，開上去加速；🐻‍❄️ 北極熊道具跑在旁邊把對手推開；🌠 流星雨賽道段有流星劃過天空，開上去許願加速；☄️ 流星道具讓流星打前面對手；🌌 銀河賽道段有星星漩渦，開上去加速；👨‍🚀 太空人道具飄在旁邊把對手推開；☄️ 彗星賽道段有長長的尾巴，開上去加速；👽 外星人道具發光波把對手推開；🕳️ 黑洞賽道段會把金幣吸過來，開上去吃金幣加速；🚀 火箭飛的時候也會吸金幣、推開對手；☀️ 太陽賽道段金黃陽光，開上去暖暖加速；☀️ 太陽道具讓大太陽陪跑推開對手；🌙 月亮賽道段是亮亮的月光路（不是太空月球低重力，車不會跳起來），開上去加速；🌙 月亮道具讓大月亮陪跑推開對手；☁️ 雲朵賽道段軟綿綿的，開上去輕飄飄加速；☁️ 雲朵道具在大雲朵上彈三下，跳過障礙；🌈 雨後彩虹橋段有大彩虹，開上彩虹橋加速；☂️ 雨傘道具讓大雨傘在頭上轉，把對手推開；🫧 泡泡賽道段有亮亮的大泡泡，開上去加速；🫧 泡泡道具把前面對手包進泡泡，浮在空中慢慢飄；🎈 氣球賽道段有好多彩色氣球，開上去加速；🎈 氣球飛天的時候會把金幣吸過來、推開對手，落地再加速；💎 看到鑽石加速門連續穿過去，獎勵越來越大！</span>
         <span>🎁🎁 看到連在一起的雙道具箱，兩個都吃到有連吃獎勵！</span>
         <span>🍀 落後（第 6–8 名）：🚀🔵⚡🍄⭐🌟 火箭、藍殼、閃電、金色蘑菇、星星機會大，追得回來！</span>
       </div>
@@ -3557,6 +3651,15 @@
       <div class="galaxy-star-row" aria-label="銀河星星評分"><small>🌌 銀河星星</small>
         <div class="galaxy-star-icons" id="endGalaxyStarIcons" aria-hidden="true"><span class="gstar">✦</span><span class="gstar">✦</span><span class="gstar">✦</span></div>
         <span class="galaxy-star-note" id="endGalaxyStarNote">開過銀河賽道、用太空人推開對手，銀河星星會亮起來！</span></div>
+      <div class="sun-star-row" aria-label="太陽星星評分"><small>☀️ 太陽星星</small>
+        <div class="sun-star-icons" id="endSunStarIcons" aria-hidden="true"><span class="sstar">☀</span><span class="sstar">☀</span><span class="sstar">☀</span></div>
+        <span class="sun-star-note" id="endSunStarNote">開過太陽賽道、用太陽道具推開對手，太陽星星會亮起來！</span></div>
+      <div class="moon-star-row">
+        <div class="moon-star-icons" id="endMoonStarIcons" aria-hidden="true"><span class="mstar2">☾</span><span class="mstar2">☾</span><span class="mstar2">☾</span></div>
+        <span class="moon-star-note" id="endMoonStarNote">開過月亮賽道、用月亮道具推開對手，月亮星星會亮起來！</span></div>
+      <div class="rainbow-star-row" aria-label="彩虹星星評分"><small>🌈 彩虹星星</small>
+        <div class="rainbow-star-icons" id="endRainbowStarIcons" aria-hidden="true"><span class="rbstar">★</span><span class="rbstar">★</span><span class="rbstar">★</span></div>
+        <span class="rainbow-star-note" id="endRainbowStarNote">開過彩虹橋、用雨傘推開對手、泡泡包住對手，彩虹星星會亮起來！</span></div>
     </section>
     <section class="podium" id="podium" aria-label="頒獎台" hidden></section>
     <section class="trophy-cabinet" id="trophyCabinet" aria-label="獎盃櫃">
@@ -3861,7 +3964,7 @@ const G = {
   lightningT:0,lightningFxT:0,megaT:0,megaKnocks:0, // 第175／176輪：閃電／巨大化
   kartReserve:null,kartReserveCount:0,ghostT:0,blueShellFxT:0,blueShellHits:0,ghostPasses:0, // 第178–180輪
   goldenT:0,goldenCd:0,goldenBoosts:0,bombs:[],bombFx:[],bombHits:0,iceT:0,icePatches:[],iceHits:0, // 第181–183輪
-  rocketT:0,rocketFlights:0,banana3Throws:0,itemRouletteT:0,itemRouletteSlot:null,itemRouletteStep:0,greenShellBounces:0,greenShellHits:0,redShellHits:0,itemUsePopT:0,itemUsePopId:null,itemUsePopSeq:0,greenGuard:0,greenGuardAngle:0,greenGuardBlocks:0,greenGuardHits:0,goldBoxesGot:0,itemUseStats:{},redGuard:0,redGuardAngle:0,redGuardShots:0,doubleBoxPending:0,doubleBoxBonuses:0,rivalItemT:14,rivalItemPopT:0,rivalItemPopId:null,rivalItemPopRank:0,rivalItemUses:0,shieldBlockPopT:0,shieldBlockKind:null,shieldBlockPts:0,grassPaths:[],grassPathT:15,grassPathCount:0,grassPathCoins:0,grassPathSide:1,rainbowSeg:null,rainbowSegT:18,rainbowSegCount:0,rainbowSegBoosts:0,coinRainCoins:0,coinRainAwarded:false,rainbowGates:[],rainbowGateT:22,rainbowGateChain:0,rainbowGateBest:0,rainbowGateHits:0,rainbowGateSets:0,rainbowFestivalCount:0,balloonT:0,balloonFlights:0,balloonDodges:0,bouncePads:[],bouncePadT:7,bounceT:0,bounceCount:0,bounceBananaJumps:0,gliderT:0,gliderFlights:0,gliderDodges:0,waterSeg:null,waterSegT:20,waterSegCount:0,waterSplashes:0,trophyAwarded:false,trophyNew:null,bestMoments:[],snowSeg:null,snowSegT:26,snowSegCount:0,snowSprays:0,tornadoes:[],tornadoSeq:0,tornadoUses:0,tornadoHits:0,lavaSeg:null,lavaSegT:32,lavaSegCount:0,lavaSparks:0,cannonballs:[],cannonSeq:0,pirateUses:0,pirateHits:0,pirateShipT:0,newRecordInfo:null,moonSeg:null,moonSegT:38,moonSegCount:0,moonJumps:0,moonJumpT:0,moonDust:0,ufos:[],ufoSeq:0,ufoUses:0,ufoHits:0,candySeg:null,candySegT:44,candySegCount:0,candySparkles:0,robots:[],robotSeq:0,robotUses:0,robotPushes:0,winStreakRecorded:false,winStreakInfo:null,dinoSeg:null,dinoSegT:50,dinoSegCount:0,dinoStomps:0,rewindHist:[],rewindRecT:0,rewindUses:0,rewindSaves:0,rewindFxT:0,castleSeg:null,castleSegT:56,castleSegCount:0,castleFlags:0,wandUses:0,wandFrogs:0,seaSeg:null,seaSegT:62,seaSegCount:0,seaBubbles:0,sharks:[],sharkSeq:0,sharkUses:0,sharkHits:0,forestSeg:null,forestSegT:68,forestSegCount:0,fireflies:0,unicornT:0,unicornUses:0,unicornDashes:0,sakuraSeg:null,sakuraSegT:74,sakuraSegCount:0,sakuraPetals:0,pandas:[],pandaSeq:0,pandaUses:0,pandaPushes:0,mapleSeg:null,mapleSegT:80,mapleSegCount:0,mapleLeaves:0,catJumpT:0,catUses:0,catDodges:0,bambooSeg:null,bambooSegT:86,bambooSegCount:0,bambooLeaves:0,dogs:[],dogSeq:0,dogUses:0,dogPushes:0,onsenSeg:null,onsenSegT:92,onsenSegCount:0,onsenSteam:0,rabbitT:0,rabbitHopN:0,rabbitUses:0,rabbitDodges:0,diamondSeg:null,diamondSegT:24,diamondSegCount:0,diamondSparkles:0,diamondCoinRainCoins:0,diamondCoinRainAwarded:false,diamondGates:[],diamondGateT:26,diamondGateChain:0,diamondGateBest:0,diamondGateHits:0,diamondGateSets:0,penguinT:0,penguinUses:0,penguinDodges:0,auroraSeg:null,auroraSegT:30,auroraSegCount:0,auroraSparkles:0,bearT:0,bearUses:0,bearPushes:0,meteorSeg:null,meteorSegT:36,meteorSegCount:0,meteorStreaks:0,meteorT:0,meteorUses:0,meteorHits:0,meteorWishCoins:0,meteorWishAwarded:false,galaxySeg:null,galaxySegT:42,galaxySegCount:0,galaxyStars:0,astronautT:0,astronautUses:0,astronautPushes:0,cometSeg:null,cometSegT:48,cometSegCount:0,cometSparkles:0,alienT:0,alienUses:0,alienPushes:0,blackholeSeg:null,blackholeSegT:54,blackholeSegCount:0,blackholeCoins:0,blackholeSparkles:0,rocketCoins:0,rocketPushes:0, // 第184–270輪
+  rocketT:0,rocketFlights:0,banana3Throws:0,itemRouletteT:0,itemRouletteSlot:null,itemRouletteStep:0,greenShellBounces:0,greenShellHits:0,redShellHits:0,itemUsePopT:0,itemUsePopId:null,itemUsePopSeq:0,greenGuard:0,greenGuardAngle:0,greenGuardBlocks:0,greenGuardHits:0,goldBoxesGot:0,itemUseStats:{},redGuard:0,redGuardAngle:0,redGuardShots:0,doubleBoxPending:0,doubleBoxBonuses:0,rivalItemT:14,rivalItemPopT:0,rivalItemPopId:null,rivalItemPopRank:0,rivalItemUses:0,shieldBlockPopT:0,shieldBlockKind:null,shieldBlockPts:0,grassPaths:[],grassPathT:15,grassPathCount:0,grassPathCoins:0,grassPathSide:1,rainbowSeg:null,rainbowSegT:18,rainbowSegCount:0,rainbowSegBoosts:0,coinRainCoins:0,coinRainAwarded:false,rainbowGates:[],rainbowGateT:22,rainbowGateChain:0,rainbowGateBest:0,rainbowGateHits:0,rainbowGateSets:0,rainbowFestivalCount:0,balloonT:0,balloonFlights:0,balloonDodges:0,bouncePads:[],bouncePadT:7,bounceT:0,bounceCount:0,bounceBananaJumps:0,gliderT:0,gliderFlights:0,gliderDodges:0,waterSeg:null,waterSegT:20,waterSegCount:0,waterSplashes:0,trophyAwarded:false,trophyNew:null,bestMoments:[],snowSeg:null,snowSegT:26,snowSegCount:0,snowSprays:0,tornadoes:[],tornadoSeq:0,tornadoUses:0,tornadoHits:0,lavaSeg:null,lavaSegT:32,lavaSegCount:0,lavaSparks:0,cannonballs:[],cannonSeq:0,pirateUses:0,pirateHits:0,pirateShipT:0,newRecordInfo:null,moonSeg:null,moonSegT:38,moonSegCount:0,moonJumps:0,moonJumpT:0,moonDust:0,ufos:[],ufoSeq:0,ufoUses:0,ufoHits:0,candySeg:null,candySegT:44,candySegCount:0,candySparkles:0,robots:[],robotSeq:0,robotUses:0,robotPushes:0,winStreakRecorded:false,winStreakInfo:null,dinoSeg:null,dinoSegT:50,dinoSegCount:0,dinoStomps:0,rewindHist:[],rewindRecT:0,rewindUses:0,rewindSaves:0,rewindFxT:0,castleSeg:null,castleSegT:56,castleSegCount:0,castleFlags:0,wandUses:0,wandFrogs:0,seaSeg:null,seaSegT:62,seaSegCount:0,seaBubbles:0,sharks:[],sharkSeq:0,sharkUses:0,sharkHits:0,forestSeg:null,forestSegT:68,forestSegCount:0,fireflies:0,unicornT:0,unicornUses:0,unicornDashes:0,sakuraSeg:null,sakuraSegT:74,sakuraSegCount:0,sakuraPetals:0,pandas:[],pandaSeq:0,pandaUses:0,pandaPushes:0,mapleSeg:null,mapleSegT:80,mapleSegCount:0,mapleLeaves:0,catJumpT:0,catUses:0,catDodges:0,bambooSeg:null,bambooSegT:86,bambooSegCount:0,bambooLeaves:0,dogs:[],dogSeq:0,dogUses:0,dogPushes:0,onsenSeg:null,onsenSegT:92,onsenSegCount:0,onsenSteam:0,rabbitT:0,rabbitHopN:0,rabbitUses:0,rabbitDodges:0,diamondSeg:null,diamondSegT:24,diamondSegCount:0,diamondSparkles:0,diamondCoinRainCoins:0,diamondCoinRainAwarded:false,diamondGates:[],diamondGateT:26,diamondGateChain:0,diamondGateBest:0,diamondGateHits:0,diamondGateSets:0,penguinT:0,penguinUses:0,penguinDodges:0,auroraSeg:null,auroraSegT:30,auroraSegCount:0,auroraSparkles:0,bearT:0,bearUses:0,bearPushes:0,meteorSeg:null,meteorSegT:36,meteorSegCount:0,meteorStreaks:0,meteorT:0,meteorUses:0,meteorHits:0,meteorWishCoins:0,meteorWishAwarded:false,galaxySeg:null,galaxySegT:42,galaxySegCount:0,galaxyStars:0,astronautT:0,astronautUses:0,astronautPushes:0,cometSeg:null,cometSegT:48,cometSegCount:0,cometSparkles:0,alienT:0,alienUses:0,alienPushes:0,blackholeSeg:null,blackholeSegT:54,blackholeSegCount:0,blackholeCoins:0,blackholeSparkles:0,rocketCoins:0,rocketPushes:0,sunSeg:null,sunSegT:60,sunSegCount:0,sunSparkles:0,sunT:0,sunUses:0,sunPushes:0,brightMoonSeg:null,brightMoonSegT:66,brightMoonSegCount:0,brightMoonSparkles:0,brightMoonT:0,brightMoonUses:0,brightMoonPushes:0,cloudSeg:null,cloudSegT:72,cloudSegCount:0,cloudPuffs:0,cloudT:0,cloudBounceN:0,cloudUses:0,cloudDodges:0,rainbowBridgeSeg:null,rainbowBridgeSegT:78,rainbowBridgeSegCount:0,rainbowBridgeSparkles:0,umbrellaT:0,umbrellaUses:0,umbrellaPushes:0,bubbleSeg:null,bubbleSegT:84,bubbleSegCount:0,bubbleSegPops:0,bubbleT:0,bubbleUses:0,bubbleWraps:0,balloonFestSeg:null,balloonFestSegT:90,balloonFestSegCount:0,balloonFestPops:0,balloonCoins:0,balloonPushes:0,balloonFlightCoins:0,balloonFlightPushes:0, // 第184–288輪
 };
 try{ G.bestRank=clamp(Math.floor(Number(localStorage.getItem("neon-racer-best-rank")||0))||0,0,8); }catch(e){}
 $("bestStart").textContent = G.best.toLocaleString();
@@ -8165,7 +8268,7 @@ function startRace(){
     startLightState:"off",finalLapPopT:0,finishHudCache:"",
     rankPopT:0,rankPopRank:8,rankPopDir:0,lastRankSeen:8,champFireT:0,champFireCount:0,falseStartShowT:0,falseStartSmokeT:0,coinPopT:0,coinHudCache:-1,
     enemyShellT:16,enemyShell:null,enemyShellDodges:0,enemyShellHits:0,grassActive:false,grassParticleT:0,
-    perfectStartT:0,perfectStartShowT:0,perfectStarts:0,passCombo:0,passComboAt:-99,comboPopT:0,comboPopN:0,maxPassCombo:0,itemChain:0,itemChainAt:-99,itemChainPopT:0,itemChainBonusPts:0,maxItemChain:0,crowdCheerT:0,crowdCheers:0,finishSlowT:0,finishSlowPending:false,finishSlowLabel:"",bestRankNew:false,slipPromptCache:"",starMusicT:0,starMusicStep:0,magnetT:0,magnetCoins:0,shieldOn:false,shieldBlocks:0,shieldPopT:0,lightningT:0,lightningFxT:0,megaT:0,megaKnocks:0,kartReserve:null,kartReserveCount:0,ghostT:0,blueShellFxT:0,blueShellHits:0,ghostPasses:0,goldenT:0,goldenCd:0,goldenBoosts:0,bombs:[],bombFx:[],bombHits:0,iceT:0,icePatches:[],iceHits:0,rocketT:0,rocketFlights:0,banana3Throws:0,itemRouletteT:0,itemRouletteSlot:null,itemRouletteStep:0,greenShellBounces:0,greenShellHits:0,redShellHits:0,itemUsePopT:0,itemUsePopId:null,itemUsePopSeq:0,greenGuard:0,greenGuardAngle:0,greenGuardBlocks:0,greenGuardHits:0,goldBoxesGot:0,itemUseStats:{},redGuard:0,redGuardAngle:0,redGuardShots:0,doubleBoxPending:0,doubleBoxBonuses:0,rivalItemT:rand(13,19),rivalItemPopT:0,rivalItemPopId:null,rivalItemPopRank:0,rivalItemUses:0,shieldBlockPopT:0,shieldBlockKind:null,shieldBlockPts:0,grassPaths:[],grassPathT:rand(13,18),grassPathCount:0,grassPathCoins:0,grassPathSide:Math.random()<0.5?-1:1,rainbowSeg:null,rainbowSegT:rand(16,24),rainbowSegCount:0,rainbowSegBoosts:0,coinRainCoins:0,coinRainAwarded:false,rainbowGates:[],rainbowGateT:rand(20,28),rainbowGateChain:0,rainbowGateBest:0,rainbowGateHits:0,rainbowGateSets:0,rainbowFestivalCount:0,balloonT:0,balloonFlights:0,balloonDodges:0,bouncePads:[],bouncePadT:rand(6,9),bounceT:0,bounceCount:0,bounceBananaJumps:0,gliderT:0,gliderFlights:0,gliderDodges:0,waterSeg:null,waterSegT:rand(18,26),waterSegCount:0,waterSplashes:0,trophyAwarded:false,trophyNew:null,bestMoments:[],snowSeg:null,snowSegT:rand(24,34),snowSegCount:0,snowSprays:0,tornadoes:[],tornadoSeq:0,tornadoUses:0,tornadoHits:0,lavaSeg:null,lavaSegT:rand(28,40),lavaSegCount:0,lavaSparks:0,cannonballs:[],cannonSeq:0,pirateUses:0,pirateHits:0,pirateShipT:0,newRecordInfo:null,moonSeg:null,moonSegT:rand(34,46),moonSegCount:0,moonJumps:0,moonJumpT:0,moonDust:0,ufos:[],ufoSeq:0,ufoUses:0,ufoHits:0,candySeg:null,candySegT:rand(38,52),candySegCount:0,candySparkles:0,robots:[],robotSeq:0,robotUses:0,robotPushes:0,winStreakRecorded:false,winStreakInfo:null,dinoSeg:null,dinoSegT:rand(44,58),dinoSegCount:0,dinoStomps:0,rewindHist:[],rewindRecT:0,rewindUses:0,rewindSaves:0,rewindFxT:0,castleSeg:null,castleSegT:rand(50,64),castleSegCount:0,castleFlags:0,wandUses:0,wandFrogs:0,seaSeg:null,seaSegT:rand(56,70),seaSegCount:0,seaBubbles:0,sharks:[],sharkSeq:0,sharkUses:0,sharkHits:0,forestSeg:null,forestSegT:rand(62,76),forestSegCount:0,fireflies:0,unicornT:0,unicornUses:0,unicornDashes:0,sakuraSeg:null,sakuraSegT:rand(68,82),sakuraSegCount:0,sakuraPetals:0,pandas:[],pandaSeq:0,pandaUses:0,pandaPushes:0,mapleSeg:null,mapleSegT:rand(74,88),mapleSegCount:0,mapleLeaves:0,catJumpT:0,catUses:0,catDodges:0,bambooSeg:null,bambooSegT:rand(80,94),bambooSegCount:0,bambooLeaves:0,dogs:[],dogSeq:0,dogUses:0,dogPushes:0,onsenSeg:null,onsenSegT:rand(86,100),onsenSegCount:0,onsenSteam:0,rabbitT:0,rabbitHopN:0,rabbitUses:0,rabbitDodges:0,diamondSeg:null,diamondSegT:rand(20,30),diamondSegCount:0,diamondSparkles:0,diamondCoinRainCoins:0,diamondCoinRainAwarded:false,diamondGates:[],diamondGateT:rand(24,34),diamondGateChain:0,diamondGateBest:0,diamondGateHits:0,diamondGateSets:0,penguinT:0,penguinUses:0,penguinDodges:0,auroraSeg:null,auroraSegT:rand(26,38),auroraSegCount:0,auroraSparkles:0,bearT:0,bearUses:0,bearPushes:0,meteorSeg:null,meteorSegT:rand(32,44),meteorSegCount:0,meteorStreaks:0,meteorT:0,meteorUses:0,meteorHits:0,meteorWishCoins:0,meteorWishAwarded:false,galaxySeg:null,galaxySegT:rand(38,50),galaxySegCount:0,galaxyStars:0,astronautT:0,astronautUses:0,astronautPushes:0,cometSeg:null,cometSegT:rand(44,56),cometSegCount:0,cometSparkles:0,alienT:0,alienUses:0,alienPushes:0,blackholeSeg:null,blackholeSegT:rand(50,62),blackholeSegCount:0,blackholeCoins:0,blackholeSparkles:0,rocketCoins:0,rocketPushes:0}); // 卡丁道具／第124–270輪重置
+    perfectStartT:0,perfectStartShowT:0,perfectStarts:0,passCombo:0,passComboAt:-99,comboPopT:0,comboPopN:0,maxPassCombo:0,itemChain:0,itemChainAt:-99,itemChainPopT:0,itemChainBonusPts:0,maxItemChain:0,crowdCheerT:0,crowdCheers:0,finishSlowT:0,finishSlowPending:false,finishSlowLabel:"",bestRankNew:false,slipPromptCache:"",starMusicT:0,starMusicStep:0,magnetT:0,magnetCoins:0,shieldOn:false,shieldBlocks:0,shieldPopT:0,lightningT:0,lightningFxT:0,megaT:0,megaKnocks:0,kartReserve:null,kartReserveCount:0,ghostT:0,blueShellFxT:0,blueShellHits:0,ghostPasses:0,goldenT:0,goldenCd:0,goldenBoosts:0,bombs:[],bombFx:[],bombHits:0,iceT:0,icePatches:[],iceHits:0,rocketT:0,rocketFlights:0,banana3Throws:0,itemRouletteT:0,itemRouletteSlot:null,itemRouletteStep:0,greenShellBounces:0,greenShellHits:0,redShellHits:0,itemUsePopT:0,itemUsePopId:null,itemUsePopSeq:0,greenGuard:0,greenGuardAngle:0,greenGuardBlocks:0,greenGuardHits:0,goldBoxesGot:0,itemUseStats:{},redGuard:0,redGuardAngle:0,redGuardShots:0,doubleBoxPending:0,doubleBoxBonuses:0,rivalItemT:rand(13,19),rivalItemPopT:0,rivalItemPopId:null,rivalItemPopRank:0,rivalItemUses:0,shieldBlockPopT:0,shieldBlockKind:null,shieldBlockPts:0,grassPaths:[],grassPathT:rand(13,18),grassPathCount:0,grassPathCoins:0,grassPathSide:Math.random()<0.5?-1:1,rainbowSeg:null,rainbowSegT:rand(16,24),rainbowSegCount:0,rainbowSegBoosts:0,coinRainCoins:0,coinRainAwarded:false,rainbowGates:[],rainbowGateT:rand(20,28),rainbowGateChain:0,rainbowGateBest:0,rainbowGateHits:0,rainbowGateSets:0,rainbowFestivalCount:0,balloonT:0,balloonFlights:0,balloonDodges:0,bouncePads:[],bouncePadT:rand(6,9),bounceT:0,bounceCount:0,bounceBananaJumps:0,gliderT:0,gliderFlights:0,gliderDodges:0,waterSeg:null,waterSegT:rand(18,26),waterSegCount:0,waterSplashes:0,trophyAwarded:false,trophyNew:null,bestMoments:[],snowSeg:null,snowSegT:rand(24,34),snowSegCount:0,snowSprays:0,tornadoes:[],tornadoSeq:0,tornadoUses:0,tornadoHits:0,lavaSeg:null,lavaSegT:rand(28,40),lavaSegCount:0,lavaSparks:0,cannonballs:[],cannonSeq:0,pirateUses:0,pirateHits:0,pirateShipT:0,newRecordInfo:null,moonSeg:null,moonSegT:rand(34,46),moonSegCount:0,moonJumps:0,moonJumpT:0,moonDust:0,ufos:[],ufoSeq:0,ufoUses:0,ufoHits:0,candySeg:null,candySegT:rand(38,52),candySegCount:0,candySparkles:0,robots:[],robotSeq:0,robotUses:0,robotPushes:0,winStreakRecorded:false,winStreakInfo:null,dinoSeg:null,dinoSegT:rand(44,58),dinoSegCount:0,dinoStomps:0,rewindHist:[],rewindRecT:0,rewindUses:0,rewindSaves:0,rewindFxT:0,castleSeg:null,castleSegT:rand(50,64),castleSegCount:0,castleFlags:0,wandUses:0,wandFrogs:0,seaSeg:null,seaSegT:rand(56,70),seaSegCount:0,seaBubbles:0,sharks:[],sharkSeq:0,sharkUses:0,sharkHits:0,forestSeg:null,forestSegT:rand(62,76),forestSegCount:0,fireflies:0,unicornT:0,unicornUses:0,unicornDashes:0,sakuraSeg:null,sakuraSegT:rand(68,82),sakuraSegCount:0,sakuraPetals:0,pandas:[],pandaSeq:0,pandaUses:0,pandaPushes:0,mapleSeg:null,mapleSegT:rand(74,88),mapleSegCount:0,mapleLeaves:0,catJumpT:0,catUses:0,catDodges:0,bambooSeg:null,bambooSegT:rand(80,94),bambooSegCount:0,bambooLeaves:0,dogs:[],dogSeq:0,dogUses:0,dogPushes:0,onsenSeg:null,onsenSegT:rand(86,100),onsenSegCount:0,onsenSteam:0,rabbitT:0,rabbitHopN:0,rabbitUses:0,rabbitDodges:0,diamondSeg:null,diamondSegT:rand(20,30),diamondSegCount:0,diamondSparkles:0,diamondCoinRainCoins:0,diamondCoinRainAwarded:false,diamondGates:[],diamondGateT:rand(24,34),diamondGateChain:0,diamondGateBest:0,diamondGateHits:0,diamondGateSets:0,penguinT:0,penguinUses:0,penguinDodges:0,auroraSeg:null,auroraSegT:rand(26,38),auroraSegCount:0,auroraSparkles:0,bearT:0,bearUses:0,bearPushes:0,meteorSeg:null,meteorSegT:rand(32,44),meteorSegCount:0,meteorStreaks:0,meteorT:0,meteorUses:0,meteorHits:0,meteorWishCoins:0,meteorWishAwarded:false,galaxySeg:null,galaxySegT:rand(38,50),galaxySegCount:0,galaxyStars:0,astronautT:0,astronautUses:0,astronautPushes:0,cometSeg:null,cometSegT:rand(44,56),cometSegCount:0,cometSparkles:0,alienT:0,alienUses:0,alienPushes:0,blackholeSeg:null,blackholeSegT:rand(50,62),blackholeSegCount:0,blackholeCoins:0,blackholeSparkles:0,rocketCoins:0,rocketPushes:0,sunSeg:null,sunSegT:rand(56,68),sunSegCount:0,sunSparkles:0,sunT:0,sunUses:0,sunPushes:0,brightMoonSeg:null,brightMoonSegT:rand(62,74),brightMoonSegCount:0,brightMoonSparkles:0,brightMoonT:0,brightMoonUses:0,brightMoonPushes:0,cloudSeg:null,cloudSegT:rand(68,80),cloudSegCount:0,cloudPuffs:0,cloudT:0,cloudBounceN:0,cloudUses:0,cloudDodges:0,rainbowBridgeSeg:null,rainbowBridgeSegT:rand(74,86),rainbowBridgeSegCount:0,rainbowBridgeSparkles:0,umbrellaT:0,umbrellaUses:0,umbrellaPushes:0,bubbleSeg:null,bubbleSegT:rand(80,92),bubbleSegCount:0,bubbleSegPops:0,bubbleT:0,bubbleUses:0,bubbleWraps:0,balloonFestSeg:null,balloonFestSegT:rand(86,98),balloonFestSegCount:0,balloonFestPops:0,balloonCoins:0,balloonPushes:0,balloonFlightCoins:0,balloonFlightPushes:0}); // 卡丁道具／第124–288輪重置
   if(G.weatherRadar&&G.weatherRadar.sequence&&G.weatherRadar.sequence.length){
     G.weatherTimer=G.weatherRadar.sequence[0].eta; G.weatherPending=G.weatherRadar.sequence[0].weather;
   }
@@ -9557,7 +9660,7 @@ function gameOver(){
     checkAchievements(); // 第12輪：結束前補查成就
   }
   closePhotoMode(); renderPhotoBar(); // 第102輪：結算關攝影
-  G.mode="over"; G.drsOpen=false; G.drsCharge=0; G.radioT=0; els.countdown.hidden=true; hideStartLights(); G.rankPopT=0; G.finalLapPopT=0; G.playerSpinT=0; G.magnetT=0; G.shieldOn=false; G.shieldPopT=0; G.lightningT=0; G.lightningFxT=0; G.megaT=0; G.ghostT=0; G.blueShellFxT=0; G.goldenT=0; G.rocketT=0; G.itemRouletteT=0; G.itemRouletteSlot=null; G.bombs=[]; G.bombFx=[]; G.iceT=0; G.icePatches=[]; G.itemChainPopT=0; G.crowdCheerT=0; G.greenGuard=0; G.redGuard=0; G.rivalItemPopT=0; G.rivalItemPopId=null; G.doubleBoxPending=0; G.shieldBlockPopT=0; G.shieldBlockKind=null; G.grassPaths=[]; G.rainbowSeg=null; G.rainbowGates=[]; G.rainbowGateChain=0; G.balloonT=0; G.gliderT=0; G.waterSeg=null; G.snowSeg=null; G.lavaSeg=null; G.tornadoes=[]; G.cannonballs=[]; G.pirateShipT=0; G.moonSeg=null; G.moonJumpT=0; G.ufos=[]; G.candySeg=null; G.robots=[]; G.dinoSeg=null; G.castleSeg=null; G.seaSeg=null; G.sharks=[]; G.forestSeg=null; G.sakuraSeg=null; G.pandas=[]; G.mapleSeg=null; G.bambooSeg=null; G.dogs=[]; G.catJumpT=0; G.onsenSeg=null; G.rabbitT=0; G.onsenSeg=null; G.rabbitT=0; G.diamondSeg=null; G.diamondGates=[]; G.diamondGateChain=0; G.penguinT=0; G.auroraSeg=null; G.bearT=0; G.meteorSeg=null; G.meteorT=0; G.galaxySeg=null; G.astronautT=0; G.cometSeg=null; G.alienT=0; G.blackholeSeg=null; G.unicornT=0; G.rewindFxT=0; G.bounceT=0; G.bouncePads=[]; // 第76／78／158／159／178／179／199／202／211／212／214／215輪結算收起 els.warn.hidden=true; G.warnText="";
+  G.mode="over"; G.drsOpen=false; G.drsCharge=0; G.radioT=0; els.countdown.hidden=true; hideStartLights(); G.rankPopT=0; G.finalLapPopT=0; G.playerSpinT=0; G.magnetT=0; G.shieldOn=false; G.shieldPopT=0; G.lightningT=0; G.lightningFxT=0; G.megaT=0; G.ghostT=0; G.blueShellFxT=0; G.goldenT=0; G.rocketT=0; G.itemRouletteT=0; G.itemRouletteSlot=null; G.bombs=[]; G.bombFx=[]; G.iceT=0; G.icePatches=[]; G.itemChainPopT=0; G.crowdCheerT=0; G.greenGuard=0; G.redGuard=0; G.rivalItemPopT=0; G.rivalItemPopId=null; G.doubleBoxPending=0; G.shieldBlockPopT=0; G.shieldBlockKind=null; G.grassPaths=[]; G.rainbowSeg=null; G.rainbowGates=[]; G.rainbowGateChain=0; G.balloonT=0; G.gliderT=0; G.waterSeg=null; G.snowSeg=null; G.lavaSeg=null; G.tornadoes=[]; G.cannonballs=[]; G.pirateShipT=0; G.moonSeg=null; G.moonJumpT=0; G.ufos=[]; G.candySeg=null; G.robots=[]; G.dinoSeg=null; G.castleSeg=null; G.seaSeg=null; G.sharks=[]; G.forestSeg=null; G.sakuraSeg=null; G.pandas=[]; G.mapleSeg=null; G.bambooSeg=null; G.dogs=[]; G.catJumpT=0; G.onsenSeg=null; G.rabbitT=0; G.onsenSeg=null; G.rabbitT=0; G.diamondSeg=null; G.diamondGates=[]; G.diamondGateChain=0; G.penguinT=0; G.auroraSeg=null; G.bearT=0; G.meteorSeg=null; G.meteorT=0; G.galaxySeg=null; G.astronautT=0; G.cometSeg=null; G.alienT=0; G.blackholeSeg=null; G.sunSeg=null; G.sunT=0; G.brightMoonSeg=null; G.brightMoonT=0; G.cloudSeg=null; G.cloudT=0; G.rainbowBridgeSeg=null; G.umbrellaT=0; G.bubbleSeg=null; G.bubbleT=0; G.balloonFestSeg=null; G.unicornT=0; G.rewindFxT=0; G.bounceT=0; G.bouncePads=[]; // 第76／78／158／159／178／179／199／202／211／212／214／215輪結算收起 els.warn.hidden=true; G.warnText="";
   G.tutorial.active=false; renderTutorial(); // 第55輪：結算收起教學
   /* 第36輪：把最後 10 秒記錄凍結給結算回放用 */
   G.replayData=G.replayBuf.filter(f=>f.t>=G.raceT-10.05);
@@ -9869,7 +9972,7 @@ function gameOver(){
   $("endMissions").textContent = G.missions.filter(m=>m.done).length; // 第17輪：結算完成幾個小任務
   const starRating=renderEndStars(raceStarRating({rank:G.rank,dist:G.dist,coins:G.coins,
     missions:G.missions.filter(m=>m.done).length,crashes:G.crashCount,practice,
-    diamondGateBest:G.diamondGateBest,diamondGateHits:G.diamondGateHits,penguinDodges:G.penguinDodges,galaxySegCount:G.galaxySegCount,astronautPushes:G.astronautPushes,cometSegCount:G.cometSegCount,alienPushes:G.alienPushes,blackholeSegCount:G.blackholeSegCount,blackholeCoins:G.blackholeCoins,rocketCoins:G.rocketCoins,rocketPushes:G.rocketPushes})); // 第147／255／267／268／269輪
+    diamondGateBest:G.diamondGateBest,diamondGateHits:G.diamondGateHits,penguinDodges:G.penguinDodges,galaxySegCount:G.galaxySegCount,astronautPushes:G.astronautPushes,cometSegCount:G.cometSegCount,alienPushes:G.alienPushes,blackholeSegCount:G.blackholeSegCount,blackholeCoins:G.blackholeCoins,rocketCoins:G.rocketCoins,rocketPushes:G.rocketPushes,sunSegCount:G.sunSegCount,sunPushes:G.sunPushes,brightMoonSegCount:G.brightMoonSegCount,brightMoonPushes:G.brightMoonPushes,cloudSegCount:G.cloudSegCount,cloudDodges:G.cloudDodges,rainbowBridgeSegCount:G.rainbowBridgeSegCount,umbrellaPushes:G.umbrellaPushes,bubbleSegCount:G.bubbleSegCount,bubbleWraps:G.bubbleWraps,balloonFestSegCount:G.balloonFestSegCount,balloonCoins:G.balloonCoins,balloonPushes:G.balloonPushes})); // 第147／255／267／273／279／280／281／283／284／285／286／287輪
   const td=todayDaily(); // 第23輪：結算顯示每日挑戰狀態
   $("endDaily").textContent = td.done ? "📅 每日挑戰已完成："+td.chal.label+" ✅"
                                       : "📅 每日挑戰："+td.chal.label+"（還沒達成）";
@@ -9929,7 +10032,7 @@ function gameOver(){
     kart:{itemsGot:G.kartBoxesGot,itemUses:G.kartItemUses,itemUseStats:{...(G.itemUseStats||{})},goldBoxesGot:G.goldBoxesGot||0,greenGuardBlocks:G.greenGuardBlocks||0,greenGuardHits:G.greenGuardHits||0,
       catchupCount:G.catchupCount,shortcutCount:G.shortcutCount,shortcutMissed:G.shortcutMissed,
       balloonFlights:G.balloonFlights||0,balloonDodges:G.balloonDodges||0,bounceCount:G.bounceCount||0,
-      bounceBananaJumps:G.bounceBananaJumps||0,gliderFlights:G.gliderFlights||0,gliderDodges:G.gliderDodges||0,waterSegCount:G.waterSegCount||0,waterSplashes:G.waterSplashes||0,snowSegCount:G.snowSegCount||0,snowSprays:G.snowSprays||0,tornadoUses:G.tornadoUses||0,tornadoHits:G.tornadoHits||0,lavaSegCount:G.lavaSegCount||0,lavaSparks:G.lavaSparks||0,pirateUses:G.pirateUses||0,pirateHits:G.pirateHits||0,moonSegCount:G.moonSegCount||0,moonJumps:G.moonJumps||0,ufoUses:G.ufoUses||0,ufoHits:G.ufoHits||0,candySegCount:G.candySegCount||0,candySparkles:G.candySparkles||0,robotUses:G.robotUses||0,robotPushes:G.robotPushes||0,dinoSegCount:G.dinoSegCount||0,dinoStomps:G.dinoStomps||0,rewindUses:G.rewindUses||0,rewindSaves:G.rewindSaves||0,castleSegCount:G.castleSegCount||0,castleFlags:G.castleFlags||0,wandUses:G.wandUses||0,wandFrogs:G.wandFrogs||0,seaSegCount:G.seaSegCount||0,seaBubbles:G.seaBubbles||0,sharkUses:G.sharkUses||0,sharkHits:G.sharkHits||0,forestSegCount:G.forestSegCount||0,fireflies:G.fireflies||0,unicornUses:G.unicornUses||0,unicornDashes:G.unicornDashes||0,sakuraSegCount:G.sakuraSegCount||0,sakuraPetals:G.sakuraPetals||0,pandaUses:G.pandaUses||0,pandaPushes:G.pandaPushes||0,mapleSegCount:G.mapleSegCount||0,mapleLeaves:G.mapleLeaves||0,catUses:G.catUses||0,catDodges:G.catDodges||0,bambooSegCount:G.bambooSegCount||0,bambooLeaves:G.bambooLeaves||0,dogUses:G.dogUses||0,dogPushes:G.dogPushes||0,onsenSegCount:G.onsenSegCount||0,onsenSteam:G.onsenSteam||0,rabbitUses:G.rabbitUses||0,rabbitDodges:G.rabbitDodges||0,diamondSegCount:G.diamondSegCount||0,diamondSparkles:G.diamondSparkles||0,diamondCoinRainCoins:G.diamondCoinRainCoins||0,auroraSegCount:G.auroraSegCount||0,bearUses:G.bearUses||0,bearPushes:G.bearPushes||0,meteorSegCount:G.meteorSegCount||0,meteorStreaks:G.meteorStreaks||0,meteorUses:G.meteorUses||0,meteorHits:G.meteorHits||0,meteorWishCoins:G.meteorWishCoins||0,meteorWish:meteorWishData(),galaxySegCount:G.galaxySegCount||0,galaxyStars:G.galaxyStars||0,astronautUses:G.astronautUses||0,astronautPushes:G.astronautPushes||0,cometSegCount:G.cometSegCount||0,cometSparkles:G.cometSparkles||0,alienUses:G.alienUses||0,alienPushes:G.alienPushes||0,blackholeSegCount:G.blackholeSegCount||0,blackholeCoins:G.blackholeCoins||0,blackholeSparkles:G.blackholeSparkles||0,rocketCoins:G.rocketCoins||0,rocketPushes:G.rocketPushes||0,startGalaxyPreview:startGalaxyPreviewData(),galaxyStarRating:starRating?{galaxyStars:starRating.galaxyStars,galaxyTitle:starRating.galaxyTitle,galaxyReason:starRating.galaxyReason}:null,startMeteorPreview:startMeteorPreviewData(),startWeeklyCard:startWeeklyCardData(),startDailyCard:startDailyCardData(),dailyCard:dailyEndCardData(),weeklyCard:weeklyEndCardData(weeklyResult),achievementWall:achievementWallData(),startAchievementWall:startAchievementPreviewData(),winStreak:G.winStreakInfo?{...G.winStreakInfo}:null,newRecord:G.newRecordInfo?{...G.newRecordInfo}:null,trophyNew:G.trophyNew||null,trophyCabinet:trophyCabinetData(),bestMoment:bestMomentData()}}; // 第208–213輪 // 第47–48／52–53／62–66／70–93／100／101／109–111／124–126輪
+      bounceBananaJumps:G.bounceBananaJumps||0,gliderFlights:G.gliderFlights||0,gliderDodges:G.gliderDodges||0,waterSegCount:G.waterSegCount||0,waterSplashes:G.waterSplashes||0,snowSegCount:G.snowSegCount||0,snowSprays:G.snowSprays||0,tornadoUses:G.tornadoUses||0,tornadoHits:G.tornadoHits||0,lavaSegCount:G.lavaSegCount||0,lavaSparks:G.lavaSparks||0,pirateUses:G.pirateUses||0,pirateHits:G.pirateHits||0,moonSegCount:G.moonSegCount||0,moonJumps:G.moonJumps||0,ufoUses:G.ufoUses||0,ufoHits:G.ufoHits||0,candySegCount:G.candySegCount||0,candySparkles:G.candySparkles||0,robotUses:G.robotUses||0,robotPushes:G.robotPushes||0,dinoSegCount:G.dinoSegCount||0,dinoStomps:G.dinoStomps||0,rewindUses:G.rewindUses||0,rewindSaves:G.rewindSaves||0,castleSegCount:G.castleSegCount||0,castleFlags:G.castleFlags||0,wandUses:G.wandUses||0,wandFrogs:G.wandFrogs||0,seaSegCount:G.seaSegCount||0,seaBubbles:G.seaBubbles||0,sharkUses:G.sharkUses||0,sharkHits:G.sharkHits||0,forestSegCount:G.forestSegCount||0,fireflies:G.fireflies||0,unicornUses:G.unicornUses||0,unicornDashes:G.unicornDashes||0,sakuraSegCount:G.sakuraSegCount||0,sakuraPetals:G.sakuraPetals||0,pandaUses:G.pandaUses||0,pandaPushes:G.pandaPushes||0,mapleSegCount:G.mapleSegCount||0,mapleLeaves:G.mapleLeaves||0,catUses:G.catUses||0,catDodges:G.catDodges||0,bambooSegCount:G.bambooSegCount||0,bambooLeaves:G.bambooLeaves||0,dogUses:G.dogUses||0,dogPushes:G.dogPushes||0,onsenSegCount:G.onsenSegCount||0,onsenSteam:G.onsenSteam||0,rabbitUses:G.rabbitUses||0,rabbitDodges:G.rabbitDodges||0,diamondSegCount:G.diamondSegCount||0,diamondSparkles:G.diamondSparkles||0,diamondCoinRainCoins:G.diamondCoinRainCoins||0,auroraSegCount:G.auroraSegCount||0,bearUses:G.bearUses||0,bearPushes:G.bearPushes||0,meteorSegCount:G.meteorSegCount||0,meteorStreaks:G.meteorStreaks||0,meteorUses:G.meteorUses||0,meteorHits:G.meteorHits||0,meteorWishCoins:G.meteorWishCoins||0,meteorWish:meteorWishData(),galaxySegCount:G.galaxySegCount||0,galaxyStars:G.galaxyStars||0,astronautUses:G.astronautUses||0,astronautPushes:G.astronautPushes||0,cometSegCount:G.cometSegCount||0,cometSparkles:G.cometSparkles||0,alienUses:G.alienUses||0,alienPushes:G.alienPushes||0,blackholeSegCount:G.blackholeSegCount||0,blackholeCoins:G.blackholeCoins||0,blackholeSparkles:G.blackholeSparkles||0,rocketCoins:G.rocketCoins||0,rocketPushes:G.rocketPushes||0,sunSegCount:G.sunSegCount||0,sunSparkles:G.sunSparkles||0,sunUses:G.sunUses||0,sunPushes:G.sunPushes||0,brightMoonSegCount:G.brightMoonSegCount||0,brightMoonSparkles:G.brightMoonSparkles||0,brightMoonUses:G.brightMoonUses||0,brightMoonPushes:G.brightMoonPushes||0,cloudSegCount:G.cloudSegCount||0,cloudPuffs:G.cloudPuffs||0,cloudUses:G.cloudUses||0,cloudDodges:G.cloudDodges||0,rainbowBridgeSegCount:G.rainbowBridgeSegCount||0,rainbowBridgeSparkles:G.rainbowBridgeSparkles||0,umbrellaUses:G.umbrellaUses||0,umbrellaPushes:G.umbrellaPushes||0,bubbleSegCount:G.bubbleSegCount||0,bubbleSegPops:G.bubbleSegPops||0,bubbleUses:G.bubbleUses||0,bubbleWraps:G.bubbleWraps||0,balloonFestSegCount:G.balloonFestSegCount||0,balloonFestPops:G.balloonFestPops||0,balloonCoins:G.balloonCoins||0,balloonPushes:G.balloonPushes||0,startRainbowPreview:startRainbowPreviewData(),rainbowStarRating:starRating?{rainbowStars:starRating.rainbowStars,rainbowTitle:starRating.rainbowTitle,rainbowReason:starRating.rainbowReason}:null,startMoonPreview:startMoonPreviewData(),moonStarRating:starRating?{moonStars:starRating.moonStars,moonTitle:starRating.moonTitle,moonReason:starRating.moonReason}:null,startSunPreview:startSunPreviewData(),sunStarRating:starRating?{sunStars:starRating.sunStars,sunTitle:starRating.sunTitle,sunReason:starRating.sunReason}:null,startGalaxyPreview:startGalaxyPreviewData(),galaxyStarRating:starRating?{galaxyStars:starRating.galaxyStars,galaxyTitle:starRating.galaxyTitle,galaxyReason:starRating.galaxyReason}:null,startMeteorPreview:startMeteorPreviewData(),startWeeklyCard:startWeeklyCardData(),startDailyCard:startDailyCardData(),dailyCard:dailyEndCardData(),weeklyCard:weeklyEndCardData(weeklyResult),achievementWall:achievementWallData(),startAchievementWall:startAchievementPreviewData(),winStreak:G.winStreakInfo?{...G.winStreakInfo}:null,newRecord:G.newRecordInfo?{...G.newRecordInfo}:null,trophyNew:G.trophyNew||null,trophyCabinet:trophyCabinetData(),bestMoment:bestMomentData()}}; // 第208–213輪 // 第47–48／52–53／62–66／70–93／100／101／109–111／124–126輪
   recordTacticalEvent("比賽結束 · 第 "+G.rank+" 名 · "+finalScore.toLocaleString()+" 分",true); // 第108輪
   const tactical=tacticalReviewData();
   if(G.lastResult) G.lastResult.tactical={events:tactical.events,good:tactical.good,bad:tactical.bad,
@@ -10018,7 +10121,7 @@ const KART_ITEMS={
   redshell:{icon:"🔴",name:"紅色追蹤殼",help:"按空白鍵，紅殼自動追最近的前車！"}, // 第188輪
   triplegreen:{icon:"🟢🟢🟢",name:"三綠殼護身",help:"按空白鍵，三個綠殼繞著車保護你！"}, // 第190輪
   triplered:{icon:"🔴🔴🔴",name:"三紅殼環繞",help:"按空白鍵三紅殼繞車，再按空白鍵逐顆追前車！"}, // 第193輪
-  balloon:{icon:"🎈",name:"氣球飛天",help:"按空白鍵，氣球把車拉上天躲障礙！"}, // 第208輪
+  balloon:{icon:"🎈",name:"氣球飛天",help:"按空白鍵，氣球把車拉上天躲障礙、吸金幣、推開對手，落地加速！"}, // 第208輪
   glider:{icon:"🪂",name:"滑翔翼",help:"按空白鍵，張開大翅膀空中滑翔加速！"}, // 第211輪
   tornado:{icon:"🌪️",name:"沙漠龍捲風",help:"按空白鍵，大龍捲風往前捲走對手！"}, // 第215輪
   pirate:{icon:"🏴‍☠️",name:"海盜船大砲",help:"按空白鍵，海盜船連射三發大砲彈打前車！"}, // 第218輪
@@ -10037,12 +10140,17 @@ const KART_ITEMS={
   meteor:{icon:"☄️",name:"流星雨",help:"按空白鍵，流星從天上掉下來打前面對手！"}, // 第260輪
   astronaut:{icon:"👨‍🚀",name:"太空人漂浮",help:"按空白鍵，太空人飄在旁邊把對手推開讓路！"}, // 第263輪
   alien:{icon:"👽",name:"外星人光波",help:"按空白鍵，外星人飄在旁邊發光波把對手推開！"}, // 第266輪
+  sun:{icon:"☀️",name:"太陽光芒",help:"按空白鍵，大太陽陪你跑，陽光把對手推開讓路！"}, // 第272輪
+  brightmoon:{icon:"🌙",name:"月亮月光",help:"按空白鍵，大月亮陪你跑，月光把對手推開讓路！"}, // 第275輪
+  cloud:{icon:"☁️",name:"雲朵彈跳",help:"按空白鍵，大雲朵在車底彈三下，跳過香蕉和路障！"}, // 第278輪
+  umbrella:{icon:"☂️",name:"雨傘轉轉",help:"按空白鍵，大雨傘在頭上轉，把對手推開讓路！"}, // 第281輪
+  bubble:{icon:"🫧",name:"泡泡包包",help:"按空白鍵，大泡泡把前面對手包起來，浮在空中慢慢飄！"}, // 第284輪
 };
 /* 第177輪：道具機率表——抽道具與開始畫面說明共用同一份，落後好道具機會大 */
 const ITEM_ODDS={
-  front:[["banana",.14],["glider",.03],["banana3",.06],["shell",.08],["greenshell",.07],["redshell",.04],["triplered",.03],["triplegreen",.04],["shield",.12],["magnet",.11],["balloon",.05],["tornado",.03],["pirate",.03],["ufo",.02],["robot",.03],["rewind",.04],["wand",.03],["shark",.03],["unicorn",.02],["panda",.03],["cat",.04],["dog",.03],["rabbit",.04],["penguin",.04],["polarbear",.04],["meteor",.03],["astronaut",.03],["alien",.03],["rocket",.02],["mushroom",.09],["bomb",.06],["ice",.05],["mega",.04],["star",.02]], // 第182／183／190輪
-  mid:[["mushroom",.09],["glider",.03],["shell",.05],["greenshell",.04],["redshell",.03],["triplered",.03],["triplegreen",.03],["banana",.07],["banana3",.04],["magnet",.09],["shield",.09],["balloon",.06],["tornado",.04],["pirate",.04],["ufo",.04],["robot",.04],["rewind",.05],["wand",.04],["shark",.04],["unicorn",.04],["panda",.04],["cat",.04],["dog",.03],["rabbit",.04],["penguin",.04],["polarbear",.04],["meteor",.04],["astronaut",.04],["alien",.04],["star",.07],["mega",.06],["lightning",.05],["blueshell",.05],["ghost",.04],["golden",.04],["bomb",.04],["ice",.03],["rocket",.02]], // 第181–183輪
-  back:[["rocket",.10],["mushroom",.07],["glider",.03],["star",.11],["triplegreen",.03],["lightning",.10],["mega",.10],["blueshell",.10],["magnet",.08],["shield",.06],["golden",.06],["shell",.02],["redshell",.02],["triplered",.03],["ghost",.04],["balloon",.05],["tornado",.05],["pirate",.05],["ufo",.05],["robot",.05],["rewind",.06],["wand",.05],["shark",.05],["unicorn",.05],["panda",.04],["cat",.05],["dog",.04],["rabbit",.05],["penguin",.05],["polarbear",.05],["meteor",.05],["astronaut",.05],["alien",.05],["ice",.03],["banana",.02],["bomb",.02]], // 第181–183輪
+  front:[["banana",.14],["glider",.03],["banana3",.06],["shell",.08],["greenshell",.07],["redshell",.04],["triplered",.03],["triplegreen",.04],["shield",.12],["magnet",.11],["balloon",.05],["tornado",.03],["pirate",.03],["ufo",.02],["robot",.03],["rewind",.04],["wand",.03],["shark",.03],["unicorn",.02],["panda",.03],["cat",.04],["dog",.03],["rabbit",.04],["penguin",.04],["polarbear",.04],["meteor",.03],["astronaut",.03],["alien",.03],["sun",.03],["brightmoon",.03],["cloud",.04],["umbrella",.04],["bubble",.04],["rocket",.02],["mushroom",.09],["bomb",.06],["ice",.05],["mega",.04],["star",.02]], // 第182／183／190輪
+  mid:[["mushroom",.09],["glider",.03],["shell",.05],["greenshell",.04],["redshell",.03],["triplered",.03],["triplegreen",.03],["banana",.07],["banana3",.04],["magnet",.09],["shield",.09],["balloon",.06],["tornado",.04],["pirate",.04],["ufo",.04],["robot",.04],["rewind",.05],["wand",.04],["shark",.04],["unicorn",.04],["panda",.04],["cat",.04],["dog",.03],["rabbit",.04],["penguin",.04],["polarbear",.04],["meteor",.04],["astronaut",.04],["alien",.04],["sun",.04],["brightmoon",.04],["cloud",.04],["umbrella",.04],["bubble",.04],["star",.07],["mega",.06],["lightning",.05],["blueshell",.05],["ghost",.04],["golden",.04],["bomb",.04],["ice",.03],["rocket",.02]], // 第181–183輪
+  back:[["rocket",.10],["mushroom",.07],["glider",.03],["star",.11],["triplegreen",.03],["lightning",.10],["mega",.10],["blueshell",.10],["magnet",.08],["shield",.06],["golden",.06],["shell",.02],["redshell",.02],["triplered",.03],["ghost",.04],["balloon",.05],["tornado",.05],["pirate",.05],["ufo",.05],["robot",.05],["rewind",.06],["wand",.05],["shark",.05],["unicorn",.05],["panda",.04],["cat",.05],["dog",.04],["rabbit",.05],["penguin",.05],["polarbear",.05],["meteor",.05],["astronaut",.05],["alien",.05],["sun",.05],["brightmoon",.05],["cloud",.05],["umbrella",.05],["bubble",.05],["ice",.03],["banana",.02],["bomb",.02]], // 第181–183輪
 };
 function itemOddsState(rank){
   const r=clamp(Math.floor(Number(rank)||8),1,8);
@@ -10061,13 +10169,13 @@ function pickKartItem(rank,roll){
   for(const [id,p] of odds){ if(r<p) return id; r-=p; }
   return odds[odds.length-1][0];
 }
-const KART_SINGLE_ITEMS=["star","magnet","shield","lightning","mega","blueshell","ghost","golden","bomb","ice","rocket","banana3","triplegreen","triplered","balloon","glider","tornado","pirate","ufo","robot","rewind","wand","shark","unicorn","panda","cat","dog","rabbit","penguin","polarbear","meteor","astronaut","alien"]; // 第181–183／215／230／233／236輪強力道具 1 次
+const KART_SINGLE_ITEMS=["star","magnet","shield","lightning","mega","blueshell","ghost","golden","bomb","ice","rocket","banana3","triplegreen","triplered","balloon","glider","tornado","pirate","ufo","robot","rewind","wand","shark","unicorn","panda","cat","dog","rabbit","penguin","polarbear","meteor","astronaut","alien","sun","brightmoon","cloud","umbrella","bubble"]; // 第181–183／215／230／233／236輪強力道具 1 次
 function rollKartItemCount(id,forceCount){ // 第132／178／179輪：強力道具固定 1 次
   return KART_SINGLE_ITEMS.includes(id)?1:clamp(Math.floor(Number(forceCount)||0)||
     (Math.random()<0.30?3:1),1,3);
 }
 /* 第186輪：道具輪盤——吃箱先快速轉 0.9 秒，定格才顯示／才能用 */
-const ROULETTE_ICONS=["🍄","⭐","🍌","🚀","🟢","🔴","🧲","🛡️","⚡","🔵","👻","🌟","💣","❄️","🎈","🪂","🌪️","🏴‍☠️","🛸","🤖","⏪","🪄","🦈","🦄","🐼","🐱","🐶","🐰","🐧","🐻‍❄️","☄️","👨‍🚀","👽","🌠","♨️","🎋","🍁","🐸","🟢🟢🟢","🔴🔴🔴","👑"];
+const ROULETTE_ICONS=["🍄","⭐","🍌","🚀","🟢","🔴","🧲","🛡️","⚡","🔵","👻","🌟","💣","❄️","🎈","🪂","🌪️","🏴‍☠️","🛸","🤖","⏪","🪄","🦈","🦄","🐼","🐱","🐶","🐰","🐧","🐻‍❄️","☄️","👨‍🚀","👽","☀️","🌙","☁️","🌠","♨️","🎋","🍁","🐸","☂️","🫧","🟢🟢🟢","🔴🔴🔴","👑"];
 function rouletteIcon(step){ return ROULETTE_ICONS[Math.abs(Math.floor(Number(step)||0))%ROULETTE_ICONS.length]; }
 /* 第191輪：金色道具箱——很少出現，吃到一定是稀有好道具（落後給追趕型、領先給防守型） */
 const GOLD_ITEM_ODDS={
@@ -10348,7 +10456,7 @@ const ITEM_USE_SUB={mushroom:"🎵 衝啊！",star:"🎵 無敵音樂開始！",
   shell:"🎵 飛彈發射！",greenshell:"🎵 直射！撞牆反彈！",redshell:"🎵 追最近的前車！",
   magnet:"🎵 金幣吸過來！",shield:"🎵 泡泡保護！",lightning:"🎵 大閃電！",mega:"🎵 變巨大！",
   blueshell:"🎵 飛向第 1 名！",ghost:"🎵 穿過去！",golden:"🎵 一直按一直加速！",
-  bomb:"🎵 炸彈丟出去！",ice:"🎵 路面結冰！",rocket:"🎵 騎火箭飛！",banana3:"🎵 三個一起丟！",triplegreen:"🎵 三殼繞車護身！",triplered:"🎵 三紅殼繞車！再按空白鍵發射！",balloon:"🎵 氣球飛上天！",glider:"🎵 張開翅膀滑翔！",tornado:"🎵 龍捲風捲過去！",pirate:"🎵 海盜船開砲！轟轟轟！",ufo:"🎵 飛碟來了！吸上天！",robot:"🎵 機器人推開對手！",rewind:"🎵 回到撞車前！",wand:"🎵 變青蛙啦！呱呱！",shark:"🎵 鯊魚追過去！",unicorn:"🎵 彩虹衝刺！",panda:"🎵 熊貓滾滾推開！",cat:"🎵 貓咪跳起來！喵！",dog:"🎵 狗狗追球！汪汪！",rabbit:"🎵 跳跳跳！",penguin:"🎵 企鵝滑冰！咻——",polarbear:"🎵 北極熊開路！吼——",meteor:"🎵 流星掉下來！咻——",astronaut:"🎵 太空人飄過來！",alien:"🎵 外星人光波！嗶嗶嗶！"}; // 第224／227／230／233／236輪
+  bomb:"🎵 炸彈丟出去！",ice:"🎵 路面結冰！",rocket:"🎵 騎火箭飛！",banana3:"🎵 三個一起丟！",triplegreen:"🎵 三殼繞車護身！",triplered:"🎵 三紅殼繞車！再按空白鍵發射！",balloon:"🎵 氣球飛上天！",glider:"🎵 張開翅膀滑翔！",tornado:"🎵 龍捲風捲過去！",pirate:"🎵 海盜船開砲！轟轟轟！",ufo:"🎵 飛碟來了！吸上天！",robot:"🎵 機器人推開對手！",rewind:"🎵 回到撞車前！",wand:"🎵 變青蛙啦！呱呱！",shark:"🎵 鯊魚追過去！",unicorn:"🎵 彩虹衝刺！",panda:"🎵 熊貓滾滾推開！",cat:"🎵 貓咪跳起來！喵！",dog:"🎵 狗狗追球！汪汪！",rabbit:"🎵 跳跳跳！",penguin:"🎵 企鵝滑冰！咻——",polarbear:"🎵 北極熊開路！吼——",meteor:"🎵 流星掉下來！咻——",astronaut:"🎵 太空人飄過來！",alien:"🎵 外星人光波！嗶嗶嗶！",sun:"🎵 太陽出來了！暖暖的！",brightmoon:"🎵 月亮出來了！亮亮的！",cloud:"🎵 雲朵彈彈彈！"}; // 第224／227／230／233／236輪
 function showItemUsePop(id){
   if(!KART_ITEMS[id]) return false;
   G.itemUsePopId=id; G.itemUsePopT=1.1; G.itemUsePopSeq=(G.itemUsePopSeq||0)+1;
@@ -10456,7 +10564,7 @@ function updateGrassPaths(dt){
 /* 第199輪：彩虹賽道段——短暫出現一段彩虹路面，開上去加速＋加分，之後消失 */
 const RAINBOW_COLS=["#e33b47","#ff8a00","#ffd23f","#27a83e","#1597d6","#7b61c9"];
 function spawnRainbowSegment(){
-  if(G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.rainbowSeg||G.sakuraSeg||G.onsenSeg) return null;
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.rainbowSeg||G.sakuraSeg||G.onsenSeg) return null;
   G.rainbowSeg={z:1.0,len:0.55,entered:false,done:false};
   G.rainbowFestivalCount=(G.rainbowFestivalCount||0)+1; // 第203輪節慶段
   toast("🌈 前方有彩虹賽道！對手換彩虹塗裝，開上去會加速！",2300);
@@ -10564,7 +10672,7 @@ function drawRainbowFestivalLivery(x,y,w){
 }
 /* 第212輪：水上賽道段——藍色水面賽道，開上去濺大水花、輕推加速，不打滑不扣愛心 */
 function spawnWaterSegment(){
-  if(G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.waterSeg||G.moonSeg||G.candySeg||G.dinoSeg||G.forestSeg||G.sakuraSeg||G.onsenSeg) return null;
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.waterSeg||G.moonSeg||G.candySeg||G.dinoSeg||G.forestSeg||G.sakuraSeg||G.onsenSeg) return null;
   G.waterSeg={z:1.0,len:0.55,entered:false,done:false,splashT:0};
   toast("💦 前方是水上賽道！開過去濺起大水花！",2200);
   beep(659,.14,"sine",.11,988); setTimeout(()=>beep(880,.16,"sine",.11,1318),120);
@@ -10583,7 +10691,7 @@ function updateWaterSegment(dt){
   }
   const seg=G.waterSeg; if(!seg) return;
   seg.z-=(G.speed/3.6)*dt/95;
-  if(onWaterSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)){
+  if(onWaterSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)&&!(G.cloudT>0)){
     if(!seg.entered){
       seg.entered=true; G.waterSegCount=(G.waterSegCount||0)+1;
       const pts=award(100);
@@ -10600,7 +10708,7 @@ function updateWaterSegment(dt){
 }
 /* 第214輪：雪地滑雪板段——白色雪道＋滑雪板，滑行加速噴雪，不打滑不扣愛心 */
 function spawnSnowSegment(){
-  if(G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.snowSeg||G.waterSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.dinoSeg||G.forestSeg||G.sakuraSeg||G.onsenSeg) return null;
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.snowSeg||G.waterSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.dinoSeg||G.forestSeg||G.sakuraSeg||G.onsenSeg) return null;
   G.snowSeg={z:1.0,len:0.55,entered:false,done:false,sprayT:0};
   toast("🏂 前方是雪地滑雪板段！開上去滑行加速！",2200);
   beep(784,.14,"triangle",.11,1174); setTimeout(()=>beep(1046,.16,"triangle",.11,1568),120);
@@ -10619,7 +10727,7 @@ function updateSnowSegment(dt){
   }
   const seg=G.snowSeg; if(!seg) return;
   seg.z-=(G.speed/3.6)*dt/95;
-  if(onSnowSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)){
+  if(onSnowSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)&&!(G.cloudT>0)){
     if(!seg.entered){
       seg.entered=true; G.snowSegCount=(G.snowSegCount||0)+1;
       const pts=award(110);
@@ -10666,7 +10774,7 @@ function updateTornadoes(dt){
 
 /* 第217輪：火山熔岩段——黑岩＋橘紅熔岩賽道，開上去熱力加速噴火花，不扣愛心 */
 function spawnLavaSegment(){
-  if(G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.lavaSeg||G.waterSeg||G.snowSeg||G.moonSeg||G.candySeg||G.dinoSeg||G.forestSeg||G.sakuraSeg||G.onsenSeg) return null;
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.lavaSeg||G.waterSeg||G.snowSeg||G.moonSeg||G.candySeg||G.dinoSeg||G.forestSeg||G.sakuraSeg||G.onsenSeg) return null;
   G.lavaSeg={z:1.0,len:0.55,entered:false,done:false,sparkT:0};
   toast("🌋 前方是火山熔岩段！開過去熱力加速！",2200);
   beep(196,.18,"sawtooth",.11,392); setTimeout(()=>beep(392,.16,"triangle",.11,784),130);
@@ -10685,7 +10793,7 @@ function updateLavaSegment(dt){
   }
   const seg=G.lavaSeg; if(!seg) return;
   seg.z-=(G.speed/3.6)*dt/95;
-  if(onLavaSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)){
+  if(onLavaSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)&&!(G.cloudT>0)){
     if(!seg.entered){
       seg.entered=true; G.lavaSegCount=(G.lavaSegCount||0)+1;
       const pts=award(120);
@@ -10735,7 +10843,7 @@ function updateCannonballs(dt){
 }
 /* 第220輪：太空月球段——灰白月面＋隕石坑，低重力讓車子慢慢跳起來，不扣愛心 */
 function spawnMoonSegment(){
-  if(G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.moonSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.candySeg||G.forestSeg||G.sakuraSeg||G.onsenSeg) return null;
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.moonSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.candySeg||G.forestSeg||G.sakuraSeg||G.onsenSeg) return null;
   G.moonSeg={z:1.0,len:0.60,entered:false,done:false,dustT:0,hopT:0};
   toast("🌕 前方是太空月球段！低重力，車子會跳起來！",2300);
   beep(523,.18,"sine",.11,784); setTimeout(()=>beep(784,.20,"sine",.11,1046),130);
@@ -10757,7 +10865,7 @@ function updateMoonSegment(dt){
   }
   const seg=G.moonSeg; if(!seg) return;
   seg.z-=(G.speed/3.6)*dt/95;
-  if(onMoonSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)){
+  if(onMoonSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)&&!(G.cloudT>0)){
     if(!seg.entered){
       seg.entered=true; G.moonSegCount=(G.moonSegCount||0)+1;
       const pts=award(130);
@@ -10815,7 +10923,7 @@ function updateUfos(dt){
 }
 /* 第223輪：糖果賽道段——粉紅白條紋糖果路＋棒棒糖，開上去甜甜加速噴星星，不扣愛心 */
 function spawnCandySegment(){
-  if(G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.candySeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.rainbowSeg||G.dinoSeg||G.forestSeg||G.sakuraSeg||G.onsenSeg) return null;
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.candySeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.rainbowSeg||G.dinoSeg||G.forestSeg||G.sakuraSeg||G.onsenSeg) return null;
   G.candySeg={z:1.0,len:0.58,entered:false,done:false,sparkT:0};
   toast("🍭 前方是糖果賽道段！粉紅糖果路，開上去甜甜加速！",2300);
   beep(784,.16,"triangle",.11,1174); setTimeout(()=>beep(1174,.18,"triangle",.11,1568),130);
@@ -10834,7 +10942,7 @@ function updateCandySegment(dt){
   }
   const seg=G.candySeg; if(!seg) return;
   seg.z-=(G.speed/3.6)*dt/95;
-  if(onCandySegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)){
+  if(onCandySegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)&&!(G.cloudT>0)){
     if(!seg.entered){
       seg.entered=true; G.candySegCount=(G.candySegCount||0)+1;
       const pts=award(140);
@@ -10886,7 +10994,7 @@ function updateRobots(dt){
 }
 /* 第226輪：恐龍賽道段——叢林綠賽道＋大腳印＋路邊大恐龍，開上去加速，不扣愛心 */
 function spawnDinoSegment(){
-  if(G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg||G.forestSeg||G.sakuraSeg||G.onsenSeg) return null;
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg||G.forestSeg||G.sakuraSeg||G.onsenSeg) return null;
   G.dinoSeg={z:1.0,len:0.58,entered:false,done:false,stompT:0};
   toast("🦕 前方是恐龍賽道段！大恐龍在路邊，開過去加速！",2300);
   beep(392,.18,"triangle",.12,784); setTimeout(()=>beep(587,.18,"triangle",.11,1174),130);
@@ -10905,7 +11013,7 @@ function updateDinoSegment(dt){
   }
   const seg=G.dinoSeg; if(!seg) return;
   seg.z-=(G.speed/3.6)*dt/95;
-  if(onDinoSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)){
+  if(onDinoSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)&&!(G.cloudT>0)){
     if(!seg.entered){
       seg.entered=true; G.dinoSegCount=(G.dinoSegCount||0)+1;
       const pts=award(150);
@@ -10964,7 +11072,7 @@ function useRewind(){
 }
 /* 第229輪：城堡賽道段——石頭路＋兩邊高塔旗子，開上去加速，不扣愛心 */
 function spawnCastleSegment(){
-  if(G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg||G.forestSeg||G.sakuraSeg||G.onsenSeg) return null;
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg||G.forestSeg||G.sakuraSeg||G.onsenSeg) return null;
   G.castleSeg={z:1.0,len:0.58,entered:false,done:false,flagT:0};
   toast("🏰 前方是城堡賽道段！高塔旗子在兩邊，開過去加速！",2300);
   beep(523,.18,"triangle",.12,784); setTimeout(()=>beep(659,.18,"triangle",.11,1046),130);
@@ -10983,7 +11091,7 @@ function updateCastleSegment(dt){
   }
   const seg=G.castleSeg; if(!seg) return;
   seg.z-=(G.speed/3.6)*dt/95;
-  if(onCastleSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)){
+  if(onCastleSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)&&!(G.cloudT>0)){
     if(!seg.entered){
       seg.entered=true; G.castleSegCount=(G.castleSegCount||0)+1;
       const pts=award(150);
@@ -11040,7 +11148,7 @@ function renderAchievementWall(){
 }
 /* 第232輪：海底賽道段——藍色海水路＋泡泡往上冒＋魚和海草，開上去加速，不扣愛心 */
 function spawnSeaSegment(){
-  if(G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg||G.forestSeg||G.sakuraSeg||G.onsenSeg) return null;
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg||G.forestSeg||G.sakuraSeg||G.onsenSeg) return null;
   G.seaSeg={z:1.0,len:0.58,entered:false,done:false,bubbleT:0};
   toast("🫧 前方是海底賽道段！泡泡和魚在旁邊，開過去加速！",2300);
   beep(659,.18,"sine",.12,988); setTimeout(()=>beep(880,.18,"sine",.11,1318),130);
@@ -11059,7 +11167,7 @@ function updateSeaSegment(dt){
   }
   const seg=G.seaSeg; if(!seg) return;
   seg.z-=(G.speed/3.6)*dt/95;
-  if(onSeaSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)){
+  if(onSeaSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)&&!(G.cloudT>0)){
     if(!seg.entered){
       seg.entered=true; G.seaSegCount=(G.seaSegCount||0)+1;
       const pts=award(150);
@@ -11114,7 +11222,7 @@ function updateSharks(dt){
 }
 /* 第235輪：森林賽道段——綠色森林路＋大樹＋螢火蟲飛來飛去，開上去加速，不扣愛心 */
 function spawnForestSegment(){
-  if(G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg||G.sakuraSeg||G.onsenSeg) return null;
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg||G.sakuraSeg||G.onsenSeg) return null;
   G.forestSeg={z:1.0,len:0.58,entered:false,done:false,flyT:0};
   toast("🌲 前方是森林賽道段！螢火蟲在樹林裡飛，開過去加速！",2300);
   beep(523,.18,"sine",.12,784); setTimeout(()=>beep(784,.18,"sine",.11,1046),130);
@@ -11133,7 +11241,7 @@ function updateForestSegment(dt){
   }
   const seg=G.forestSeg; if(!seg) return;
   seg.z-=(G.speed/3.6)*dt/95;
-  if(onForestSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)){
+  if(onForestSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)&&!(G.cloudT>0)){
     if(!seg.entered){
       seg.entered=true; G.forestSegCount=(G.forestSegCount||0)+1;
       const pts=award(150);
@@ -11165,7 +11273,7 @@ function useUnicorn(){
 }
 /* 第238輪：櫻花賽道段——粉紅櫻花路＋兩邊櫻花樹＋花瓣飄落，開上去加速，不扣愛心 */
 function spawnSakuraSegment(){
-  if(G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.sakuraSeg||G.mapleSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg||G.onsenSeg) return null;
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.sakuraSeg||G.mapleSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg||G.onsenSeg) return null;
   G.sakuraSeg={z:1.0,len:0.58,entered:false,done:false,petalT:0};
   toast("🌸 前方是櫻花賽道段！粉紅花瓣飄下來，開過去加速！",2300);
   beep(784,.18,"sine",.12,1174); setTimeout(()=>beep(1046,.18,"sine",.11,1568),130);
@@ -11184,7 +11292,7 @@ function updateSakuraSegment(dt){
   }
   const seg=G.sakuraSeg; if(!seg) return;
   seg.z-=(G.speed/3.6)*dt/95;
-  if(onSakuraSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)){
+  if(onSakuraSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)&&!(G.cloudT>0)){
     if(!seg.entered){
       seg.entered=true; G.sakuraSegCount=(G.sakuraSegCount||0)+1;
       const pts=award(150);
@@ -11237,7 +11345,7 @@ function updatePandas(dt){
 /* 第240輪：開始畫面每日任務大卡——和結算同一份每日任務，開跑前先看任務與獎勵 */
 /* 第241輪：楓葉賽道段——橘紅楓葉路＋兩邊楓樹＋楓葉飄落，開上去加速，不扣愛心 */
 function spawnMapleSegment(){
-  if(G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg||G.onsenSeg) return null;
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg||G.onsenSeg) return null;
   G.mapleSeg={z:1.0,len:0.58,entered:false,done:false,leafT:0};
   toast("🍁 前方是楓葉賽道段！橘紅楓葉飄下來，開過去加速！",2300);
   beep(659,.18,"sine",.12,988); setTimeout(()=>beep(880,.18,"sine",.11,1318),130);
@@ -11256,7 +11364,7 @@ function updateMapleSegment(dt){
   }
   const seg=G.mapleSeg; if(!seg) return;
   seg.z-=(G.speed/3.6)*dt/95;
-  if(onMapleSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.catJumpT>0)&&!(G.rabbitT>0)){
+  if(onMapleSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.catJumpT>0)&&!(G.rabbitT>0)&&!(G.cloudT>0)){
     if(!seg.entered){
       seg.entered=true; G.mapleSegCount=(G.mapleSegCount||0)+1;
       const pts=award(150);
@@ -11285,7 +11393,7 @@ function useCatJump(){
 }
 /* 第244輪：竹林賽道段——翠綠竹林路＋兩邊高竹子＋竹葉飄落，開上去加速，不扣愛心 */
 function spawnBambooSegment(){
-  if(G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.bambooSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg||G.onsenSeg) return null;
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.bambooSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg||G.onsenSeg) return null;
   G.bambooSeg={z:1.0,len:0.58,entered:false,done:false,leafT:0};
   toast("🎋 前方是竹林賽道段！翠綠竹子排兩邊，開過去加速！",2300);
   beep(587,.18,"sine",.12,880); setTimeout(()=>beep(784,.18,"sine",.11,1174),130);
@@ -11301,7 +11409,7 @@ function updateBambooSegment(dt){
   }
   const seg=G.bambooSeg; if(!seg) return;
   seg.z-=(G.speed/3.6)*dt/95;
-  if(onBambooSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.catJumpT>0)&&!(G.rabbitT>0)){
+  if(onBambooSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.catJumpT>0)&&!(G.rabbitT>0)&&!(G.cloudT>0)){
     if(!seg.entered){
       seg.entered=true; G.bambooSegCount=(G.bambooSegCount||0)+1;
       const pts=award(150);
@@ -11371,7 +11479,7 @@ function renderStartWeeklyCard(){
 }
 /* 第247輪：溫泉賽道段——乳白溫泉水路＋蒸氣冉冉上升＋路邊木桶石頭，開上去暖暖加速，不扣愛心 */
 function spawnOnsenSegment(){
-  if(G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.onsenSeg||G.bambooSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg) return null;
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.onsenSeg||G.bambooSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg) return null;
   G.onsenSeg={z:1.0,len:0.58,entered:false,done:false,steamT:0};
   toast("♨️ 前方是溫泉賽道段！蒸氣飄上來，開過去暖暖加速！",2300);
   beep(523,.18,"sine",.12,784); setTimeout(()=>beep(784,.18,"sine",.11,1046),130);
@@ -11387,7 +11495,7 @@ function updateOnsenSegment(dt){
   }
   const seg=G.onsenSeg; if(!seg) return;
   seg.z-=(G.speed/3.6)*dt/95;
-  if(onOnsenSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.catJumpT>0)&&!(G.rabbitT>0)){
+  if(onOnsenSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.catJumpT>0)&&!(G.rabbitT>0)&&!(G.cloudT>0)){
     if(!seg.entered){
       seg.entered=true; G.onsenSegCount=(G.onsenSegCount||0)+1;
       const pts=award(150);
@@ -11422,7 +11530,7 @@ function rabbitAirLift(H){
 }
 /* 第251輪：鑽石賽道段——冰藍鑽石路＋兩邊大鑽石＋閃光，開上去加速，不扣愛心 */
 function spawnDiamondSegment(){
-  if(G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.diamondSeg||G.onsenSeg||G.bambooSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg) return null;
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.diamondSeg||G.onsenSeg||G.bambooSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg) return null;
   G.diamondSeg={z:1.0,len:0.58,entered:false,done:false,sparkT:0};
   toast("💎 前方是鑽石賽道段！閃亮鑽石路，開過去加速！",2300);
   beep(1318,.16,"sine",.12,2637); setTimeout(()=>beep(1760,.18,"sine",.11,3520),130);
@@ -11441,7 +11549,7 @@ function updateDiamondSegment(dt){
   }
   const seg=G.diamondSeg; if(!seg) return;
   seg.z-=(G.speed/3.6)*dt/95;
-  if(onDiamondSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)){
+  if(onDiamondSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)&&!(G.cloudT>0)){
     if(!seg.entered){
       seg.entered=true; G.diamondSegCount=(G.diamondSegCount||0)+1;
       const pts=award(250);
@@ -11519,7 +11627,7 @@ function usePenguinSlide(){
 }
 /* 第256輪：北極光賽道段——彩色光帶天空＋薄荷綠冰路＋松樹，開上去加速，不扣愛心 */
 function spawnAuroraSegment(){
-  if(G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.auroraSeg||G.diamondSeg||G.onsenSeg||G.bambooSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg) return null;
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.auroraSeg||G.diamondSeg||G.onsenSeg||G.bambooSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg) return null;
   G.auroraSeg={z:1.0,len:0.58,entered:false,done:false,sparkT:0};
   toast("🌌 前方是北極光賽道段！彩色光帶好漂亮，開過去加速！",2300);
   beep(1046,.16,"sine",.12,2093); setTimeout(()=>beep(1568,.18,"sine",.11,3135),130);
@@ -11538,7 +11646,7 @@ function updateAuroraSegment(dt){
   }
   const seg=G.auroraSeg; if(!seg) return;
   seg.z-=(G.speed/3.6)*dt/95;
-  if(onAuroraSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)){
+  if(onAuroraSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)&&!(G.cloudT>0)){
     if(!seg.entered){
       seg.entered=true; G.auroraSegCount=(G.auroraSegCount||0)+1;
       const pts=award(260);
@@ -11584,7 +11692,7 @@ function updatePolarBear(dt){
 }
 /* 第259輪：流星雨賽道段——淡紫星空路＋流星劃過天空＋星星，開上去許願加速，不扣愛心 */
 function spawnMeteorSegment(){
-  if(G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.auroraSeg||G.diamondSeg||G.onsenSeg||G.bambooSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg) return null;
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.auroraSeg||G.diamondSeg||G.onsenSeg||G.bambooSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg) return null;
   G.meteorSeg={z:1.0,len:0.58,entered:false,done:false,streakT:0};
   toast("🌠 前方是流星雨賽道段！流星劃過天空，快許願加速！",2300);
   beep(1568,.16,"sine",.12,3135); setTimeout(()=>beep(2093,.18,"sine",.11,4186),130);
@@ -11603,7 +11711,7 @@ function updateMeteorSegment(dt){
   }
   const seg=G.meteorSeg; if(!seg) return;
   seg.z-=(G.speed/3.6)*dt/95;
-  if(onMeteorSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)){
+  if(onMeteorSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)&&!(G.cloudT>0)){
     if(!seg.entered){
       seg.entered=true; G.meteorSegCount=(G.meteorSegCount||0)+1;
       const pts=award(270);
@@ -11693,7 +11801,7 @@ function awardMeteorWish(practice){
 }
 /* 第262輪：銀河賽道段——深藍紫星空路＋星星漩渦＋行星，開上去加速，不扣愛心 */
 function spawnGalaxySegment(){
-  if(G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.auroraSeg||G.diamondSeg||G.onsenSeg||G.bambooSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg) return null;
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.auroraSeg||G.diamondSeg||G.onsenSeg||G.bambooSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg) return null;
   G.galaxySeg={z:1.0,len:0.58,entered:false,done:false,starT:0};
   toast("🌌 前方是銀河賽道段！星星漩渦轉呀轉，快開進去加速！",2300);
   beep(1318,.16,"sine",.12,2637); setTimeout(()=>beep(1760,.18,"sine",.11,3520),130);
@@ -11712,7 +11820,7 @@ function updateGalaxySegment(dt){
   }
   const seg=G.galaxySeg; if(!seg) return;
   seg.z-=(G.speed/3.6)*dt/95;
-  if(onGalaxySegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)){
+  if(onGalaxySegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)&&!(G.cloudT>0)){
     if(!seg.entered){
       seg.entered=true; G.galaxySegCount=(G.galaxySegCount||0)+1;
       const pts=award(280);
@@ -11758,7 +11866,7 @@ function updateAstronaut(dt){
 }
 /* 第265輪：彗星賽道段——薄荷綠星空路＋大彗星長尾巴，開上去加速，不扣愛心 */
 function spawnCometSegment(){
-  if(G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.auroraSeg||G.diamondSeg||G.onsenSeg||G.bambooSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg) return null;
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.auroraSeg||G.diamondSeg||G.onsenSeg||G.bambooSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg) return null;
   G.cometSeg={z:1.0,len:0.58,entered:false,done:false,sparkT:0};
   toast("☄️ 前方是彗星賽道段！彗星拖著長長的尾巴，快開進去加速！",2300);
   beep(1396,.16,"sine",.12,2793); setTimeout(()=>beep(1864,.18,"sine",.11,3729),130);
@@ -11777,7 +11885,7 @@ function updateCometSegment(dt){
   }
   const seg=G.cometSeg; if(!seg) return;
   seg.z-=(G.speed/3.6)*dt/95;
-  if(onCometSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)){
+  if(onCometSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)&&!(G.cloudT>0)){
     if(!seg.entered){
       seg.entered=true; G.cometSegCount=(G.cometSegCount||0)+1;
       const pts=award(290);
@@ -11823,7 +11931,7 @@ function updateAlien(dt){
 }
 /* 第268輪：黑洞賽道段——紫橘漩渦把金幣吸過來，開上去吃金幣加速，不扣愛心 */
 function spawnBlackholeSegment(){
-  if(G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.auroraSeg||G.diamondSeg||G.onsenSeg||G.bambooSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg) return null;
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.auroraSeg||G.diamondSeg||G.onsenSeg||G.bambooSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg) return null;
   G.blackholeSeg={z:1.0,len:0.58,entered:false,done:false,sparkT:0};
   toast("🕳️ 前方是黑洞賽道段！漩渦會把金幣吸過來，快開進去！",2300);
   beep(880,.18,"sine",.12,440); setTimeout(()=>beep(1174,.18,"sine",.11,587),140);
@@ -11842,7 +11950,7 @@ function updateBlackholeSegment(dt){
   }
   const seg=G.blackholeSeg; if(!seg) return;
   seg.z-=(G.speed/3.6)*dt/95;
-  if(onBlackholeSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)){
+  if(onBlackholeSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)&&!(G.cloudT>0)){
     if(!seg.entered){
       seg.entered=true; G.blackholeSegCount=(G.blackholeSegCount||0)+1;
       const pts=award(300);
@@ -11866,6 +11974,398 @@ function updateBlackholeSegment(dt){
     G.nitro=Math.min(nitroMax(),(G.nitro||0)+9*dt);
   }
   if(seg.z+seg.len<-0.08){ seg.done=true; G.blackholeSeg=null; }
+}
+/* 第271輪：太陽賽道段——金黃陽光路面，開上去暖暖加速，不扣愛心 */
+function spawnSunSegment(){
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.auroraSeg||G.diamondSeg||G.onsenSeg||G.bambooSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg) return null;
+  G.sunSeg={z:1.0,len:0.58,entered:false,done:false,sparkT:0};
+  toast("☀️ 前方是太陽賽道段！金黃陽光照著路，快開進去暖暖加速！",2300);
+  beep(1046,.18,"sine",.12,523); setTimeout(()=>beep(1568,.18,"sine",.11,784),140);
+  return G.sunSeg;
+}
+function onSunSegment(){
+  const seg=G.sunSeg;
+  return !!(seg&&!seg.done&&seg.z<0.10&&seg.z+seg.len>-0.02);
+}
+function updateSunSegment(dt){
+  G.sunSegT=Math.max(0,(G.sunSegT??60)-dt);
+  if(G.sunSegT<=0){
+    if(G.mode==="playing"&&G.raceMode!=="duo"&&G.dist>2700&&G.pitT<=0&&G.safetyCarT<=0&&spawnSunSegment())
+      G.sunSegT=rand(98,118);
+    else G.sunSegT=4;
+  }
+  const seg=G.sunSeg; if(!seg) return;
+  seg.z-=(G.speed/3.6)*dt/95;
+  if(onSunSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)&&!(G.cloudT>0)){
+    if(!seg.entered){
+      seg.entered=true; G.sunSegCount=(G.sunSegCount||0)+1;
+      const pts=award(310);
+      toast("☀️ 開進太陽賽道了！陽光暖暖的，太陽加速 +"+pts,1900);
+      beep(1318,.16,"sine",.12,659); setTimeout(()=>beep(1975,.18,"sine",.11,987),120);
+      if(settings.shake&&navigator.vibrate) navigator.vibrate([50,40,70]);
+      recordBestMoment("☀️","太陽賽道加速！","大太陽把路面照得金黃，卡丁車暖暖加速衝過去！",655);
+    }
+    seg.sparkT=Math.max(0,(seg.sparkT||0)-dt);
+    if(seg.sparkT<=0){ seg.sparkT=0.35; G.sunSparkles=(G.sunSparkles||0)+1; }
+    G.speed=Math.min(276,G.speed+38*dt); // 太陽段輕推加速，方向仍穩
+    G.nitro=Math.min(nitroMax(),(G.nitro||0)+9*dt);
+  }
+  if(seg.z+seg.len<-0.08){ seg.done=true; G.sunSeg=null; }
+}
+/* 第272輪：太陽道具——大太陽陪跑，陽光把靠近的對手推開讓路 */
+function useSun(){
+  G.sunT=5; G.sunUses=(G.sunUses||0)+1;
+  G.invincible=Math.max(G.invincible,5.2); G.mushroomT=Math.max(G.mushroomT||0,1.2);
+  G.speed=Math.min(320,Math.max(G.speed,256)+18);
+  toast("☀️ 太陽出來了！大太陽陪你跑，陽光把對手推開讓路！",2200);
+  beep(1046,.15,"sine",.12,523); setTimeout(()=>beep(1568,.16,"sine",.11,784),140);
+  if(settings.shake&&navigator.vibrate) navigator.vibrate([45,35,65]);
+  recordBestMoment("☀️","太陽光芒開路！","大太陽陪著卡丁車跑，金黃陽光把對手推到旁邊讓路！",665+G.rank*20);
+  return G.sunT;
+}
+function updateSun(dt){
+  if(!(G.sunT>0)) return;
+  G.sunT=Math.max(0,G.sunT-dt); G.invincible=Math.max(G.invincible,0.25);
+  G.speed=Math.max(G.speed,248); // 太陽陪跑保持速度
+  for(const c of G.traffic||[]){
+    if(c.sunPushed) continue;
+    if(c.z>0&&c.z<0.30&&Math.abs(c.x-G.playerX)<0.55){
+      c.sunPushed=true; G.sunPushes=(G.sunPushes||0)+1;
+      c.x=clamp(c.x+(c.x>=G.playerX?0.55:-0.55),-0.85,0.85);
+      c.spinT=Math.max(c.spinT||0,1.2); c.speed=Math.min(c.speed||120,92);
+      const pts=award(100); bumpCombo();
+      toast("☀️ 陽光把對手推開了！讓路 +"+pts,1400);
+      beep(1568,.13,"sine",.11,784);
+    }
+  }
+  if(G.sunT<=0) toast("☀️ 太陽光芒結束，回到賽道繼續衝！",1200);
+}
+/* 第274輪：月亮賽道段——亮亮的月光路面（不是太空月球低重力，車不會跳），開上去加速，不扣愛心 */
+function spawnBrightMoonSegment(){
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.auroraSeg||G.diamondSeg||G.onsenSeg||G.bambooSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg) return null;
+  G.brightMoonSeg={z:1.0,len:0.58,entered:false,done:false,sparkT:0};
+  toast("🌙 前方是月亮賽道段！亮亮的月光照著路，快開進去加速！",2300);
+  beep(880,.18,"sine",.12,440); setTimeout(()=>beep(1318,.18,"sine",.11,659),140);
+  return G.brightMoonSeg;
+}
+function onBrightMoonSegment(){
+  const seg=G.brightMoonSeg;
+  return !!(seg&&!seg.done&&seg.z<0.10&&seg.z+seg.len>-0.02);
+}
+function updateBrightMoonSegment(dt){
+  G.brightMoonSegT=Math.max(0,(G.brightMoonSegT??66)-dt);
+  if(G.brightMoonSegT<=0){
+    if(G.mode==="playing"&&G.raceMode!=="duo"&&G.dist>2900&&G.pitT<=0&&G.safetyCarT<=0&&spawnBrightMoonSegment())
+      G.brightMoonSegT=rand(104,124);
+    else G.brightMoonSegT=4;
+  }
+  const seg=G.brightMoonSeg; if(!seg) return;
+  seg.z-=(G.speed/3.6)*dt/95;
+  if(onBrightMoonSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)&&!(G.cloudT>0)){
+    if(!seg.entered){
+      seg.entered=true; G.brightMoonSegCount=(G.brightMoonSegCount||0)+1;
+      const pts=award(320);
+      toast("🌙 開進月亮賽道了！月光亮亮的，月亮加速 +"+pts,1900);
+      beep(1174,.16,"sine",.12,587); setTimeout(()=>beep(1760,.18,"sine",.11,880),120);
+      if(settings.shake&&navigator.vibrate) navigator.vibrate([50,40,70]);
+      recordBestMoment("🌙","月亮賽道加速！","大月亮把路面照得亮亮的，卡丁車順著月光加速衝過去！",675);
+    }
+    seg.sparkT=Math.max(0,(seg.sparkT||0)-dt);
+    if(seg.sparkT<=0){ seg.sparkT=0.35; G.brightMoonSparkles=(G.brightMoonSparkles||0)+1; }
+    G.speed=Math.min(278,G.speed+38*dt); // 月亮段輕推加速，方向仍穩、不跳起來
+    G.nitro=Math.min(nitroMax(),(G.nitro||0)+9*dt);
+  }
+  if(seg.z+seg.len<-0.08){ seg.done=true; G.brightMoonSeg=null; }
+}
+/* 第275輪：月亮道具——大月亮陪跑，月光把靠近的對手推開讓路 */
+function useBrightMoon(){
+  G.brightMoonT=5; G.brightMoonUses=(G.brightMoonUses||0)+1;
+  G.invincible=Math.max(G.invincible,5.2); G.mushroomT=Math.max(G.mushroomT||0,1.2);
+  G.speed=Math.min(320,Math.max(G.speed,258)+18);
+  toast("🌙 月亮出來了！大月亮陪你跑，月光把對手推開讓路！",2200);
+  beep(880,.15,"sine",.12,440); setTimeout(()=>beep(1318,.16,"sine",.11,659),140);
+  if(settings.shake&&navigator.vibrate) navigator.vibrate([45,35,65]);
+  recordBestMoment("🌙","月亮月光開路！","大月亮陪著卡丁車跑，亮亮的月光把對手推到旁邊讓路！",685+G.rank*20);
+  return G.brightMoonT;
+}
+function updateBrightMoon(dt){
+  if(!(G.brightMoonT>0)) return;
+  G.brightMoonT=Math.max(0,G.brightMoonT-dt); G.invincible=Math.max(G.invincible,0.25);
+  G.speed=Math.max(G.speed,250); // 月亮陪跑保持速度
+  for(const c of G.traffic||[]){
+    if(c.brightMoonPushed) continue;
+    if(c.z>0&&c.z<0.30&&Math.abs(c.x-G.playerX)<0.55){
+      c.brightMoonPushed=true; G.brightMoonPushes=(G.brightMoonPushes||0)+1;
+      c.x=clamp(c.x+(c.x>=G.playerX?0.55:-0.55),-0.85,0.85);
+      c.spinT=Math.max(c.spinT||0,1.2); c.speed=Math.min(c.speed||120,92);
+      const pts=award(105); bumpCombo();
+      toast("🌙 月光把對手推開了！讓路 +"+pts,1400);
+      beep(1318,.13,"sine",.11,659);
+    }
+  }
+  if(G.brightMoonT<=0) toast("🌙 月亮月光結束，回到賽道繼續衝！",1200);
+}
+/* 第277輪：雲朵賽道段——軟綿綿白雲路面＋大雲朵飄，開上去輕飄飄加速，不扣愛心 */
+function spawnCloudSegment(){
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.auroraSeg||G.diamondSeg||G.onsenSeg||G.bambooSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg) return null;
+  G.cloudSeg={z:1.0,len:0.58,entered:false,done:false,sparkT:0};
+  toast("☁️ 前方是雲朵賽道段！軟綿綿的雲路，快開進去輕飄飄加速！",2300);
+  beep(1046,.18,"sine",.12,523); setTimeout(()=>beep(1568,.18,"sine",.11,784),140);
+  return G.cloudSeg;
+}
+function onCloudSegment(){
+  const seg=G.cloudSeg;
+  return !!(seg&&!seg.done&&seg.z<0.10&&seg.z+seg.len>-0.02);
+}
+function updateCloudSegment(dt){
+  G.cloudSegT=Math.max(0,(G.cloudSegT??72)-dt);
+  if(G.cloudSegT<=0){
+    if(G.mode==="playing"&&G.raceMode!=="duo"&&G.dist>3100&&G.pitT<=0&&G.safetyCarT<=0&&spawnCloudSegment())
+      G.cloudSegT=rand(110,130);
+    else G.cloudSegT=4;
+  }
+  const seg=G.cloudSeg; if(!seg) return;
+  seg.z-=(G.speed/3.6)*dt/95;
+  if(onCloudSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)&&!(G.cloudT>0)){
+    if(!seg.entered){
+      seg.entered=true; G.cloudSegCount=(G.cloudSegCount||0)+1;
+      const pts=award(330);
+      toast("☁️ 開進雲朵賽道了！軟綿綿輕飄飄，雲朵加速 +"+pts,1900);
+      beep(1318,.16,"sine",.12,659); setTimeout(()=>beep(1975,.18,"sine",.11,988),120);
+      if(settings.shake&&navigator.vibrate) navigator.vibrate([50,40,70]);
+      recordBestMoment("☁️","雲朵賽道加速！","卡丁車在軟綿綿的雲路上輕飄飄加速衝過去！",695);
+    }
+    seg.sparkT=Math.max(0,(seg.sparkT||0)-dt);
+    if(seg.sparkT<=0){ seg.sparkT=0.35; G.cloudPuffs=(G.cloudPuffs||0)+1; }
+    G.speed=Math.min(280,G.speed+38*dt); // 雲朵段輕推加速，方向仍穩
+    G.nitro=Math.min(nitroMax(),(G.nitro||0)+9*dt);
+  }
+  if(seg.z+seg.len<-0.08){ seg.done=true; G.cloudSeg=null; }
+}
+/* 第278輪：雲朵道具彈跳——大雲朵在車底彈三下，跳過香蕉、路障、對手車和後面飛彈 */
+function useCloudBounce(){
+  G.cloudT=2.7; G.cloudBounceN=0; G.cloudUses=(G.cloudUses||0)+1;
+  G.invincible=Math.max(G.invincible,2.9);
+  G.speed=Math.min(320,Math.max(G.speed,250)+14);
+  toast("☁️ 大雲朵來了！在雲上彈三下，跳過障礙！",2200);
+  beep(784,.15,"sine",.12,392); setTimeout(()=>beep(1174,.16,"sine",.11,587),140);
+  if(settings.shake&&navigator.vibrate) navigator.vibrate([45,35,65]);
+  recordBestMoment("☁️","雲朵彈跳！","大雲朵托著卡丁車彈呀彈，跳過前面的障礙！",700+G.rank*20);
+  return G.cloudT;
+}
+function cloudAirLift(H){
+  if(!(G.cloudT>0)) return 0;
+  const elapsed=clamp(2.7-G.cloudT,0,2.7), phase=(elapsed%0.9)/0.9;
+  return Math.sin(Math.PI*phase)*H*0.22;
+}
+/* 第280輪：雨後彩虹橋段——彩虹條紋橋面＋天上大彩虹＋太陽探頭，開上去加速，不扣愛心 */
+function spawnRainbowBridgeSegment(){
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.auroraSeg||G.diamondSeg||G.onsenSeg||G.bambooSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg) return null;
+  G.rainbowBridgeSeg={z:1.0,len:0.58,entered:false,done:false,sparkT:0};
+  toast("🌈 前方是雨後彩虹橋！雨停了大彩虹出來，快開上彩虹橋加速！",2300);
+  beep(1046,.18,"sine",.12,523); setTimeout(()=>beep(1568,.18,"sine",.11,784),140);
+  return G.rainbowBridgeSeg;
+}
+function onRainbowBridgeSegment(){
+  const seg=G.rainbowBridgeSeg;
+  return !!(seg&&!seg.done&&seg.z<0.10&&seg.z+seg.len>-0.02);
+}
+function updateRainbowBridgeSegment(dt){
+  G.rainbowBridgeSegT=Math.max(0,(G.rainbowBridgeSegT??78)-dt);
+  if(G.rainbowBridgeSegT<=0){
+    if(G.mode==="playing"&&G.raceMode!=="duo"&&G.dist>3300&&G.pitT<=0&&G.safetyCarT<=0&&spawnRainbowBridgeSegment())
+      G.rainbowBridgeSegT=rand(116,136);
+    else G.rainbowBridgeSegT=4;
+  }
+  const seg=G.rainbowBridgeSeg; if(!seg) return;
+  seg.z-=(G.speed/3.6)*dt/95;
+  if(onRainbowBridgeSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)&&!(G.cloudT>0)){
+    if(!seg.entered){
+      seg.entered=true; G.rainbowBridgeSegCount=(G.rainbowBridgeSegCount||0)+1;
+      const pts=award(340);
+      toast("🌈 開上彩虹橋了！雨後天晴，彩虹加速 +"+pts,1900);
+      beep(1318,.16,"sine",.12,659); setTimeout(()=>beep(1975,.18,"sine",.11,988),120);
+      if(settings.shake&&navigator.vibrate) navigator.vibrate([50,40,70]);
+      recordBestMoment("🌈","雨後彩虹橋加速！","雨停了，卡丁車開上彩虹橋，在大彩虹下面加速衝過去！",705);
+    }
+    seg.sparkT=Math.max(0,(seg.sparkT||0)-dt);
+    if(seg.sparkT<=0){ seg.sparkT=0.35; G.rainbowBridgeSparkles=(G.rainbowBridgeSparkles||0)+1; }
+    G.speed=Math.min(282,G.speed+38*dt); // 彩虹橋輕推加速，方向仍穩
+    G.nitro=Math.min(nitroMax(),(G.nitro||0)+9*dt);
+  }
+  if(seg.z+seg.len<-0.08){ seg.done=true; G.rainbowBridgeSeg=null; }
+}
+/* 第281輪：雨傘道具——大雨傘在頭上轉，雨滴彈開，靠近的對手被傘推開讓路 */
+function useUmbrella(){
+  G.umbrellaT=5; G.umbrellaUses=(G.umbrellaUses||0)+1;
+  G.invincible=Math.max(G.invincible,5.2); G.mushroomT=Math.max(G.mushroomT||0,1.2);
+  G.speed=Math.min(320,Math.max(G.speed,260)+18);
+  toast("☂️ 大雨傘打開了！雨傘在頭上轉，把對手推開讓路！",2200);
+  beep(1174,.15,"sine",.12,587); setTimeout(()=>beep(1760,.16,"sine",.11,880),140);
+  if(settings.shake&&navigator.vibrate) navigator.vibrate([45,35,65]);
+  recordBestMoment("☂️","雨傘轉轉開路！","大雨傘在卡丁車頭上轉呀轉，雨滴彈開，對手被推到旁邊讓路！",710+G.rank*20);
+  return G.umbrellaT;
+}
+function updateUmbrella(dt){
+  if(!(G.umbrellaT>0)) return;
+  G.umbrellaT=Math.max(0,G.umbrellaT-dt); G.invincible=Math.max(G.invincible,0.25);
+  G.speed=Math.max(G.speed,252); // 雨傘轉轉保持速度
+  for(const c of G.traffic||[]){
+    if(c.umbrellaPushed) continue;
+    if(c.z>0&&c.z<0.30&&Math.abs(c.x-G.playerX)<0.55){
+      c.umbrellaPushed=true; G.umbrellaPushes=(G.umbrellaPushes||0)+1;
+      c.x=clamp(c.x+(c.x>=G.playerX?0.55:-0.55),-0.85,0.85);
+      c.spinT=Math.max(c.spinT||0,1.2); c.speed=Math.min(c.speed||120,92);
+      const pts=award(110); bumpCombo();
+      toast("☂️ 雨傘把對手推開了！讓路 +"+pts,1400);
+      beep(1568,.13,"sine",.11,784);
+    }
+  }
+  if(G.umbrellaT<=0) toast("☂️ 雨傘收起來了，回到賽道繼續衝！",1200);
+}
+/* 第283輪：泡泡賽道段——亮亮的泡泡路面＋大泡泡往上飄，開上去加速，不扣愛心 */
+function spawnBubbleSegment(){
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.auroraSeg||G.diamondSeg||G.onsenSeg||G.bambooSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg) return null;
+  G.bubbleSeg={z:1.0,len:0.58,entered:false,done:false,sparkT:0};
+  toast("🫧 前方是泡泡賽道！好多亮亮的大泡泡，快開上去加速！",2300);
+  beep(1174,.18,"sine",.12,587); setTimeout(()=>beep(1760,.18,"sine",.11,880),140);
+  return G.bubbleSeg;
+}
+function onBubbleSegment(){
+  const seg=G.bubbleSeg;
+  return !!(seg&&!seg.done&&seg.z<0.10&&seg.z+seg.len>-0.02);
+}
+function updateBubbleSegment(dt){
+  G.bubbleSegT=Math.max(0,(G.bubbleSegT??84)-dt);
+  if(G.bubbleSegT<=0){
+    if(G.mode==="playing"&&G.raceMode!=="duo"&&G.dist>3500&&G.pitT<=0&&G.safetyCarT<=0&&spawnBubbleSegment())
+      G.bubbleSegT=rand(122,142);
+    else G.bubbleSegT=4;
+  }
+  const seg=G.bubbleSeg; if(!seg) return;
+  seg.z-=(G.speed/3.6)*dt/95;
+  if(onBubbleSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)&&!(G.cloudT>0)){
+    if(!seg.entered){
+      seg.entered=true; G.bubbleSegCount=(G.bubbleSegCount||0)+1;
+      const pts=award(350);
+      toast("🫧 開進泡泡賽道了！泡泡啵啵啵，泡泡加速 +"+pts,1900);
+      beep(1568,.16,"sine",.12,784); setTimeout(()=>beep(2093,.18,"sine",.11,1046),120);
+      if(settings.shake&&navigator.vibrate) navigator.vibrate([50,40,70]);
+      recordBestMoment("🫧","泡泡賽道加速！","卡丁車在亮亮的泡泡路上，泡泡啵啵啵地加速衝過去！",715);
+    }
+    seg.sparkT=Math.max(0,(seg.sparkT||0)-dt);
+    if(seg.sparkT<=0){ seg.sparkT=0.35; G.bubbleSegPops=(G.bubbleSegPops||0)+1; }
+    G.speed=Math.min(284,G.speed+38*dt); // 泡泡段輕推加速，方向仍穩
+    G.nitro=Math.min(nitroMax(),(G.nitro||0)+9*dt);
+  }
+  if(seg.z+seg.len<-0.08){ seg.done=true; G.bubbleSeg=null; }
+}
+/* 第284輪：泡泡道具——大泡泡把前面最多三台對手包起來，浮在空中慢慢飄、變慢讓路 */
+function useBubbleWrap(){
+  G.bubbleT=3; G.bubbleUses=(G.bubbleUses||0)+1;
+  G.invincible=Math.max(G.invincible,3.2); G.mushroomT=Math.max(G.mushroomT||0,1.2);
+  G.speed=Math.min(320,Math.max(G.speed,262)+18);
+  const targets=(G.traffic||[]).filter(c=>c&&!c.passed&&!(c.bubbleT>0)&&c.z>0.02&&c.z<0.85)
+    .sort((a,b)=>a.z-b.z).slice(0,3);
+  let wrapped=0;
+  for(const c of targets){
+    c.bubbleT=2.4; c.spinT=Math.max(c.spinT||0,1.8); c.spinTotal=Math.max(c.spinTotal||0,1.8);
+    c.speed=Math.min(c.speed||120,84);
+    wrapped++; G.bubbleWraps=(G.bubbleWraps||0)+1;
+    award(115); bumpCombo();
+  }
+  toast(wrapped>0
+    ? "🫧 大泡泡包住 "+wrapped+" 台對手了！他們浮在空中慢慢飄，快超車！"
+    : "🫧 大泡泡吹出來了！前面沒有對手，泡泡陪你加速衝！",2200);
+  beep(1318,.15,"sine",.12,659); setTimeout(()=>beep(1975,.16,"sine",.11,988),140);
+  if(settings.shake&&navigator.vibrate) navigator.vibrate([45,35,65]);
+  recordBestMoment("🫧","泡泡包包！","大泡泡把前面的對手包起來，浮在空中慢慢飄，卡丁車咻地超過去！",720+G.rank*20);
+  return wrapped;
+}
+function updateBubbleWrap(dt){
+  if(!(G.bubbleT>0)) return;
+  G.bubbleT=Math.max(0,G.bubbleT-dt); G.invincible=Math.max(G.invincible,0.25);
+  G.speed=Math.max(G.speed,254); // 泡泡陪跑保持速度
+  if(G.bubbleT<=0) toast("🫧 泡泡啵一聲破了，回到賽道繼續衝！",1200);
+}
+/* 第286輪：氣球賽道段——彩色氣球路面＋大氣球飄上天，開上去加速，不扣愛心 */
+function spawnBalloonFestSegment(){
+  if(G.balloonFestSeg||G.bubbleSeg||G.rainbowBridgeSeg||G.cloudSeg||G.brightMoonSeg||G.sunSeg||G.blackholeSeg||G.cometSeg||G.galaxySeg||G.meteorSeg||G.auroraSeg||G.diamondSeg||G.onsenSeg||G.bambooSeg||G.mapleSeg||G.sakuraSeg||G.forestSeg||G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg) return null;
+  G.balloonFestSeg={z:1.0,len:0.58,entered:false,done:false,sparkT:0};
+  toast("🎈 前方是氣球賽道！好多彩色大氣球，快開上去加速！",2300);
+  beep(1046,.18,"sine",.12,523); setTimeout(()=>beep(1568,.18,"sine",.11,784),140);
+  return G.balloonFestSeg;
+}
+function onBalloonFestSegment(){
+  const seg=G.balloonFestSeg;
+  return !!(seg&&!seg.done&&seg.z<0.10&&seg.z+seg.len>-0.02);
+}
+function updateBalloonFestSegment(dt){
+  G.balloonFestSegT=Math.max(0,(G.balloonFestSegT??90)-dt);
+  if(G.balloonFestSegT<=0){
+    if(G.mode==="playing"&&G.raceMode!=="duo"&&G.dist>3700&&G.pitT<=0&&G.safetyCarT<=0&&spawnBalloonFestSegment())
+      G.balloonFestSegT=rand(128,148);
+    else G.balloonFestSegT=4;
+  }
+  const seg=G.balloonFestSeg; if(!seg) return;
+  seg.z-=(G.speed/3.6)*dt/95;
+  if(onBalloonFestSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0&&!(G.rabbitT>0)&&!(G.cloudT>0)){
+    if(!seg.entered){
+      seg.entered=true; G.balloonFestSegCount=(G.balloonFestSegCount||0)+1;
+      const pts=award(360);
+      toast("🎈 開進氣球賽道了！氣球飄飄飄，氣球加速 +"+pts,1900);
+      beep(1318,.16,"sine",.12,659); setTimeout(()=>beep(1760,.18,"sine",.11,880),120);
+      if(settings.shake&&navigator.vibrate) navigator.vibrate([50,40,70]);
+      recordBestMoment("🎈","氣球賽道加速！","卡丁車在彩色氣球路上，跟著大氣球一起飄飄加速衝過去！",730);
+    }
+    seg.sparkT=Math.max(0,(seg.sparkT||0)-dt);
+    if(seg.sparkT<=0){ seg.sparkT=0.35; G.balloonFestPops=(G.balloonFestPops||0)+1; }
+    G.speed=Math.min(286,G.speed+38*dt); // 氣球段輕推加速，方向仍穩
+    G.nitro=Math.min(nitroMax(),(G.nitro||0)+9*dt);
+  }
+  if(seg.z+seg.len<-0.08){ seg.done=true; G.balloonFestSeg=null; }
+}
+/* 第288輪：開始畫面彩虹星星預覽——和結算同一套彩虹星規則，開跑前先看怎麼亮 */
+function startRainbowPreviewData(){
+  return {stars:3,how:"🌈 開過彩虹橋 ＋ ☂️ 用雨傘推開對手 ＋ 🫧 泡泡包住對手",
+    note:"彩虹橋＋推開對手，彩虹星星就滿格！"};
+}
+function renderStartRainbowPreview(){
+  const data=startRainbowPreviewData();
+  const card=document.getElementById("startRainbowPreview"); if(!card) return data;
+  const icons=document.getElementById("startRainbowStars");
+  if(icons) icons.innerHTML=[1,2,3].map(i=>'<span class="rpstar'+(i<=data.stars?" on":"")+'">★</span>').join("");
+  const note=document.getElementById("startRainbowNote");
+  if(note) note.textContent=data.note;
+  return data;
+}
+/* 第282輪：開始畫面月亮星星預覽——和結算同一套月亮星規則，開跑前先看怎麼亮 */
+function startMoonPreviewData(){
+  return {stars:3,how:"🌙 開過月亮賽道 ＋ 🌙 用月亮道具推開對手 ＋ 🏁 跑出好名次",
+    note:"月亮賽道＋推開對手，月亮星星就滿格！"};
+}
+function renderStartMoonPreview(){
+  const data=startMoonPreviewData();
+  const card=document.getElementById("startMoonPreview"); if(!card) return data;
+  const icons=document.getElementById("startMoonStars");
+  if(icons) icons.innerHTML=[1,2,3].map(i=>'<span class="mnstar'+(i<=data.stars?" on":"")+'">☾</span>').join("");
+  const note=document.getElementById("startMoonNote");
+  if(note) note.textContent=data.note;
+  return data;
+}
+/* 第276輪：開始畫面太陽星星預覽——和結算同一套太陽星規則，開跑前先看怎麼亮 */
+function startSunPreviewData(){
+  return {stars:3,how:"☀️ 開過太陽賽道 ＋ ☀️ 用太陽道具推開對手 ＋ 🏁 跑出好名次",
+    note:"太陽賽道＋推開對手，太陽星星就滿格！"};
+}
+function renderStartSunPreview(){
+  const data=startSunPreviewData();
+  const card=document.getElementById("startSunPreview"); if(!card) return data;
+  const icons=document.getElementById("startSunStars");
+  if(icons) icons.innerHTML=[1,2,3].map(i=>'<span class="sstar'+(i<=data.stars?" on":"")+'">☀</span>').join("");
+  const note=document.getElementById("startSunNote");
+  if(note) note.textContent=data.note;
+  return data;
 }
 /* 第270輪：開始畫面銀河星星預覽——和結算同一套銀河星規則，開跑前先看怎麼亮 */
 function startGalaxyPreviewData(){
@@ -12357,10 +12857,11 @@ function useKartItem(){
     toast("🔴🔴🔴 三紅殼繞著車！按空白鍵逐顆追前車！",2200);
     beep(659,.14,"square",.12,1318); setTimeout(()=>beep(880,.14,"square",.11,1760),120);
     setTimeout(()=>beep(1174,.16,"square",.11,2093),240);
-  }else if(id==="balloon"){ // 第208輪：氣球拉車升空，飛過香蕉／路障／車流
+  }else if(id==="balloon"){ // 第208／287輪：氣球拉車升空，飛過障礙＋吸金幣＋推開對手，落地加速
     G.balloonT=4; G.balloonFlights=(G.balloonFlights||0)+1;
-    G.invincible=Math.max(G.invincible,4.2); G.speed=Math.max(G.speed,205);
-    toast("🎈 氣球飛天！車子升上天，障礙都在下面！",2200);
+    G.balloonFlightCoins=0; G.balloonFlightPushes=0;
+    G.invincible=Math.max(G.invincible,4.2); G.speed=Math.max(G.speed,230);
+    toast("🎈 氣球飛天！車子升上天，障礙都在下面，金幣吸過來！",2200);
     beep(659,.18,"sine",.13,1318); setTimeout(()=>beep(988,.20,"sine",.12,1760),150);
     recordBestMoment("🎈","氣球把車拉上天！","整台卡丁車飛在賽道上空，香蕉和路障都變小了！",520+G.rank*25);
   }else if(id==="glider"){ // 第211輪：滑翔翼張開大翅膀，空中滑翔加速飛過障礙
@@ -12427,6 +12928,16 @@ function useKartItem(){
     useAstronaut();
   }else if(id==="alien"){ // 第266輪：外星人光波推開對手
     useAlien();
+  }else if(id==="sun"){ // 第272輪：太陽光芒推開對手
+    useSun();
+  }else if(id==="brightmoon"){ // 第275輪：月亮月光推開對手
+    useBrightMoon();
+  }else if(id==="cloud"){ // 第278輪：雲朵彈跳跳過障礙
+    useCloudBounce();
+  }else if(id==="umbrella"){ // 第281輪：雨傘轉轉推開對手
+    useUmbrella();
+  }else if(id==="bubble"){ // 第284輪：泡泡包住前面對手
+    useBubbleWrap();
   }else if(id==="ice"){ // 第183輪：前方路面結冰，對手打滑變慢（自己不受影響）
     G.iceT=6; G.iceHits=0; G.icePatches=[];
     for(let i=0;i<6;i++) G.icePatches.push({x:LANES[i%3]+rand(-0.14,0.14),z:0.22+i*0.14});
@@ -12523,9 +13034,9 @@ function updateEnemyShell(dt){
   }
   if(sh.t<sh.duration) return sh;
   G.enemyShell=null; G.enemyShellT=rand(18,28); // 下一發至少隔 18 秒，不塞畫面
-  if(G.balloonT>0||G.bounceT>0||G.gliderT>0||G.catJumpT>0||G.rabbitT>0||moonAirborne()){ const pts=award(90); if(G.catJumpT>0) G.catDodges=(G.catDodges||0)+1; if(G.rabbitT>0) G.rabbitDodges=(G.rabbitDodges||0)+1;
+  if(G.balloonT>0||G.bounceT>0||G.gliderT>0||G.catJumpT>0||G.rabbitT>0||G.cloudT>0||moonAirborne()){ const pts=award(90); if(G.catJumpT>0) G.catDodges=(G.catDodges||0)+1; if(G.rabbitT>0) G.rabbitDodges=(G.rabbitDodges||0)+1; if(G.cloudT>0) G.cloudDodges=(G.cloudDodges||0)+1;
     if(G.gliderT>0) G.gliderDodges=(G.gliderDodges||0)+1;
-    toast((G.rabbitT>0?"🐰 兔子跳過後面飛彈了！ +":G.catJumpT>0?"🐱 貓咪跳過後面飛彈了！ +":G.gliderT>0?"🪂 飛彈從滑翔翼下面飛過去了！ +":G.balloonT>0?"🎈 飛彈從氣球車下面飛過去了！ +":"⬆ 跳過後面飛彈了！ +")+pts,1500); beep(988,.13,"sine",.11,1480);
+    toast((G.cloudT>0?"☁️ 雲朵彈跳跳過後面飛彈了！ +":G.rabbitT>0?"🐰 兔子跳過後面飛彈了！ +":G.catJumpT>0?"🐱 貓咪跳過後面飛彈了！ +":G.gliderT>0?"🪂 飛彈從滑翔翼下面飛過去了！ +":G.balloonT>0?"🎈 飛彈從氣球車下面飛過去了！ +":"⬆ 跳過後面飛彈了！ +")+pts,1500); beep(988,.13,"sine",.11,1480);
   }else if(G.ghostT>0){ // 第179輪：飛彈直接穿過去
     G.ghostPasses=(G.ghostPasses||0)+1; const pts=award(80);
     toast("👻 飛彈穿過幽靈車了！ +"+pts,1500); beep(1174,.14,"sine",.11,587);
@@ -12590,8 +13101,30 @@ function updateKartItems(dt){
   G.lightningFxT=Math.max(0,(G.lightningFxT||0)-dt);
   G.megaT=Math.max(0,(G.megaT||0)-dt); // 第176輪
   G.ghostT=Math.max(0,(G.ghostT||0)-dt); // 第179輪
-  if(G.balloonT>0){ G.balloonT=Math.max(0,G.balloonT-dt); G.invincible=Math.max(G.invincible,0.25);
-    if(G.balloonT<=0) toast("🎈 氣球慢慢降落，回到賽道！",1300); } // 第208輪
+  if(G.balloonT>0){ // 第208／287輪：氣球飛行保持速度、無敵飛越，吸金幣＋推開對手
+    G.balloonT=Math.max(0,G.balloonT-dt); G.invincible=Math.max(G.invincible,0.25);
+    G.speed=Math.max(G.speed,232);
+    for(const coin of G.coinsArr||[]){ // 氣球繩子把附近金幣勾過來
+      if(coin.taken||coin.z<-0.02||coin.z>0.55||Math.abs(coin.x-G.playerX)>1.05) continue;
+      coin.balloon=true;
+      coin.x+=(G.playerX-coin.x)*Math.min(1,dt*4.2);
+      coin.z+=(0.045-coin.z)*Math.min(1,dt*2.6);
+      if(Math.abs(coin.x-G.playerX)<0.05) coin.x=G.playerX;
+    }
+    for(const c of G.traffic||[]){
+      if(c.balloonPushed) continue;
+      if(c.z>0&&c.z<0.30&&Math.abs(c.x-G.playerX)<0.55){
+        c.balloonPushed=true; G.balloonPushes=(G.balloonPushes||0)+1; G.balloonFlightPushes=(G.balloonFlightPushes||0)+1;
+        c.x=clamp(c.x+(c.x>=G.playerX?0.55:-0.55),-0.85,0.85);
+        c.spinT=Math.max(c.spinT||0,1.1); c.speed=Math.min(c.speed||120,95);
+        const pts=award(90); bumpCombo();
+        toast("🎈 氣球把對手推開了！讓路 +"+pts,1400);
+        beep(1174,.14,"sine",.09,1760);
+      }
+    }
+    if(G.balloonT<=0){ G.speed=Math.min(320,G.speed+16); G.nitro=Math.min(nitroMax(),(G.nitro||0)+16);
+      toast("🎈 氣球落地加速！吸到金幣 "+(G.balloonFlightCoins||0)+" 枚，推開 "+(G.balloonFlightPushes||0)+" 台！",1700); }
+  }
   if(G.gliderT>0){ G.gliderT=Math.max(0,G.gliderT-dt); G.invincible=Math.max(G.invincible,0.25);
     G.speed=Math.max(G.speed,225); // 第211輪滑翔保持速度
     if(G.gliderT<=0) toast("🪂 滑翔翼收起來，輕輕落地！",1300); }
@@ -12628,6 +13161,16 @@ function updateKartItems(dt){
   updateCometSegment(dt); // 第265輪彗星賽道段
   updateAlien(dt); // 第266輪外星人光波推開
   updateBlackholeSegment(dt); // 第268輪黑洞賽道段吸金幣
+  updateSunSegment(dt); // 第271輪太陽賽道段
+  updateSun(dt); // 第272輪太陽光芒推開
+  updateBrightMoonSegment(dt); // 第274輪月亮賽道段
+  updateBrightMoon(dt); // 第275輪月亮月光推開
+  updateCloudSegment(dt); // 第277輪雲朵賽道段
+  updateRainbowBridgeSegment(dt); // 第280輪雨後彩虹橋段
+  updateUmbrella(dt); // 第281輪雨傘轉轉推開
+  updateBubbleSegment(dt); // 第283輪泡泡賽道段
+  updateBubbleWrap(dt); // 第284輪泡泡包住對手
+  updateBalloonFestSegment(dt); // 第286輪氣球賽道段
   if(G.penguinT>0){ G.penguinT=Math.max(0,G.penguinT-dt); G.invincible=Math.max(G.invincible,0.25);
     G.speed=Math.max(G.speed,238); // 第254輪企鵝滑冰保持滑行速度
     if(G.penguinT<=0) toast("🐧 企鵝滑冰結束，回到賽道繼續衝！",1200); }
@@ -12639,6 +13182,12 @@ function updateKartItems(dt){
     if(G.rabbitT<=0){ G.speed=Math.min(300,G.speed+12); toast("🐰 兔子連跳完成，輕輕落地繼續衝！",1200); } }
   if(G.catJumpT>0){ G.catJumpT=Math.max(0,G.catJumpT-dt); G.invincible=Math.max(G.invincible,0.2);
     if(G.catJumpT<=0){ G.speed=Math.min(300,G.speed+12); toast("🐱 貓咪輕輕落地，繼續衝！",1100); } } // 第242輪
+  if(G.cloudT>0){ const before=Math.floor((2.7-G.cloudT)/0.9); // 第278輪雲朵彈跳
+    G.cloudT=Math.max(0,G.cloudT-dt); G.invincible=Math.max(G.invincible,0.2);
+    const after=Math.floor(clamp(2.7-G.cloudT,0,2.69)/0.9);
+    if(after>before){ G.cloudBounceN=after; G.speed=Math.min(300,G.speed+10);
+      toast("☁️ 彈！第 "+(after+1)+" 彈，繼續跳過障礙！",800); beep(1046+after*180,.11,"sine",.10,1568+after*220); }
+    if(G.cloudT<=0){ G.speed=Math.min(300,G.speed+14); toast("☁️ 雲朵彈跳完成，輕輕落地繼續衝！",1200); } }
   if(G.unicornT>0){ // 第236輪：彩虹衝刺保持高速、撞車不怕
     G.unicornT=Math.max(0,G.unicornT-dt);
     G.speed=Math.max(G.speed,258); G.invincible=Math.max(G.invincible,0.3);
@@ -12806,6 +13355,9 @@ function updateKartItems(dt){
         }else if(G.penguinT>0){ G.penguinDodges=(G.penguinDodges||0)+1; const pts=award(110); bumpCombo();
           toast("🐧🍌 企鵝滑過香蕉皮！漂亮 +"+pts,1500); beep(1568,.14,"sine",.12,2093);
           recordBestMoment("🐧🍌","企鵝滑過香蕉皮！","企鵝肚皮滑冰，香蕉皮在冰道旁邊滑過去，完全沒打滑！",780);
+        }else if(G.cloudT>0){ G.cloudDodges=(G.cloudDodges||0)+1; const pts=award(110); bumpCombo();
+          toast("☁️🍌 雲朵彈跳跳過香蕉皮！漂亮 +"+pts,1500); beep(1174,.14,"sine",.12,1760);
+          recordBestMoment("☁️🍌","雲朵跳過香蕉皮！","大雲朵托著車彈過去，香蕉皮在雲下面滑過去！",780);
         }else if(G.catJumpT>0||G.rabbitT>0){ if(G.catJumpT>0) G.catDodges=(G.catDodges||0)+1; if(G.rabbitT>0) G.rabbitDodges=(G.rabbitDodges||0)+1; const pts=award(110); bumpCombo();
           toast("🐱🍌 貓咪跳過香蕉皮！漂亮 +"+pts,1500); beep(1046,.14,"triangle",.12,1568);
           recordBestMoment("🐱🍌","貓咪跳過香蕉皮！","貓咪帶車高高跳起，香蕉皮在車子下面滑過去！",770);
@@ -12912,6 +13464,7 @@ function updateKartItems(dt){
   }
   G.shells=G.shells.filter(sh=>!sh.dead&&sh.z<1.30); // 第178輪藍殼飛到遠方才爆
   for(const c of G.traffic) if(c.spinT>0){ c.spinT=Math.max(0,c.spinT-dt); c.x+=Math.sin(G.t*18+c.z*20)*dt*0.55; } // 第143輪
+  for(const c of G.traffic) if(c.bubbleT>0){ c.bubbleT=Math.max(0,c.bubbleT-dt); c.x=clamp(c.x+Math.sin(G.t*3+c.z*14)*dt*0.22,-1.12,1.12); c.speed=Math.min(c.speed||90,84); } // 第284輪：被泡泡包住浮著飄、變慢
   if(G.iceT>0) for(const c of G.traffic) if(!c.passed){ c.x=clamp(c.x+Math.sin(G.t*9+c.z*26)*dt*0.38,-1.12,1.12); } // 第183輪：冰上左右滑
 }
 /* 第126輪：落後幫助——持續落後才啟動追趕加速，並出現金色捷徑門，追得上但不會白送名次 */
@@ -13143,10 +13696,39 @@ function raceStarRating(input={}){
   else if(galaxySegs>=1||cometSegs>=1||astronautPushes>=1||alienPushes>=1||stars>=2) galaxyStars=2;
   const galaxyTitle=galaxyStars===3?"銀河星星滿格！":galaxyStars===2?"銀河星星亮兩顆！":"銀河星星亮一顆！";
   const galaxyReason="銀河段 "+galaxySegs+" 次 · 太空人推開 "+astronautPushes+" 台 · 彗星段 "+cometSegs+" 次 · 外星人推開 "+alienPushes+" 台";
+  /* 第273輪：太陽星星——太陽段＋太陽推開＋黑洞段／火箭，太陽星一顆顆亮 */
+  const sunSegs=Math.max(0,Math.floor(Number(input.sunSegCount)||0));
+  const sunPushes=Math.max(0,Math.floor(Number(input.sunPushes)||0));
+  const blackholeSegs=Math.max(0,Math.floor(Number(input.blackholeSegCount)||0));
+  let sunStars=1;
+  if((sunSegs>=1&&(sunPushes>=1||rank<=3||input.practice))||sunPushes>=3||(blackholeSegs>=1&&sunPushes>=1)) sunStars=3;
+  else if(sunSegs>=1||blackholeSegs>=1||sunPushes>=1||stars>=2) sunStars=2;
+  const sunTitle=sunStars===3?"太陽星星滿格！":sunStars===2?"太陽星星亮兩顆！":"太陽星星亮一顆！";
+  const sunReason="太陽段 "+sunSegs+" 次 · 太陽推開 "+sunPushes+" 台 · 黑洞段 "+blackholeSegs+" 次";
+  /* 第279輪：月亮星星——月亮段＋月亮推開＋雲朵段／雲朵閃避，月亮星一顆顆亮 */
+  const moonSegs=Math.max(0,Math.floor(Number(input.brightMoonSegCount)||0));
+  const moonPushes=Math.max(0,Math.floor(Number(input.brightMoonPushes)||0));
+  const cloudSegs=Math.max(0,Math.floor(Number(input.cloudSegCount)||0));
+  const cloudDodges=Math.max(0,Math.floor(Number(input.cloudDodges)||0));
+  let moonStars=1;
+  if((moonSegs>=1&&(moonPushes>=1||rank<=3||input.practice))||moonPushes>=3||(cloudSegs>=1&&cloudDodges>=1)) moonStars=3;
+  else if(moonSegs>=1||cloudSegs>=1||moonPushes>=1||cloudDodges>=1||stars>=2) moonStars=2;
+  const moonTitle=moonStars===3?"月亮星星滿格！":moonStars===2?"月亮星星亮兩顆！":"月亮星星亮一顆！";
+  const moonReason="月亮段 "+moonSegs+" 次 · 月亮推開 "+moonPushes+" 台 · 雲朵段 "+cloudSegs+" 次 · 雲朵跳過障礙 "+cloudDodges+" 次";
+  /* 第285輪：彩虹星星——彩虹橋段＋雨傘推開＋泡泡段／泡泡包住，彩虹星一顆顆亮 */
+  const rainbowBridgeSegs=Math.max(0,Math.floor(Number(input.rainbowBridgeSegCount)||0));
+  const umbrellaPushes=Math.max(0,Math.floor(Number(input.umbrellaPushes)||0));
+  const bubbleSegs=Math.max(0,Math.floor(Number(input.bubbleSegCount)||0));
+  const bubbleWraps=Math.max(0,Math.floor(Number(input.bubbleWraps)||0));
+  let rainbowStars=1;
+  if((rainbowBridgeSegs>=1&&(umbrellaPushes>=1||bubbleWraps>=1||rank<=3||input.practice))||umbrellaPushes>=3||bubbleWraps>=3||(bubbleSegs>=1&&bubbleWraps>=1)) rainbowStars=3;
+  else if(rainbowBridgeSegs>=1||bubbleSegs>=1||umbrellaPushes>=1||bubbleWraps>=1||stars>=2) rainbowStars=2;
+  const rainbowTitle=rainbowStars===3?"彩虹星星滿格！":rainbowStars===2?"彩虹星星亮兩顆！":"彩虹星星亮一顆！";
+  const rainbowReason="彩虹橋段 "+rainbowBridgeSegs+" 次 · 雨傘推開 "+umbrellaPushes+" 台 · 泡泡段 "+bubbleSegs+" 次 · 泡泡包住 "+bubbleWraps+" 台";
   const reason=input.practice
     ? "練習距離 "+Math.floor(dist).toLocaleString()+" m · 撞車 "+crashes+" 次"
     : "第 "+rank+" 名 · 完成 "+missions+" 個任務 · "+coins+" 枚金幣";
-  return {stars,title,reason,diamondStars,diamondTitle,diamondReason,diamondChain,diamondHits,penguinDodges,galaxyStars,galaxyTitle,galaxyReason,galaxySegs,astronautPushes,cometSegs,alienPushes};
+  return {stars,title,reason,diamondStars,diamondTitle,diamondReason,diamondChain,diamondHits,penguinDodges,galaxyStars,galaxyTitle,galaxyReason,galaxySegs,astronautPushes,cometSegs,alienPushes,sunStars,sunTitle,sunReason,sunSegs,sunPushes,blackholeSegs,moonStars,moonTitle,moonReason,moonSegs,moonPushes,cloudSegs,cloudDodges,rainbowStars,rainbowTitle,rainbowReason,rainbowBridgeSegs,umbrellaPushes,bubbleSegs,bubbleWraps};
 }
 function renderEndStars(rating){
   const box=$("endStars"); if(!box||!rating) return rating;
@@ -13169,6 +13751,21 @@ function renderEndStars(rating){
   if(gIcons) gIcons.innerHTML=[1,2,3].map(i=>'<span class="gstar'+(i<=(rating.galaxyStars||1)?" on":"")+'">✦</span>').join("");
   const gNote=$("endGalaxyStarNote");
   if(gNote) gNote.textContent="🌌 "+(rating.galaxyTitle||"")+" "+(rating.galaxyReason||"");
+  box.dataset.sunStars=String(rating.sunStars||1); // 第273輪太陽星星評分
+  const sIcons=$("endSunStarIcons");
+  if(sIcons) sIcons.innerHTML=[1,2,3].map(i=>'<span class="sstar'+(i<=(rating.sunStars||1)?" on":"")+'">☀</span>').join("");
+  const sNote=$("endSunStarNote");
+  if(sNote) sNote.textContent="☀️ "+(rating.sunTitle||"")+" "+(rating.sunReason||"");
+  box.dataset.moonStars=String(rating.moonStars||1); // 第279輪月亮星星評分
+  const mIcons=$("endMoonStarIcons");
+  if(mIcons) mIcons.innerHTML=[1,2,3].map(i=>'<span class="mstar2'+(i<=(rating.moonStars||1)?" on":"")+'">☾</span>').join("");
+  const mNote=$("endMoonStarNote");
+  if(mNote) mNote.textContent="🌙 "+(rating.moonTitle||"")+" "+(rating.moonReason||"");
+  box.dataset.rainbowStars=String(rating.rainbowStars||1); // 第285輪彩虹星星評分
+  const rbIcons=$("endRainbowStarIcons");
+  if(rbIcons) rbIcons.innerHTML=[1,2,3].map(i=>'<span class="rbstar'+(i<=(rating.rainbowStars||1)?" on":"")+'">★</span>').join("");
+  const rbNote=$("endRainbowStarNote");
+  if(rbNote) rbNote.textContent="🌈 "+(rating.rainbowTitle||"")+" "+(rating.rainbowReason||"");
   return rating;
 }
 function syncKartHud(){
@@ -13912,9 +14509,10 @@ function update(dt){
         beep(988,.12,"sine",.10,1318);
       }
     }
-    if(!rw.hit && (G.balloonT>0||G.bounceT>0||G.gliderT>0||G.catJumpT>0||G.rabbitT>0||moonAirborne()) && rw.z>0.015 && rw.z<0.085 && Math.abs(rw.x-G.playerX)<0.34){
+    if(!rw.hit && (G.balloonT>0||G.bounceT>0||G.gliderT>0||G.catJumpT>0||G.rabbitT>0||G.cloudT>0||moonAirborne()) && rw.z>0.015 && rw.z<0.085 && Math.abs(rw.x-G.playerX)<0.34){
       rw.hit=true; rw.passed=true; const pts=award(100);
       if(G.gliderT>0){ G.gliderDodges=(G.gliderDodges||0)+1; toast("🪂 滑翔飛過施工路障！+"+pts,1500); }
+      else if(G.cloudT>0){ G.cloudDodges=(G.cloudDodges||0)+1; toast("☁️ 雲朵彈跳跳過施工路障！+"+pts,1500); }
       else if(G.rabbitT>0){ G.rabbitDodges=(G.rabbitDodges||0)+1; toast("🐰 兔子跳過施工路障！+"+pts,1500); }
       else if(G.catJumpT>0){ G.catDodges=(G.catDodges||0)+1; toast("🐱 貓咪跳過施工路障！+"+pts,1500); }
       else if(G.balloonT>0){ G.balloonDodges=(G.balloonDodges||0)+1; toast("🎈 從施工路障上空飛過去了！+"+pts,1500); }
@@ -14068,12 +14666,12 @@ function update(dt){
       } else if(gap>=0.34){ award(40); }
     }
     // 第208／209輪：氣球／彈跳在空中，直接飛過車流不撞車
-    if((G.balloonT>0||G.bounceT>0||G.gliderT>0||G.catJumpT>0||G.rabbitT>0||moonAirborne()) && !c.airPassed && c.z>0.005 && c.z<0.10 && Math.abs(c.x-G.playerX)<0.40){
+    if((G.balloonT>0||G.bounceT>0||G.gliderT>0||G.catJumpT>0||G.rabbitT>0||G.cloudT>0||moonAirborne()) && !c.airPassed && c.z>0.005 && c.z<0.10 && Math.abs(c.x-G.playerX)<0.40){
       c.airPassed=true;
       if(G.balloonT>0) G.balloonDodges=(G.balloonDodges||0)+1;
       if(G.gliderT>0) G.gliderDodges=(G.gliderDodges||0)+1;
-      if(G.catJumpT>0) G.catDodges=(G.catDodges||0)+1; if(G.rabbitT>0) G.rabbitDodges=(G.rabbitDodges||0)+1;
-      const pts=award(60); toast((G.rabbitT>0?"🐰 兔子跳過對手的車！ +":G.catJumpT>0?"🐱 貓咪跳過對手的車！ +":G.gliderT>0?"🪂 滑翔飛過對手的車！ +":G.balloonT>0?"🎈 從對手車頂飛過去了！ +":"⬆ 跳過對手的車！ +")+pts,1300);
+      if(G.catJumpT>0) G.catDodges=(G.catDodges||0)+1; if(G.rabbitT>0) G.rabbitDodges=(G.rabbitDodges||0)+1; if(G.cloudT>0) G.cloudDodges=(G.cloudDodges||0)+1;
+      const pts=award(60); toast((G.cloudT>0?"☁️ 雲朵彈跳跳過對手的車！ +":G.rabbitT>0?"🐰 兔子跳過對手的車！ +":G.catJumpT>0?"🐱 貓咪跳過對手的車！ +":G.gliderT>0?"🪂 滑翔飛過對手的車！ +":G.balloonT>0?"🎈 從對手車頂飛過去了！ +":"⬆ 跳過對手的車！ +")+pts,1300);
       beep(988,.11,"sine",.10,1480);
     }
     // 第179輪：幽靈穿車——直接穿過去，不撞、不扣愛心
@@ -14130,7 +14728,7 @@ function update(dt){
       coin.counted=true; settleCoinRoute(coin,false);
     }
     if(!coin.taken && coin.z>0.01 && coin.z<0.075 && Math.abs(coin.x-G.playerX)<0.3){
-      coin.taken=true; coin.counted=true; G.coins++; if(coin.magnet) G.magnetCoins=(G.magnetCoins||0)+1; if(coin.blackhole) G.blackholeCoins=(G.blackholeCoins||0)+1; if(coin.rocket) G.rocketCoins=(G.rocketCoins||0)+1; // 第268／269輪 G.coinPopT=0.38; // 第172輪 bumpCombo(); // 第149輪：金幣藥丸跳動
+      coin.taken=true; coin.counted=true; G.coins++; if(coin.magnet) G.magnetCoins=(G.magnetCoins||0)+1; if(coin.blackhole) G.blackholeCoins=(G.blackholeCoins||0)+1; if(coin.rocket) G.rocketCoins=(G.rocketCoins||0)+1; if(coin.balloon){ G.balloonCoins=(G.balloonCoins||0)+1; G.balloonFlightCoins=(G.balloonFlightCoins||0)+1; } // 第268／269／287輪 G.coinPopT=0.38; // 第172輪 bumpCombo(); // 第149輪：金幣藥丸跳動
       settleCoinRoute(coin,true); // 第130輪
       if(!isPractice()){ bank++; saveBank(); } // 第16輪金幣存銀行；第47輪練習不刷金幣
       if(G.rank===1) G.leadPressure=clamp(G.leadPressure-1.2,0,100);
@@ -16070,6 +16668,398 @@ function draw(){
       ctx.restore();
     }
   }
+  /* 第271輪：太陽賽道段——金黃陽光路面＋大太陽＋入口招牌 */
+  if(G.sunSeg && !G.sunSeg.done){
+    const seg=G.sunSeg, z0=clamp(seg.z,0,1), z1=clamp(seg.z+seg.len,0,1);
+    if(z1>z0){
+      ctx.save(); ctx.globalAlpha=0.97;
+      const a=project(-1,z0), b=project(1,z0), c=project(1,z1), d=project(-1,z1);
+      const sg=ctx.createLinearGradient(0,c.y,0,a.y);
+      sg.addColorStop(0,"#fffbeb"); sg.addColorStop(.55,"#fde68a"); sg.addColorStop(1,"#f59e0b");
+      ctx.fillStyle=sg; quad(a.x,a.y,b.x,b.y,c.x,c.y,d.x,d.y);
+      for(const ex of [-1,1]){
+        const p0=project(ex,z0), p1=project(ex,z1);
+        ctx.strokeStyle="#ffffff"; ctx.lineWidth=Math.max(2,7*p0.s);
+        ctx.beginPath(); ctx.moveTo(p0.x,p0.y); ctx.lineTo(p1.x,p1.y); ctx.stroke();
+      }
+      // 天上大太陽：金黃圓＋轉動光芒（lowQ 減量）
+      const hx=W*0.5+Math.sin(G.t*0.6)*W*0.03, hy=c.y-H*0.30, hr=Math.max(26,H*0.085);
+      ctx.save(); ctx.translate(hx,hy);
+      const rays=lowQ?8:12;
+      ctx.strokeStyle="rgba(245,158,11,.9)"; ctx.lineWidth=Math.max(3,H*0.012); ctx.lineCap="round";
+      for(let i=0;i<rays;i++){
+        const ang=G.t*0.5+i/rays*Math.PI*2;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(ang)*hr*1.15,Math.sin(ang)*hr*1.15);
+        ctx.lineTo(Math.cos(ang)*hr*1.55,Math.sin(ang)*hr*1.55);
+        ctx.stroke();
+      }
+      ctx.fillStyle="#ffd23f"; ctx.beginPath(); ctx.arc(0,0,hr,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle="#ffffff"; ctx.lineWidth=3; ctx.stroke();
+      ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.font=Math.max(26,H*0.055)+"px sans-serif"; ctx.fillText("☀️",0,0);
+      ctx.restore();
+      const props=lowQ?4:7;
+      ctx.textAlign="center"; ctx.textBaseline="bottom";
+      for(let i=0;i<props;i++){
+        const zz=z0+(z1-z0)*((i*0.23+0.06)%1), side=i%2?1:-1;
+        const pt=project(side*1.3,zz);
+        ctx.font=Math.max(24,170*pt.s)+"px sans-serif";
+        ctx.fillText(i%2?"🌻":"🌴",pt.x,pt.y);
+        const pt2=project(-side*1.24,clamp(zz+0.05,0,1));
+        ctx.font=Math.max(20,120*pt2.s)+"px sans-serif";
+        ctx.fillText(i%2?"✨":"🪙",pt2.x,pt2.y);
+      }
+      const sparks=lowQ?12:26;
+      for(let i=0;i<sparks;i++){
+        const zz=z0+(z1-z0)*(((i*0.137)%1));
+        const side=Math.sin(i*2.9)*0.95;
+        const pt=project(side,zz);
+        const fall=((G.t*0.35+i*0.17)%1);
+        const fx=pt.x+Math.sin(G.t*1.9+i*1.7)*Math.max(8,70*pt.s);
+        const fy=pt.y-Math.max(16,150*pt.s)*(1-fall);
+        const r=Math.max(2.5,(6+(i%3)*4)*pt.s);
+        ctx.save(); ctx.translate(fx,fy); ctx.rotate(G.t*1.8+i);
+        ctx.fillStyle=i%2?"rgba(255,255,255,.95)":"rgba(255,210,63,.95)";
+        ctx.beginPath(); ctx.moveTo(0,-r*1.6); ctx.lineTo(r*0.45,0); ctx.lineTo(0,r*1.6);
+        ctx.lineTo(-r*0.45,0); ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+      if(!seg.entered && seg.z>0.03 && seg.z<0.92){
+        const pt=project(0,clamp(seg.z+0.02,0,1)), sc=pt.s;
+        const label="☀️ 太陽賽道 · 陽光加速";
+        ctx.font="1000 "+Math.max(17,56*sc)+"px sans-serif";
+        const tw=ctx.measureText(label).width+Math.max(24,52*sc), th=Math.max(36,84*sc);
+        const sy=pt.y-H*0.20*sc-th;
+        ctx.fillStyle="rgba(255,255,255,.97)"; roundRect(pt.x-tw/2,sy,tw,th,th/2); ctx.fill();
+        ctx.strokeStyle="#d97706"; ctx.lineWidth=Math.max(3,8*sc); ctx.stroke();
+        ctx.fillStyle="#92400e"; ctx.textAlign="center"; ctx.textBaseline="middle";
+        ctx.fillText(label,pt.x,sy+th/2+1);
+      }
+      ctx.restore();
+    }
+  }
+  /* 第274輪：月亮賽道段——亮銀藍月光路面＋大月亮＋入口招牌（亮亮的，不是太空月球） */
+  if(G.brightMoonSeg && !G.brightMoonSeg.done){
+    const seg=G.brightMoonSeg, z0=clamp(seg.z,0,1), z1=clamp(seg.z+seg.len,0,1);
+    if(z1>z0){
+      ctx.save(); ctx.globalAlpha=0.97;
+      const a=project(-1,z0), b=project(1,z0), c=project(1,z1), d=project(-1,z1);
+      const sg=ctx.createLinearGradient(0,c.y,0,a.y);
+      sg.addColorStop(0,"#f8fafc"); sg.addColorStop(.55,"#dbeafe"); sg.addColorStop(1,"#93c5fd");
+      ctx.fillStyle=sg; quad(a.x,a.y,b.x,b.y,c.x,c.y,d.x,d.y);
+      for(const ex of [-1,1]){
+        const p0=project(ex,z0), p1=project(ex,z1);
+        ctx.strokeStyle="#ffffff"; ctx.lineWidth=Math.max(2,7*p0.s);
+        ctx.beginPath(); ctx.moveTo(p0.x,p0.y); ctx.lineTo(p1.x,p1.y); ctx.stroke();
+      }
+      // 天上大月亮：亮黃彎月＋銀色光圈＋星星（lowQ 減量）
+      const hx=W*0.5+Math.sin(G.t*0.6)*W*0.03, hy=c.y-H*0.30, hr=Math.max(26,H*0.085);
+      ctx.save(); ctx.translate(hx,hy);
+      ctx.strokeStyle="rgba(147,197,253,.9)"; ctx.lineWidth=Math.max(3,H*0.012);
+      for(let k=0;k<3;k++){
+        ctx.globalAlpha=0.85-k*0.22;
+        ctx.beginPath(); ctx.arc(0,0,hr*(1.25+k*0.38+Math.sin(G.t*2+k)*0.05),0,Math.PI*2); ctx.stroke();
+      }
+      ctx.globalAlpha=1;
+      ctx.fillStyle="#fef9c3"; ctx.beginPath(); ctx.arc(0,0,hr,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle="#ffffff"; ctx.lineWidth=3; ctx.stroke();
+      ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.font=Math.max(30,H*0.065)+"px sans-serif"; ctx.fillText("🌙",0,0);
+      const twinkles=lowQ?6:12;
+      ctx.font=Math.max(15,H*0.032)+"px sans-serif";
+      for(let i=0;i<twinkles;i++){
+        const ang=i/twinkles*Math.PI*2+G.t*0.35, rr=hr*(1.7+0.25*Math.sin(G.t*2.4+i*1.9));
+        ctx.fillText(i%2?"⭐":"✨",Math.cos(ang)*rr,Math.sin(ang)*rr*0.72);
+      }
+      ctx.restore();
+      const props=lowQ?4:7;
+      ctx.textAlign="center"; ctx.textBaseline="bottom";
+      for(let i=0;i<props;i++){
+        const zz=z0+(z1-z0)*((i*0.23+0.06)%1), side=i%2?1:-1;
+        const pt=project(side*1.3,zz);
+        ctx.font=Math.max(24,170*pt.s)+"px sans-serif";
+        ctx.fillText(i%2?"🦉":"🌲",pt.x,pt.y);
+        const pt2=project(-side*1.24,clamp(zz+0.05,0,1));
+        ctx.font=Math.max(20,120*pt2.s)+"px sans-serif";
+        ctx.fillText(i%2?"⭐":"🏮",pt2.x,pt2.y);
+      }
+      const sparks=lowQ?12:26;
+      for(let i=0;i<sparks;i++){
+        const zz=z0+(z1-z0)*(((i*0.137)%1));
+        const side=Math.sin(i*2.9)*0.95;
+        const pt=project(side,zz);
+        const fall=((G.t*0.35+i*0.17)%1);
+        const fx=pt.x+Math.sin(G.t*1.9+i*1.7)*Math.max(8,70*pt.s);
+        const fy=pt.y-Math.max(16,150*pt.s)*(1-fall);
+        const r=Math.max(2.5,(6+(i%3)*4)*pt.s);
+        ctx.save(); ctx.translate(fx,fy); ctx.rotate(G.t*1.8+i);
+        ctx.fillStyle=i%2?"rgba(255,255,255,.95)":"rgba(253,224,71,.95)";
+        ctx.beginPath(); ctx.moveTo(0,-r*1.6); ctx.lineTo(r*0.45,0); ctx.lineTo(0,r*1.6);
+        ctx.lineTo(-r*0.45,0); ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+      if(!seg.entered && seg.z>0.03 && seg.z<0.92){
+        const pt=project(0,clamp(seg.z+0.02,0,1)), sc=pt.s;
+        const label="🌙 月亮賽道 · 月光加速";
+        ctx.font="1000 "+Math.max(17,56*sc)+"px sans-serif";
+        const tw=ctx.measureText(label).width+Math.max(24,52*sc), th=Math.max(36,84*sc);
+        const sy=pt.y-H*0.20*sc-th;
+        ctx.fillStyle="rgba(255,255,255,.97)"; roundRect(pt.x-tw/2,sy,tw,th,th/2); ctx.fill();
+        ctx.strokeStyle="#2563eb"; ctx.lineWidth=Math.max(3,8*sc); ctx.stroke();
+        ctx.fillStyle="#1e3a8a"; ctx.textAlign="center"; ctx.textBaseline="middle";
+        ctx.fillText(label,pt.x,sy+th/2+1);
+      }
+      ctx.restore();
+    }
+  }
+  /* 第277輪：雲朵賽道段——軟綿綿白雲路面＋大雲朵飄＋入口招牌 */
+  if(G.cloudSeg && !G.cloudSeg.done){
+    const seg=G.cloudSeg, z0=clamp(seg.z,0,1), z1=clamp(seg.z+seg.len,0,1);
+    if(z1>z0){
+      ctx.save(); ctx.globalAlpha=0.97;
+      const a=project(-1,z0), b=project(1,z0), c=project(1,z1), d=project(-1,z1);
+      const sg=ctx.createLinearGradient(0,c.y,0,a.y);
+      sg.addColorStop(0,"#ffffff"); sg.addColorStop(.55,"#e0f2fe"); sg.addColorStop(1,"#bae6fd");
+      ctx.fillStyle=sg; quad(a.x,a.y,b.x,b.y,c.x,c.y,d.x,d.y);
+      for(const ex of [-1,1]){
+        const p0=project(ex,z0), p1=project(ex,z1);
+        ctx.strokeStyle="#ffffff"; ctx.lineWidth=Math.max(2,7*p0.s);
+        ctx.beginPath(); ctx.moveTo(p0.x,p0.y); ctx.lineTo(p1.x,p1.y); ctx.stroke();
+      }
+      // 路面一朵朵小雲（lowQ 減量）
+      const puffs=lowQ?8:16;
+      ctx.textAlign="center"; ctx.textBaseline="middle";
+      for(let i=0;i<puffs;i++){
+        const zz=z0+(z1-z0)*(((i*0.173)%1));
+        const side=Math.sin(i*2.4)*0.8;
+        const pt=project(side,zz);
+        ctx.font=Math.max(18,150*pt.s)+"px sans-serif";
+        ctx.fillText("☁️",pt.x+Math.sin(G.t*1.6+i*1.8)*Math.max(6,40*pt.s),pt.y-Math.max(10,60*pt.s));
+      }
+      // 天上大雲朵慢慢飄＋彩虹小弧
+      const hx=W*0.5+Math.sin(G.t*0.5)*W*0.05, hy=c.y-H*0.30, hr=Math.max(30,H*0.09);
+      ctx.save(); ctx.translate(hx,hy);
+      ctx.strokeStyle="rgba(125,211,252,.9)"; ctx.lineWidth=Math.max(3,H*0.012);
+      ctx.beginPath(); ctx.arc(0,hr*0.4,hr*1.5,Math.PI*1.08,Math.PI*1.92); ctx.stroke();
+      ctx.strokeStyle="rgba(253,224,71,.9)";
+      ctx.beginPath(); ctx.arc(0,hr*0.4,hr*1.28,Math.PI*1.08,Math.PI*1.92); ctx.stroke();
+      ctx.font=(hr*2.1)+"px sans-serif"; ctx.fillText("☁️",0,0);
+      const mini=lowQ?3:6;
+      ctx.font=Math.max(18,H*0.04)+"px sans-serif";
+      for(let i=0;i<mini;i++){
+        const ang=i/mini*Math.PI*2+G.t*0.3;
+        ctx.fillText(i%2?"☁️":"✨",Math.cos(ang)*hr*2.1,Math.sin(ang)*hr*0.85);
+      }
+      ctx.restore();
+      const props=lowQ?4:7;
+      ctx.textAlign="center"; ctx.textBaseline="bottom";
+      for(let i=0;i<props;i++){
+        const zz=z0+(z1-z0)*((i*0.23+0.06)%1), side=i%2?1:-1;
+        const pt=project(side*1.3,zz);
+        ctx.font=Math.max(24,170*pt.s)+"px sans-serif";
+        ctx.fillText(i%2?"🕊️":"☁️",pt.x,pt.y);
+        const pt2=project(-side*1.24,clamp(zz+0.05,0,1));
+        ctx.font=Math.max(20,120*pt2.s)+"px sans-serif";
+        ctx.fillText(i%2?"🌈":"⭐",pt2.x,pt2.y);
+      }
+      if(!seg.entered && seg.z>0.03 && seg.z<0.92){
+        const pt=project(0,clamp(seg.z+0.02,0,1)), sc=pt.s;
+        const label="☁️ 雲朵賽道 · 軟綿綿加速";
+        ctx.font="1000 "+Math.max(17,56*sc)+"px sans-serif";
+        const tw=ctx.measureText(label).width+Math.max(24,52*sc), th=Math.max(36,84*sc);
+        const sy=pt.y-H*0.20*sc-th;
+        ctx.fillStyle="rgba(255,255,255,.97)"; roundRect(pt.x-tw/2,sy,tw,th,th/2); ctx.fill();
+        ctx.strokeStyle="#0284c7"; ctx.lineWidth=Math.max(3,8*sc); ctx.stroke();
+        ctx.fillStyle="#075985"; ctx.textAlign="center"; ctx.textBaseline="middle";
+        ctx.fillText(label,pt.x,sy+th/2+1);
+      }
+      ctx.restore();
+    }
+  }
+  /* 第280輪：雨後彩虹橋段——彩虹條紋橋面＋天上大彩虹＋太陽探頭＋入口招牌 */
+  if(G.rainbowBridgeSeg && !G.rainbowBridgeSeg.done){
+    const seg=G.rainbowBridgeSeg, z0=clamp(seg.z,0,1), z1=clamp(seg.z+seg.len,0,1);
+    if(z1>z0){
+      ctx.save(); ctx.globalAlpha=0.97;
+      const bandCols=["#f87171","#fb923c","#facc15","#4ade80","#38bdf8","#818cf8","#e879f9"];
+      const bands=lowQ?7:7;
+      for(let i=0;i<bands;i++){
+        const xa=-1+2*i/bands, xb=-1+2*(i+1)/bands;
+        const a=project(xa,z0), b=project(xb,z0), c=project(xb,z1), d=project(xa,z1);
+        ctx.fillStyle=bandCols[i%bandCols.length]; quad(a.x,a.y,b.x,b.y,c.x,c.y,d.x,d.y);
+      }
+      for(const ex of [-1,1]){
+        const p0=project(ex,z0), p1=project(ex,z1);
+        ctx.strokeStyle="#ffffff"; ctx.lineWidth=Math.max(2,7*p0.s);
+        ctx.beginPath(); ctx.moveTo(p0.x,p0.y); ctx.lineTo(p1.x,p1.y); ctx.stroke();
+      }
+      // 天上大彩虹拱門＋太陽探頭＋小雲
+      const hx=W*0.5, hy=project(0,z1).y, hr=Math.max(60,W*0.30);
+      ctx.save(); ctx.translate(hx,hy);
+      const arcs=lowQ?4:7;
+      for(let i=0;i<arcs;i++){
+        ctx.strokeStyle=bandCols[i%bandCols.length]; ctx.globalAlpha=0.85;
+        ctx.lineWidth=Math.max(4,H*0.016);
+        ctx.beginPath(); ctx.arc(0,0,hr-i*Math.max(5,H*0.018),Math.PI*1.02,Math.PI*1.98); ctx.stroke();
+      }
+      ctx.globalAlpha=0.97; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.font=Math.max(34,H*0.075)+"px sans-serif";
+      ctx.fillText("☀️",-hr*0.92,-hr*0.30+Math.sin(G.t*2)*4);
+      ctx.font=Math.max(28,H*0.06)+"px sans-serif";
+      ctx.fillText("☁️",-hr*1.02,0); ctx.fillText("☁️",hr*1.02,0);
+      const drops=lowQ?4:8;
+      ctx.font=Math.max(16,H*0.034)+"px sans-serif";
+      for(let i=0;i<drops;i++){
+        const ang=Math.PI*(1.08+0.84*((i*0.37+G.t*0.05)%1));
+        ctx.fillText(i%2?"💧":"✨",Math.cos(ang)*hr*0.82,Math.sin(ang)*hr*0.82);
+      }
+      ctx.restore();
+      const props=lowQ?4:7;
+      ctx.textAlign="center"; ctx.textBaseline="bottom";
+      for(let i=0;i<props;i++){
+        const zz=z0+(z1-z0)*((i*0.23+0.06)%1), side=i%2?1:-1;
+        const pt=project(side*1.3,zz);
+        ctx.font=Math.max(24,170*pt.s)+"px sans-serif";
+        ctx.fillText(i%2?"🌈":"🌸",pt.x,pt.y);
+        const pt2=project(-side*1.24,clamp(zz+0.05,0,1));
+        ctx.font=Math.max(20,120*pt2.s)+"px sans-serif";
+        ctx.fillText(i%2?"💧":"☀️",pt2.x,pt2.y);
+      }
+      if(!seg.entered && seg.z>0.03 && seg.z<0.92){
+        const pt=project(0,clamp(seg.z+0.02,0,1)), sc=pt.s;
+        const label="🌈 雨後彩虹橋 · 彩虹加速";
+        ctx.font="1000 "+Math.max(17,56*sc)+"px sans-serif";
+        const tw=ctx.measureText(label).width+Math.max(24,52*sc), th=Math.max(36,84*sc);
+        const sy=pt.y-H*0.20*sc-th;
+        ctx.fillStyle="rgba(255,255,255,.97)"; roundRect(pt.x-tw/2,sy,tw,th,th/2); ctx.fill();
+        ctx.strokeStyle="#db2777"; ctx.lineWidth=Math.max(3,8*sc); ctx.stroke();
+        ctx.fillStyle="#831843"; ctx.textAlign="center"; ctx.textBaseline="middle";
+        ctx.fillText(label,pt.x,sy+th/2+1);
+      }
+      ctx.restore();
+    }
+  }
+  /* 第286輪：氣球賽道段——粉紅氣球路面＋彩色大氣球飄上天＋入口招牌 */
+  if(G.balloonFestSeg && !G.balloonFestSeg.done){
+    const seg=G.balloonFestSeg, z0=clamp(seg.z,0,1), z1=clamp(seg.z+seg.len,0,1);
+    if(z1>z0){
+      ctx.save(); ctx.globalAlpha=0.97;
+      const a=project(-1,z0), b=project(1,z0), c=project(1,z1), d=project(-1,z1);
+      const sg=ctx.createLinearGradient(0,c.y,0,a.y);
+      sg.addColorStop(0,"#fff7ed"); sg.addColorStop(.55,"#fbcfe8"); sg.addColorStop(1,"#f472b6");
+      ctx.fillStyle=sg; quad(a.x,a.y,b.x,b.y,c.x,c.y,d.x,d.y);
+      for(const ex of [-1,1]){
+        const p0=project(ex,z0), p1=project(ex,z1);
+        ctx.strokeStyle="#ffffff"; ctx.lineWidth=Math.max(2,7*p0.s);
+        ctx.beginPath(); ctx.moveTo(p0.x,p0.y); ctx.lineTo(p1.x,p1.y); ctx.stroke();
+      }
+      // 路面上彩色氣球圖案（lowQ 減量）
+      const dots=lowQ?6:12, cols=["#ef4444","#f59e0b","#22c55e","#3b82f6","#a855f7"];
+      for(let i=0;i<dots;i++){
+        const zz=z0+(z1-z0)*((i*0.29+0.05)%1), xx=Math.sin(i*2.7)*0.62;
+        const pt=project(xx,zz), rr=Math.max(6,80*pt.s);
+        ctx.fillStyle=cols[i%cols.length];
+        ctx.beginPath(); ctx.ellipse(pt.x,pt.y-rr*0.7,rr*0.72,rr,0,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle="rgba(255,255,255,.85)";
+        ctx.beginPath(); ctx.arc(pt.x-rr*0.28,pt.y-rr*1.05,Math.max(2,rr*0.2),0,Math.PI*2); ctx.fill();
+        ctx.strokeStyle="rgba(131,24,67,.6)"; ctx.lineWidth=Math.max(1,3*pt.s);
+        ctx.beginPath(); ctx.moveTo(pt.x,pt.y+rr*0.3);
+        ctx.quadraticCurveTo(pt.x+rr*0.3,pt.y+rr*0.8,pt.x,pt.y+rr*1.2); ctx.stroke();
+      }
+      // 天上大氣球慢慢往上飄
+      const floats=lowQ?4:8;
+      ctx.textAlign="center"; ctx.textBaseline="middle";
+      for(let i=0;i<floats;i++){
+        const fx=W*(0.14+0.72*((i*0.37)%1))+Math.sin(G.t*1.4+i*2.1)*16;
+        const fy=H*0.36-((G.t*30+i*53)%(H*0.28));
+        ctx.font=Math.max(26,H*0.058)*(0.8+0.3*Math.sin(i*3.3))+"px sans-serif";
+        ctx.fillText("🎈",fx,fy);
+      }
+      const props=lowQ?4:7;
+      ctx.textBaseline="bottom";
+      for(let i=0;i<props;i++){
+        const zz=z0+(z1-z0)*((i*0.23+0.06)%1), side=i%2?1:-1;
+        const pt=project(side*1.3,zz);
+        ctx.font=Math.max(24,170*pt.s)+"px sans-serif";
+        ctx.fillText(i%2?"🎈":"🌈",pt.x,pt.y);
+        const pt2=project(-side*1.24,clamp(zz+0.05,0,1));
+        ctx.font=Math.max(20,120*pt2.s)+"px sans-serif";
+        ctx.fillText(i%2?"🦋":"✨",pt2.x,pt2.y);
+      }
+      if(!seg.entered && seg.z>0.03 && seg.z<0.92){
+        const pt=project(0,clamp(seg.z+0.02,0,1)), sc=pt.s;
+        const label="🎈 氣球賽道 · 氣球加速";
+        ctx.font="1000 "+Math.max(17,56*sc)+"px sans-serif";
+        const tw=ctx.measureText(label).width+Math.max(24,52*sc), th=Math.max(36,84*sc);
+        const sy=pt.y-H*0.20*sc-th;
+        ctx.fillStyle="rgba(255,255,255,.97)"; roundRect(pt.x-tw/2,sy,tw,th,th/2); ctx.fill();
+        ctx.strokeStyle="#db2777"; ctx.lineWidth=Math.max(3,8*sc); ctx.stroke();
+        ctx.fillStyle="#831843"; ctx.textAlign="center"; ctx.textBaseline="middle";
+        ctx.fillText(label,pt.x,sy+th/2+1);
+      }
+      ctx.restore();
+    }
+  }
+  /* 第283輪：泡泡賽道段——亮泡泡路面＋大泡泡往上飄＋入口招牌 */
+  if(G.bubbleSeg && !G.bubbleSeg.done){
+    const seg=G.bubbleSeg, z0=clamp(seg.z,0,1), z1=clamp(seg.z+seg.len,0,1);
+    if(z1>z0){
+      ctx.save(); ctx.globalAlpha=0.97;
+      const a=project(-1,z0), b=project(1,z0), c=project(1,z1), d=project(-1,z1);
+      const sg=ctx.createLinearGradient(0,c.y,0,a.y);
+      sg.addColorStop(0,"#ecfeff"); sg.addColorStop(.55,"#a5f3fc"); sg.addColorStop(1,"#67e8f9");
+      ctx.fillStyle=sg; quad(a.x,a.y,b.x,b.y,c.x,c.y,d.x,d.y);
+      for(const ex of [-1,1]){
+        const p0=project(ex,z0), p1=project(ex,z1);
+        ctx.strokeStyle="#ffffff"; ctx.lineWidth=Math.max(2,7*p0.s);
+        ctx.beginPath(); ctx.moveTo(p0.x,p0.y); ctx.lineTo(p1.x,p1.y); ctx.stroke();
+      }
+      // 路面上亮亮的泡泡圈圈（lowQ 減量）
+      const rings=lowQ?6:12;
+      for(let i=0;i<rings;i++){
+        const zz=z0+(z1-z0)*((i*0.29+0.05)%1), xx=Math.sin(i*2.7)*0.62;
+        const pt=project(xx,zz), rr=Math.max(5,90*pt.s)*(0.6+0.4*Math.sin(G.t*3+i*1.9));
+        ctx.strokeStyle=i%2?"rgba(255,255,255,.95)":"rgba(244,114,182,.85)";
+        ctx.lineWidth=Math.max(2,6*pt.s);
+        ctx.beginPath(); ctx.arc(pt.x,pt.y-rr*0.4,rr,0,Math.PI*2); ctx.stroke();
+        ctx.fillStyle="rgba(255,255,255,.9)";
+        ctx.beginPath(); ctx.arc(pt.x-rr*0.35,pt.y-rr*0.75,Math.max(2,rr*0.18),0,Math.PI*2); ctx.fill();
+      }
+      // 天上大泡泡慢慢往上飄
+      const floats=lowQ?4:8;
+      ctx.textAlign="center"; ctx.textBaseline="middle";
+      for(let i=0;i<floats;i++){
+        const fx=W*(0.14+0.72*((i*0.37)%1))+Math.sin(G.t*1.6+i*2.1)*14;
+        const fy=H*0.34-((G.t*26+i*53)%(H*0.26));
+        ctx.font=Math.max(24,H*0.052)*(0.8+0.3*Math.sin(i*3.3))+"px sans-serif";
+        ctx.fillText("🫧",fx,fy);
+      }
+      const props=lowQ?4:7;
+      ctx.textBaseline="bottom";
+      for(let i=0;i<props;i++){
+        const zz=z0+(z1-z0)*((i*0.23+0.06)%1), side=i%2?1:-1;
+        const pt=project(side*1.3,zz);
+        ctx.font=Math.max(24,170*pt.s)+"px sans-serif";
+        ctx.fillText(i%2?"🫧":"🌸",pt.x,pt.y);
+        const pt2=project(-side*1.24,clamp(zz+0.05,0,1));
+        ctx.font=Math.max(20,120*pt2.s)+"px sans-serif";
+        ctx.fillText(i%2?"🦋":"✨",pt2.x,pt2.y);
+      }
+      if(!seg.entered && seg.z>0.03 && seg.z<0.92){
+        const pt=project(0,clamp(seg.z+0.02,0,1)), sc=pt.s;
+        const label="🫧 泡泡賽道 · 泡泡加速";
+        ctx.font="1000 "+Math.max(17,56*sc)+"px sans-serif";
+        const tw=ctx.measureText(label).width+Math.max(24,52*sc), th=Math.max(36,84*sc);
+        const sy=pt.y-H*0.20*sc-th;
+        ctx.fillStyle="rgba(255,255,255,.97)"; roundRect(pt.x-tw/2,sy,tw,th,th/2); ctx.fill();
+        ctx.strokeStyle="#0891b2"; ctx.lineWidth=Math.max(3,8*sc); ctx.stroke();
+        ctx.fillStyle="#155e75"; ctx.textAlign="center"; ctx.textBaseline="middle";
+        ctx.fillText(label,pt.x,sy+th/2+1);
+      }
+      ctx.restore();
+    }
+  }
   /* 第268輪：黑洞賽道段——亮紫路面＋橘紫漩渦吸金幣＋入口招牌 */
   if(G.blackholeSeg && !G.blackholeSeg.done){
     const seg=G.blackholeSeg, z0=clamp(seg.z,0,1), z1=clamp(seg.z+seg.len,0,1);
@@ -17897,6 +18887,19 @@ function draw(){
       if(w>64){ ctx.font="1000 "+clamp(w*0.13,15,26)+"px sans-serif";
         ctx.fillStyle="#1d7a2e"; ctx.fillText("呱呱！變青蛙了",p.x,p.y-w*1.18-hop); }
       ctx.restore(); }
+    if(c.bubbleT>0 && w>18){ // 第284輪：被大泡泡包住浮起來＋標籤，一看就知道他慢了
+      const lift=Math.sin(Math.PI*clamp(1-c.bubbleT/2.4,0,1))*w*0.34+Math.sin(G.t*5+c.z*20)*w*0.04;
+      ctx.save(); ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.strokeStyle="rgba(8,145,178,.9)"; ctx.fillStyle="rgba(165,243,252,.28)";
+      ctx.lineWidth=Math.max(2,w*0.03);
+      ctx.beginPath(); ctx.arc(p.x,p.y-w*0.30-lift,w*0.62,0,Math.PI*2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle="rgba(255,255,255,.95)";
+      ctx.beginPath(); ctx.arc(p.x-w*0.30,p.y-w*0.62-lift,Math.max(3,w*0.09),0,Math.PI*2); ctx.fill();
+      ctx.font=clamp(w*0.40,18,56)+"px sans-serif";
+      ctx.fillText("🫧",p.x+w*0.48,p.y-w*0.78-lift);
+      if(w>64){ ctx.font="1000 "+clamp(w*0.13,15,26)+"px sans-serif";
+        ctx.fillStyle="#155e75"; ctx.fillText("🫧 被泡泡包住了！",p.x,p.y-w*1.12-lift); }
+      ctx.restore(); }
     if(G.iceT>0 && !(c.spinT>0) && w>26){ // 第183輪：對手頭上雪花，看得出他在冰上打滑
       ctx.save(); ctx.font=Math.max(16,w*0.34)+"px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
       ctx.fillText("❄️",p.x+w*0.42,p.y-w*0.66); ctx.restore(); }
@@ -18189,9 +19192,9 @@ function draw(){
     const megaOn=(G.megaT||0)>0; // 第176輪：巨大化車身放大
     const pw=Math.min(W*(megaOn?0.62:0.44),megaOn?540:390);
     const px=W/2 + G.steer*pw*0.05;
-    const airLift=G.mode==="playing"?((G.gliderT>0)?H*0.17:(G.balloonT>0)?H*0.20:(G.rabbitT>0)?rabbitAirLift(H):(G.catJumpT>0)?Math.sin(Math.PI*clamp(1-G.catJumpT/1.15,0,1))*H*0.20:(G.bounceT>0)?Math.sin(Math.PI*clamp(1-G.bounceT/1.15,0,1))*H*0.17:(G.moonJumpT>0)?Math.sin(Math.PI*clamp(1-G.moonJumpT/1.6,0,1))*H*0.20:(G.rocketT>0)?H*0.16:0):0; // 第184／208／209輪升空
+    const airLift=G.mode==="playing"?((G.gliderT>0)?H*0.17:(G.balloonT>0)?H*0.20:(G.cloudT>0)?cloudAirLift(H):(G.rabbitT>0)?rabbitAirLift(H):(G.catJumpT>0)?Math.sin(Math.PI*clamp(1-G.catJumpT/1.15,0,1))*H*0.20:(G.bounceT>0)?Math.sin(Math.PI*clamp(1-G.bounceT/1.15,0,1))*H*0.17:(G.moonJumpT>0)?Math.sin(Math.PI*clamp(1-G.moonJumpT/1.6,0,1))*H*0.20:(G.rocketT>0)?H*0.16:0):0; // 第184／208／209輪升空
     const py=(megaOn?H*0.905:H*0.885)-airLift;
-    if((G.balloonT>0||G.bounceT>0||G.gliderT>0||G.moonJumpT>0||G.catJumpT>0||G.rabbitT>0) && G.mode==="playing"){ // 第208／209／211／220輪：地面影子看得出車在空中
+    if((G.balloonT>0||G.bounceT>0||G.gliderT>0||G.moonJumpT>0||G.catJumpT>0||G.rabbitT>0||G.cloudT>0) && G.mode==="playing"){ // 第208／209／211／220輪：地面影子看得出車在空中
       ctx.save(); ctx.fillStyle="rgba(23,58,107,.28)";
       ctx.beginPath(); ctx.ellipse(px,H*0.925,pw*((G.balloonT>0||G.gliderT>0)?0.34:0.40),pw*0.085,0,0,Math.PI*2); ctx.fill(); ctx.restore();
     }
@@ -18219,6 +19222,51 @@ function draw(){
       ctx.lineWidth=6; ctx.strokeStyle="#a4133c";
       const rl="🐰 兔子連跳！第 "+(Math.min(2,Math.floor(clamp(2.4-G.rabbitT,0,2.39)/0.8))+1)+" / 3 跳！";
       ctx.strokeText(rl,px,py-pw*0.92); ctx.fillStyle="#ffffff"; ctx.fillText(rl,px,py-pw*0.92);
+      ctx.restore();
+    }
+    if(G.cloudT>0 && G.mode==="playing"){ // 第278輪：大雲朵在車底彈＋小雲朵＋標籤
+      ctx.save(); ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillStyle="rgba(255,255,255,.95)"; ctx.strokeStyle="#93c5fd"; ctx.lineWidth=Math.max(2,pw*0.008);
+      ctx.beginPath(); ctx.ellipse(px,py+pw*0.30,pw*0.52,pw*0.16,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(px-pw*0.30,py+pw*0.22,pw*0.26,pw*0.13,0,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(px+pw*0.30,py+pw*0.22,pw*0.26,pw*0.13,0,0,Math.PI*2); ctx.fill();
+      ctx.font=Math.max(44,pw*0.36)+"px sans-serif";
+      ctx.fillText("☁️",px+pw*0.62,py-pw*0.40+Math.sin(G.t*9)*5);
+      ctx.font=Math.max(24,pw*0.18)+"px sans-serif";
+      ctx.fillText("☁️",px-pw*0.58,py+pw*0.02); ctx.fillText("✨",px+pw*0.34,py+pw*0.24);
+      ctx.font="1000 "+Math.max(18,pw*0.085)+"px sans-serif"; ctx.lineWidth=6; ctx.strokeStyle="#1d4ed8";
+      const cl2="☁️ 雲朵彈跳！第 "+(Math.min(2,Math.floor(clamp(2.7-G.cloudT,0,2.69)/0.9))+1)+" / 3 彈！";
+      ctx.strokeText(cl2,px,py-pw*0.92); ctx.fillStyle="#ffffff"; ctx.fillText(cl2,px,py-pw*0.92);
+      ctx.restore();
+    }
+    if(G.umbrellaT>0 && G.mode==="playing"){ // 第281輪：大雨傘在頭上轉＋雨滴彈開＋標籤
+      ctx.save(); ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.save(); ctx.translate(px,py-pw*0.52+Math.sin(G.t*9)*4); ctx.rotate(Math.sin(G.t*6)*0.18);
+      ctx.font=Math.max(64,pw*0.55)+"px sans-serif"; ctx.fillText("☂️",0,0); ctx.restore();
+      ctx.font=Math.max(24,pw*0.18)+"px sans-serif";
+      const drops2=lowQ?3:6;
+      for(let i=0;i<drops2;i++){
+        const ang=i/drops2*Math.PI*2+G.t*3;
+        ctx.fillText(i%2?"💧":"✨",px+Math.cos(ang)*pw*0.55,py-pw*0.30+Math.sin(ang)*pw*0.18);
+      }
+      ctx.font="1000 "+Math.max(18,pw*0.085)+"px sans-serif"; ctx.lineWidth=6; ctx.strokeStyle="#9d174d";
+      const ul="☂️ 雨傘轉轉！對手讓開！";
+      ctx.strokeText(ul,px,py-pw*0.98); ctx.fillStyle="#ffffff"; ctx.fillText(ul,px,py-pw*0.98);
+      ctx.restore();
+    }
+    if(G.bubbleT>0 && G.mode==="playing"){ // 第284輪：大泡泡陪跑＋小泡泡繞圈＋標籤
+      ctx.save(); ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.font=Math.max(56,pw*0.50)+"px sans-serif";
+      ctx.fillText("🫧",px+pw*0.60,py-pw*0.38+Math.sin(G.t*6)*5);
+      ctx.font=Math.max(24,pw*0.18)+"px sans-serif";
+      const bub2=lowQ?3:6;
+      for(let i=0;i<bub2;i++){
+        const ang=i/bub2*Math.PI*2+G.t*3;
+        ctx.fillText(i%2?"🫧":"✨",px+Math.cos(ang)*pw*0.56,py-pw*0.26+Math.sin(ang)*pw*0.20);
+      }
+      ctx.font="1000 "+Math.max(18,pw*0.085)+"px sans-serif"; ctx.lineWidth=6; ctx.strokeStyle="#155e75";
+      const bbl="🫧 泡泡包包！對手浮起來了！";
+      ctx.strokeText(bbl,px,py-pw*0.98); ctx.fillStyle="#ffffff"; ctx.fillText(bbl,px,py-pw*0.98);
       ctx.restore();
     }
     if(G.penguinT>0 && G.mode==="playing"){ // 第254輪：大企鵝肚皮滑冰＋冰道＋雪花
@@ -18292,6 +19340,48 @@ function draw(){
       ctx.font="1000 "+Math.max(18,pw*0.085)+"px sans-serif"; ctx.lineWidth=6; ctx.strokeStyle="#166534";
       const all="👽 外星人光波！對手讓開！";
       ctx.strokeText(all,px,py-pw*0.92); ctx.fillStyle="#ffffff"; ctx.fillText(all,px,py-pw*0.92);
+      ctx.restore();
+    }
+    if(G.sunT>0 && G.mode==="playing"){ // 第272輪：大太陽陪跑＋陽光圈＋標籤
+      ctx.save(); ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillStyle="rgba(254,243,199,.85)"; ctx.strokeStyle="#ffffff"; ctx.lineWidth=Math.max(2,pw*0.008);
+      ctx.beginPath(); ctx.ellipse(px+pw*0.55,py+pw*0.18,pw*0.44,pw*0.11,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+      const bobY=Math.sin(G.t*3.4)*pw*0.06;
+      ctx.strokeStyle="rgba(245,158,11,.85)"; ctx.lineWidth=Math.max(2.5,pw*0.010);
+      for(let k=0;k<3;k++){
+        const rr=pw*(0.20+((G.t*0.9+k/3)%1)*0.34);
+        ctx.globalAlpha=1-((G.t*0.9+k/3)%1)*0.75;
+        ctx.beginPath(); ctx.arc(px+pw*0.60,py-pw*0.36+bobY,rr,0,Math.PI*2); ctx.stroke();
+      }
+      ctx.globalAlpha=1;
+      ctx.font=Math.max(56,pw*0.48)+"px sans-serif";
+      ctx.fillText("☀️",px+pw*0.60,py-pw*0.36+bobY);
+      ctx.font=Math.max(24,pw*0.18)+"px sans-serif";
+      ctx.fillText("🌻",px-pw*0.55,py+pw*0.05); ctx.fillText("✨",px+pw*0.26,py+pw*0.26);
+      ctx.font="1000 "+Math.max(18,pw*0.085)+"px sans-serif"; ctx.lineWidth=6; ctx.strokeStyle="#92400e";
+      const sl="☀️ 太陽光芒！對手讓開！";
+      ctx.strokeText(sl,px,py-pw*0.92); ctx.fillStyle="#ffffff"; ctx.fillText(sl,px,py-pw*0.92);
+      ctx.restore();
+    }
+    if(G.brightMoonT>0 && G.mode==="playing"){ // 第275輪：大月亮陪跑＋月光圈＋標籤
+      ctx.save(); ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillStyle="rgba(219,234,254,.85)"; ctx.strokeStyle="#ffffff"; ctx.lineWidth=Math.max(2,pw*0.008);
+      ctx.beginPath(); ctx.ellipse(px+pw*0.55,py+pw*0.18,pw*0.44,pw*0.11,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+      const bobY=Math.sin(G.t*3.4)*pw*0.06;
+      ctx.strokeStyle="rgba(96,165,250,.85)"; ctx.lineWidth=Math.max(2.5,pw*0.010);
+      for(let k=0;k<3;k++){
+        const rr=pw*(0.20+((G.t*0.9+k/3)%1)*0.34);
+        ctx.globalAlpha=1-((G.t*0.9+k/3)%1)*0.75;
+        ctx.beginPath(); ctx.arc(px+pw*0.60,py-pw*0.36+bobY,rr,0,Math.PI*2); ctx.stroke();
+      }
+      ctx.globalAlpha=1;
+      ctx.font=Math.max(56,pw*0.48)+"px sans-serif";
+      ctx.fillText("🌙",px+pw*0.60,py-pw*0.36+bobY);
+      ctx.font=Math.max(24,pw*0.18)+"px sans-serif";
+      ctx.fillText("🦉",px-pw*0.55,py+pw*0.05); ctx.fillText("⭐",px+pw*0.26,py+pw*0.26);
+      ctx.font="1000 "+Math.max(18,pw*0.085)+"px sans-serif"; ctx.lineWidth=6; ctx.strokeStyle="#1e3a8a";
+      const bml="🌙 月亮月光！對手讓開！";
+      ctx.strokeText(bml,px,py-pw*0.92); ctx.fillStyle="#ffffff"; ctx.fillText(bml,px,py-pw*0.92);
       ctx.restore();
     }
     if(G.balloonT>0 && G.mode==="playing"){ // 第208輪：三顆大氣球＋繩子拉著車
@@ -19333,6 +20423,63 @@ function sanitizeRaceState(){
   G.blackholeSparkles=clamp(Math.floor(Number(G.blackholeSparkles)||0),0,99999);
   G.rocketCoins=clamp(Math.floor(Number(G.rocketCoins)||0),0,99999); // 第269輪
   G.rocketPushes=clamp(Math.floor(Number(G.rocketPushes)||0),0,99999);
+  if(G.sunSeg&&typeof G.sunSeg==="object"&&Number.isFinite(G.sunSeg.z)) // 第271輪
+    G.sunSeg={z:clamp(G.sunSeg.z,-0.2,1.2),len:num(G.sunSeg.len,0.58,0.1,1.2),
+      entered:!!G.sunSeg.entered,done:!!G.sunSeg.done,sparkT:num(G.sunSeg.sparkT,0,0,2)};
+  else G.sunSeg=null;
+  G.sunSegT=num(G.sunSegT,60,0,150);
+  G.sunSegCount=clamp(Math.floor(Number(G.sunSegCount)||0),0,9999);
+  G.sunSparkles=clamp(Math.floor(Number(G.sunSparkles)||0),0,99999);
+  G.sunT=num(G.sunT,0,0,8); G.sunUses=clamp(Math.floor(Number(G.sunUses)||0),0,9999); // 第272輪
+  G.sunPushes=clamp(Math.floor(Number(G.sunPushes)||0),0,99999);
+  if(G.brightMoonSeg&&typeof G.brightMoonSeg==="object"&&Number.isFinite(G.brightMoonSeg.z)) // 第274輪
+    G.brightMoonSeg={z:clamp(G.brightMoonSeg.z,-0.2,1.2),len:num(G.brightMoonSeg.len,0.58,0.1,1.2),
+      entered:!!G.brightMoonSeg.entered,done:!!G.brightMoonSeg.done,sparkT:num(G.brightMoonSeg.sparkT,0,0,2)};
+  else G.brightMoonSeg=null;
+  G.brightMoonSegT=num(G.brightMoonSegT,66,0,160);
+  G.brightMoonSegCount=clamp(Math.floor(Number(G.brightMoonSegCount)||0),0,9999);
+  G.brightMoonSparkles=clamp(Math.floor(Number(G.brightMoonSparkles)||0),0,99999);
+  G.brightMoonT=num(G.brightMoonT,0,0,8); G.brightMoonUses=clamp(Math.floor(Number(G.brightMoonUses)||0),0,9999); // 第275輪
+  G.brightMoonPushes=clamp(Math.floor(Number(G.brightMoonPushes)||0),0,99999);
+  if(G.cloudSeg&&typeof G.cloudSeg==="object"&&Number.isFinite(G.cloudSeg.z)) // 第277輪
+    G.cloudSeg={z:clamp(G.cloudSeg.z,-0.2,1.2),len:num(G.cloudSeg.len,0.58,0.1,1.2),
+      entered:!!G.cloudSeg.entered,done:!!G.cloudSeg.done,sparkT:num(G.cloudSeg.sparkT,0,0,2)};
+  else G.cloudSeg=null;
+  G.cloudSegT=num(G.cloudSegT,72,0,170);
+  G.cloudSegCount=clamp(Math.floor(Number(G.cloudSegCount)||0),0,9999);
+  G.cloudPuffs=clamp(Math.floor(Number(G.cloudPuffs)||0),0,99999);
+  G.cloudT=num(G.cloudT,0,0,4); G.cloudBounceN=clamp(Math.floor(Number(G.cloudBounceN)||0),0,3); // 第278輪
+  G.cloudUses=clamp(Math.floor(Number(G.cloudUses)||0),0,9999);
+  G.cloudDodges=clamp(Math.floor(Number(G.cloudDodges)||0),0,99999);
+  if(G.rainbowBridgeSeg&&typeof G.rainbowBridgeSeg==="object"&&Number.isFinite(G.rainbowBridgeSeg.z)) // 第280輪
+    G.rainbowBridgeSeg={z:clamp(G.rainbowBridgeSeg.z,-0.2,1.2),len:num(G.rainbowBridgeSeg.len,0.58,0.1,1.2),
+      entered:!!G.rainbowBridgeSeg.entered,done:!!G.rainbowBridgeSeg.done,sparkT:num(G.rainbowBridgeSeg.sparkT,0,0,2)};
+  else G.rainbowBridgeSeg=null;
+  G.rainbowBridgeSegT=num(G.rainbowBridgeSegT,78,0,180);
+  G.rainbowBridgeSegCount=clamp(Math.floor(Number(G.rainbowBridgeSegCount)||0),0,9999);
+  G.rainbowBridgeSparkles=clamp(Math.floor(Number(G.rainbowBridgeSparkles)||0),0,99999);
+  G.umbrellaT=num(G.umbrellaT,0,0,8); G.umbrellaUses=clamp(Math.floor(Number(G.umbrellaUses)||0),0,9999); // 第281輪
+  G.umbrellaPushes=clamp(Math.floor(Number(G.umbrellaPushes)||0),0,99999);
+  if(G.bubbleSeg&&typeof G.bubbleSeg==="object"&&Number.isFinite(G.bubbleSeg.z)) // 第283輪
+    G.bubbleSeg={z:clamp(G.bubbleSeg.z,-0.2,1.2),len:num(G.bubbleSeg.len,0.58,0.1,1.2),
+      entered:!!G.bubbleSeg.entered,done:!!G.bubbleSeg.done,sparkT:num(G.bubbleSeg.sparkT,0,0,2)};
+  else G.bubbleSeg=null;
+  G.bubbleSegT=num(G.bubbleSegT,84,0,190);
+  G.bubbleSegCount=clamp(Math.floor(Number(G.bubbleSegCount)||0),0,9999);
+  G.bubbleSegPops=clamp(Math.floor(Number(G.bubbleSegPops)||0),0,99999);
+  G.bubbleT=num(G.bubbleT,0,0,8); G.bubbleUses=clamp(Math.floor(Number(G.bubbleUses)||0),0,9999); // 第284輪
+  G.bubbleWraps=clamp(Math.floor(Number(G.bubbleWraps)||0),0,99999);
+  if(G.balloonFestSeg&&typeof G.balloonFestSeg==="object"&&Number.isFinite(G.balloonFestSeg.z)) // 第286輪
+    G.balloonFestSeg={z:clamp(G.balloonFestSeg.z,-0.2,1.2),len:num(G.balloonFestSeg.len,0.58,0.1,1.2),
+      entered:!!G.balloonFestSeg.entered,done:!!G.balloonFestSeg.done,sparkT:num(G.balloonFestSeg.sparkT,0,0,2)};
+  else G.balloonFestSeg=null;
+  G.balloonFestSegT=num(G.balloonFestSegT,90,0,200);
+  G.balloonFestSegCount=clamp(Math.floor(Number(G.balloonFestSegCount)||0),0,9999);
+  G.balloonFestPops=clamp(Math.floor(Number(G.balloonFestPops)||0),0,99999);
+  G.balloonCoins=clamp(Math.floor(Number(G.balloonCoins)||0),0,99999); // 第287輪
+  G.balloonPushes=clamp(Math.floor(Number(G.balloonPushes)||0),0,99999);
+  G.balloonFlightCoins=clamp(Math.floor(Number(G.balloonFlightCoins)||0),0,9999);
+  G.balloonFlightPushes=clamp(Math.floor(Number(G.balloonFlightPushes)||0),0,9999);
   if(!Array.isArray(G.pandas)) G.pandas=[];
   G.pandas=G.pandas.filter(pd=>pd&&Number.isFinite(pd.x)&&Number.isFinite(pd.z)).slice(0,2)
     .map(pd=>({id:clamp(Math.floor(Number(pd.id)||0),0,99999),x:clamp(pd.x,-1.12,1.12),
@@ -19464,7 +20611,7 @@ function frame(now){
     G.invincible=0; G.shake=0; G.boosting=false; G.slipActive=false; G.slipStrength=0; G.drsOpen=false; G.drsCharge=0; G.gearShiftT=0; // 第74／76／82輪
     if(frameErrorCount>=2){ // 連續出錯就清掉最可能壞掉的暫時物件，保留比賽進度繼續開
       G.traffic=[]; G.roadworks=[]; G.smoke=[]; G.skids=[]; G.replayBuf=[]; G.landmarks=[]; G.markets=[];
-      G.shortcutGates=[]; G.kartBoxes=[]; G.bananas=[]; G.bouncePads=[]; G.balloonT=0; G.gliderT=0; G.waterSeg=null; G.snowSeg=null; G.lavaSeg=null; G.tornadoes=[]; G.cannonballs=[]; G.pirateShipT=0; G.moonSeg=null; G.moonJumpT=0; G.ufos=[]; G.candySeg=null; G.robots=[]; G.seaSeg=null; G.sharks=[]; G.forestSeg=null; G.sakuraSeg=null; G.pandas=[]; G.mapleSeg=null; G.bambooSeg=null; G.dogs=[]; G.catJumpT=0; G.unicornT=0; G.meteorSeg=null; G.meteorT=0; G.galaxySeg=null; G.astronautT=0; G.cometSeg=null; G.alienT=0; G.blackholeSeg=null; G.auroraSeg=null; G.bearT=0; G.bounceT=0; G.shells=[]; G.bombs=[]; G.bombFx=[]; G.icePatches=[]; G.enemyShell=null; G.greenGuard=0; G.redGuard=0; G.rivalItemPopT=0; G.rivalItemPopId=null; G.doubleBoxPending=0; G.kartItemCardId=null; G.kartItemCardT=0;
+      G.shortcutGates=[]; G.kartBoxes=[]; G.bananas=[]; G.bouncePads=[]; G.balloonT=0; G.gliderT=0; G.waterSeg=null; G.snowSeg=null; G.lavaSeg=null; G.tornadoes=[]; G.cannonballs=[]; G.pirateShipT=0; G.moonSeg=null; G.moonJumpT=0; G.ufos=[]; G.candySeg=null; G.robots=[]; G.seaSeg=null; G.sharks=[]; G.forestSeg=null; G.sakuraSeg=null; G.pandas=[]; G.mapleSeg=null; G.bambooSeg=null; G.dogs=[]; G.catJumpT=0; G.unicornT=0; G.meteorSeg=null; G.meteorT=0; G.galaxySeg=null; G.astronautT=0; G.cometSeg=null; G.alienT=0; G.blackholeSeg=null; G.sunSeg=null; G.sunT=0; G.brightMoonSeg=null; G.brightMoonT=0; G.cloudSeg=null; G.cloudT=0; G.rainbowBridgeSeg=null; G.umbrellaT=0; G.bubbleSeg=null; G.bubbleT=0; G.balloonFestSeg=null; G.auroraSeg=null; G.bearT=0; G.bounceT=0; G.shells=[]; G.bombs=[]; G.bombFx=[]; G.icePatches=[]; G.enemyShell=null; G.greenGuard=0; G.redGuard=0; G.rivalItemPopT=0; G.rivalItemPopId=null; G.doubleBoxPending=0; G.kartItemCardId=null; G.kartItemCardT=0;
       G.rankPopT=0; G.finalLapPopT=0;
       G.tunnel=null; G.tunnelDark=0; ghost=null;
     }
@@ -19482,6 +20629,9 @@ try{ renderRound250Badge(); }catch(e){} // 第250輪：鑽石紀念徽章
 try{ renderStartDiamondPreview(); }catch(e){} // 第258輪：開始畫面鑽石星星預覽
 try{ renderStartMeteorPreview(); }catch(e){} // 第264輪：開始畫面流星許願預覽
 try{ renderStartGalaxyPreview(); }catch(e){} // 第270輪：開始畫面銀河星星預覽
+try{ renderStartSunPreview(); }catch(e){} // 第276輪：開始畫面太陽星星預覽
+try{ renderStartMoonPreview(); }catch(e){} // 第282輪：開始畫面月亮星星預覽
+try{ renderStartRainbowPreview(); }catch(e){} // 第288輪：開始畫面彩虹星星預覽
 requestAnimationFrame(frame);
 </script>
 </body>
