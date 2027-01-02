@@ -296,6 +296,20 @@
     .result div b{font-size:24px}
     .overlay{padding-bottom:calc(62px + max(14px,env(safe-area-inset-bottom)))}
   }
+  /* 列印（Ctrl+P）不要把整張深色戰場印出來：canvas/HUD/按鈕全是
+     fixed 定位，印出來互相疊、整頁深藍底又吃墨水，結算分數反而
+     看不清。列印時只留選單/暫停/結算卡片、白底黑字，按鈕不印；
+     螢幕上的深藍金外觀完全不變（列印前自動暫停見 beforeprint） */
+  @media print{
+    #game,.hud,.topbtns,.navbtns,.touch,#toast{display:none!important}
+    body{background:#fff;color:#000;height:auto;overflow:visible}
+    .overlay{position:static;background:none;overflow:visible;padding:24px}
+    .card{background:#fff;color:#000;border:1px solid #000;box-shadow:none}
+    .card::before,.card::after{display:none}
+    h1,.sub,.kicker,.best,.best b,.result div b,.result div small{color:#000;text-shadow:none}
+    .how span{background:#fff;color:#000;border-color:#000}
+    .btn{display:none}
+  }
 </style>
 </head>
 <body>
@@ -590,6 +604,11 @@ function watchDpr(){
   else if(dprMq.addListener) dprMq.addListener(onDprChange); /* 舊 Safari */
 }
 watchDpr();
+/* 手機工具列伸縮/分割畫面時，visualViewport 變了不一定送 window resize：
+   HUD 安全區與畫布尺寸量測會停在舊值，提示/準星避讓跟著錯位。
+   visualViewport resize 也重跑 resize（尺寸沒變時它只重量測、不重建畫布） */
+if(window.visualViewport&&window.visualViewport.addEventListener)
+  window.visualViewport.addEventListener('resize',resize);
 
 /* ---------- 音效（Web Audio 合成，無外部音檔） ---------- */
 /* 安全儲存：某些瀏覽器/內嵌環境封鎖 localStorage 時不能讓整個遊戲掛掉 */
@@ -996,7 +1015,7 @@ let suppressSpace=false; /* 用空白鍵開始/繼續後還按著不放：作業
 const suppressedKeys=new Set(); /* clearInputs 時還按著的鍵：放開前重複 keydown 不要把輸入救回來 */
 let mouse={x:innerWidth/2,y:innerHeight*0.4,down:false,active:false,lastMove:-9};
 let touchMove=null,touchFire=false;
-/* 手把：左搖桿/十字鍵移動、A（button 0）按住機炮、B/X/RB/RT 發射飛彈、
+/* 手把：左搖桿/十字鍵移動、A（button 0）按住機炮、B/X/LB/RB/LT/RT 發射飛彈、
    Start 開始/暫停/繼續、Back 切換音效。沒接手把時完全不輪詢，
    鍵盤/滑鼠/觸控行為不變；接過手把才在每一幀讀一次狀態 */
 let padX=0,padY=0,padFire=false,padSeen=false,padPrev=[],padSuppressed=false;
@@ -1024,7 +1043,13 @@ function pollGamepad(){
   padX=clamp(dz(gp.axes[0]||0)+dz(gp.axes[2]||0)+(btn0(15)?1:0)-(btn0(14)?1:0),-1,1);
   padY=clamp(dz(gp.axes[1]||0)+dz(gp.axes[3]||0)+(btn0(13)?1:0)-(btn0(12)?1:0),-1,1);
   const btn=i=>!!(gp.buttons[i]&&gp.buttons[i].pressed);
-  const edge=i=>btn(i)&&!padPrev[i]; /* 飛彈/暫停/靜音只認按下去那一刻，不要按住連發 */
+  /* LT/RT 是類比扳機：輕扣一半時 value 已到 0.3–0.5，pressed 卻還沒
+     變 true（各瀏覽器/手把的 pressed 門檻不一），只認 pressed 的話
+     玩家明明扣了扳機飛彈卻沒反應、要扣到底才射。value 到 0.25 就算
+     按下；羽毛般輕觸（0.1 上下）不算，避免手放著就誤射 */
+  const down=i=>{ const b=gp.buttons[i];
+    return !!(b&&(b.pressed||((i===6||i===7)&&(b.value||0)>=0.25))); };
+  const edge=i=>down(i)&&!padPrev[i]; /* 飛彈/暫停/靜音只認按下去那一刻，不要按住連發 */
   /* 暫停/失焦/重開 clearInputs 時還按著的 A 鍵與搖桿，先等全部放開
      再接手（同鍵盤 suppressedKeys 的道理）：不然按住 A 暫停、按 Start
      繼續，一回戰場機炮就自己開火、戰機自己往搖桿方向飛 */
@@ -1033,16 +1058,27 @@ function pollGamepad(){
     padFire=false; padX=0; padY=0;
   }else padFire=btn(0);
   /* RT 是 button 7、RB 是 button 5：原本只認 5，玩家扣下右扳機（RT）
-     飛彈完全沒反應、還以為飛彈用完了。兩個都認，邊緣觸發不連發 */
-  if((edge(1)||edge(2)||edge(5)||edge(7))&&state==='playing'&&!padSuppressed) fireMissile();
-  if(padX||padY||padFire||edge(1)||edge(2)||edge(5)||edge(7)||edge(8)||edge(9)) padUsed=true;
-  if(edge(9)){
+     飛彈完全沒反應、還以為飛彈用完了。兩個都認，邊緣觸發不連發。
+     左邊對稱的 LB（4）/LT（6）也要認：左手按肩鍵/扳機射飛彈的玩家
+     原本按了完全沒反應，左右不對稱像手把壞了一邊 */
+  if((edge(1)||edge(2)||edge(4)||edge(5)||edge(6)||edge(7))&&state==='playing'&&!padSuppressed) fireMissile();
+  if(padX||padY||padFire||edge(0)||edge(1)||edge(2)||edge(4)||edge(5)||edge(6)||edge(7)||edge(8)||edge(9)) padUsed=true;
+  /* A 鍵是手把的「確認」：選單/結束畫面按 A 開始、暫停畫面按 A 繼續，
+     原本只有 Start 能做，玩家拿著手把在選單按 A 完全沒反應、還要伸手
+     摸鍵盤/滑鼠。開始/繼續後 A 還按著不要變成按住機炮：同暫停抑制，
+     等 A 與搖桿全部放開再接手射擊 */
+  let padConfirm=false;
+  if(edge(0)&&state!=='playing'){
+    padConfirm=true; padSuppressed=true; padFire=false;
+    if(state==='paused') resumeGame(); else startGame();
+  }
+  if(edge(9)&&!padConfirm){
     if(state==='playing') pauseGame();
     else if(state==='paused') resumeGame();
     else startGame();
   }
   if(edge(8)) toggleMuted();
-  padPrev=gp.buttons.map(b=>!!b.pressed);
+  padPrev=gp.buttons.map((b,i)=>down(i)); /* 類比扳機的邊緣也要記有效狀態，按住不連發 */
 }
 window.addEventListener('gamepadconnected',()=>{ padSeen=true; });
 window.addEventListener('gamepaddisconnected',()=>{
@@ -1183,6 +1219,11 @@ canvas.addEventListener('contextmenu',e=>e.preventDefault());
 /* 右鍵是射飛彈：游標剛好在暫停/靜音/導覽/觸控按鈕上時，事件不在 canvas 上，
    瀏覽器選單會跳出來擋住戰場；遊玩中整頁都擋，選單/暫停畫面照常可用右鍵 */
 document.addEventListener('contextmenu',e=>{ if(state==='playing') e.preventDefault(); });
+/* 把檔案/連結拖進視窗放開，瀏覽器會直接離開遊戲去開那個檔案：
+   打到一半誤拖（或從檔案總管拖東西經過）整局不見。遊戲頁沒有任何
+   拖放目標，dragover 與 drop 都擋下、不要導航離開 */
+window.addEventListener('dragover',e=>e.preventDefault());
+window.addEventListener('drop',e=>e.preventDefault());
 canvas.addEventListener('touchstart',e=>{
   for(const t of e.changedTouches)
     canvasTouches.set(t.identifier,{x:t.clientX,y:t.clientY});
@@ -3143,6 +3184,34 @@ document.addEventListener('visibilitychange',()=>{
 window.addEventListener('pagehide',()=>{
   clearInputs(); if(state==='playing') pauseGame();
 });
+/* 列印（Ctrl+P）時戰鬥不要在列印預覽後面繼續打：預覽開著看不到戰場，
+   敵機照樣開火，取消列印回來戰機可能已墜落。列印前先暫停清輸入，
+   列印後停在暫停畫面由玩家自己按繼續，並強制重畫一次 */
+window.addEventListener('beforeprint',()=>{
+  clearInputs(); if(state==='playing') pauseGame();
+});
+window.addEventListener('afterprint',()=>{ pausedDrawn=false; });
+/* Page Lifecycle 的 freeze：分頁被系統凍結（省電/記憶體回收）時
+   不一定先送 blur/visibilitychange/pagehide，解凍回來遊戲還停在
+   playing、按住的輸入紀錄也還在，戰機自己開火亂飛（同 pagehide）。
+   freeze 時暫停清輸入；resume 回來強制重畫一次、停在暫停畫面 */
+document.addEventListener('freeze',()=>{
+  clearInputs(); if(state==='playing') pauseGame();
+});
+document.addEventListener('resume',()=>{ pausedDrawn=false; });
+/* 進出全螢幕也要暫停：全螢幕中按 Esc 退出時，那一下 Esc 常被瀏覽器
+   自己吃掉、遊戲收不到 keydown，版面突然變回視窗大小戰鬥卻照常進行，
+   玩家還在看版面跳動敵機就開火了。fullscreenchange 清輸入並暫停，
+   停在暫停畫面由玩家自己按繼續；選單/暫停畫面切換全螢幕不受影響 */
+document.addEventListener('fullscreenchange',()=>{
+  clearInputs(); if(state==='playing') pauseGame(); pausedDrawn=false;
+});
+/* iOS Safari 的雙指縮放走專有的 gesture 事件：兩指一指拖曳瞄準、
+   一指按射擊鈕時，手指距離變化可能被判成 pinch 把整個畫面放大，
+   準星與按鈕位置全對不上。遊玩中擋下 gesturestart/change/end；
+   選單/暫停/結束畫面不擋，玩家要放大看說明照常可以 */
+for(const gt of['gesturestart','gesturechange','gestureend'])
+  document.addEventListener(gt,e=>{ if(state==='playing') e.preventDefault(); },{passive:false});
 /* 同一個遊戲開兩個分頁時，最高分與靜音要跟著另一個分頁走：
    原本只在載入時讀一次，另一邊破了紀錄/關了聲音，這邊選單還是舊值，
    這邊再破紀錄存檔還可能把另一邊更高的分數蓋掉。storage 事件只在
