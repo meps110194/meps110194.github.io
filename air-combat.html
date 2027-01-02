@@ -140,6 +140,18 @@
     .sub{font-size:15px}
     .how span{font-size:13px;padding:6px 11px}
   }
+  /* 矮螢幕（手機橫放、視窗拉扁）：選單卡片壓縮，開始按鈕不要被擠到畫面外還要捲動才看得到 */
+  @media (max-height:520px){
+    .card{padding:16px 20px 14px}
+    h1{font-size:32px;margin:4px 0 2px}
+    .sub{font-size:14px;line-height:1.5}
+    .how{margin:10px 0 2px;gap:6px}
+    .how span{font-size:12px;padding:4px 9px}
+    .btn{margin-top:12px;padding:11px 34px;font-size:18px}
+    .best{margin-top:8px}
+    .result div b{font-size:24px}
+    .overlay{padding-bottom:76px}
+  }
 </style>
 </head>
 <body>
@@ -408,7 +420,12 @@ function spawnCloud(z){
 }
 for(let i=0;i<26;i++) spawnCloud();
 function spawnPickup(x,y,z){
-  pickups.push({x:clamp(x,-1.1,1.1),y:clamp(y,-0.8,0.9),z,kind:Math.random()<0.55?'missile':'repair',phase:rand(0,TAU)});
+  /* 補給依當下需求調整機率：血快沒了多掉維修、飛彈快用完多掉飛彈，健康時維持原本比例 */
+  let repairChance=0.45;
+  if(player.hp<=40) repairChance=0.75;
+  else if(player.missiles<=1) repairChance=0.20;
+  pickups.push({x:clamp(x,-1.1,1.1),y:clamp(y,-0.8,0.9),z,
+    kind:Math.random()<repairChance?'repair':'missile',phase:rand(0,TAU)});
 }
 function explode(x,y,z,big){
   if(parts.length>340) parts.splice(0,parts.length-340);
@@ -438,6 +455,9 @@ window.addEventListener('keydown',e=>{
   if(k==='m') setMuted(!muted);
   if((k==='shift'||k==='f')&&state==='playing') fireMissile();
   /* 空白鍵/Enter 在選單與結束畫面開始、暫停畫面繼續（按住射擊的重複觸發已在上面擋掉，不會誤開新局） */
+  /* 但焦點在按鈕/連結上時（例如 Tab 到靜音鈕或回首頁），Enter 是要按那顆按鈕，不要同時開新局 */
+  const tag=(e.target&&e.target.tagName)||'';
+  if((k==='enter'||k===' ')&&/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(tag)) return;
   if(k==='enter'||k===' '){
     if(state==='menu'||state==='over')startGame();
     else if(state==='paused')resumeGame();
@@ -608,7 +628,13 @@ function update(dt){
   player.fireCd-=dt; player.missileCd-=dt; player.denyCd-=dt;
   if(player.missiles<MAXMISSILE){
     player.regen+=dt;
-    if(player.regen>=4){ player.regen=0; player.missiles++; updateHUD(); }
+    if(player.regen>=4){ player.regen=0;
+      const wasEmpty=player.missiles===0;
+      player.missiles++; updateHUD();
+      /* 從 0 補到 1 時提示一下，玩家不用一直盯著 HUD 猜能不能發射了 */
+      if(wasEmpty&&!player.dead)
+        floater(player.x,player.y+0.3,30,'飛彈補充 +1','#38e1ff');
+    }
   }
   if((keys[' ']||mouse.down||touchFire)&&player.fireCd<=0&&!player.dead){
     fireCannon(); player.fireCd=0.11;
@@ -842,17 +868,19 @@ function drawCloud(c){
   }
   ctx.restore();
 }
+/* 敵機配色是固定常數，建一次就好，不要每幀每架敵機都重建一整張表 */
+const ENEMY_PAL={
+  normal:{body:'#5b6b82',dark:'#39465c',accent:'#ff5d6c',canopy:'#bfe9ff'},
+  fast:  {body:'#7a4a8c',dark:'#4c2c5c',accent:'#ff4fd8',canopy:'#ffd6f4'},
+  armor: {body:'#6e5a3a',dark:'#463a24',accent:'#f2c14e',canopy:'#ffe9b0'},
+  ace:   {body:'#8c2f3a',dark:'#571c24',accent:'#ffd23e',canopy:'#fff0c0'}
+};
 /* 敵機：迎面飛來的戰機（依 type 配色） */
 function drawEnemy(e){
   const p=project(e.x,e.y,e.z);
   const s=Math.min(W,H)*0.30*p.s*(e.r/0.17);
   if(s<2) return;
-  const pal={
-    normal:{body:'#5b6b82',dark:'#39465c',accent:'#ff5d6c',canopy:'#bfe9ff'},
-    fast:  {body:'#7a4a8c',dark:'#4c2c5c',accent:'#ff4fd8',canopy:'#ffd6f4'},
-    armor: {body:'#6e5a3a',dark:'#463a24',accent:'#f2c14e',canopy:'#ffe9b0'},
-    ace:   {body:'#8c2f3a',dark:'#571c24',accent:'#ffd23e',canopy:'#fff0c0'}
-  }[e.type];
+  const pal=ENEMY_PAL[e.type];
   ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(e.bank);
   /* 機翼 */
   poly([[-0.12*s,-0.02*s],[-1.05*s,0.34*s],[-1.02*s,0.48*s],[-0.16*s,0.22*s]],pal.dark);
