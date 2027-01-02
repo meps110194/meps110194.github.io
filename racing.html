@@ -1035,6 +1035,74 @@
     .seasonrow{grid-template-columns:30px 1fr auto;gap:8px;padding:7px 9px;font-size:13.5px}
     .seasonrow .smeta{display:none}
   }
+  /* 第76輪：DRS 尾翼 HUD（尾流條上方，深藍金；不擋左下導覽／右下觸控） */
+  #drsHud{position:fixed;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 172px);
+    transform:translateX(-50%);z-index:6;width:min(300px,calc(100vw - 190px));min-width:170px;
+    padding:6px 12px 8px;text-align:center;pointer-events:none;color:#ece5d3;
+    background:rgba(4,11,26,.88);border:1px solid rgba(201,162,39,.5);border-radius:5px;
+    opacity:0;transition:opacity .18s}
+  #drsHud.show{opacity:1}
+  #drsHud.open{border-color:#e0c476;box-shadow:0 0 16px rgba(201,162,39,.35)}
+  #drsHud small{display:block;color:#c9a227;font-size:11.5px;font-weight:900;letter-spacing:.24em}
+  #drsText{font-size:13.5px;font-weight:800;color:#cfdce8}
+  #drsHud.open #drsText{color:#f3e5bb}
+  .drstrack{height:6px;margin-top:5px;overflow:hidden;border:1px solid rgba(201,162,39,.5);
+    border-radius:2px;background:rgba(2,6,16,.88)}
+  #drsFill{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6d14,#e0c476)}
+  body.duo #drsHud{display:none!important}
+  /* 第78輪：車隊無線電（左上抓地／輪胎 HUD 下方，深藍金字幕卡） */
+  #radioHud{position:fixed;left:max(16px,env(safe-area-inset-left));top:226px;z-index:6;
+    width:min(318px,calc(100vw - 32px));padding:9px 13px 10px;pointer-events:none;color:#ece5d3;
+    background:rgba(4,11,26,.93);border:1px solid rgba(201,162,39,.68);border-left:4px solid #c9a227;
+    border-radius:5px;box-shadow:0 12px 28px rgba(0,0,0,.5);
+    opacity:0;transform:translateY(-6px);transition:opacity .22s,transform .22s}
+  #radioHud.show{opacity:1;transform:none}
+  #radioHud small{display:block;color:#c9a227;font-size:11px;font-weight:900;letter-spacing:.24em;margin-bottom:3px}
+  #radioText{font-size:14.5px;font-weight:800;line-height:1.5;color:#f3e5bb}
+  body.duo #radioHud{display:none!important}
+  @media (max-width:980px){#radioHud{top:244px}}
+  @media (max-width:640px){
+    #drsHud{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 186px);width:min(260px,calc(100vw - 170px))}
+    #radioHud{top:308px;left:max(10px,env(safe-area-inset-left));width:min(300px,calc(100vw - 20px));padding:8px 11px 9px}
+    #radioText{font-size:13.5px}
+  }
+  /* 第79／81輪：煞車碟溫度＋車損（併入左上輪胎 HUD，不擋左下導覽／右下觸控） */
+  #tireHud{flex-direction:column;align-items:stretch;gap:5px}
+  .vehrow{display:flex;align-items:center;gap:9px;white-space:nowrap}
+  #brakeText{color:#cfdce8}
+  #brakeHud .braketrack{width:64px;height:8px;border-radius:2px;overflow:hidden;
+    background:rgba(2,6,16,.85);border:1px solid rgba(201,162,39,.45)}
+  #brakeFill{display:block;height:100%;width:18%;background:linear-gradient(90deg,#5f7a96,#c9a227)}
+  #brakeHud.hot #brakeText{color:#ffb84f}
+  #brakeHud.hot #brakeFill{background:linear-gradient(90deg,#c9a227,#d97b36)}
+  #brakeHud.fade{border-color:#b04a56}
+  #brakeHud.fade #brakeText{color:#ffb3c2;animation:warnblink .45s ease-in-out infinite alternate}
+  #brakeHud.fade #brakeFill{background:linear-gradient(90deg,#7c2d38,#b04a56)}
+  /* 第80輪：分段計時（任務面板內目前分段；結算三段最佳表） */
+  #sectorRow{margin-top:7px;padding-top:7px;border-top:1px solid rgba(201,162,39,.35);
+    color:#cfdce8;font-size:13.5px;font-weight:800;line-height:1.45;font-variant-numeric:tabular-nums}
+  #sectorRow b{color:#e0c476}
+  .sectorboard{margin-top:18px;text-align:left;border:1px solid rgba(201,162,39,.58);border-radius:6px;
+    background:linear-gradient(180deg,rgba(13,29,58,.72),rgba(4,10,24,.92));padding:15px 16px 12px}
+  .sectorboard>small{display:block;text-align:center;color:#c9a227;font-size:13px;
+    font-weight:900;letter-spacing:.24em;margin-bottom:10px}
+  .sectorgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .sectorcard{border:1px solid rgba(127,163,196,.30);border-radius:4px;background:rgba(2,6,16,.45);
+    padding:10px 8px 9px;text-align:center;min-width:0}
+  .sectorcard small{display:block;color:#9aa7bd;font-size:12px;font-weight:800;letter-spacing:.14em}
+  .sectorcard b{display:block;color:#f3e5bb;font-size:19px;font-weight:900;margin-top:4px;
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sectorcard span{display:block;color:#9aa7bd;font-size:12px;margin-top:2px;line-height:1.45}
+  .sectornote{text-align:center;color:#9aa7bd;font-size:13px;line-height:1.6;margin-top:9px}
+  .sectornote b{color:#e0c476}
+  @media (max-width:980px){#radioHud{top:282px}}
+  @media (max-width:640px){
+    #brakeHud .braketrack{width:42px}
+    #sectorRow{font-size:12.5px}
+    .sectorboard{padding:13px 11px 10px}
+    .sectorgrid{gap:8px}
+    .sectorcard b{font-size:16.5px}
+  }
 </style>
 </head>
 <body>
@@ -1066,9 +1134,12 @@
 <div id="warn" aria-hidden="true" hidden>⚠ 往左閃 ◀</div>
 <div id="horn" aria-hidden="true">♪</div>
 <div id="drift" aria-hidden="true">漂移 +0</div>
-<div id="missions" aria-label="本局小任務"><small>本局任務</small><div id="missionRows"></div><div class="chainrow" id="chainRow"></div></div>
+<div id="missions" aria-label="本局小任務"><small>本局任務</small><div id="missionRows"></div><div class="chainrow" id="chainRow"></div><div id="sectorRow" aria-label="分段計時">分段 <b>S1</b> 0.0 秒</div></div>
 <div id="gripHud" aria-label="目前輪胎抓地狀態"><span id="gripText">抓地：穩</span><span class="griptrack"><span id="gripFill" style="display:block"></span></span></div>
-<div id="tireHud" aria-label="輪胎磨損狀態"><span id="tireText">輪胎 100%</span><span class="tiretrack"><span id="tireFill"></span></span></div>
+<div id="tireHud" aria-label="輪胎、煞車碟溫度與車損狀態">
+  <span class="vehrow"><span id="tireText">輪胎 100%</span><span class="tiretrack"><span id="tireFill"></span></span></span>
+  <span class="vehrow" id="brakeHud"><span id="brakeText">碟溫 220°C · 煞停0m · 損0%</span><span class="braketrack"><span id="brakeFill"></span></span></span>
+</div>
 <div id="leadHud" aria-label="守住第一名壓力">
   <div class="leadtop"><span>◆ 守住第 1 名</span><span class="leadstate" id="leadState">後車還有一段距離</span></div>
   <div class="leadtrack"><div id="leadFill"></div></div>
@@ -1085,7 +1156,7 @@
   <div class="pitrow" role="group" aria-label="選進站策略">
     <button class="pitbtn" type="button" data-pit-strategy="tires" aria-pressed="false">1 · 只換胎<span>停站 1.2 秒 · 新胎抓地</span></button>
     <button class="pitbtn" type="button" data-pit-strategy="fuel" aria-pressed="false">2 · 只加油<span>停站 1.5 秒 · 油量補滿</span></button>
-    <button class="pitbtn" type="button" data-pit-strategy="full" aria-pressed="true">3 · 全套維修<span>停站 2.8 秒 · 愛心／氮氣／油／胎</span></button>
+    <button class="pitbtn" type="button" data-pit-strategy="full" aria-pressed="true">3 · 全套維修<span>停站 2.8 秒 · 愛心／氮氣／油／胎／車損</span></button>
   </div>
 </section>
 
@@ -1093,6 +1164,17 @@
   <small>尾流 SLIPSTREAM</small>
   <span id="slipText">跟在前車後方吃尾流</span>
   <div class="sliptrack"><span id="slipFill"></span></div>
+</div>
+
+<div id="drsHud" aria-label="DRS 尾翼狀態">
+  <small>DRS 尾翼</small>
+  <span id="drsText">直路高速自動開啟</span>
+  <div class="drstrack"><span id="drsFill"></span></div>
+</div>
+
+<div id="radioHud" aria-live="polite" aria-label="車隊無線電策略訊息">
+  <small id="radioLabel">車隊無線電 RADIO</small>
+  <div id="radioText">保持節奏，留意前方車流。</div>
 </div>
 
 <div id="raceTicker" aria-label="賽事播報">
@@ -1217,6 +1299,12 @@
       <span>起跑反應：GO 的瞬間按加速／氮氣，反應越快獎勵越大；倒數中先按是搶跑，會被罰慢起步</span>
       <span>尾流加速：同車道跟在前車後方吃尾流，累滿爆發加速；太靠近會撞車，爆發後記得換道超車</span>
       <span>賽道紀錄牆：開始畫面看各模式最佳紀錄</span>
+      <span>DRS 尾翼：直路高速自動開啟減阻加速，進彎自動關閉保下壓力</span>
+      <span>賽道濕度：下雨路面變濕，雨停後慢慢乾，抓地漸漸回來</span>
+      <span>車隊無線電：隊友會傳策略訊息提醒彎道、進站與路面狀況</span>
+      <span>煞車碟會升溫，太熱煞車距離變長；放開煞車靠氣流冷卻</span>
+      <span>每 500m 分段計時 S1／S2／S3，結算看三段最佳</span>
+      <span>撞車車身會有刮痕並冒煙，靠右進站選全套維修可修復</span>
     </div>
     <div class="modepick">
       <small>選比賽模式</small>
@@ -1455,6 +1543,11 @@
       <canvas id="speedChart" width="520" height="190"></canvas>
       <div id="speedChartNote">本場速度紀錄會畫在這裡。</div>
     </section>
+    <section class="sectorboard" aria-label="分段計時最佳">
+      <small>分段計時 SECTORS</small>
+      <div class="sectorgrid" id="sectorGrid"></div>
+      <div class="sectornote" id="sectorNote">每 500m 一段，S1／S2／S3 循環計時。</div>
+    </section>
     <div class="tournamentinfo" id="tournamentInfo" aria-live="polite" hidden></div>
     <div class="practiceinfo" id="practiceInfo" aria-live="polite" hidden></div>
     <div class="timeattackinfo" id="timeAttackInfo" aria-live="polite" hidden></div>
@@ -1511,6 +1604,7 @@ const els = { speed:$("speed"), score:$("score"), dist:$("dist"), hearts:$("hear
   warn:$("warn"), horn:$("horn"), drift:$("drift"), carPreview:$("carPreview"),
   gripHud:$("gripHud"), gripText:$("gripText"), gripFill:$("gripFill"),
   tireHud:$("tireHud"), tireText:$("tireText"), tireFill:$("tireFill"), // 第62輪：輪胎磨損 HUD
+  brakeHud:$("brakeHud"), brakeText:$("brakeText"), brakeFill:$("brakeFill"), sectorRow:$("sectorRow"), // 第79–81輪
   leadHud:$("leadHud"), leadState:$("leadState"), leadFill:$("leadFill"),
   fuelRow:$("fuelRow"), fuelFill:$("fuelfill"), fuelText:$("fuelText"),
   tempRow:$("tempRow"), tempFill:$("tempfill"), tempText:$("tempText"), // 第65輪：引擎溫度
@@ -1521,7 +1615,9 @@ const els = { speed:$("speed"), score:$("score"), dist:$("dist"), hearts:$("hear
   tickerTrack:$("tickerTrack"), tickerTextA:$("tickerTextA"), tickerTextB:$("tickerTextB"), // 第58–59輪：儀表板／賽事播報
   pitStrategy:$("pitStrategy"), pitStrategyStatus:$("pitStrategyStatus"), // 第70輪
   safetyHud:$("safetyHud"), safetyText:$("safetyText"), safetyFill:$("safetyFill"), // 第71輪
-  slipHud:$("slipHud"), slipText:$("slipText"), slipFill:$("slipFill") }; // 第74輪：尾流 HUD
+  slipHud:$("slipHud"), slipText:$("slipText"), slipFill:$("slipFill"), // 第74輪：尾流 HUD
+  drsHud:$("drsHud"), drsText:$("drsText"), drsFill:$("drsFill"), // 第76輪：DRS
+  radioHud:$("radioHud"), radioLabel:$("radioLabel"), radioText:$("radioText") }; // 第78輪：無線電
 
 let W=0,H=0,DPR=1,lowQ=false;
 function resize(){
@@ -1558,6 +1654,13 @@ const G = {
   launchPhase:"idle", launchT:0, launchMs:null, launchPoints:0, falseStart:false, launchLockT:0, // 第73輪：起跑反應
   bestLaunchMs:0, practiceBestDist:0, // 第73／75輪：最佳反應／練習最長距離（載入見紀錄牆段）
   slipActive:false, slipStrength:0, slipCharge:0, slipTime:0, slipBursts:0, slipHudCache:"", // 第74輪：尾流
+  drsOpen:false, drsCharge:0, drsTime:0, drsOpens:0, drsHudCache:"", // 第76輪：DRS 尾翼
+  trackWet:0, wetDryStage:0, // 第77輪：賽道濕度 0–100（雨停慢慢乾）
+  radioText:"", radioT:0, radioTimer:8, radioCooldown:0, radioCount:0, radioHudCache:"", // 第78輪：車隊無線電
+  brakeTemp:220, brakePeak:220, brakeWarnLevel:0, brakeFadeCount:0, brakeHudCache:"", // 第79輪：煞車碟溫度
+  sectorLap:1, sectorIndex:0, sectorStartDist:0, sectorStartT:0, nextSectorAt:500,
+  sectorLast:[null,null,null], sectorBest:[null,null,null], sectorCount:0, sectorHudCache:"", // 第80輪：分段計時
+  damage:0, damagePeak:0, damageSmokeT:0, damageRepairs:0, // 第81輪：車損外觀
   curvePhase:"straight", curveDir:0, curveStrength:0, nextCurveAt:650, curveEndAt:0,
   curveSigns:[], curveClean:true, curveCount:0, cleanCurveCount:0, slide:0, gripText:"", // 第28–29輪：彎道與抓地；第33輪漂亮過彎計數
   tunnel:null, nextTunnelAt:1800, tunnelDark:0, tunnelCount:0, // 第31輪：夜間燈光與隧道
@@ -1607,7 +1710,7 @@ function renderPitStrategy(force=false){
   if(!panel) return;
   const show=(G.mode==="playing"||G.mode==="paused") && !!G.pit && !G.pit.entered && G.pitT<=0;
   const plan=PIT_STRATEGIES[G.pitPlan]?G.pitPlan:"full";
-  const key=[show,plan,Math.round(G.tireLife),Math.round(G.fuel),G.hearts,
+  const key=[show,plan,Math.round(G.tireLife),Math.round(G.fuel),Math.round(G.damage),G.hearts,
     G.pit?G.pit.at:0].join("|");
   if(!force && key===G.pitHudCache) return;
   G.pitHudCache=key;
@@ -1617,7 +1720,7 @@ function renderPitStrategy(force=false){
   if(show && els.pitStrategyStatus){
     const st=pitStrategyOf(plan);
     els.pitStrategyStatus.innerHTML="前方 <b>"+G.pit.at.toLocaleString()+"m</b> 維修站 · 輪胎 <b>"+
-      Math.round(G.tireLife)+"%</b> · 油量 <b>"+Math.round(G.fuel)+"%</b> · 愛心 <b>"+G.hearts+
+      Math.round(G.tireLife)+"%</b> · 油量 <b>"+Math.round(G.fuel)+"%</b> · 車損 <b>"+Math.round(G.damage)+"%</b> · 愛心 <b>"+G.hearts+
       "/3</b><br>已選 <b>"+st.name+"</b>（停站 "+st.time.toFixed(1)+" 秒），按 1／2／3 或點按鈕改策略，靠右進站執行。";
   }
 }
@@ -1653,7 +1756,9 @@ function applyPitStop(){
     G.hearts=3; G.nitro=nitroMax(); G.fuel=100; G.fuelWarnLevel=0;
     G.tireLife=100; G.tireWarnLevel=0; G.tireChanges++;
     G.engineTemp=88; G.overheat=false; G.tempWarnLevel=0;
-    toast("進站全套維修中…2.8 秒，愛心、氮氣、油量與新胎全補滿！",2100);
+    if(G.damage>0) G.damageRepairs++; // 第81輪：全套維修修復刮痕與冒煙
+    G.damage=0; G.damageSmokeT=0; G.brakeTemp=Math.min(G.brakeTemp,240); G.brakeWarnLevel=0;
+    toast("進站全套維修中…2.8 秒，愛心、氮氣、油量、新胎與車損全修復！",2100);
   }
   beep(523,.16,"triangle",.14); setTimeout(()=>beep(659,.16,"triangle",.14),150);
   setTimeout(()=>beep(784,.22,"triangle",.14),300);
@@ -2342,15 +2447,24 @@ function gripInfoFor(theme,weather,tireLevel){
 }
 /* 第62輪：輪胎磨損影響抓地（新胎 100% 不打折，磨光約剩 78% 抓地，仍有下限不失控） */
 const tireGripFactor=()=>0.78+0.22*clamp(Number.isFinite(G.tireLife)?G.tireLife:100,0,100)/100;
+/* 第77輪：賽道濕度影響抓地——雨天本身已含濕滑，只再扣超濕部分避免重複扣；
+   雨停後濕度慢慢降，抓地漸漸回來（標籤顯示濕度與乾燥中） */
+function wetGripFactor(){
+  const wet=clamp(Number.isFinite(G.trackWet)?G.trackWet:0,0,100);
+  if(G.weather==="rain") return 1-Math.max(0,wet-82)*0.0015;
+  return 1-wet*0.0022;
+}
 function gripInfo(){
   const base=gripInfoFor(G.theme,G.weather,upgrades.tires);
   const worn=G.tireLife<35;
-  const cur={...base,grip:clamp(base.grip*tireGripFactor(),0.46,1.04),
-    label:base.label+(worn?" · 輪胎磨損":""),
-    cls:G.tireLife<18?"icy":(worn?"slippery":base.cls)};
+  const wet=Math.round(clamp(Number.isFinite(G.trackWet)?G.trackWet:0,0,100));
+  const wetNote=wet>=18 ? " · 路面濕度 "+wet+"%"+(G.weather!=="rain"?"（乾燥中）":"") : "";
+  const cur={...base,grip:clamp(base.grip*tireGripFactor()*wetGripFactor(),0.46,1.04),
+    label:base.label+wetNote+(worn?" · 輪胎磨損":""),
+    cls:G.tireLife<18?"icy":(worn||wet>=55?"slippery":base.cls)};
   if(G.weatherBlendT>0 && G.weatherFrom && G.weatherFrom!==G.weather){ // 第34輪：天氣轉變時抓地慢慢變，不突然跳
     const prevBase=gripInfoFor(G.theme,G.weatherFrom,upgrades.tires);
-    const prev={...prevBase,grip:clamp(prevBase.grip*tireGripFactor(),0.46,1.04)};
+    const prev={...prevBase,grip:clamp(prevBase.grip*tireGripFactor()*wetGripFactor(),0.46,1.04)};
     const k=clamp(1-G.weatherBlendT/3,0,1);
     return {grip:prev.grip+(cur.grip-prev.grip)*k,icon:cur.icon,
             label:cur.label+"（變化中）",cls:cur.cls};
@@ -2388,6 +2502,24 @@ function weatherWarnText(to){
   return "🌦 天氣預報：天氣快要轉晴！";
 }
 function updateWeather(dt){
+  /* 第77輪：賽道濕度——下雨變濕、起霧微濕、雨停慢慢乾（夕陽乾得快、雪地乾得慢，車速帶風也助乾） */
+  const wetBefore=clamp(Number.isFinite(G.trackWet)?G.trackWet:0,0,100);
+  if(G.weather==="rain") G.trackWet=clamp(wetBefore+7*dt,0,100);
+  else if(G.weather==="fog") G.trackWet=clamp(wetBefore+0.7*dt,0,45);
+  else{
+    const dryRate=(G.theme==="sunset"?3.2:G.theme==="snow"?1.2:2.4)+G.speed/240;
+    G.trackWet=clamp(wetBefore-dryRate*dt,0,100);
+  }
+  if(G.trackWet>=60) G.wetDryStage=0;
+  else if(G.weather!=="rain" && G.wetDryStage===0 && wetBefore>=50 && G.trackWet<50){
+    G.wetDryStage=1;
+    toast("路面乾了一半，抓地回來不少（濕度 "+Math.round(G.trackWet)+"%）",1800);
+    try{ radioMessage("路面乾了一半，抓地回來了，可以慢慢加深油門。"); }catch(e){}
+  }else if(G.weather!=="rain" && G.wetDryStage===1 && wetBefore>=20 && G.trackWet<20){
+    G.wetDryStage=2;
+    toast("路面差不多乾了，抓地恢復！（濕度 "+Math.round(G.trackWet)+"%）",1800);
+    try{ radioMessage("路面差不多乾了，抓地恢復，放心衝刺。"); }catch(e){}
+  }
   if(G.weatherBlendT>0) G.weatherBlendT=Math.max(0,G.weatherBlendT-dt);
   const fogT=G.weather==="fog"?1:0, rainT=G.weather==="rain"?1:0;
   G.fogAlpha+=(fogT-G.fogAlpha)*Math.min(1,dt*0.55);
@@ -2537,6 +2669,124 @@ function updateEngineTemp(dt,wantBoost,inPit){
     beep(587,.15,"square",.10);
   }else if(!G.overheat && G.engineTemp<98) G.tempWarnLevel=0;
   return !!wantBoost && !G.overheat;
+}
+
+/* 第79輪：煞車碟溫度——連續煞車升溫，太熱熱衰減、煞車距離變長；放開靠氣流冷卻 */
+function brakeFactor(temp){
+  const t=clamp(Number.isFinite(temp)?temp:G.brakeTemp,80,700);
+  if(t<180) return 0.92+(t-80)/100*0.08;       // 冷碟略弱，暖起來最咬
+  if(t<=380) return 1;
+  if(t<=520) return 1-(t-380)/140*0.22;        // 430°C 起明顯熱衰減
+  return Math.max(0.58,0.78-(t-520)/130*0.20);
+}
+function brakingDistanceM(speedKmh,grip,temp){
+  const v=Math.max(0,Number(speedKmh)||0)/3.6;
+  const decel=130*(0.72+0.28*clamp(Number(grip)||1,0.4,1.05))*brakeFactor(temp)/3.6; // m/s²
+  return decel>0 ? v*v/(2*decel) : 0;
+}
+function updateBrakeTemp(dt,braking,inPit){
+  if(inPit){
+    G.brakeTemp+=(220-G.brakeTemp)*Math.min(1,dt*2.4);
+  }else if(braking && G.speed>8){
+    G.brakeTemp+=(18+G.speed*0.34)*dt;          // 高速重煞升溫快，約連煞 4 秒進衰減區
+  }else{
+    const cool=10+G.speed*0.055;                // 車速越快，氣流冷卻越好
+    if(G.brakeTemp>150) G.brakeTemp=Math.max(150,G.brakeTemp-cool*dt);
+    else G.brakeTemp=Math.min(190,G.brakeTemp+5*dt);
+  }
+  G.brakeTemp=clamp(G.brakeTemp,80,680);
+  G.brakePeak=Math.max(G.brakePeak,G.brakeTemp);
+  const level=G.brakeTemp>=540?2:(G.brakeTemp>=430?1:0);
+  if(level>G.brakeWarnLevel){
+    if(level===2){
+      G.brakeFadeCount++;
+      toast("煞車碟過熱熱衰減！煞車距離變長，放開煞車冷卻",2300);
+      try{ pushRaceEvent("煞車碟過熱，煞車距離變長"); }catch(e){}
+      try{ radioMessage("煞車碟過熱了，提早煞車，找直路放開冷卻。",true); }catch(e){}
+      beep(392,.2,"sawtooth",.11,262);
+    }else{
+      toast("煞車碟溫度偏高，連續重煞會熱衰減",1900);
+      beep(587,.15,"square",.10);
+    }
+  }
+  if(G.brakeTemp<400) G.brakeWarnLevel=0; else G.brakeWarnLevel=Math.max(G.brakeWarnLevel,level);
+  return brakeFactor(G.brakeTemp);
+}
+/* 第80輪：分段計時——每 500m 一段，S1／S2／S3 循環；最佳存本機（練習不寫入） */
+const SECTOR_LEN=500;
+function loadSectorBest(){
+  try{
+    const raw=JSON.parse(localStorage.getItem("neon-racer-sector-best")||"null");
+    if(Array.isArray(raw)) return [0,1,2].map(i=>
+      Number.isFinite(raw[i])&&raw[i]>3&&raw[i]<600 ? raw[i] : null);
+  }catch(e){}
+  return [null,null,null];
+}
+G.sectorBest=loadSectorBest();
+function formatSectorTime(sec){
+  if(!Number.isFinite(sec)) return "--";
+  const m=Math.floor(sec/60), s=sec-m*60;
+  return m>0 ? m+":"+(s<10?"0":"")+s.toFixed(1) : s.toFixed(1)+" 秒";
+}
+function updateSectors(){
+  let completed=null;
+  while(G.dist>=G.nextSectorAt){
+    const idx=clamp(Math.floor(G.sectorIndex)||0,0,2);
+    const elapsed=G.raceT-(Number.isFinite(G.sectorStartT)?G.sectorStartT:0);
+    let isBest=false;
+    if(elapsed>3 && elapsed<600){
+      if(!Array.isArray(G.sectorLast)) G.sectorLast=[null,null,null];
+      G.sectorLast[idx]=elapsed;
+      if(!isPractice() && (!Number.isFinite(G.sectorBest[idx]) || elapsed<G.sectorBest[idx])){
+        G.sectorBest[idx]=elapsed; isBest=true;
+        try{ localStorage.setItem("neon-racer-sector-best",JSON.stringify(G.sectorBest)); }catch(e){}
+      }
+      completed={idx,elapsed,isBest,lap:G.sectorLap};
+      G.sectorCount++;
+    }
+    G.sectorStartDist=G.nextSectorAt;
+    G.sectorStartT=G.raceT;
+    G.nextSectorAt+=SECTOR_LEN;
+    G.sectorIndex=(idx+1)%3;
+    if(idx===2) G.sectorLap++;
+  }
+  if(completed){
+    const label="S"+(completed.idx+1);
+    try{ pushRaceEvent("分段 "+label+" "+formatSectorTime(completed.elapsed)+
+      (completed.isBest?"，新的分段最佳":"")); }catch(e){}
+    if(completed.idx!==2 || completed.isBest)
+      toast("分段 "+label+"："+formatSectorTime(completed.elapsed)+
+        (completed.isBest?" · 新的最佳！":" · 最佳 "+formatSectorTime(G.sectorBest[completed.idx])),1700);
+    if(completed.isBest) beep(1046,.14,"triangle",.11,1568);
+  }
+  return completed;
+}
+function renderSectorBoard(){
+  const grid=$("sectorGrid"), note=$("sectorNote");
+  if(!grid||!note) return;
+  grid.innerHTML=[0,1,2].map(i=>
+    '<div class="sectorcard"><small>SECTOR '+(i+1)+' · '+(i*500)+'–'+((i+1)*500)+'m</small><b>'+
+    formatSectorTime(G.sectorBest[i])+'</b><span>本場最近 '+
+    formatSectorTime(Array.isArray(G.sectorLast)?G.sectorLast[i]:null)+'</span></div>').join("");
+  const done=G.sectorBest.filter(v=>Number.isFinite(v)).length;
+  note.innerHTML="已完成 <b>"+G.sectorCount+" 段</b> · 目前第 <b>"+G.sectorLap+
+    " 圈 S"+(G.sectorIndex+1)+"</b> · 三段最佳已記錄 <b>"+done+" / 3</b>"+
+    (isPractice()?"（練習不寫入最佳）":"");
+}
+/* 第81輪：車損——撞擊依速度累積刮痕／冒煙；全套進站修復 */
+function applyDamage(amount,source){
+  const before=clamp(Number.isFinite(G.damage)?G.damage:0,0,100);
+  const add=Math.max(0,Number(amount)||0)*(isPractice()?0.45:1);
+  G.damage=clamp(before+add,0,100);
+  G.damagePeak=Math.max(G.damagePeak,G.damage);
+  if(before<35 && G.damage>=35){
+    toast("車身受損冒煙了！靠右進站選全套維修可修復",2200);
+    try{ radioMessage("車身受損開始冒煙，下一站建議全套維修。",true); }catch(e){}
+  }else if(before<65 && G.damage>=65){
+    toast("車損嚴重！刮痕與煙霧明顯，盡快全套進站修復",2300);
+    try{ pushRaceEvent("車損嚴重，建議全套進站修復"); }catch(e){}
+  }
+  return G.damage;
 }
 
 /* 第64輪：右下賽道小地圖——前方 1600m 視窗，彎道／檢查點／維修站標記（深藍金） */
@@ -3259,8 +3509,11 @@ $("saveImportBtn").addEventListener("click",()=>{
 /* 第42輪：賽後教練建議——依本局統計給一句具體、下一局能照做的建議 */
 function coachAdvice(st){
   const s=Object.assign({crashes:0,dist:0,drift:0,coins:0,maxCombo:0,boostTime:0,raceT:0,
-    fuel:100,lowFuelTime:0,offroadTime:0,brakeTime:0,rank:8,nitro:0,overtakes:0,missions:0},st||{});
+    fuel:100,lowFuelTime:0,offroadTime:0,brakeTime:0,rank:8,nitro:0,overtakes:0,missions:0,
+    brakePeak:220,brakeFadeCount:0,damage:0},st||{});
   if(s.crashes>=3) return "🧑‍🏫 教練建議：這局撞車 "+s.crashes+" 次。看到紅色警告先放開加速、往沒車的車道切，寧可慢一點也不要硬擠；連擊保住，分數會更高。";
+  if(s.brakeFadeCount>0 || s.brakePeak>=540) return "🧑‍🏫 教練建議：煞車碟曾經過熱熱衰減（最高 "+Math.round(s.brakePeak)+"°C），煞車距離會變長。不要一路踩住煞車，提早點煞、放開讓氣流冷卻，彎前再補一腳。";
+  if(s.damage>=45) return "🧑‍🏫 教練建議：車損已達 "+Math.round(s.damage)+"%，車身刮痕與冒煙明顯。靠右進維修站選全套維修修復，不要只換胎或只加油。";
   if(s.fuel<=0 || s.lowFuelTime>=8) return "🧑‍🏫 教練建議：油量曾經太低（低油約 "+Math.round(s.lowFuelTime)+" 秒）。油剩 25% 前就瞄準紅色油桶，或每 4000m 靠右進維修站補滿，沒油時不要浪費氮氣。";
   if(s.offroadTime>=3) return "🧑‍🏫 教練建議：車子跑到路邊約 "+Math.round(s.offroadTime)+" 秒。彎道提示牌出現時提早往彎道方向修正，雨天／雪地轉向放輕一點，車身會穩很多。";
   if(s.dist>=1500 && s.drift<100) return "🧑‍🏫 教練建議：漂移分只有 "+Math.floor(s.drift)+"。速度超過約 130 km/h、旁邊沒車時用力轉向一下就能漂移加分，還能補一點氮氣。";
@@ -3713,9 +3966,11 @@ function renderForecast(){
   const grip=gripInfoFor(G.forecastTheme,G.forecastWeather,upgrades.tires);
   $("forecast").innerHTML="<small>🔮 本局預告 FORECAST</small>"+
     "賽道主題：<b>"+TH.icon+" "+TH.name+"</b>　·　天氣：<b>"+Wx.icon+" "+Wx.name+"</b>（"+Wx.note+"）<br>"+
-    grip.icon+" <b>"+grip.label+"</b>（輪胎升級可以改善）<br>"+
+    grip.icon+" <b>"+grip.label+"</b>（輪胎升級可以改善）· 開局路面濕度約 <b>"+initialTrackWet(G.forecastTheme,G.forecastWeather)+"%</b>，雨停後慢慢乾<br>"+
     "🌦 比賽中天氣可能轉變，會提前預告，抓地跟著變<br>"+
     teamOf().badge+" 車隊：<b>"+teamOf().name+"</b>（隊友幽靈車陪跑加油）<br>"+
+    "分段最佳：<b>S1 "+formatSectorTime(G.sectorBest[0])+" · S2 "+formatSectorTime(G.sectorBest[1])+
+      " · S3 "+formatSectorTime(G.sectorBest[2])+"</b>（每 500m 一段）<br>"+
     seasonInfo().icon+" 季節活動：<b>"+seasonInfo().month+"月 · "+seasonInfo().name+"</b>（路邊有"+
       seasonInfo().props.join(" ")+" 裝飾）<br>"+
     (G.challengeTarget?"🔐 挑戰目標：<b>"+G.challengeTarget.score.toLocaleString()+" 分</b>（"+G.challengeTarget.code+"）<br>":"")+
@@ -3747,6 +4002,13 @@ function startRace(){
     seasonRecorded:false,seasonGain:0, // 第72輪
     launchPhase:"wait",launchT:0,launchMs:null,launchPoints:0,falseStart:false,launchLockT:0, // 第73輪
     slipActive:false,slipStrength:0,slipCharge:0,slipTime:0,slipBursts:0,slipHudCache:"", // 第74輪
+    drsOpen:false,drsCharge:0,drsTime:0,drsOpens:0,drsHudCache:"", // 第76輪
+    trackWet:initialTrackWet(G.forecastTheme,G.forecastWeather),wetDryStage:0, // 第77輪
+    radioText:"",radioT:0,radioTimer:7,radioCooldown:0,radioCount:0,radioHudCache:"", // 第78輪
+    brakeTemp:220,brakePeak:220,brakeWarnLevel:0,brakeFadeCount:0,brakeHudCache:"", // 第79輪
+    sectorLap:1,sectorIndex:0,sectorStartDist:0,sectorStartT:0,nextSectorAt:500,
+    sectorLast:[null,null,null],sectorCount:0,sectorHudCache:"", // 第80輪（sectorBest 保留歷史最佳）
+    damage:0,damagePeak:0,damageSmokeT:0,damageRepairs:0, // 第81輪
     curvePhase:"straight",curveDir:0,curveStrength:0,nextCurveAt:650,curveEndAt:0,
     curveSigns:[],curveClean:true,curveCount:0,cleanCurveCount:0,slide:0,gripText:"",
     tunnel:null,nextTunnelAt:1800,tunnelDark:0,tunnelCount:0, // 第31輪：隧道重置
@@ -3884,6 +4146,85 @@ function updateSlipstream(dt){
   }else{
     G.slipActive=false; G.slipStrength=0;
     G.slipCharge=Math.max(0,G.slipCharge-14*dt); // 離開尾流慢慢消退，不會一離開就全沒
+  }
+}
+/* 第76輪：DRS 尾翼——直路高速自動開啟減阻加速；彎道預告／彎中／大轉向自動關閉保下壓力 */
+function initialTrackWet(theme,weather){ // 第77輪：開局濕度（雨天濕、雪地半濕、霧微濕）
+  if(weather==="rain") return 82;
+  if(theme==="snow") return 45;
+  if(weather==="fog") return 28;
+  return 6;
+}
+function drsEligible(){
+  return G.mode==="playing" && G.pitT<=0 && G.safetyCarT<=0 &&
+    G.curvePhase==="straight" && Math.abs(G.curve)<0.08 &&
+    G.speed>=130 && Math.abs(G.steer)<0.55 && Math.abs(G.playerX)<=1.02;
+}
+function updateDRS(dt){
+  if(drsEligible()){
+    G.drsCharge=clamp(G.drsCharge+dt/0.35,0,1); // 直路穩住 0.35 秒才開，不閃爍
+    if(G.drsCharge>=1 && !G.drsOpen){
+      G.drsOpen=true; G.drsOpens++;
+      if(G.drsOpens===1){
+        toast("DRS 尾翼開啟！直路減阻加速，進彎自動關閉",1700);
+        try{ radioMessage("DRS 開啟，直路減阻加速；前方彎道會自動關閉。"); }catch(e){}
+      }
+      beep(1046,.10,"triangle",.08,1568);
+    }
+  }else{
+    G.drsCharge=0;
+    if(G.drsOpen){ G.drsOpen=false; beep(659,.08,"triangle",.06,494); } // 彎道自動關
+  }
+  if(G.drsOpen) G.drsTime+=dt;
+  return G.drsOpen;
+}
+/* 第78輪：車隊無線電——隊友依賽況傳策略訊息（文字卡＋語音設定開時唸；有冷卻不洗版） */
+function radioMessage(text,priority){
+  if(!text || G.mode!=="playing") return false;
+  if(!priority && G.radioCooldown>0) return false;
+  G.radioText=String(text); G.radioT=5; G.radioCooldown=priority?6:13; G.radioCount++;
+  try{ pushRaceEvent("車隊無線電 · "+G.radioText); }catch(e){}
+  try{ speakVoice("車隊無線電，"+G.radioText,!!priority); }catch(e){}
+  beep(880,.07,"square",.05); setTimeout(()=>beep(880,.07,"square",.05),110); // 無線電提示音
+  return true;
+}
+function radioStrategyText(){
+  const wet=Math.round(clamp(G.trackWet||0,0,100));
+  if(G.safetyCarT>0) return "安全車帶隊中，跟著慢行，綠旗再衝。";
+  if(G.pit && !G.pit.entered){
+    if(G.tireLife<=35) return "維修站接近，輪胎磨損了，建議靠右進站換胎（按 1 只換胎最快）。";
+    if(G.fuel<=30) return "維修站接近，油量偏低，建議靠右進站加油（按 2 只加油）。";
+    if(G.damage>=25) return "維修站接近，車損 "+Math.round(G.damage)+"%，靠右進站全套維修修復刮痕與冒煙（按 3）。";
+    if(G.hearts<3) return "維修站接近，愛心不滿，靠右進站全套維修比較安全（按 3）。";
+    return "前方有維修站，狀態還好可以不進，省下停站時間。";
+  }
+  if(G.curvePhase==="warn") return "前方"+(G.curveDir<0?"左彎":"右彎")+"，DRS 會關閉，提早往彎道方向修正。";
+  if(G.curvePhase==="active") return "彎中保持下壓力，出彎再加速，別貼路肩。";
+  if(G.weather==="rain") return "雨天路面濕度 "+wet+"%，轉向放輕，煞車提早。";
+  if(wet>=50) return "雨停了但路面還濕（濕度 "+wet+"%），抓地正在回來，先別太拚。";
+  if(G.brakeTemp>=500) return "煞車碟過熱，煞車距離變長，提早煞車並找直路冷卻。";
+  if(G.damage>=45) return "車損 "+Math.round(G.damage)+"%，冒煙了，下一站選全套維修。";
+  if(G.overheat || G.engineTemp>=102) return "引擎溫度偏高，放開氮氣冷卻一下。";
+  if(G.fuel<=25) return "油量只剩 "+Math.round(G.fuel)+"%，留意紅色油桶或維修站。";
+  if(G.tireLife<=35) return "輪胎剩 "+Math.round(G.tireLife)+"%，抓地變差，準備進站換胎。";
+  if(G.rank===1 && G.leadPressure>=70) return "後車追得很近！用氮氣或加速帶拉開距離。";
+  if(G.slipActive) return "你吃到尾流了，跟住前車，爆發後換道超車。";
+  if(G.drsOpen) return "DRS 開著，直路全速衝，進彎前記得收。";
+  const rival=G.traffic.find(c=>c&&c.rival&&!c.passed&&c.z>0.08&&c.z<0.75);
+  if(rival){
+    const t=RIVAL_TYPES[rival.personality]||RIVAL_TYPES.steady;
+    return "前方 #"+rival.rival+" 是"+t.name+"對手："+t.hint+"。";
+  }
+  if(G.rank>1) return "目前第 "+G.rank+" 名，保持節奏，超車前先看警告方向。";
+  return "節奏很好，保持速度，留意金幣串養連擊。";
+}
+function updateRadio(dt){
+  if(G.radioT>0) G.radioT=Math.max(0,G.radioT-dt);
+  if(G.radioCooldown>0) G.radioCooldown=Math.max(0,G.radioCooldown-dt);
+  G.radioTimer-=dt;
+  if(G.radioTimer<=0){
+    G.radioTimer=rand(15,22);
+    if(G.pitT<=0) radioMessage(radioStrategyText());
   }
 }
 /* 第75輪：賽道紀錄牆——各模式最佳紀錄集中在開始畫面（深藍金卡片） */
@@ -4339,7 +4680,7 @@ function gameOver(){
     checkDaily();      // 第23輪：結束前補查每日挑戰（獎勵算進總分）
     checkAchievements(); // 第12輪：結束前補查成就
   }
-  G.mode="over"; els.countdown.hidden=true; els.warn.hidden=true; G.warnText="";
+  G.mode="over"; G.drsOpen=false; G.drsCharge=0; G.radioT=0; els.countdown.hidden=true; // 第76／78輪結算收起 els.warn.hidden=true; G.warnText="";
   G.tutorial.active=false; renderTutorial(); // 第55輪：結算收起教學
   /* 第36輪：把最後 10 秒記錄凍結給結算回放用 */
   G.replayData=G.replayBuf.filter(f=>f.t>=G.raceT-10.05);
@@ -4481,6 +4822,7 @@ function gameOver(){
   const coach=coachAdvice({crashes:G.crashCount,dist:G.dist,drift:G.driftScoreTotal,coins:G.coins,
     maxCombo:G.maxCombo,boostTime:G.boostTime,raceT:G.raceT,fuel:G.fuel,lowFuelTime:G.lowFuelTime,
     offroadTime:G.offroadTime,brakeTime:G.brakeTime,rank:G.rank,nitro:G.nitro,
+    brakePeak:G.brakePeak,brakeFadeCount:G.brakeFadeCount,damage:G.damage,
     overtakes:G.overtakeCount,missions:G.missions.filter(m=>m.done).length});
   $("endCoach").innerHTML="<b>賽後教練</b><br>"+coach.replace(/^🧑‍🏫 教練建議：/,"");
   G.lastResult={coach,score:finalScore,dist:Math.floor(G.dist),rank:G.rank,combo:G.maxCombo,
@@ -4493,8 +4835,13 @@ function gameOver(){
     speedChart:speedChartStats(G.speedSamples),tempPeak:Math.round(G.tempPeak),
     overheatCount:G.overheatCount,season:seasonResult,pitStops:{...G.pitStops},
     safetyCount:G.safetyCount,launchMs:G.launchMs,launchPoints:G.launchPoints,falseStart:G.falseStart,
-    slipBursts:G.slipBursts,slipTime:Math.round(G.slipTime*10)/10}; // 第47–48／52–53／62–66／70–75輪
+    slipBursts:G.slipBursts,slipTime:Math.round(G.slipTime*10)/10,
+    drsOpens:G.drsOpens,drsTime:Math.round(G.drsTime*10)/10,trackWet:Math.round(G.trackWet),radioCount:G.radioCount,
+    brakePeak:Math.round(G.brakePeak),brakeFadeCount:G.brakeFadeCount,
+    sectorBest:[...G.sectorBest],sectorLast:[...G.sectorLast],sectorCount:G.sectorCount,
+    damage:Math.round(G.damage),damagePeak:Math.round(G.damagePeak),damageRepairs:G.damageRepairs}; // 第47–48／52–53／62–66／70–81輪
   renderSpeedChart(); // 第66輪：結算速度曲線
+  renderSectorBoard(); // 第80輪：結算 S1／S2／S3 最佳
   pickMissions(); G.missionsUsed=false; renderGarage(); renderChallenge(); renderForecast(); // 下一局的新任務／挑戰狀態先更新
   renderPodium(practice); // 第63輪：結算頒獎台
   renderTitle(); // 第33輪：結算稱號（結束前補查成就後）
@@ -4555,7 +4902,7 @@ function update(dt){
       G.speed=Math.max(G.speed,st.exitSpeed);
       toast(G.pitPlan==="tires" ? "只換胎完成，出站！新胎抓地回來了" :
             G.pitPlan==="fuel" ? "只加油完成，出站！油量全滿" :
-            "全套維修完成，出站！愛心、氮氣、油量與新胎全補滿");
+            "全套維修完成，出站！愛心、氮氣、油量、新胎與車損全修復");
     }
   }
   const wantBoost = !inPit && !safetyOn && G.fuel>0 && (keys[settings.keybinds.nitro]||keys["__touchnitro"]||G.autoBoostT>0) && G.nitro>0 && G.speed>40; // 第32輪沒油不能噴；第45輪自訂氮氣鍵；第71輪安全車不能噴
@@ -4563,6 +4910,7 @@ function update(dt){
   recordSpeedSample(dt); // 第66輪：速度曲線取樣
   if(G.boosting) G.boostTime+=dt;                         // 第42輪
   if(down) G.brakeTime+=dt;
+  const brakeF=updateBrakeTemp(dt,!!down&&!inPit&&!safetyOn,inPit); // 第79輪：碟溫決定煞車力道
   if(G.fuel<=25) G.lowFuelTime+=dt;
   if(Math.abs(G.playerX)>1.02) G.offroadTime+=dt;
   G.topSpeed=Math.max(G.topSpeed,G.speed);
@@ -4571,18 +4919,20 @@ function update(dt){
 
   updateLaunch(dt);      // 第73輪：起跑反應計時／搶跑鎖定倒數
   updateSlipstream(dt);  // 第74輪：尾流累積（要在算速度上限前）
+  updateDRS(dt);         // 第76輪：DRS 直路開／彎道關（要在算速度上限前）
   const ct=carType(); // 第37輪：車型性能微差
   const levelTop = 185 + Math.min(42,(G.level-1)*6) + upgrades.engine*8 + ct.top; // 第3輪升級最高速＋第16輪引擎升級＋第37輪車型
   let maxSpeed = (G.boosting ? levelTop+80 : levelTop) + (G.padBoostT>0 ? 58 : 0)
-    + (G.slipActive ? 22*G.slipStrength : 0); // 第20輪衝刺上限；第74輪尾流提高上限
+    + (G.slipActive ? 22*G.slipStrength : 0) + (G.drsOpen ? 18 : 0); // 第20輪衝刺上限；第74輪尾流／第76輪 DRS 提高上限
   if(safetyOn) maxSpeed=Math.min(maxSpeed,SAFETY_CAR_SPEED); // 第71輪：安全車限速
   if(inPit) G.speed += (55-G.speed)*Math.min(1,dt*1.8); // 第25輪：進站減速，掉一點時間
   else if(safetyOn) G.speed += (SAFETY_CAR_SPEED-G.speed)*Math.min(1,dt*1.45); // 第71輪：跟著安全車慢行
   else if(G.launchLockT>0) G.speed += 10*dt; // 第73輪：搶跑罰期間加速被鎖住
   else if(up) G.speed += 85*ct.accel*dt; // 第37輪：車型加速微差
-  else if(down) G.speed -= 130*(0.72+0.28*gripNow.grip)*dt;
+  else if(down) G.speed -= 130*(0.72+0.28*gripNow.grip)*brakeF*dt; // 第79輪：熱衰減時煞車距離變長
   else G.speed += (G.boosting?80:44*ct.accel)*dt;  // 自動前進，不按也跑（第37輪車型加速）
   if(G.slipActive && !inPit && !safetyOn) G.speed += 30*G.slipStrength*dt; // 第74輪：尾流推力
+  if(G.drsOpen && !inPit && !safetyOn) G.speed += 16*dt; // 第76輪：DRS 減阻推力
   if(!up && !G.boosting) G.speed -= 5*dt;           // 自然阻力
   G.speed = clamp(G.speed, 0, maxSpeed);
   if(G.boosting) G.speed = Math.min(maxSpeed, G.speed + 95*dt);
@@ -4608,8 +4958,10 @@ function update(dt){
 
   const v = G.speed/3.6; // m/s
   G.dist += v*dt;
+  updateSectors(); // 第80輪：跨過 500m 分段線就結算該段時間
   G.score += v*dt*(G.boosting?2.2:1)*0.9*comboMult()*difficultyOf().reward; // 第2／56輪：距離分吃連擊與難度倍率
-  updateWeather(dt);                                     // 第34輪：天氣中途轉變
+  updateWeather(dt);                                     // 第34／77輪：天氣轉變＋賽道濕度
+  updateRadio(dt);                                       // 第78輪：車隊無線電策略訊息
   updateFuel(dt,v*dt);                                   // 第32輪：油量依距離減少
   updateTireWear(dt,v*dt);                               // 第62輪：輪胎依距離／速度／轉向磨損
   updateTunnel(dt);                                      // 第31輪：隧道進出與明暗
@@ -4749,6 +5101,7 @@ function update(dt){
       const crashSpeed=G.speed; // 第71輪：先記撞擊速度判斷是否大撞車
       rw.hit=true; rw.passed=true; rw.z=-1;
       G.crashCount++; G.roadworkHits++; G.invincible=1.6; G.curveClean=false;
+      applyDamage(clamp(16+crashSpeed/13,18,38),"roadwork"); // 第81輪：撞路障車損較重
       if(isPractice()){ // 第47輪：練習撞路障不扣愛心／連擊
         G.practiceCrashes++; G.shake=0.45; G.speed*=0.82;
         crashSound(); toast("🧪 練習撞到施工路障，不扣愛心，換道再試！");
@@ -4874,6 +5227,7 @@ function update(dt){
     if(G.invincible<=0 && c.z>0.015 && c.z<0.085 && Math.abs(c.x-G.playerX)<0.34){
       const crashSpeed=G.speed; // 第71輪：先記撞擊速度判斷是否大撞車
       G.crashCount++; G.invincible=1.6; G.curveClean=false;
+      applyDamage(clamp(11+crashSpeed/12,13,34),"traffic"); // 第81輪：撞擊速度越快刮痕越重
       if(isPractice()){ // 第47輪：練習無限愛心，撞車只統計、不扣連擊
         G.practiceCrashes++; G.shake=0.45; G.speed*=0.82;
         crashSound(); toast("🧪 練習撞到了，不扣愛心，調整路線再試！");
@@ -5065,6 +5419,17 @@ function update(dt){
     if(G.driftAcc>=25) toast("漂移 +"+Math.floor(G.driftAcc)+" 分！");
   }
   if(G.driftShowT>0){ G.driftShowT-=dt; if(G.driftShowT<=0 && !G.driftOn) els.drift.classList.remove("show"); }
+  /* 第81輪：車損冒煙（35% 起；越重越密，lowQ 減半，粒子有上限） */
+  if(G.damage>=35 && G.speed>22 && G.pitT<=0){
+    G.damageSmokeT-=dt;
+    if(G.damageSmokeT<=0){
+      G.damageSmokeT=(lowQ?0.22:0.11)*(G.damage>=65?0.65:1);
+      if(G.smoke.length<56) G.smoke.push({kind:"damage",
+        x:px+rand(-pw*0.24,pw*0.24), y:py-pw*0.30,
+        vx:rand(-18,18)-G.steer*24, vy:rand(-72,-38),
+        r:rand(8,G.damage>=65?20:15), life:1});
+    }
+  }
   // 煙霧與痕跡更新（數量有上限，不卡頓）
   for(const m of G.smoke){ m.x+=m.vx*dt; m.y+=m.vy*dt; m.r+=26*dt; m.life-=dt*1.5; }
   G.smoke=G.smoke.filter(m=>m.life>0);
@@ -5126,6 +5491,32 @@ function syncHUD(){
     els.tireFill.style.width=tirePct+"%";
     els.tireHud.className=tirePct<=18?"critical":(tirePct<=35?"worn":"");
   }
+  /* 第79／81輪：煞車碟溫度、預估煞車距離與車損（整數／狀態變化才更新） */
+  if(els.brakeHud){
+    const brakePct=Math.round(clamp((G.brakeTemp-80)/600*100,0,100));
+    const brakeState=G.brakeTemp>=540?"fade":(G.brakeTemp>=430?"hot":"");
+    const stopM=Math.round(brakingDistanceM(G.speed,gripInfo().grip,G.brakeTemp));
+    const brakeKey=Math.round(G.brakeTemp)+"|"+Math.round(G.damage)+"|"+stopM+"|"+brakeState;
+    if(brakeKey!==G.brakeHudCache){
+      G.brakeHudCache=brakeKey;
+      els.brakeText.textContent="碟溫 "+Math.round(G.brakeTemp)+"°C"+
+        (brakeState==="fade"?" 熱衰減":brakeState==="hot"?" 偏熱":"")+
+        " · 煞停"+stopM+"m · 損"+Math.round(G.damage)+"%";
+      els.brakeFill.style.width=brakePct+"%";
+      els.brakeHud.className="vehrow"+(brakeState?" "+brakeState:"");
+    }
+  }
+  /* 第80輪：目前分段即時計時（0.1 秒變化才更新） */
+  if(els.sectorRow){
+    const curSec=Math.max(0,G.raceT-(Number.isFinite(G.sectorStartT)?G.sectorStartT:0));
+    const sectorKey=G.sectorLap+"|"+G.sectorIndex+"|"+Math.floor(curSec*10)+"|"+
+      formatSectorTime(G.sectorBest[G.sectorIndex]);
+    if(sectorKey!==G.sectorHudCache){
+      G.sectorHudCache=sectorKey;
+      els.sectorRow.innerHTML="分段 <b>S"+(G.sectorIndex+1)+"</b> 第 "+G.sectorLap+" 圈 · "+
+        curSec.toFixed(1)+" 秒 · 最佳 <b>"+formatSectorTime(G.sectorBest[G.sectorIndex])+"</b>";
+    }
+  }
   /* 第74輪：尾流 HUD（有尾流或累積未消退才顯示；整數變化才更新文字） */
   if(els.slipHud){
     const showSlip=(G.mode==="playing"||G.mode==="paused") && G.raceMode!=="duo" &&
@@ -5141,6 +5532,34 @@ function syncHUD(){
           : "尾流累積 "+pct+"% · 回到前車後方繼續累";
         els.slipFill.style.width=pct+"%";
       }
+    }
+  }
+  /* 第76輪：DRS HUD（高速或開啟中才顯示；彎道顯示已關閉） */
+  if(els.drsHud){
+    const showDrs=(G.mode==="playing"||G.mode==="paused") && G.raceMode!=="duo" &&
+      (G.drsOpen || G.drsCharge>0 || G.speed>=112);
+    els.drsHud.classList.toggle("show",showDrs);
+    els.drsHud.classList.toggle("open",!!G.drsOpen);
+    if(showDrs){
+      const pct=G.drsOpen?100:Math.round(G.drsCharge*100);
+      const key=pct+"|"+(G.drsOpen?1:0)+"|"+G.curvePhase;
+      if(key!==G.drsHudCache){
+        G.drsHudCache=key;
+        els.drsText.textContent=G.drsOpen ? "DRS 開啟 · 減阻加速中"
+          : G.curvePhase!=="straight" ? "DRS 關閉 · 彎道保下壓力"
+          : "DRS 待命 · 直路穩住開啟";
+        els.drsFill.style.width=pct+"%";
+      }
+    }
+  }
+  /* 第78輪：無線電訊息卡（顯示 5 秒；文字變化才更新） */
+  if(els.radioHud){
+    const showRadio=G.radioT>0 && (G.mode==="playing"||G.mode==="paused") && G.raceMode!=="duo";
+    els.radioHud.classList.toggle("show",showRadio);
+    if(showRadio && G.radioText!==G.radioHudCache){
+      G.radioHudCache=G.radioText;
+      els.radioLabel.textContent=teamOf().badge+" "+teamOf().name+" · 無線電 RADIO";
+      els.radioText.textContent=G.radioText;
     }
   }
   const showLead=G.rank===1 && (G.mode==="playing"||G.mode==="paused"||G.mode==="countdown");
@@ -5272,6 +5691,16 @@ function drawCar(x,y,w,color,isPlayer,tilt,type,boostOn,showIdentity){ // 第69�
       ctx.fillStyle=color; roundRect(-w*0.46,-h*0.50,w*0.92,h*0.13,w*0.06); ctx.fill();
       ctx.fillStyle="rgba(255,255,255,.9)"; ctx.fillRect(-w*0.46,-h*0.50,w*0.92,h*0.04);
     }
+    if(G.drsOpen && (G.mode==="playing"||G.mode==="paused") && G.raceMode!=="duo"){ // 第76輪：DRS 翼片打開（金色翼面翹起留縫）
+      ctx.save();
+      ctx.fillStyle="#c9a227";
+      ctx.translate(0,-h*0.58); ctx.rotate(-0.42);
+      roundRect(-w*0.56,-h*0.07,w*1.12,h*0.13,w*0.04); ctx.fill();
+      ctx.fillStyle="rgba(243,229,187,.95)"; ctx.fillRect(-w*0.56,-h*0.07,w*1.12,h*0.04);
+      ctx.restore();
+      ctx.fillStyle="#0b152c";
+      ctx.fillRect(-w*0.34,-h*0.56,w*0.06,h*0.20); ctx.fillRect(w*0.28,-h*0.56,w*0.06,h*0.20);
+    }
     if(appearance?.selected?.sticker!=="none"){
       ctx.save(); ctx.textAlign="center"; ctx.textBaseline="middle";
       ctx.font="900 "+Math.max(12,w*0.20)+"px sans-serif";
@@ -5293,6 +5722,34 @@ function drawCar(x,y,w,color,isPlayer,tilt,type,boostOn,showIdentity){ // 第69�
     if(ct2!=="pickup"){ // 第37輪：跑車／方程式有中央賽車條紋，皮卡貨斗不畫
       ctx.fillStyle="rgba(255,255,255,.92)";
       ctx.fillRect(-w*0.05,-h*0.42,w*0.10,h*0.78);
+    }
+    if(G.raceMode!=="duo" && G.damage>4){ // 第81輪：刮痕／凹痕／裂尾燈（車損越重越明顯）
+      const dmg=clamp(G.damage,0,100);
+      ctx.save(); ctx.lineCap="round";
+      const scratches=dmg>=65?7:(dmg>=35?5:3);
+      for(let i=0;i<scratches;i++){
+        const sx=(i%2?1:-1)*(0.16+0.055*i), sy=-h*(0.34-0.075*i);
+        ctx.strokeStyle=i%2?"rgba(224,196,118,.88)":"rgba(18,22,30,.92)";
+        ctx.lineWidth=Math.max(1.4,w*0.012);
+        ctx.beginPath(); ctx.moveTo(sx*w-w*0.10,sy); ctx.lineTo(sx*w+w*0.07,sy+h*0.13); ctx.stroke();
+        ctx.strokeStyle="rgba(236,229,211,.55)"; ctx.lineWidth=Math.max(1,w*0.006);
+        ctx.beginPath(); ctx.moveTo(sx*w-w*0.08,sy+h*0.035); ctx.lineTo(sx*w+w*0.05,sy+h*0.15); ctx.stroke();
+      }
+      if(dmg>=35){ // 凹痕陰影＋一側尾燈裂紋
+        ctx.fillStyle="rgba(5,8,16,.48)";
+        ctx.beginPath(); ctx.ellipse(w*0.34,-h*0.08,w*0.16,h*0.20,-0.35,0,Math.PI*2); ctx.fill();
+        ctx.strokeStyle="rgba(255,211,220,.9)"; ctx.lineWidth=Math.max(1.2,w*0.009);
+        ctx.beginPath(); ctx.moveTo(w*0.20,h*0.15); ctx.lineTo(w*0.31,h*0.22); ctx.lineTo(w*0.42,h*0.16); ctx.stroke();
+      }
+      if(dmg>=65){ // 重損：引擎蓋掀起一角＋深色油漬
+        ctx.fillStyle="rgba(8,14,28,.92)";
+        ctx.beginPath(); ctx.moveTo(-w*0.34,-h*0.48); ctx.lineTo(-w*0.08,-h*0.66);
+        ctx.lineTo(w*0.10,-h*0.46); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle="#c9a227"; ctx.lineWidth=Math.max(1.4,w*0.010); ctx.stroke();
+        ctx.fillStyle="rgba(3,5,10,.55)";
+        ctx.beginPath(); ctx.ellipse(0,h*0.34,w*0.30,h*0.10,0,0,Math.PI*2); ctx.fill();
+      }
+      ctx.restore();
     }
     if(showIdentity!==false && w>=54){ // 第69輪：車尾深藍金編號牌＋車手名（小車不畫避免糊成一團）
       const plateW=w*0.42,plateH=Math.max(18,h*0.30),plateY=h*0.02;
@@ -6026,7 +6483,9 @@ function draw(){
   }
   // 第6輪：漂移煙霧
   for(const m of G.smoke){
-    ctx.fillStyle="rgba(215,228,245,"+(0.34*m.life)+")";
+    ctx.fillStyle=m.kind==="damage"
+      ? "rgba(54,58,66,"+(0.42*m.life)+")"       // 第81輪：車損黑煙
+      : "rgba(215,228,245,"+(0.34*m.life)+")";
     ctx.beginPath(); ctx.arc(m.x,m.y,m.r,0,Math.PI*2); ctx.fill();
   }
   /* 第11輪：薄霧（半透明霧層蓋住遠方，遠車看不清；玩家車在霧層之後畫，不受影響） */
@@ -6394,6 +6853,33 @@ function sanitizeRaceState(){
   G.slipCharge=num(G.slipCharge,0,0,100); G.slipTime=num(G.slipTime,0,0,1e6);
   G.slipBursts=clamp(Math.floor(Number(G.slipBursts)||0),0,9999);
   if(typeof G.slipHudCache!=="string") G.slipHudCache="";
+  G.drsOpen=!!G.drsOpen; G.drsCharge=num(G.drsCharge,0,0,1); // 第76輪
+  G.drsTime=num(G.drsTime,0,0,1e6); G.drsOpens=clamp(Math.floor(Number(G.drsOpens)||0),0,9999);
+  if(typeof G.drsHudCache!=="string") G.drsHudCache="";
+  G.trackWet=num(G.trackWet,0,0,100); // 第77輪
+  G.wetDryStage=clamp(Math.floor(Number(G.wetDryStage)||0),0,2);
+  if(typeof G.radioText!=="string") G.radioText=""; // 第78輪
+  G.radioT=num(G.radioT,0,0,10); G.radioTimer=num(G.radioTimer,15,0,60);
+  G.radioCooldown=num(G.radioCooldown,0,0,60);
+  G.radioCount=clamp(Math.floor(Number(G.radioCount)||0),0,9999);
+  if(typeof G.radioHudCache!=="string") G.radioHudCache="";
+  G.brakeTemp=num(G.brakeTemp,220,80,680); G.brakePeak=num(G.brakePeak,220,80,680); // 第79輪
+  G.brakeWarnLevel=clamp(Math.floor(Number(G.brakeWarnLevel)||0),0,2);
+  G.brakeFadeCount=clamp(Math.floor(Number(G.brakeFadeCount)||0),0,9999);
+  if(typeof G.brakeHudCache!=="string") G.brakeHudCache="";
+  G.sectorLap=clamp(Math.floor(Number(G.sectorLap)||1),1,9999); // 第80輪
+  G.sectorIndex=clamp(Math.floor(Number(G.sectorIndex)||0),0,2);
+  G.sectorStartDist=num(G.sectorStartDist,0,0,1e9); G.sectorStartT=num(G.sectorStartT,0,0,1e9);
+  G.nextSectorAt=num(G.nextSectorAt,(Math.floor(G.dist/SECTOR_LEN)+1)*SECTOR_LEN,SECTOR_LEN,1e9);
+  if(!Array.isArray(G.sectorLast)) G.sectorLast=[null,null,null];
+  if(!Array.isArray(G.sectorBest)) G.sectorBest=[null,null,null];
+  G.sectorLast=[0,1,2].map(i=>Number.isFinite(G.sectorLast[i])&&G.sectorLast[i]>3&&G.sectorLast[i]<600?G.sectorLast[i]:null);
+  G.sectorBest=[0,1,2].map(i=>Number.isFinite(G.sectorBest[i])&&G.sectorBest[i]>3&&G.sectorBest[i]<600?G.sectorBest[i]:null);
+  G.sectorCount=clamp(Math.floor(Number(G.sectorCount)||0),0,99999);
+  if(typeof G.sectorHudCache!=="string") G.sectorHudCache="";
+  G.damage=num(G.damage,0,0,100); G.damagePeak=num(G.damagePeak,0,0,100); // 第81輪
+  G.damageSmokeT=num(G.damageSmokeT,0,0,5);
+  G.damageRepairs=clamp(Math.floor(Number(G.damageRepairs)||0),0,9999);
   if(!Array.isArray(G.speedSamples)) G.speedSamples=[]; // 第66輪
   G.speedSamples=G.speedSamples.filter(s=>s&&Number.isFinite(s.t)&&Number.isFinite(s.speed)).slice(-900);
   if(!Array.isArray(G.briefingRivals)) G.briefingRivals=[];
@@ -6442,7 +6928,7 @@ function frame(now){
     frameErrorCount++;
     console.error("racing frame recovered",err);
     sanitizeRaceState();
-    G.invincible=0; G.shake=0; G.boosting=false; G.slipActive=false; G.slipStrength=0; // 第74輪
+    G.invincible=0; G.shake=0; G.boosting=false; G.slipActive=false; G.slipStrength=0; G.drsOpen=false; G.drsCharge=0; // 第74／76輪
     if(frameErrorCount>=2){ // 連續出錯就清掉最可能壞掉的暫時物件，保留比賽進度繼續開
       G.traffic=[]; G.roadworks=[]; G.smoke=[]; G.skids=[]; G.replayBuf=[]; G.landmarks=[]; G.markets=[];
       G.tunnel=null; G.tunnelDark=0; ghost=null;
