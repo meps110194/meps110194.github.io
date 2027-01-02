@@ -43,7 +43,8 @@
     background:linear-gradient(90deg,#7d8f6a,#b7ad7d);transition:width .18s}
   .bar.low i{background:linear-gradient(90deg,#8e3535,#c46a45)}
   #missiles{color:var(--gold-bright);letter-spacing:2px;font-size:16px}
-  /* 右上暫停/靜音鈕要跟左下導覽同層（z-index 9）：它們原本在 .hud（z-index 5）裡，
+  /* 右上暫停/靜音鈕要跟左下導覽同層（z-index 9），而且 DOM 要放在 .hud 外面：
+     .hud 本身 z-index 5 會建立堆疊環境，按鈕就算寫 z-index 9 也被關在裡面，
      選單/暫停/結束遮罩（z-index 8）整片蓋住，暫停中那顆變成「▶繼續」的按鈕
      根本點不到，手機玩家暫停後也沒辦法點靜音（又沒有 M 鍵可按） */
   .topbtns{position:fixed;top:max(12px,env(safe-area-inset-top));
@@ -156,8 +157,11 @@
     /* 矮畫面（H=320）22% 只有 70px，提示中心壓在 HUD 面板後面、
        波次與低血警告看不完整；中心至少在量到的 HUD 底部下方 34px
        （桌面 HUD 底部約 77px 時跟原本的 112px 相同，瀏海推低或
-       放大字體讓 HUD 換行變高時也跟著避開），一般高度仍是 22% */
-    position:fixed;left:50%;top:max(22%,calc(var(--hud-bottom) + 34px));
+       放大字體讓 HUD 換行變高時也跟著避開），一般高度仍是 22%。
+       但避讓要有上限：字體放得很大、HUD 高到快佔滿矮畫面時，
+       中心被推到畫面外，波次/低血警告整則看不到；最多到離底 96px */
+    position:fixed;left:50%;
+    top:min(max(22%,calc(var(--hud-bottom) + 34px)),calc(100dvh - 96px));
     transform:translate(-50%,-50%);z-index:7;
     font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;
     font-size:clamp(20px,5vw,40px);font-weight:700;letter-spacing:.16em;color:#ead9ae;
@@ -216,10 +220,13 @@
     <div class="stat"><small><span class="hplabel">機體 </span>HP <span id="hpnum">100</span></small><div class="bar" id="hpbar" role="progressbar" aria-label="機體 HP" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="hpfill"></i></div></div>
     <div class="stat"><small>飛彈 <span class="en">MISSILE</span></small><b id="missiles" role="img" aria-label="飛彈 6 枚">◆◆◆◆◆◆</b></div>
   </div>
-  <div class="topbtns">
-    <button class="iconbtn" id="mutebtn" type="button" aria-label="切換音效" title="音效開／關（M）">♪</button>
-    <button class="iconbtn" id="pausebtn" type="button" aria-label="暫停" title="暫停（P）">Ⅱ</button>
-  </div>
+</div>
+<!-- 右上按鈕要放在 .hud 外面：.hud 本身 z-index 5 會建立堆疊環境，
+     按鈕就算寫 z-index 9 也被關在裡面，選單/暫停/結束遮罩（z-index 8）
+     整片蓋住，暫停中變成「▶繼續」的那顆與靜音鈕滑鼠/手指都點不到 -->
+<div class="topbtns">
+  <button class="iconbtn" id="mutebtn" type="button" aria-label="切換音效" title="音效開／關（M）">♪</button>
+  <button class="iconbtn" id="pausebtn" type="button" aria-label="暫停" title="暫停（P）">Ⅱ</button>
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -668,15 +675,21 @@ function spawnEnemy(){
     if(sep>bestSep){ bestSep=sep; sx=cx; sy=cy; }
     if(bestSep>=0.30) break;
   }
-  const phase=rand(0,TAU), weaveAmp=rand(0.20,0.42);
+  const phase=rand(0,TAU);
   const weave=rand(0.35,0.8)+wv*0.03; /* 蛇行頻率跟速度一樣第 12 波封頂，不要晃到瞄不準 */
+  /* 蛇行幅度要讓整段蛇行都留在 ±1.3 內：出生在邊緣（|sx| 近 0.95）又抽到
+     大幅度時，蛇行中心被反推到範圍外，x 長時間被夾在 1.3 貼邊不動，
+     像撞到看不見的牆、半段蛇行被吃掉。用出生位置與相位封頂幅度，
+     保證 |baseX|+amp<=1.3，出生位置不變、蛇行完整走完 */
+  const sin0=Math.sin(time*weave*2+phase);
+  const weaveAmp=Math.min(rand(0.20,0.42),(1.3-Math.abs(sx))/(1+Math.abs(sin0)));
   const sz=rand(1050,1250);
   enemies.push({
     x:sx, y:sy, z:sz, prevX:sx, prevY:sy, prevZ:sz, /* 上一幀位置：機炮相遇判定用，見子彈更新 */
     /* 蛇行中心要反推：update 第一幀用 baseX+sin(time*weave*2+phase)*amp 算 x，
        若 baseX 直接等於出生 x，敵機一出生就橫跳最多 0.42，
        剛才挑好的不重疊位置也跟著跑掉 */
-    baseX:sx-Math.sin(time*weave*2+phase)*weaveAmp, phase,
+    baseX:sx-sin0*weaveAmp, phase,
     weave, weaveAmp, type, hp, maxHp:hp, speed, scoreV, r,
     gunSide:Math.random()<0.5?-1:1, /* 下一發從哪側進氣口射，蓄力閃光要亮同一側 */
     fireCd:rand(1.2,2.6), flash:0, bank:0, dead:false, passed:false, age:0 /* 出生淡入計時，見 drawEnemy */
@@ -1001,10 +1014,10 @@ function fireCannon(){
   for(const e of enemies){
     /* 匯聚深度要涵蓋敵機出生最遠的 1250：原本只到 1150，剛出生在
        1150–1250 的敵機準星正對也匯聚在 620，子彈飛到那個深度已經偏掉 */
-    /* 搜尋下限到 z=20：敵機突破前最後一刻（z=20–39）準星正對也要打得到，
-       原本 z<40 就跳過、匯聚深度回到預設 620，子彈到敵機深度時
+    /* 搜尋下限到玩家平面：敵機突破前最後一刻（z<40）準星正對也要打得到，
+       原本 z<20 就跳過、匯聚深度回到預設 620，子彈到敵機深度時
        只匯聚了一小段、從旁邊偏過去，像貼臉還瞄不準 */
-    if(e.dead||e.passed||e.z<20||e.z>1250) continue;
+    if(e.dead||e.passed||e.z<0||e.z>1250) continue;
     const p=project(e.x,e.y,e.z);
     const d=Math.hypot(p.x-aim.x,p.y-aim.y);
     /* 匯聚深度下限就是敵機自己的深度：原本夾在 80 以上，z=50 的近敵
@@ -1017,16 +1030,16 @@ function fireCannon(){
        也會被「d<bestD+10 且更近」誤選，子彈提早匯聚後又散開、偏離準星 */
     if(d>aimLimit) continue;
     if(!foundAim||d<bestD-10||(d<bestD+10&&e.z<depth)){
-      foundAim=true; bestD=Math.min(bestD,d); depth=clamp(e.z,20,1250);
+      foundAim=true; bestD=Math.min(bestD,d); depth=clamp(e.z,1,1250);
     }
   }
   const target=unproject(aim.x,aim.y,depth);
   const side=cannonSide*0.14; cannonSide*=-1;
-  const bx=player.x+side, by=player.y-0.02, bz=10;
-  /* 飛行時間要扣掉出生深度：子彈從 z=10 出發，飛到 depth 只花 (depth-10)/950 秒；
-     用 depth/950 算橫向速度，近距離（depth=80）子彈到敵機深度時只匯聚了 87%，
-     準星正對敵機也從旁邊飛過去，看起來像瞄不準 */
-  const t=Math.max(0.01,(depth-bz)/950);
+  /* 子彈從玩家平面（z=0）出發，不要從 z=10：敵機貼到 z=5 時，
+     出生點已經在敵機前方，相遇判定會把這一發當成上一幀就錯過，
+     準星正對也直接穿過去打不到（飛彈原本 z=8 出生同理） */
+  const bx=player.x+side, by=player.y-0.02, bz=0;
+  const t=Math.max(0.001,(depth-bz)/950);
   bullets.push({x:bx,y:by,z:bz,
     vx:(target.x-bx)/t+rand(-0.03,0.03),
     vy:(target.y-by)/t+rand(-0.03,0.03), vz:950});
@@ -1041,7 +1054,7 @@ function lockTarget(minZ,origin){
      正前方那架反而被跳過。改用「需要的橫向速度」評分，追得上的優先 */
   const aim=aimPoint(); let bestE=null,bestD=1e9,curD=1e9;
   /* 飛行中飛彈重新鎖定（origin）時下限就是飛彈自己的深度，不要再夾 40：
-     飛彈剛射出（z=8）目標就被打掉，正前方 z=30 的敵機明明來得及追，
+     飛彈剛射出目標就被打掉，正前方 z=30 的敵機明明來得及追，
      卻被 40 下限跳過、飛彈直直飛走浪費一枚。平常發射鎖定仍維持 40 下限 */
   const minDepth=origin?Math.max(0,minZ||0):Math.max(40,minZ||40);
   for(const e of enemies){
@@ -1088,7 +1101,9 @@ function fireMissile(){
     return;
   }
   player.missiles--; player.missileCd=0.9;
-  missiles.push({x:player.x+missileSide*0.2,y:player.y-0.08,z:8,
+  /* 飛彈同機炮從玩家平面出發：原本 z=8 出生，擋在正前方 z=5 的敵機
+     已經在出生點後面，飛彈直接從它身上穿過去、不會爆炸 */
+  missiles.push({x:player.x+missileSide*0.2,y:player.y-0.08,z:0,
     vx:0,vy:-0.4,vz:260,target,life:6,trail:0});
   missileSide*=-1;
   sLock(); delayedSound(sMissile,90); /* 同第 117 輪：暫停中不要響飛彈聲；跨局也不要 */
@@ -1422,7 +1437,7 @@ function updateStep(dt){
        繪圖把 enemies 依遠到近排序，照陣列順序找第一架命中的話，
        子彈會穿過前面的敵機、打到後面那架，看起來像前面那架打不中。
        判定要用這一幀雙方移動的線段、不能只看終點：貼臉敵機在 z=20、
-       準星正對時，子彈一幀就從 z=10 飛到 25.8，橫向也衝過頭，
+       準星正對時，子彈一幀就從 z=0 飛到 15.8，橫向也衝過頭，
        終點離敵機 0.385、超過命中半徑，明明穿過敵機卻沒打中。
        也不能用「深度差 46 內就算命中」：子彈還離敵機 44 深、
        曳光頭根本還沒碰到，敵機就先閃光爆炸，看起來像隔空打中。
@@ -1900,16 +1915,20 @@ function drawEnemy(e){
     ctx.globalAlpha=1;
   }
   ctx.restore();
-  /* 血條（裝甲/王牌）：跟著機身一起淡入，不要飛機還沒浮現血條先跳出來 */
+  /* 血條（裝甲/王牌）：透明度跟機身完全一致（出生淡入＋距離空氣透視）：
+     原本只跟出生淡入，遠處機身已融入夕陽霧氣只剩 0.45 濃度，
+     血條卻全亮浮在天上，比飛機本身還醒目、像一條不明橫線 */
   if(e.maxHp>2&&s>16&&!e.passed){
     const bw=s*1.15;
     /* 血條要夾在畫面內：敵機近距離又貼邊時，血條中心跟著機身跑，
        整條會衝出畫面右邊或上方（實測 x 到 1137、y 到 -168），
        玩家看不到裝甲/王牌還剩多少血；夾回畫面內、避開上方 HUD */
     const bx=clamp(p.x-bw/2,4,Math.max(4,W-bw-4));
-    const barTop=Math.max(78,hudBottom+6); /* 瀏海機 HUD 底部到 112，寫死 78 血條會壓在面板後面 */
+    /* 瀏海機 HUD 底部到 112，寫死 78 血條會壓在面板後面；但避讓要有上限，
+       HUD 高到快佔滿矮畫面時血條被夾到畫面最底邊只剩一條線，看不出剩多少血 */
+    const barTop=Math.min(Math.max(78,hudBottom+6),Math.max(78,H-12));
     const by=clamp(p.y-s*0.92,barTop,Math.max(barTop,H-12));
-    ctx.globalAlpha=fade;
+    ctx.globalAlpha=baseAlpha;
     ctx.fillStyle='rgba(0,0,0,.45)';
     ctx.fillRect(bx,by,bw,5);
     ctx.fillStyle=e.type==='ace'?'#d2ae68':'#b0644a';
@@ -2213,8 +2232,11 @@ function drawWorld(){
     p.x=clamp(p.x,half,Math.max(half,W-half));
     /* 上方要避開整排 HUD（桌面約到 y=77、瀏海機直放約到 112）：原本夾 64px，
        貼近上方的浮字中心在 64、字高一半約 15px，上半截壓在 HUD 面板後面；
-       避讓距離跟著量測到的 HUD 底部走，不要寫死 */
-    const floatTop=Math.max(92,hudBottom+16);
+       避讓距離跟著量測到的 HUD 底部走，不要寫死。
+       但避讓要有上限：字體放得很大、HUD 高到快佔滿矮畫面時，
+       浮字被夾到畫面最底邊、下半截被切掉（實測 H=320、HUD 底 300 時 y=316）；
+       最多避到離底 96px，寧可壓一點 HUD 也要看得到字 */
+    const floatTop=Math.min(Math.max(92,hudBottom+16),Math.max(92,H-96));
     p.y=clamp(p.y,floatTop,Math.max(floatTop,H-96));
     ctx.globalAlpha=clamp(f.life,0,1);
     ctx.fillStyle=f.color;
@@ -2290,7 +2312,9 @@ function drawWorld(){
          下方放不下就改放準星上方，上方也要避開 HUD（92px） */
       let cy=aim.y+48;
       if(cy>H-92) cy=aim.y-48;
-      const comboTop=Math.max(92,hudBottom+16); /* 同浮字：瀏海機 HUD 較低，連擊字不要壓在面板後面 */
+      /* 同浮字：避開 HUD 但要有上限，HUD 高到快佔滿矮畫面時
+         連擊字被夾到畫面外（時間條也跟著不見），最多避到離底 92px */
+      const comboTop=Math.min(Math.max(92,hudBottom+16),Math.max(92,H-92));
       cy=clamp(cy,comboTop,Math.max(comboTop,H-92));
       ctx.font='700 15px "Noto Sans TC",sans-serif';
       ctx.fillStyle='#e3c47f';
