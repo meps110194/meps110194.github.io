@@ -149,7 +149,7 @@
   <div class="stats">
     <div class="stat"><small>分數 <span class="en">SCORE</span></small><b id="score">0</b></div>
     <div class="stat"><small>波次 <span class="en">WAVE</span></small><b id="wave">1</b></div>
-    <div class="stat"><small>機體 HP <span id="hpnum">100</span></small><div class="bar" id="hpbar"><i id="hpfill"></i></div></div>
+    <div class="stat"><small>機體 HP <span id="hpnum">100</span></small><div class="bar" id="hpbar" role="progressbar" aria-label="機體 HP" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="hpfill"></i></div></div>
     <div class="stat"><small>飛彈 <span class="en">MISSILE</span></small><b id="missiles">◆◆◆◆◆◆</b></div>
   </div>
   <div class="topbtns">
@@ -231,7 +231,7 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 const rand=(a,b)=>a+Math.random()*(b-a);
 const TAU=Math.PI*2;
 
-let W=0,H=0,DPR=1,skyGrad=null,seaGrad=null,wingGrad=null,bodyGrad=null,canopyGrad=null;
+let W=0,H=0,DPR=1,skyGrad=null,seaGrad=null,wingGrad=null,bodyGrad=null,canopyGrad=null,sunGrad=null,reflectGrad=null;
 function resize(){
   DPR=Math.min(window.devicePixelRatio||1,2);
   W=window.innerWidth; H=window.innerHeight;
@@ -253,6 +253,14 @@ function resize(){
   bodyGrad.addColorStop(0,'#2a5290'); bodyGrad.addColorStop(0.5,'#7fb2e8'); bodyGrad.addColorStop(1,'#2a5290');
   canopyGrad=ctx.createLinearGradient(0,-0.62*s,0,-0.05*s);
   canopyGrad.addColorStop(0,'#dff6ff'); canopyGrad.addColorStop(1,'#2e7fc4');
+  /* 太陽光暈（以原點為中心，繪圖時 translate 到太陽位置）與海面反光也只跟畫面尺寸有關，一併快取 */
+  sunGrad=ctx.createRadialGradient(0,0,4,0,0,H*0.30);
+  sunGrad.addColorStop(0,'rgba(255,246,200,.95)');
+  sunGrad.addColorStop(0.18,'rgba(255,214,120,.55)');
+  sunGrad.addColorStop(1,'rgba(255,214,120,0)');
+  reflectGrad=ctx.createLinearGradient(0,hy,0,H);
+  reflectGrad.addColorStop(0,'rgba(255,230,160,.35)');
+  reflectGrad.addColorStop(1,'rgba(255,230,160,0)');
 }
 window.addEventListener('resize',resize); resize();
 
@@ -306,7 +314,9 @@ els.mutebtn.addEventListener('click',()=>{audio();setMuted(!muted);});
 /* ---------- 遊戲狀態 ---------- */
 const FOCAL=520;               /* 透視焦距：z 越大越遠、越小 */
 let state='menu';              /* menu | playing | paused | over */
-let score=0,kills=0,wave=1,best=+(store.get('aircombat-best')||0);
+let score=0,kills=0,wave=1;
+/* 最高分存檔若損壞（非數字/負數）要歸零，不要讓選單顯示 NaN、破紀錄判斷也失效 */
+let best=Math.max(0,Math.floor(+store.get('aircombat-best'))||0);
 let bestAtStart=best; /* 開局時的最高分：判斷這局有沒有破紀錄用 */
 let combo=0,comboTimer=0;      /* 連擊：3 秒內連續擊落有加成分數 */
 let time=0,shake=0,hurtFlash=0,toastTimer=0,hitMark=0;
@@ -352,6 +362,7 @@ function updateHUD(){
   const hp=clamp(player.hp,0,100);
   els.hpfill.style.width=hp+'%';
   els.hpnum.textContent=Math.round(hp);
+  els.hpbar.setAttribute('aria-valuenow',String(Math.round(hp)));
   els.hpbar.classList.toggle('low',hp<=30);
   let m=''; for(let i=0;i<MAXMISSILE;i++) m+= i<player.missiles?'◆':'◇';
   els.missiles.textContent=m;
@@ -360,6 +371,8 @@ function updateHUD(){
 
 function resetGame(){
   score=0;kills=0;wave=1;time=0;shake=0;hurtFlash=0;combo=0;comboTimer=0;
+  /* time 歸零後舊的 mouse.lastMove 會變成「未來」，瞄準與跟隨會卡在上一局的滑鼠位置，先清掉 */
+  clearInputs(); mouse.active=false; mouse.lastMove=-9;
   bestAtStart=best;
   Object.assign(player,{x:0,y:-0.15,vx:0,vy:0,roll:0,hp:100,invuln:0,
     fireCd:0,missileCd:0,missiles:MAXMISSILE,regen:0,dead:0,denyCd:0});
@@ -383,7 +396,7 @@ function spawnEnemy(){
   else if(wave>=4&&roll<0.60){ type='ace'; hp=8; speed=rand(120,145)+wv*6; scoreV=600; r=0.20; }
   enemies.push({
     x:rand(-0.95,0.95), y:rand(-0.55,0.95), z:rand(1050,1250),
-    baseX:0, phase:rand(0,TAU), weave:rand(0.35,0.8)+wave*0.03,
+    baseX:0, phase:rand(0,TAU), weave:rand(0.35,0.8)+wv*0.03, /* 蛇行頻率跟速度一樣第 12 波封頂，不要晃到瞄不準 */
     weaveAmp:rand(0.20,0.42), type, hp, maxHp:hp, speed, scoreV, r,
     fireCd:rand(1.2,2.6), flash:0, bank:0, dead:false
   });
@@ -773,11 +786,9 @@ function drawSky(){
   ctx.globalAlpha=1;
   /* 太陽 */
   const sunX=W*0.78-player.x*30, sunY=hy-H*0.20;
-  const sg=ctx.createRadialGradient(sunX,sunY,4,sunX,sunY,H*0.30);
-  sg.addColorStop(0,'rgba(255,246,200,.95)');
-  sg.addColorStop(0.18,'rgba(255,214,120,.55)');
-  sg.addColorStop(1,'rgba(255,214,120,0)');
-  ctx.fillStyle=sg; ctx.fillRect(sunX-H*0.3,sunY-H*0.3,H*0.6,H*0.6);
+  ctx.save(); ctx.translate(sunX,sunY);
+  ctx.fillStyle=sunGrad; ctx.fillRect(-H*0.3,-H*0.3,H*0.6,H*0.6);
+  ctx.restore();
   ctx.beginPath(); ctx.arc(sunX,sunY,Math.max(18,H*0.032),0,TAU);
   ctx.fillStyle='#fff3c4'; ctx.fill();
   /* 遠山（兩層視差） */
@@ -799,9 +810,7 @@ function drawSky(){
     ctx.stroke();
   }
   /* 陽光在海面的反光 */
-  const rg=ctx.createLinearGradient(0,hy,0,H);
-  rg.addColorStop(0,'rgba(255,230,160,.35)'); rg.addColorStop(1,'rgba(255,230,160,0)');
-  ctx.fillStyle=rg;
+  ctx.fillStyle=reflectGrad;
   ctx.beginPath();
   ctx.moveTo(sunX-14,hy); ctx.lineTo(sunX+14,hy);
   ctx.lineTo(sunX+W*0.07,H); ctx.lineTo(sunX-W*0.07,H);
