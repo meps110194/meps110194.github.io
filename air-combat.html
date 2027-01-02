@@ -2394,7 +2394,151 @@ const KEY_CODES={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyP:'p',KeyM:'m',
   BalconyLightToggle:'balconylighttoggle',
   StudyLightToggle:'studylighttoggle',
   NurseryLightToggle:'nurserylighttoggle',
-  LaundryLightToggle:'laundrylighttoggle'};
+  LaundryLightToggle:'laundrylighttoggle',
+  /* 辦公室燈/客房燈/儲藏室燈/日光房燈/遊戲室燈專用鍵
+     （第 861–865 輪）：OfficeLightToggle/GuestRoomLightToggle/
+     PantryLightToggle/SunroomLightToggle/GameRoomLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換辦公室燈/客房燈/儲藏室燈/日光房燈/遊戲室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 LaundryLightToggle。
+     對到 officelighttoggle/guestroomlighttoggle/
+     pantrylighttoggle/sunroomlighttoggle/gameroomlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  OfficeLightToggle:'officelighttoggle',
+  GuestRoomLightToggle:'guestroomlighttoggle',
+  PantryLightToggle:'pantrylighttoggle',
+  SunroomLightToggle:'sunroomlighttoggle',
+  GameRoomLightToggle:'gameroomlighttoggle',
+  /* 影音室燈/健身房燈/工作坊燈/溫室燈/穀倉燈專用鍵
+     （第 866–870 輪）：TheaterLightToggle/GymLightToggle/
+     WorkshopLightToggle/GreenhouseLightToggle/BarnLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換影音室燈/健身房燈/工作坊燈/溫室燈/穀倉燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 GameRoomLightToggle。
+     對到 theaterlighttoggle/gymlighttoggle/
+     workshoplighttoggle/greenhouselighttoggle/barnlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  TheaterLightToggle:'theaterlighttoggle',
+  GymLightToggle:'gymlighttoggle',
+  WorkshopLightToggle:'workshoplighttoggle',
+  GreenhouseLightToggle:'greenhouselighttoggle',
+  BarnLightToggle:'barnlighttoggle',
+  /* 棚屋燈/馬廄燈/地窖燈/桑拿房燈/酒窖燈專用鍵
+     （第 871–875 輪）：ShedLightToggle/StableLightToggle/
+     CellarLightToggle/SaunaLightToggle/WineCellarLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換棚屋燈/馬廄燈/地窖燈/桑拿房燈/酒窖燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 BarnLightToggle。
+     對到 shedlighttoggle/stablelighttoggle/
+     cellarlighttoggle/saunalighttoggle/winecellarlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ShedLightToggle:'shedlighttoggle',
+  StableLightToggle:'stablelighttoggle',
+  CellarLightToggle:'cellarlighttoggle',
+  SaunaLightToggle:'saunalighttoggle',
+  WineCellarLightToggle:'winecellarlighttoggle',
+  /* 圖書室燈/音樂室燈/兒童遊戲室燈/雜物間燈/泥房燈專用鍵
+     （第 876–880 輪）：LibraryLightToggle/MusicRoomLightToggle/
+     PlayroomLightToggle/UtilityLightToggle/MudroomLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換圖書室燈/音樂室燈/兒童遊戲室燈/雜物間燈/泥房燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 WineCellarLightToggle。
+     對到 librarylighttoggle/musicroomlighttoggle/
+     playroomlighttoggle/utilitylighttoggle/mudroomlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  LibraryLightToggle:'librarylighttoggle',
+  MusicRoomLightToggle:'musicroomlighttoggle',
+  PlayroomLightToggle:'playroomlighttoggle',
+  UtilityLightToggle:'utilitylighttoggle',
+  MudroomLightToggle:'mudroomlighttoggle',
+  /* 門廳燈/前廳燈/壁龕燈/角落燈/閣樓夾層燈專用鍵
+     （第 881–885 輪）：FoyerLightToggle/VestibuleLightToggle/
+     AlcoveLightToggle/NookLightToggle/LoftLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換門廳燈/前廳燈/壁龕燈/角落燈/閣樓夾層燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 MudroomLightToggle。
+     對到 foyerlighttoggle/vestibulelighttoggle/
+     alcovelighttoggle/nooklighttoggle/loftlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  FoyerLightToggle:'foyerlighttoggle',
+  VestibuleLightToggle:'vestibulelighttoggle',
+  AlcoveLightToggle:'alcovelighttoggle',
+  NookLightToggle:'nooklighttoggle',
+  LoftLightToggle:'loftlighttoggle',
+  /* 夾層燈/頂樓燈/工作室燈/宿舍燈/小木屋燈專用鍵
+     （第 886–890 輪）：MezzanineLightToggle/PenthouseLightToggle/
+     StudioLightToggle/DormLightToggle/CabinLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換夾層燈/頂樓燈/工作室燈/宿舍燈/小木屋燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 LoftLightToggle。
+     對到 mezzaninelighttoggle/penthouselighttoggle/
+     studiolighttoggle/dormlighttoggle/cabinlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  MezzanineLightToggle:'mezzaninelighttoggle',
+  PenthouseLightToggle:'penthouselighttoggle',
+  StudioLightToggle:'studiolighttoggle',
+  DormLightToggle:'dormlighttoggle',
+  CabinLightToggle:'cabinlighttoggle',
+  /* 小屋燈/別墅燈/連棟屋燈/公寓燈/雙併屋燈專用鍵
+     （第 891–895 輪）：CottageLightToggle/VillaLightToggle/
+     TownhouseLightToggle/ApartmentLightToggle/DuplexLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換小屋燈/別墅燈/連棟屋燈/公寓燈/雙併屋燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 CabinLightToggle。
+     對到 cottagelighttoggle/villalighttoggle/
+     townhouselighttoggle/apartmentlighttoggle/duplexlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  CottageLightToggle:'cottagelighttoggle',
+  VillaLightToggle:'villalighttoggle',
+  TownhouseLightToggle:'townhouselighttoggle',
+  ApartmentLightToggle:'apartmentlighttoggle',
+  DuplexLightToggle:'duplexlighttoggle',
+  /* 三併屋燈/平房燈/莊園燈/豪宅燈/牧場燈專用鍵
+     （第 896–900 輪）：TriplexLightToggle/BungalowLightToggle/
+     ManorLightToggle/MansionLightToggle/RanchLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換三併屋燈/平房燈/莊園燈/豪宅燈/牧場燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 DuplexLightToggle。
+     對到 triplexlighttoggle/bungalowlighttoggle/
+     manorlighttoggle/mansionlighttoggle/ranchlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  TriplexLightToggle:'triplexlighttoggle',
+  BungalowLightToggle:'bungalowlighttoggle',
+  ManorLightToggle:'manorlighttoggle',
+  MansionLightToggle:'mansionlighttoggle',
+  RanchLightToggle:'ranchlighttoggle',
+  /* 農舍燈/山屋燈/小屋旅館燈/冰屋燈/蒙古包燈專用鍵
+     （第 901–905 輪）：FarmhouseLightToggle/ChaletLightToggle/
+     LodgeLightToggle/IglooLightToggle/YurtLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換農舍燈/山屋燈/小屋旅館燈/冰屋燈/蒙古包燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 RanchLightToggle。
+     對到 farmhouselighttoggle/chaletlighttoggle/
+     lodgelighttoggle/igloolighttoggle/yurtlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  FarmhouseLightToggle:'farmhouselighttoggle',
+  ChaletLightToggle:'chaletlighttoggle',
+  LodgeLightToggle:'lodgelighttoggle',
+  IglooLightToggle:'igloolighttoggle',
+  YurtLightToggle:'yurtlighttoggle'};
 const keyName=e=>KEY_CODES[e.code]||(e.key||'').toLowerCase();
 window.addEventListener('keydown',e=>{
   /* 輸入法組字中（注音/拼音選字）的按鍵是給輸入法的：按空白選字不要開火/開新局、
@@ -3251,6 +3395,96 @@ window.addEventListener('keydown',e=>{
     else if(state==='playing'&&(k==='entrywaylighttoggle'||
       k==='balconylighttoggle'||k==='studylighttoggle'||
       k==='nurserylighttoggle'||k==='laundrylighttoggle'))
+      e.preventDefault();
+    /* OfficeLightToggle/GuestRoomLightToggle/PantryLightToggle/
+       SunroomLightToggle/GameRoomLightToggle 專用鍵
+       （第 861–865 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換辦公室燈/客房燈/儲藏室燈/日光房燈/
+       遊戲室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='officelighttoggle'||
+      k==='guestroomlighttoggle'||k==='pantrylighttoggle'||
+      k==='sunroomlighttoggle'||k==='gameroomlighttoggle'))
+      e.preventDefault();
+    /* TheaterLightToggle/GymLightToggle/WorkshopLightToggle/
+       GreenhouseLightToggle/BarnLightToggle 專用鍵
+       （第 866–870 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換影音室燈/健身房燈/工作坊燈/溫室燈/
+       穀倉燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='theaterlighttoggle'||
+      k==='gymlighttoggle'||k==='workshoplighttoggle'||
+      k==='greenhouselighttoggle'||k==='barnlighttoggle'))
+      e.preventDefault();
+    /* ShedLightToggle/StableLightToggle/CellarLightToggle/
+       SaunaLightToggle/WineCellarLightToggle 專用鍵
+       （第 871–875 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換棚屋燈/馬廄燈/地窖燈/桑拿房燈/
+       酒窖燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='shedlighttoggle'||
+      k==='stablelighttoggle'||k==='cellarlighttoggle'||
+      k==='saunalighttoggle'||k==='winecellarlighttoggle'))
+      e.preventDefault();
+    /* LibraryLightToggle/MusicRoomLightToggle/PlayroomLightToggle/
+       UtilityLightToggle/MudroomLightToggle 專用鍵
+       （第 876–880 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換圖書室燈/音樂室燈/兒童遊戲室燈/雜物間燈/
+       泥房燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='librarylighttoggle'||
+      k==='musicroomlighttoggle'||k==='playroomlighttoggle'||
+      k==='utilitylighttoggle'||k==='mudroomlighttoggle'))
+      e.preventDefault();
+    /* FoyerLightToggle/VestibuleLightToggle/AlcoveLightToggle/
+       NookLightToggle/LoftLightToggle 專用鍵
+       （第 881–885 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換門廳燈/前廳燈/壁龕燈/角落燈/
+       閣樓夾層燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='foyerlighttoggle'||
+      k==='vestibulelighttoggle'||k==='alcovelighttoggle'||
+      k==='nooklighttoggle'||k==='loftlighttoggle'))
+      e.preventDefault();
+    /* MezzanineLightToggle/PenthouseLightToggle/StudioLightToggle/
+       DormLightToggle/CabinLightToggle 專用鍵
+       （第 886–890 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換夾層燈/頂樓燈/工作室燈/宿舍燈/
+       小木屋燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='mezzaninelighttoggle'||
+      k==='penthouselighttoggle'||k==='studiolighttoggle'||
+      k==='dormlighttoggle'||k==='cabinlighttoggle'))
+      e.preventDefault();
+    /* CottageLightToggle/VillaLightToggle/TownhouseLightToggle/
+       ApartmentLightToggle/DuplexLightToggle 專用鍵
+       （第 891–895 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小屋燈/別墅燈/連棟屋燈/公寓燈/
+       雙併屋燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='cottagelighttoggle'||
+      k==='villalighttoggle'||k==='townhouselighttoggle'||
+      k==='apartmentlighttoggle'||k==='duplexlighttoggle'))
+      e.preventDefault();
+    /* TriplexLightToggle/BungalowLightToggle/ManorLightToggle/
+       MansionLightToggle/RanchLightToggle 專用鍵
+       （第 896–900 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換三併屋燈/平房燈/莊園燈/豪宅燈/
+       牧場燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='triplexlighttoggle'||
+      k==='bungalowlighttoggle'||k==='manorlighttoggle'||
+      k==='mansionlighttoggle'||k==='ranchlighttoggle'))
+      e.preventDefault();
+    /* FarmhouseLightToggle/ChaletLightToggle/LodgeLightToggle/
+       IglooLightToggle/YurtLightToggle 專用鍵
+       （第 901–905 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換農舍燈/山屋燈/小屋旅館燈/冰屋燈/
+       蒙古包燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='farmhouselighttoggle'||
+      k==='chaletlighttoggle'||k==='lodgelighttoggle'||
+      k==='igloolighttoggle'||k==='yurtlighttoggle'))
       e.preventDefault();
     /* Menu 鍵（ContextMenu，就在右 Ctrl 旁邊）遊玩中誤按會跳出
        右鍵選單蓋住戰場、焦點被搶走，敵機照樣開火（canvas 的
