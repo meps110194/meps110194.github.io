@@ -1431,7 +1431,59 @@ const KEY_CODES={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyP:'p',KeyM:'m',
      一樣對得上） */
   LaunchWordProcessor:'launchwordprocessor',
   LaunchSpreadsheet:'launchspreadsheet',
-  Open:'open',Print:'print',Save:'save'};
+  Open:'open',Print:'print',Save:'save',
+  /* 助理/控制台/文件/檔案總管/我的電腦啟動鍵（第 541–545 輪）：
+     部分鍵盤有 LaunchAssistant/LaunchControlPanel/LaunchDocuments/
+     LaunchFileBrowser/LaunchMyComputer 實體鍵，遊玩中誤按直接
+     開啟語音助理/控制台/文件夾/檔案總管/我的電腦蓋住戰場、
+     焦點被搶走，敵機照樣開火，同 LaunchMail/LaunchApp1。
+     對到 launchassistant/launchcontrolpanel/launchdocuments/
+     launchfilebrowser/launchmycomputer，遊玩中在
+     preventKeyDefault 擋下；選單/暫停/結束畫面照常可用
+     （無 code 時 e.key 本來就是這些名字、轉小寫一樣對得上） */
+  LaunchAssistant:'launchassistant',
+  LaunchControlPanel:'launchcontrolpanel',
+  LaunchDocuments:'launchdocuments',
+  LaunchFileBrowser:'launchfilebrowser',
+  LaunchMyComputer:'launchmycomputer',
+  /* 通訊錄/電話/螢幕保護/網路攝影機/應用程式啟動鍵（第 546–550 輪）：
+     部分鍵盤有 LaunchAddressBook/LaunchPhone/LaunchScreenSaver/
+     LaunchWebCam/LaunchApplication1 實體鍵，遊玩中誤按直接開啟
+     通訊錄/電話程式、啟動螢幕保護讓戰場不見、開啟攝影機或
+     別的程式蓋住戰場、焦點被搶走，敵機照樣開火，同
+     LaunchContacts/LaunchApp1。對到 launchaddressbook/
+     launchphone/launchscreensaver/launchwebcam/
+     launchapplication1，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是
+     這些名字、轉小寫一樣對得上） */
+  LaunchAddressBook:'launchaddressbook',
+  LaunchPhone:'launchphone',
+  LaunchScreenSaver:'launchscreensaver',
+  LaunchWebCam:'launchwebcam',
+  LaunchApplication1:'launchapplication1',
+  /* 應用程式啟動鍵另一種鍵名/媒體播放暫停分開鍵/剪下複製專用鍵
+     （第 551–555 輪）：LaunchApplication2 是 LaunchApp2 的另一種
+     鍵名，遊玩中誤按開啟別的程式蓋住戰場；部分鍵盤把媒體播放與
+     暫停拆成 MediaPlay/MediaPause 兩顆（不是合併的
+     MediaPlayPause），原本完全沒反應、還可能切換到音樂程式；
+     Cut/Copy 專用鍵遊玩中誤按會剪下/複製並跳剪貼簿提示擋戰場。
+     對到 launchapplication2/mediapause/mediaplay/cut/copy，
+     遊玩中在 preventKeyDefault 擋下，MediaPause 遊玩中暫停、
+     MediaPlay 暫停畫面繼續（選單不誤開新局）；選單/暫停/結束
+     畫面其餘照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  LaunchApplication2:'launchapplication2',
+  MediaPause:'mediapause',MediaPlay:'mediaplay',
+  Cut:'cut',Copy:'copy',
+  /* 貼上/復原/重做/重複/屬性專用鍵（第 556–560 輪）：
+     Paste/Undo/Redo/Again/Props 實體鍵遊玩中誤按會貼上或
+     跳剪貼簿權限提示、復原/重做/重複上一個動作、跳出屬性
+     面板蓋住戰場、焦點被搶走，同 Ctrl+V/Z/Y 與 Cut/Copy。
+     對到 paste/undo/redo/again/props，遊玩中在
+     preventKeyDefault 擋下；選單/暫停/結束畫面照常可用
+     （無 code 時 e.key 本來就是這些名字、轉小寫一樣對得上） */
+  Paste:'paste',Undo:'undo',Redo:'redo',
+  Again:'again',Props:'props'};
 const keyName=e=>KEY_CODES[e.code]||(e.key||'').toLowerCase();
 window.addEventListener('keydown',e=>{
   /* 輸入法組字中（注音/拼音選字）的按鍵是給輸入法的：按空白選字不要開火/開新局、
@@ -1688,6 +1740,38 @@ window.addEventListener('keydown',e=>{
     else if(state==='playing'&&(k==='launchwordprocessor'||
       k==='launchspreadsheet'||k==='open'||k==='print'||k==='save'))
       e.preventDefault();
+    /* LaunchAssistant/LaunchControlPanel/LaunchDocuments/
+       LaunchFileBrowser/LaunchMyComputer 啟動鍵（第 541–545 輪）：
+       遊玩中誤按開啟語音助理/控制台/文件夾/檔案總管/我的電腦
+       蓋住戰場、焦點被搶走。遊玩中擋下；選單/暫停/結束
+       畫面照常可用 */
+    else if(state==='playing'&&(k==='launchassistant'||
+      k==='launchcontrolpanel'||k==='launchdocuments'||
+      k==='launchfilebrowser'||k==='launchmycomputer'))
+      e.preventDefault();
+    /* LaunchAddressBook/LaunchPhone/LaunchScreenSaver/LaunchWebCam/
+       LaunchApplication1 啟動鍵（第 546–550 輪）：遊玩中誤按開啟
+       通訊錄/電話程式、啟動螢幕保護、開啟攝影機或別的程式
+       蓋住戰場、焦點被搶走。遊玩中擋下；選單/暫停/結束
+       畫面照常可用 */
+    else if(state==='playing'&&(k==='launchaddressbook'||
+      k==='launchphone'||k==='launchscreensaver'||
+      k==='launchwebcam'||k==='launchapplication1'))
+      e.preventDefault();
+    /* LaunchApplication2/MediaPause/MediaPlay/Cut/Copy 專用鍵
+       （第 551–555 輪）：遊玩中誤按開啟別的程式、切換到音樂
+       程式或跳剪貼簿提示蓋住戰場、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='launchapplication2'||
+      k==='mediapause'||k==='mediaplay'||k==='cut'||k==='copy'))
+      e.preventDefault();
+    /* Paste/Undo/Redo/Again/Props 專用鍵（第 556–560 輪）：
+       遊玩中誤按貼上/跳剪貼簿提示、復原/重做/重複動作或
+       跳屬性面板蓋住戰場、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='paste'||k==='undo'||
+      k==='redo'||k==='again'||k==='props'))
+      e.preventDefault();
     /* Menu 鍵（ContextMenu，就在右 Ctrl 旁邊）遊玩中誤按會跳出
        右鍵選單蓋住戰場、焦點被搶走，敵機照樣開火（canvas 的
        contextmenu 擋的是滑鼠右鍵、擋不住這顆鍵的預設行為）。
@@ -1731,6 +1815,12 @@ window.addEventListener('keydown',e=>{
   /* 媒體停止鍵（第 512 輪）：遊玩中暫停；暫停/選單/結束畫面
      按它不繼續、不開新局，停止就是停住（repeat 已擋不來回切） */
   if(k==='mediastop'&&state==='playing') pauseGame();
+  /* 媒體暫停/播放分開鍵（第 552/553 輪）：MediaPause 遊玩中暫停
+     （暫停畫面按它不繼續，暫停就是停住，同 MediaStop）、
+     MediaPlay 暫停畫面繼續（選單/結束畫面按它不誤開新局，
+     遊玩中按它不打斷戰鬥；repeat 已擋按住不來回切） */
+  if(k==='mediapause'&&state==='playing') pauseGame();
+  if(k==='mediaplay'&&state==='paused') resumeGame();
   /* 結束畫面按 R 直接再飛一次：鍵盤玩家墜落後直覺按 R 重開，
      原本完全沒反應、要改按空白/Enter 或伸手點按鈕。只在結束
      畫面認 R，戰鬥/暫停中按到不會誤重開整局 */
