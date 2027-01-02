@@ -1483,7 +1483,47 @@ const KEY_CODES={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyP:'p',KeyM:'m',
      preventKeyDefault 擋下；選單/暫停/結束畫面照常可用
      （無 code 時 e.key 本來就是這些名字、轉小寫一樣對得上） */
   Paste:'paste',Undo:'undo',Redo:'redo',
-  Again:'again',Props:'props'};
+  Again:'again',Props:'props',
+  /* 關閉/新增/拼字檢查/媒體錄製/頻道上專用鍵（第 561–565 輪）：
+     Close/New/SpellCheck/MediaRecord/ChannelUp 實體鍵遊玩中誤按
+     會關閉目前視窗或分頁讓整局不見、跳出新增文件對話框、跳拼字
+     檢查面板、切換到錄製程式或切換頻道蓋住戰場、焦點被搶走，
+     同 Ctrl+W/N 與媒體鍵。對到 close/new/spellcheck/mediarecord/
+     channelup，遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、轉小寫
+     一樣對得上） */
+  Close:'close',New:'new',SpellCheck:'spellcheck',
+  MediaRecord:'mediarecord',ChannelUp:'channelup',
+  /* 頻道下/離開/資訊/節目表/設定專用鍵（第 566–570 輪）：
+     ChannelDown/Exit/Info/Guide/Settings 遙控器實體鍵遊玩中誤按
+     會切換頻道、離開目前畫面、跳資訊列/節目表/設定面板蓋住
+     戰場、焦點被搶走，敵機照樣開火，同 ChannelUp。對到
+     channeldown/exit/info/guide/settings，遊玩中在
+     preventKeyDefault 擋下；選單/暫停/結束畫面照常可用
+     （無 code 時 e.key 本來就是這些名字、轉小寫一樣對得上） */
+  ChannelDown:'channeldown',Exit:'exit',Info:'info',
+  Guide:'guide',Settings:'settings',
+  /* 電源/睡眠/切換輸入源/媒體快跳前後專用鍵（第 571–575 輪）：
+     Power/Sleep/TVInput/MediaSkipForward/MediaSkipBackward
+     遙控器實體鍵遊玩中誤按會關機或睡眠讓整局不見、切換
+     輸入源、切換到音樂程式蓋住戰場、焦點被搶走，敵機照樣
+     開火，同 ChannelDown。對到 power/sleep/tvinput/
+     mediaskipforward/mediaskipbackward，遊玩中在
+     preventKeyDefault 擋下；選單/暫停/結束畫面照常可用
+     （無 code 時 e.key 本來就是這些名字、轉小寫一樣對得上） */
+  Power:'power',Sleep:'sleep',TVInput:'tvinput',
+  MediaSkipForward:'mediaskipforward',
+  MediaSkipBackward:'mediaskipbackward',
+  /* 喚醒/電視電源/上一個媒體/字幕/圖文電視專用鍵（第 576–580 輪）：
+     WakeUp/TVPower/MediaLast/Subtitle/Teletext 遙控器實體鍵遊玩中
+     誤按會喚醒或切換裝置電源、切到上一個頻道或媒體、跳字幕或
+     圖文電視面板蓋住戰場、焦點被搶走，敵機照樣開火，同
+     Power/TVInput。對到 wakeup/tvpower/medialast/subtitle/
+     teletext，遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、轉小寫
+     一樣對得上） */
+  WakeUp:'wakeup',TVPower:'tvpower',MediaLast:'medialast',
+  Subtitle:'subtitle',Teletext:'teletext'};
 const keyName=e=>KEY_CODES[e.code]||(e.key||'').toLowerCase();
 window.addEventListener('keydown',e=>{
   /* 輸入法組字中（注音/拼音選字）的按鍵是給輸入法的：按空白選字不要開火/開新局、
@@ -1771,6 +1811,35 @@ window.addEventListener('keydown',e=>{
        選單/暫停/結束畫面照常可用 */
     else if(state==='playing'&&(k==='paste'||k==='undo'||
       k==='redo'||k==='again'||k==='props'))
+      e.preventDefault();
+    /* Close/New/SpellCheck/MediaRecord/ChannelUp 專用鍵
+       （第 561–565 輪）：遊玩中誤按關閉視窗整局不見、跳新增/
+       拼字檢查對話框或切換到錄製程式蓋住戰場、焦點被搶走。
+       遊玩中擋下；選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='close'||k==='new'||
+      k==='spellcheck'||k==='mediarecord'||k==='channelup'))
+      e.preventDefault();
+    /* ChannelDown/Exit/Info/Guide/Settings 專用鍵
+       （第 566–570 輪）：遊玩中誤按切換頻道、離開畫面或跳
+       資訊列/節目表/設定面板蓋住戰場、焦點被搶走。
+       遊玩中擋下；選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='channeldown'||k==='exit'||
+      k==='info'||k==='guide'||k==='settings'))
+      e.preventDefault();
+    /* Power/Sleep/TVInput/MediaSkipForward/MediaSkipBackward
+       專用鍵（第 571–575 輪）：遊玩中誤按關機/睡眠整局不見、
+       切換輸入源或切換到音樂程式蓋住戰場、焦點被搶走。
+       遊玩中擋下；選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='power'||k==='sleep'||
+      k==='tvinput'||k==='mediaskipforward'||
+      k==='mediaskipbackward'))
+      e.preventDefault();
+    /* WakeUp/TVPower/MediaLast/Subtitle/Teletext 專用鍵
+       （第 576–580 輪）：遊玩中誤按喚醒或切換裝置電源、切到
+       上一個頻道或媒體、跳字幕或圖文電視面板蓋住戰場、
+       焦點被搶走。遊玩中擋下；選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='wakeup'||k==='tvpower'||
+      k==='medialast'||k==='subtitle'||k==='teletext'))
       e.preventDefault();
     /* Menu 鍵（ContextMenu，就在右 Ctrl 旁邊）遊玩中誤按會跳出
        右鍵選單蓋住戰場、焦點被搶走，敵機照樣開火（canvas 的
