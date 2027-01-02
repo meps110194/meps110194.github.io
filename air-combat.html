@@ -1219,6 +1219,42 @@ const KEY_CODES={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyP:'p',KeyM:'m',
      正旁邊，右手放數字鍵盤的玩家順手按到原本完全沒反應。
      主鍵盤的 -（Minus）對到 minus 跟它分開，不要連帶變成飛彈鍵 */
   NumpadSubtract:'numpadsubtract',Minus:'minus',
+  /* 數字鍵盤上方那顆 *（NumpadMultiply）也要能射飛彈：就在大 -
+     正旁邊，右手放數字鍵盤的玩家順手按到原本完全沒反應 */
+  NumpadMultiply:'numpadmultiply',
+  /* 數字鍵盤最上面那排只剩 /（NumpadDivide）沒認：*、-、+ 都能
+     射飛彈，唯獨 / 按下去完全沒反應，右手放數字鍵盤的玩家
+     順手按到像鍵盤壞了。補上同排一起射飛彈，邊緣觸發不連發 */
+  NumpadDivide:'numpaddivide',
+  /* IJKL 右手的小指旁邊就是 ; 與 '：; 按住機炮、' 射飛彈，
+     右手不用離開 IJKL 伸手按空白/Shift。認實體鍵位，
+     ; 同 Z/U 按住連射（抑制邏輯共用）、' 邊緣觸發不連發 */
+  Semicolon:'semicolon',Quote:'quote',
+  /* , 就在 K 正下方：IJKL 右手食指往下就是 ,，按住機炮連射
+     不用離開 IJKL 伸手按空白；同 ; 按住連射、抑制邏輯共用 */
+  Comma:'comma',
+  /* . 就在 , 正旁邊：, 已能機炮（第 425 輪），. 原本按下去完全
+     沒反應，IJKL 右手想射飛彈還要伸手按 ' 或 O。補上 . 射飛彈，
+     邊緣觸發不連發（見下方飛彈條件） */
+  Period:'period',
+  /* [ 與 ] 就在 ;/' 正上方：IJKL 右手往上伸就是這兩顆，原本
+     按下去完全沒反應。左邊 [ 按住機炮、右邊 ] 射飛彈，
+     跟 ;/' 同一組手型，抑制/邊緣觸發邏輯全部共用 */
+  BracketLeft:'bracketleft',BracketRight:'bracketright',
+  /* Z/X 是射擊遊戲老手型，旁邊的 C 是同組的第三顆（常見炸彈鍵）：
+     原本 Z 機炮/X 飛彈都認了、唯獨 C 按下去完全沒反應。
+     補上 C 按住機炮連射，同 Z 抑制邏輯共用 */
+  KeyC:'c',
+  /* Z/X/C 同組下一顆就是 V：老手型玩家食指順手按 V 想射飛彈，
+     原本完全沒反應。補上 V 射飛彈，邊緣觸發不連發 */
+  KeyV:'v',
+  /* Z/X/C/V 同排再往右就是 B 與 N（第 438/439 輪）：老手型玩家
+     手指順著底排按過去，原本 B/N 都完全沒反應。B 按住機炮、
+     N 射飛彈，抑制/邊緣觸發邏輯全部共用 */
+  KeyB:'b',KeyN:'n',
+  /* \ 與 ` 分別在 Enter 與 1/Q 旁邊：IJKL/方向鍵右手與 WASD 左手
+     順手按到原本都沒反應。兩顆都補成按住機炮，抑制邏輯共用 */
+  Backslash:'backslash',Backquote:'backquote',
   /* 數字鍵盤正中央的 5 也要能開火：右手放數字鍵盤移動（8/2/4/6）時
      食指/中指正下方就是 5，原本按下去完全沒反應、還要伸到 0 或 Enter。
      對到空白鍵，按住連射與開始/繼續後抑制邏輯全部共用 */
@@ -1237,7 +1273,71 @@ const KEY_CODES={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyP:'p',KeyM:'m',
   /* Pause/Break 鍵就是字面上的暫停鍵：鍵盤玩家直覺按它暫停，
      原本完全沒反應。對到 pause，keydown 處理同 P/Esc 切換暫停/繼續 */
   Pause:'pause',
-  F1:'f1',F3:'f3',F6:'f6',F7:'f7',Backspace:'backspace',Tab:'tab'};
+  /* Insert 就在 Delete/Pause 那一簇（第 440 輪）：筆電鍵盤玩家
+     直覺按它暫停，原本完全沒反應。對到 insert，處理同 P/Esc */
+  Insert:'insert',
+  /* Delete 就在 Insert 正旁邊（第 441 輪）：同一簇的鍵，Insert 能
+     暫停、Delete 原本卻完全沒反應，按錯一顆像鍵盤壞了。
+     對到 delete，keydown 處理同 P/Esc/Pause/Insert 暫停/繼續
+     （Ctrl+Shift+Delete 清除資料已在第 429 輪擋下、不受影響） */
+  Delete:'delete',
+  /* ScrollLock 也在 Pause 那一簇（第 442 輪）：老鍵盤玩家直覺按它
+     停住畫面，原本完全沒反應。對到 scrolllock，處理同 P/Esc */
+  ScrollLock:'scrolllock',
+  /* G 就在 F 正旁邊（第 443 輪）：F 已能射飛彈，WASD 左手食指
+     往右一顆就是 G，原本按下去完全沒反應。補上 G 射飛彈，
+     邊緣觸發不連發（Ctrl+G 尋找已在第 387 輪擋下、不受影響） */
+  KeyG:'g',
+  /* T 就在 G/F 正上方（第 444 輪）：WASD 左手往上伸就是它，
+     原本按下去完全沒反應。補上 T 按住機炮連射，抑制邏輯共用 */
+  KeyT:'t',
+  /* H 就在 G 正旁邊（第 448 輪）：G 已能射飛彈，WASD 左手食指
+     再往右一顆就是 H，原本按下去完全沒反應。補上 H 射飛彈，
+     邊緣觸發不連發（Ctrl+H 歷史紀錄已在第 412 輪擋下、不受影響） */
+  KeyH:'h',
+  /* Y 就在 T/U 正中間（第 449 輪）：T 與 U 都能機炮，唯獨中間
+     的 Y 原本按下去完全沒反應。補上 Y 按住機炮連射，抑制邏輯共用 */
+  KeyY:'y',
+  /* CapsLock 就在 A 正旁邊（第 450 輪）：WASD 左手小指順手按到，
+     直覺想停住畫面，原本完全沒反應。對到 capslock，處理同 P/Esc
+     暫停/繼續，repeat 已擋按住不來回切換；選單不誤開新局 */
+  CapsLock:'capslock',
+  /* 主鍵盤數字排 1/2 也要能開火（第 451/452 輪）：WASD 左手往上
+     就是 1/2，習慣 1 機炮、2 飛彈的玩家原本按下去完全沒反應。
+     1 同 Z/T 按住連射、抑制邏輯共用；2 邊緣觸發射飛彈不連發。
+     3/4 同排往右（第 456/457 輪）：1/2 已能開火、3/4 原本卻
+     完全沒反應，手指順著數字排按過去像鍵盤壞了。3 同 1 按住
+     機炮、4 同 2 邊緣觸發射飛彈，抑制/不連發邏輯全部共用 */
+  Digit1:'digit1',Digit2:'digit2',Digit3:'digit3',Digit4:'digit4',
+  /* 5/6 同排再往右（第 461/462 輪）：3/4 已能開火、5/6 原本卻
+     完全沒反應，手指順著數字排按過去像鍵盤壞了。5 同 1/3 按住
+     機炮、6 同 2/4 邊緣觸發射飛彈，抑制/不連發邏輯全部共用 */
+  Digit5:'digit5',Digit6:'digit6',
+  /* 7/8 同排再往右（第 466/467 輪）：5/6 已能開火、7/8 原本卻
+     完全沒反應，手指順著數字排按過去像鍵盤壞了。7 同 1/3/5 按住
+     機炮、8 同 2/4/6 邊緣觸發射飛彈，抑制/不連發邏輯全部共用 */
+  Digit7:'digit7',Digit8:'digit8',
+  /* 9/0 同排再往右（第 471/472 輪）：7/8 已能開火、9/0 原本卻
+     完全沒反應，數字排只剩最後兩顆像鍵盤壞了。9 同 1/3/5/7 按住
+     機炮、0 同 2/4/6/8 邊緣觸發射飛彈，抑制/不連發邏輯共用
+     （Ctrl+0 縮放已在第 424 輪擋下、Ctrl+數字切分頁見第 475 輪） */
+  Digit9:'digit9',Digit0:'digit0',
+  /* - 與 = 就在 0 正旁邊、數字排最後兩顆（第 473/474 輪）：整排
+     數字都能開火了，唯獨 -/= 原本按下去完全沒反應。-（Minus
+     上面已對到 minus）按住機炮、= 邊緣觸發射飛彈，邏輯共用
+     （Ctrl+-/= 縮放已在第 424 輪擋下、不受影響） */
+  Equal:'equal',
+  /* NumLock 也在 Pause 那一簇（第 453 輪）：老鍵盤玩家直覺按它
+     停住畫面，原本完全沒反應。對到 numlock，處理同 P/Esc
+     暫停/繼續，repeat 已擋按住不來回切換；選單不誤開新局 */
+  NumLock:'numlock',
+  /* PrintScreen 也在 Insert/Delete/Pause 那一簇最上面一排（第 480 輪）：
+     老鍵盤玩家直覺按它停住畫面，原本完全沒反應。對到 printscreen，
+     處理同 P/Esc 暫停/繼續，repeat 已擋按住不來回切換；選單不誤開新局 */
+  PrintScreen:'printscreen',
+  /* F4/F9 也要認（第 481/482 輪）：Ctrl/Cmd+F4 是關閉分頁、
+     F9 在 Firefox 是切換閱讀模式，遊玩中誤按都蓋住/離開戰場 */
+  F1:'f1',F3:'f3',F4:'f4',F6:'f6',F7:'f7',F9:'f9',F10:'f10',F11:'f11',F12:'f12',Backspace:'backspace',Tab:'tab'};
 const keyName=e=>KEY_CODES[e.code]||(e.key||'').toLowerCase();
 window.addEventListener('keydown',e=>{
   /* 輸入法組字中（注音/拼音選字）的按鍵是給輸入法的：按空白選字不要開火/開新局、
@@ -1249,6 +1349,34 @@ window.addEventListener('keydown',e=>{
      Alt+Tab 等系統組合不歸這裡管、也擋不住 */
   if(state==='playing'&&(e.code==='AltLeft'||e.code==='AltRight')){
     altSuppressed=true; e.preventDefault(); return;
+  }
+  /* Alt+←/→ 是瀏覽器上一頁/下一頁（第 436/437 輪）：只擋 Alt 本身
+     擋不住這組，遊玩中手滑按到直接離開遊戲、整局不見（同滑鼠側鍵）。
+     Alt+Home 是回瀏覽器首頁（第 455 輪），同理直接離開戰場。
+     Alt+D 是跳到網址列（第 458 輪，D 是右移鍵、手滑多按 Alt
+     焦點就被網址列搶走，之後按鍵全進網址列，敵機照樣開火）、
+     Alt+F 是開啟瀏覽器選單（第 459 輪，F 是飛彈鍵、選單跳出來
+     蓋住戰場搶焦點）、Alt+E 同樣是瀏覽器選單（第 460 輪，E 是
+     飛彈鍵、同 Alt+F），只擋 Alt 本身一樣擋不住這三組。
+     Alt+V 是檢視選單（第 463 輪，V 是飛彈鍵）、Alt+T 是工具
+     選單（第 464 輪，T 是機炮鍵）、Alt+H 是說明選單
+     （第 465 輪，H 是飛彈鍵），手滑多按 Alt 一樣選單蓋戰場
+     搶焦點，同 Alt+F/E 一併擋下；單按 V/T/H 照常開火。
+     Alt+S 是歷史紀錄選單（第 468 輪，S 是下移鍵）、Alt+B 是
+     書籤選單（第 469 輪，B 是機炮鍵），同理選單蓋戰場搶焦點，
+     一併擋下；單按 S/B 照常下移/開火。
+     Alt+空白鍵是視窗選單（第 470 輪，空白鍵是機炮鍵、Alt 就在
+     正旁邊最容易手滑），選單跳出來還能誤按關閉視窗整局不見，
+     一併擋下；單按空白鍵照常開火。
+     遊玩中擋下預設導覽/選單；選單/暫停/結束畫面照常可用 */
+  if(state==='playing'&&e.altKey&&
+     (e.code==='ArrowLeft'||e.code==='ArrowRight'||e.code==='Home'||
+      e.code==='KeyD'||e.code==='KeyF'||e.code==='KeyE'||
+      e.code==='KeyV'||e.code==='KeyT'||e.code==='KeyH'||
+      e.code==='KeyS'||e.code==='KeyB'||e.code==='Space'||
+      e.key==='ArrowLeft'||e.key==='ArrowRight'||e.key==='Home'||
+      ['d','f','e','v','t','h','s','b',' '].includes((e.key||'').toLowerCase()))){
+    e.preventDefault(); return;
   }
   /* Ctrl/Cmd/Alt 組合鍵是瀏覽器/系統快捷鍵（Ctrl+P 列印、Ctrl+F 尋找、Ctrl+M 等），
      不要同時觸發暫停/飛彈/靜音；Shift 本身是飛彈鍵、Shift+F 也要能射，所以不擋 shift */
@@ -1272,15 +1400,67 @@ window.addEventListener('keydown',e=>{
      上移鍵、側欄跳出來擠壓戰場版面）。IJKL 四顆移動鍵的 Ctrl 組合
      至此全擋齊。Ctrl/Cmd+E 是搜尋/網址列（第 411 輪，E 是 WASD
      手型的飛彈鍵、手滑多按 Ctrl 焦點就被搜尋搶走）、Ctrl/Cmd+H
-     是歷史紀錄頁（第 412 輪，跳出一整頁歷史蓋住戰場、整局沒了）。
-     只在遊玩中擋；選單/暫停/結束畫面照常可以存檔/尋找/開檔/加書籤/列印/全選/看原始碼/用網址列/看下載/開側欄。
+     是歷史紀錄頁（第 412 輪，跳出一整頁歷史蓋住戰場、整局沒了）、
+     Ctrl/Cmd+B 是書籤側欄（第 416 輪，側欄跳出來擠壓戰場版面、
+     準星與按鈕位置全對不上，同 Ctrl+I）、Ctrl/Cmd+0/=/- 是
+     瀏覽器縮放（第 424 輪，遊玩中誤按整個畫面放大縮小、
+     準星與按鈕位置全對不上，觸控板 Ctrl+wheel 縮放已在
+     第 357 輪擋下、鍵盤縮放漏掉；數字鍵盤 +/- 同理）、
+     Ctrl/Cmd+Shift+Delete 是清除瀏覽資料對話框（第 429 輪，
+     遊玩中誤按跳出整片對話框蓋住戰場、焦點被搶走）、
+     Ctrl/Cmd+Shift+C 是檢視元素/開發者工具（第 433 輪，工具面板
+     跳出來擠壓戰場；單按 C 照常機炮）、Ctrl/Cmd+Shift+M 是
+     切換使用者/響應式設計模式（第 435 輪，畫面或版面整張跳走、
+     準星位置全對不上）、Ctrl/Cmd+N 是新視窗、Ctrl/Cmd+Shift+N
+     是無痕/私密視窗（第 445 輪，N 是飛彈鍵、手滑多按 Ctrl 就
+     跳出新視窗蓋住戰場、焦點被搶走，敵機照樣開火）、
+     Ctrl/Cmd+T 是新分頁、Ctrl/Cmd+Shift+T 是重新開啟分頁
+     （第 446 輪，T 是機炮鍵、手滑多按 Ctrl 就跳出新分頁
+     蓋住戰場、焦點被搶走）、Ctrl/Cmd+W 是關閉分頁
+     （第 447 輪，W 是上移鍵、手滑多按 Ctrl 整個遊戲分頁
+     直接被關掉、整局不見）、Ctrl/Cmd+Q 是結束瀏覽器
+     （第 454 輪，Q 是飛彈鍵、手滑多按 Ctrl 整個瀏覽器
+     被關掉、整局不見）、Ctrl/Cmd+1~9 是切換分頁
+     （第 475 輪，數字排整排都是開火鍵、手滑多按 Ctrl 就
+     跳到別的分頁、戰場被丟在背景敵機照樣開火；
+     Ctrl+0 縮放已在第 424 輪擋下、這組漏掉）、
+     Ctrl/Cmd+PageUp/PageDown 是切換到上一個/下一個分頁
+     （第 476 輪，單按 PageUp/PageDown 捲頁已擋、加 Ctrl
+     卻直接跳走分頁、戰場被丟在背景）、Ctrl+Tab 與
+     Ctrl+Shift+Tab 是切換分頁（第 477 輪，單按 Tab 跳焦點
+     已擋、加 Ctrl 一樣跳走分頁）、Ctrl/Cmd+Home/End 是
+     捲到頁首/頁尾（第 478 輪，單按 Home/End 捲頁已擋、
+     加 Ctrl 捲得更遠、還觸發捲動自動暫停打斷戰鬥）、
+     Ctrl+空白鍵是切換輸入法、Cmd+空白鍵是 Spotlight
+     （第 479 輪，空白鍵是機炮鍵、手滑多按 Ctrl 就切換
+     輸入法或跳出搜尋蓋住戰場，之後按鍵全進輸入法）、
+     Ctrl/Cmd+F4 是關閉分頁（第 481 輪，同 Ctrl+W、誤按
+     整個遊戲分頁直接被關掉、整局不見）、Ctrl/Cmd+←/→
+     是跳字/捲頁（第 484 輪，方向鍵是移動鍵、手滑多按
+     Ctrl 頁面被捲走、還觸發捲動自動暫停打斷戰鬥）、
+     Ctrl/Cmd+↑/↓ 同理捲頁（第 485 輪，同 Ctrl+Home/End
+     捲得更遠觸發自動暫停）。
+     只在遊玩中擋；選單/暫停/結束畫面照常可以存檔/尋找/開檔/加書籤/列印/全選/看原始碼/用網址列/看下載/開側欄/用開發者工具。
      認實體鍵位 e.code，非 QWERTY 配置也擋得到；沒有 code 退回 e.key */
   if((e.ctrlKey||e.metaKey)&&state==='playing'&&
      (e.code==='KeyS'||e.code==='KeyF'||e.code==='KeyG'||
       e.code==='KeyO'||e.code==='KeyD'||e.code==='KeyP'||e.code==='KeyA'||
       e.code==='KeyU'||e.code==='KeyL'||e.code==='KeyK'||
       e.code==='KeyJ'||e.code==='KeyI'||e.code==='KeyE'||e.code==='KeyH'||
-      ['s','f','g','o','d','p','a','u','l','k','j','i','e','h'].includes((e.key||'').toLowerCase()))){
+      e.code==='KeyB'||e.code==='KeyN'||e.code==='KeyT'||e.code==='KeyW'||
+      e.code==='KeyQ'||
+      e.code==='Digit0'||e.code==='Equal'||e.code==='Minus'||
+      e.code==='Digit1'||e.code==='Digit2'||e.code==='Digit3'||
+      e.code==='Digit4'||e.code==='Digit5'||e.code==='Digit6'||
+      e.code==='Digit7'||e.code==='Digit8'||e.code==='Digit9'||
+      e.code==='NumpadAdd'||e.code==='NumpadSubtract'||
+      e.code==='PageUp'||e.code==='PageDown'||e.code==='Tab'||
+      e.code==='Home'||e.code==='End'||e.code==='Space'||
+      e.code==='F4'||e.code==='ArrowLeft'||e.code==='ArrowRight'||
+      e.code==='ArrowUp'||e.code==='ArrowDown'||
+      (e.shiftKey&&(e.code==='Delete'||e.code==='KeyC'||e.code==='KeyM'||
+        ['delete','c','m'].includes((e.key||'').toLowerCase())))||
+      ['s','f','g','o','d','p','a','u','l','k','j','i','e','h','b','n','t','w','q','0','1','2','3','4','5','6','7','8','9','=','+','-','pageup','pagedown','tab','home','end',' ','f4','arrowleft','arrowright','arrowup','arrowdown'].includes((e.key||'').toLowerCase()))){
     e.preventDefault(); return;
   }
   if(e.ctrlKey||e.metaKey||e.altKey) return;
@@ -1306,8 +1486,23 @@ window.addEventListener('keydown',e=>{
        蓋住戰場、焦點被搶走，敵機照樣開火。遊玩中擋下；
        選單/暫停/結束畫面照常可用（F5 重新整理不擋，玩家要重載照常）。
        F6 是把焦點跳到網址列、F7 是插入符號瀏覽（畫面出現文字游標、
-       方向鍵變成移游標不移戰機），同理遊玩中擋下、暫停畫面放行 */
-    else if(state==='playing'&&(k==='f1'||k==='f3'||k==='f6'||k==='f7'))
+       方向鍵變成移游標不移戰機），同理遊玩中擋下、暫停畫面放行。
+       F10 是啟動瀏覽器選單列（同 Alt 放開，焦點被選單搶走、
+       之後按鍵全進選單），遊玩中一併擋下、暫停畫面放行。
+       F11 是全螢幕切換（第 422 輪，遊玩中誤按整個畫面跳成
+       全螢幕或跳回來、版面全變還觸發自動暫停打斷戰鬥；
+       想全螢幕先暫停再按照常可用）、F12 是開發者工具
+       （第 423 輪，遊玩中誤按跳出整片工具面板擠壓戰場、
+       焦點被搶走）、F9 在 Firefox 是切換閱讀模式
+       （第 482 輪，遊玩中誤按整個畫面變成閱讀版面、
+       戰場直接不見），同理遊玩中擋下、暫停畫面放行 */
+    else if(state==='playing'&&(k==='f1'||k==='f3'||k==='f6'||k==='f7'||k==='f9'||k==='f10'||k==='f11'||k==='f12'))
+      e.preventDefault();
+    /* Shift+Esc 在 Chrome 是工作管理員（第 483 輪）：Esc 是暫停鍵、
+       Shift 是飛彈鍵，兩個最順手的鍵一起按到就跳出整片工作
+       管理員蓋住戰場。遊玩中擋下預設行為、照常當 Esc 暫停；
+       暫停畫面放行、照常當 Esc 繼續 */
+    else if(state==='playing'&&k==='escape'&&e.shiftKey)
       e.preventDefault();
     /* Backspace 在部分瀏覽器/內嵌環境是「上一頁」：遊玩中誤按直接
        離開遊戲整局不見（同滑鼠側鍵）。遊玩中擋下預設行為；
@@ -1356,9 +1551,9 @@ window.addEventListener('keydown',e=>{
     if(k==='enter'&&state!=='playing'){ suppressEnter=true; keys.enter=false; }
     return;
   }
-  /* Pause/Break 鍵同 P/Esc：戰鬥中暫停、暫停畫面繼續（repeat 已在
+  /* Pause/Break/PrintScreen 鍵同 P/Esc：戰鬥中暫停、暫停畫面繼續（repeat 已在
      上面擋掉，按住不會來回切換）；選單/結束畫面按它不開新局 */
-  if(k==='p'||k==='escape'||k==='pause'){ if(state==='playing')pauseGame(); else if(state==='paused')resumeGame(); }
+  if(k==='p'||k==='escape'||k==='pause'||k==='insert'||k==='delete'||k==='scrolllock'||k==='capslock'||k==='numlock'||k==='printscreen'){ if(state==='playing')pauseGame(); else if(state==='paused')resumeGame(); }
   if(k==='m') toggleMuted();
   /* 結束畫面按 R 直接再飛一次：鍵盤玩家墜落後直覺按 R 重開，
      原本完全沒反應、要改按空白/Enter 或伸手點按鈕。只在結束
@@ -1374,8 +1569,14 @@ window.addEventListener('keydown',e=>{
   /* Q/E 同理給 WASD 左手：E/Q 就在移動鍵正旁邊，不用離開 WASD
      伸手按 Shift/F；數字鍵盤大 + 與大 - 給右手放數字鍵盤的玩家。
      全部邊緣觸發（repeat 已在上面擋掉），按住不連發 */
-  if((k==='shift'||k==='f'||k==='x'||k==='o'||k==='q'||k==='e'||
-      k==='numpadadd'||k==='+'||k==='numpadsubtract')&&state==='playing') fireMissile();
+  if((k==='shift'||k==='f'||k==='g'||k==='h'||k==='x'||k==='v'||k==='n'||k==='o'||k==='q'||k==='e'||
+      k==='numpadadd'||k==='+'||k==='numpadsubtract'||
+      k==='numpadmultiply'||k==='*'||k==='numpaddivide'||k==='/'||
+      k==='quote'||k==="'"||k==='period'||k==='.'||
+      k==='digit2'||k==='2'||k==='digit4'||k==='4'||k==='digit6'||k==='6'||
+      k==='digit8'||k==='8'||k==='digit0'||k==='0'||
+      k==='equal'||k==='='||
+      k==='bracketright'||k===']')&&state==='playing') fireMissile();
   /* 空白鍵/Enter 在選單與結束畫面開始、暫停畫面繼續（按住射擊的重複觸發已在上面擋掉，不會誤開新局） */
   /* 但焦點在按鈕/連結上時（例如 Tab 到靜音鈕或回首頁），Enter 是要按那顆按鈕，不要同時開新局 */
   /* 焦點在按鈕/連結上時空白鍵是「按那顆按鈕」，但 keys[' '] 上面已經先設成 true，
@@ -2087,7 +2288,7 @@ function updateStep(dt){
   /* Enter 遊玩中按住也開機炮：數字鍵盤玩家右手在 8/2/4/6 旁邊就是
      NumpadEnter、方向鍵玩家右手旁邊也是 Enter，原本按下去完全沒反應。
      選單/暫停/結束畫面 Enter 照常開始/繼續（抑制邏輯見 suppressEnter） */
-  if((keys[' ']||keys.z||keys.u||keys.enter||mouse.down||touchFire||padFire)&&player.fireCd<=0&&!player.dead){
+  if((keys[' ']||keys.z||keys.c||keys.b||keys.t||keys.y||keys.u||keys.semicolon||keys.comma||keys.bracketleft||keys.backslash||keys.backquote||keys.digit1||keys.digit3||keys.digit5||keys.digit7||keys.digit9||keys.minus||keys.enter||mouse.down||touchFire||padFire)&&player.fireCd<=0&&!player.dead){
     fireCannon();
     /* 冷卻要把這一幀多等的時間扣回來（fireCd 已經是負的就加 0.11）：
        直接重設 0.11 的話，20fps 時每發要等 3 幀（0.15 秒），射速慢了近三成，
