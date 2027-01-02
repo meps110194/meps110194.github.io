@@ -20,6 +20,7 @@
     height:100dvh;
   }
   #game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+  body.playing #game{cursor:none} /* 遊玩中準星已畫在畫面上，滑鼠原生十字再疊上去會變兩個準星 */
   .hud{
     position:fixed;top:max(12px,env(safe-area-inset-top));left:0;right:0;
     display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
@@ -440,7 +441,7 @@ function resetGame(){
   Object.assign(player,{x:0,y:-0.15,vx:0,vy:0,roll:0,hp:100,invuln:0,
     fireCd:0,missileCd:0,missiles:MAXMISSILE,regen:0,dead:0,denyCd:0});
   enemies=[];bullets=[];ebullets=[];missiles=[];parts=[];pickups=[];floaters=[];
-  cannonSide=1;
+  cannonSide=1; missileSide=1;
   startWave(1);
   updateHUD();
 }
@@ -481,8 +482,12 @@ function spawnPickup(x,y,z){
     kind:Math.random()<repairChance?'repair':'missile',phase:rand(0,TAU)});
 }
 function explode(x,y,z,big){
-  if(parts.length>340) parts.splice(0,parts.length-340);
   const n=Math.round((big?46:26)*quality);
+  const ns0=Math.round((big?16:9)*quality), nk0=Math.round((big?10:6)*quality);
+  /* 先算這次要加幾顆、把最舊的清到加完也不超過 340：
+     只在超過時才清的話，一次大爆炸加 73 顆會衝到 413，上限等於沒設 */
+  const add=n+ns0+nk0+1;
+  if(parts.length+add>340) parts.splice(0,parts.length+add-340);
   for(let i=0;i<n;i++){
     const a=rand(0,TAU),sp=rand(0.2,1.5)*(big?1.4:1);
     parts.push({x,y,z,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,vz:rand(-160,60),
@@ -490,11 +495,11 @@ function explode(x,y,z,big){
       hue:Math.random()<0.6?'fire':'smoke'});
   }
   /* 火花碎片：細亮、飛得快；煙塵：大團、慢升，爆炸才有封面圖的層次 */
-  const ns=Math.round((big?16:9)*quality);
+  const ns=ns0;
   for(let i=0;i<ns;i++){ const a=rand(0,TAU),sp=rand(1.2,2.6);
     parts.push({x,y,z,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,vz:rand(-120,40),
       life:rand(.25,.6),max:.6,size:rand(1.2,2.2),hue:'spark'}); }
-  const nk=Math.round((big?10:6)*quality);
+  const nk=nk0;
   for(let i=0;i<nk;i++)
     parts.push({x:x+rand(-.06,.06),y:y+rand(-.04,.08),z,vx:rand(-.12,.12),vy:rand(.10,.30),vz:rand(-60,0),
       life:rand(.9,1.7),max:1.7,size:rand(5,9)*(big?1.5:1),hue:'smoke'});
@@ -599,6 +604,7 @@ function aimPoint(){
   const p=playerScreen(); return {x:p.x,y:p.y-H*0.16};
 }
 let cannonSide=1; /* 機炮左右交替要用自己的計數：看 bullets.length 的話子彈一被移除就會連續同一邊射 */
+let missileSide=1; /* 飛彈左右翼發射同理要用自己的計數，不要看 missiles.length */
 function fireCannon(){
   const aim=aimPoint();
   /* 匯聚深度跟著準星附近的敵機：固定 620 時，近距離敵機就算準星正對，
@@ -619,11 +625,12 @@ function fireCannon(){
     vy:(target.y-by)/t+rand(-0.03,0.03), vz:950});
   sShoot();
 }
-function lockTarget(){
-  /* 鎖定最接近準星、且在前方夠近的敵機；沒有就鎖最近的 */
+function lockTarget(minZ){
+  /* 鎖定最接近準星、且在前方夠近的敵機；沒有就鎖最近的。
+     minZ 給飛行中的飛彈用：只鎖還在飛彈前方的敵機，不要回頭鎖身後的 */
   const aim=aimPoint(); let bestE=null,bestD=1e9;
   for(const e of enemies){
-    if(e.dead||e.z<40||e.z>1150) continue;
+    if(e.dead||e.z<Math.max(40,minZ||40)||e.z>1150) continue;
     const p=project(e.x,e.y,e.z);
     const d=Math.hypot(p.x-aim.x,p.y-aim.y)+e.z*0.12;
     if(d<bestD){bestD=d;bestE=e;}
@@ -642,8 +649,9 @@ function fireMissile(){
   const target=lockTarget();
   if(!target){ toast('沒有可鎖定的敵機'); return; }
   player.missiles--; player.missileCd=0.9;
-  missiles.push({x:player.x+(missiles.length%2?0.2:-0.2),y:player.y-0.08,z:8,
+  missiles.push({x:player.x+missileSide*0.2,y:player.y-0.08,z:8,
     vx:0,vy:-0.4,vz:260,target,life:6,trail:0});
+  missileSide*=-1;
   sLock(); setTimeout(sMissile,90);
   updateHUD();
 }
@@ -848,7 +856,8 @@ function update(dt){
   /* 追蹤飛彈 */
   for(const m of missiles){
     m.life-=dt; m.trail-=dt;
-    if(!m.target||m.target.dead) m.target=lockTarget(); /* 目標先被打掉就重新鎖定，不要浪費飛彈 */
+    /* 目標先被打掉、或飛彈已經超過去（目標在身後）就重新鎖定前方的敵機，不要直直飛走浪費一枚 */
+    if(!m.target||m.target.dead||m.target.z<m.z-60) m.target=lockTarget(m.z+40);
     const t=m.target;
     if(t&&!t.dead){
       const dx=t.x-m.x,dy=t.y-m.y,dz=t.z-m.z;
@@ -1027,7 +1036,10 @@ function drawCloud(c){
   const p=project(c.x,c.y,c.z);
   if(p.x<-W*0.4||p.x>W*1.4||p.y<-H*0.3||p.y>H*1.2) return;
   const w=c.w*W*0.40*p.s, h=w*0.26;
-  const alpha=clamp(p.s*1.5,0.10,0.85);
+  /* 雲飛到很近（z<200）時逐漸淡出：不然一團半個畫面寬、濃度 0.85 的雲
+     會把敵機和子彈全蓋住，像穿雲時眼前一片白、什麼都看不到 */
+  const alpha=clamp(p.s*1.5,0.10,0.85)*clamp(c.z/200,0,1);
+  if(alpha<0.02) return;
   const fog=clamp(c.z/1400,0,1); /* 遠雲被空氣透視霧化，往夕陽色靠 */
   ctx.save(); ctx.translate(p.x,p.y);
   const lobes=quality<0.8?4:6;
