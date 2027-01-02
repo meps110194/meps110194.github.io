@@ -1818,7 +1818,87 @@ const KEY_CODES={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyP:'p',KeyM:'m',
   HeadphoneModeToggle:'headphonemodetoggle',
   ControllerModeToggle:'controllermodetoggle',
   TouchModeToggle:'touchmodetoggle',
-  StylusModeToggle:'stylusmodetoggle'};
+  StylusModeToggle:'stylusmodetoggle',
+  /* 平板模式/筆電模式/桌機模式/VR 模式/AR 模式專用鍵
+     （第 681–685 輪）：TabletModeToggle/LaptopModeToggle/
+     DesktopModeToggle/VrModeToggle/ArModeToggle
+     實體鍵遊玩中誤按會跳系統設定面板蓋住戰場、
+     甚至切換平板/筆電/桌機/VR/AR 模式改變系統行為，
+     焦點被搶走，敵機照樣開火，同 StylusModeToggle。
+     對到 tabletmodetoggle/laptopmodetoggle/
+     desktopmodetoggle/vrmodetoggle/armodetoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  TabletModeToggle:'tabletmodetoggle',
+  LaptopModeToggle:'laptopmodetoggle',
+  DesktopModeToggle:'desktopmodetoggle',
+  VrModeToggle:'vrmodetoggle',
+  ArModeToggle:'armodetoggle',
+  /* MR 模式/XR 模式/底座模式/掌機模式/主機模式專用鍵
+     （第 686–690 輪）：MrModeToggle/XrModeToggle/
+     DockModeToggle/HandheldModeToggle/ConsoleModeToggle
+     實體鍵遊玩中誤按會跳系統設定面板蓋住戰場、
+     甚至切換 MR/XR/底座/掌機/主機模式改變系統行為，
+     焦點被搶走，敵機照樣開火，同 ArModeToggle。
+     對到 mrmodetoggle/xrmodetoggle/
+     dockmodetoggle/handheldmodetoggle/consolemodetoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  MrModeToggle:'mrmodetoggle',
+  XrModeToggle:'xrmodetoggle',
+  DockModeToggle:'dockmodetoggle',
+  HandheldModeToggle:'handheldmodetoggle',
+  ConsoleModeToggle:'consolemodetoggle',
+  /* 電視模式/螢幕模式/投影模式/鏡像模式/延伸模式專用鍵
+     （第 691–695 輪）：TvModeToggle/MonitorModeToggle/
+     ProjectorModeToggle/MirrorModeToggle/ExtendModeToggle
+     實體鍵遊玩中誤按會跳系統設定面板蓋住戰場、
+     甚至切換電視/螢幕/投影/鏡像/延伸顯示模式改變畫面，
+     焦點被搶走，敵機照樣開火，同 ConsoleModeToggle。
+     對到 tvmodetoggle/monitormodetoggle/
+     projectormodetoggle/mirrormodetoggle/extendmodetoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  TvModeToggle:'tvmodetoggle',
+  MonitorModeToggle:'monitormodetoggle',
+  ProjectorModeToggle:'projectormodetoggle',
+  MirrorModeToggle:'mirrormodetoggle',
+  ExtendModeToggle:'extendmodetoggle',
+  /* 複製顯示/第二螢幕/無線顯示/投放/分享畫面專用鍵
+     （第 696–700 輪）：DuplicateModeToggle/SecondScreenToggle/
+     WirelessDisplayToggle/CastModeToggle/ShareScreenToggle
+     實體鍵遊玩中誤按會跳系統設定面板蓋住戰場、
+     甚至切換複製/第二螢幕/無線/投放/分享顯示改變畫面，
+     焦點被搶走，敵機照樣開火，同 ExtendModeToggle。
+     對到 duplicatemodetoggle/secondscreentoggle/
+     wirelessdisplaytoggle/castmodetoggle/sharescreentoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  DuplicateModeToggle:'duplicatemodetoggle',
+  SecondScreenToggle:'secondscreentoggle',
+  WirelessDisplayToggle:'wirelessdisplaytoggle',
+  CastModeToggle:'castmodetoggle',
+  ShareScreenToggle:'sharescreentoggle',
+  /* 簡報模式/錄影/直播模式/螢幕分享/AirPlay 投放專用鍵
+     （第 701–705 輪）：PresentationModeToggle/RecordingToggle/
+     StreamModeToggle/ScreenShareToggle/AirPlayToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換簡報/錄影/直播/螢幕分享/AirPlay 投放改變畫面，
+     焦點被搶走，敵機照樣開火，同 ShareScreenToggle。
+     對到 presentationmodetoggle/recordingtoggle/
+     streammodetoggle/screensharetoggle/airplaytoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  PresentationModeToggle:'presentationmodetoggle',
+  RecordingToggle:'recordingtoggle',
+  StreamModeToggle:'streammodetoggle',
+  ScreenShareToggle:'screensharetoggle',
+  AirPlayToggle:'airplaytoggle'};
 const keyName=e=>KEY_CODES[e.code]||(e.key||'').toLowerCase();
 window.addEventListener('keydown',e=>{
   /* 輸入法組字中（注音/拼音選字）的按鍵是給輸入法的：按空白選字不要開火/開新局、
@@ -2315,6 +2395,56 @@ window.addEventListener('keydown',e=>{
     else if(state==='playing'&&(k==='speakermodetoggle'||
       k==='headphonemodetoggle'||k==='controllermodetoggle'||
       k==='touchmodetoggle'||k==='stylusmodetoggle'))
+      e.preventDefault();
+    /* TabletModeToggle/LaptopModeToggle/DesktopModeToggle/
+       VrModeToggle/ArModeToggle 專用鍵
+       （第 681–685 輪）：遊玩中誤按跳系統設定
+       面板蓋住戰場、或切換平板/筆電/桌機/VR/AR
+       模式改變系統行為、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='tabletmodetoggle'||
+      k==='laptopmodetoggle'||k==='desktopmodetoggle'||
+      k==='vrmodetoggle'||k==='armodetoggle'))
+      e.preventDefault();
+    /* MrModeToggle/XrModeToggle/DockModeToggle/
+       HandheldModeToggle/ConsoleModeToggle 專用鍵
+       （第 686–690 輪）：遊玩中誤按跳系統設定
+       面板蓋住戰場、或切換 MR/XR/底座/掌機/主機
+       模式改變系統行為、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='mrmodetoggle'||
+      k==='xrmodetoggle'||k==='dockmodetoggle'||
+      k==='handheldmodetoggle'||k==='consolemodetoggle'))
+      e.preventDefault();
+    /* TvModeToggle/MonitorModeToggle/ProjectorModeToggle/
+       MirrorModeToggle/ExtendModeToggle 專用鍵
+       （第 691–695 輪）：遊玩中誤按跳系統設定
+       面板蓋住戰場、或切換電視/螢幕/投影/鏡像/延伸
+       顯示模式改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='tvmodetoggle'||
+      k==='monitormodetoggle'||k==='projectormodetoggle'||
+      k==='mirrormodetoggle'||k==='extendmodetoggle'))
+      e.preventDefault();
+    /* DuplicateModeToggle/SecondScreenToggle/WirelessDisplayToggle/
+       CastModeToggle/ShareScreenToggle 專用鍵
+       （第 696–700 輪）：遊玩中誤按跳系統設定
+       面板蓋住戰場、或切換複製/第二螢幕/無線/投放/分享
+       顯示改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='duplicatemodetoggle'||
+      k==='secondscreentoggle'||k==='wirelessdisplaytoggle'||
+      k==='castmodetoggle'||k==='sharescreentoggle'))
+      e.preventDefault();
+    /* PresentationModeToggle/RecordingToggle/StreamModeToggle/
+       ScreenShareToggle/AirPlayToggle 專用鍵
+       （第 701–705 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換簡報/錄影/直播/螢幕分享/AirPlay
+       投放改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='presentationmodetoggle'||
+      k==='recordingtoggle'||k==='streammodetoggle'||
+      k==='screensharetoggle'||k==='airplaytoggle'))
       e.preventDefault();
     /* Menu 鍵（ContextMenu，就在右 Ctrl 旁邊）遊玩中誤按會跳出
        右鍵選單蓋住戰場、焦點被搶走，敵機照樣開火（canvas 的
