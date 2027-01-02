@@ -175,6 +175,10 @@
     .how span{font-size:13px;padding:6px 11px}
   }
   /* 矮螢幕（手機橫放、視窗拉扁）：選單卡片壓縮，開始按鈕不要被擠到畫面外還要捲動才看得到 */
+  /* 減少動態也要管 CSS：HP 條與提示的淡入淡出過渡一樣會動，怕暈的人開了減少動態就直接切換 */
+  @media (prefers-reduced-motion:reduce){
+    .bar i,#toast{transition:none}
+  }
   @media (max-height:520px){
     .card{padding:16px 20px 14px}
     h1{font-size:32px;margin:4px 0 2px}
@@ -368,7 +372,9 @@ const store={
 let AC=null, muted=store.get('aircombat-muted')==='1';
 function audio(){
   if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
-  if(AC&&AC.state==='suspended') AC.resume();
+  /* 不只 suspended：手機來電/切到其他 App 後 AudioContext 會變 interrupted，
+     只處理 suspended 的話回來就一直沒聲音、要重新整理頁面才好 */
+  if(AC&&AC.state!=='running'&&AC.state!=='closed') AC.resume();
   return AC;
 }
 function tone(freq,dur,type,vol,slideTo){
@@ -439,7 +445,11 @@ function project(x,y,z){
   };
 }
 function playerScreen(){
-  return { x:W/2+player.x*W*0.34, y:H*0.66-player.y*H*0.34 };
+  /* 戰機中心夾在機翼不被切掉的範圍：貼到最邊時翼尖會衝出畫面外
+     （手機直放實測翼尖到 473、畫面寬只有 390），整架飛機少一邊翅膀 */
+  const wing=Math.min(W,H)*0.30*1.05;
+  return { x:clamp(W/2+player.x*W*0.34,wing,Math.max(wing,W-wing)),
+           y:H*0.66-player.y*H*0.34 };
 }
 /* 螢幕點 → z 深度處的世界座標（瞄準用） */
 function unproject(sx,sy,z){
@@ -479,7 +489,7 @@ function resetGame(){
   Object.assign(player,{x:0,y:-0.15,vx:0,vy:0,roll:0,hp:100,invuln:0,
     fireCd:0,missileCd:0,missiles:MAXMISSILE,regen:0,dead:0,denyCd:0});
   enemies=[];bullets=[];ebullets=[];missiles=[];parts=[];pickups=[];floaters=[];
-  cannonSide=1; missileSide=1;
+  cannonSide=1; missileSide=1; lockedEnemy=null;
   startWave(1);
   updateHUD();
 }
@@ -527,7 +537,9 @@ function spawnPickup(x,y,z){
   let repairChance=0.45;
   if(player.hp<=40) repairChance=0.75;
   else if(player.missiles<=1) repairChance=0.20;
-  pickups.push({x:clamp(x,-1.1,1.1),y:clamp(y,-0.8,0.9),z,
+  /* 補給至少在 z=220 出現：近距離擊落敵機時補給在身邊生成，
+     以 150 的速度 0.2 秒就飛過去，玩家根本來不及去接、等於沒掉 */
+  pickups.push({x:clamp(x,-1.1,1.1),y:clamp(y,-0.8,0.9),z:Math.max(z,220),
     kind:Math.random()<repairChance?'repair':'missile',phase:rand(0,TAU)});
 }
 function explode(x,y,z,big){
@@ -555,6 +567,9 @@ function explode(x,y,z,big){
   parts.push({x,y,z,vx:0,vy:0,vz:0,life:.30,max:.30,size:big?104:66,hue:'flash'});
 }
 function floater(x,y,z,text,color){
+  /* 浮字也要有上限（同粒子 340 的道理）：連環擊落＋擦彈＋連擊一起跳，
+     幾十個字疊在同一區互相蓋住、什麼都看不清；滿了先清最舊的 */
+  if(floaters.length>=14) floaters.splice(0,floaters.length-13);
   floaters.push({x,y,z,text,color:color||'#e3c47f',life:1.1});
 }
 
@@ -564,6 +579,9 @@ let mouse={x:innerWidth/2,y:innerHeight*0.4,down:false,active:false,lastMove:-9}
 let touchMove=null,touchFire=false;
 const canvasTouches=new Map(); /* 在畫布上按著的手指：拖曳指放開時切到還按著的另一指，不要突然中斷 */
 window.addEventListener('keydown',e=>{
+  /* Ctrl/Cmd/Alt 組合鍵是瀏覽器/系統快捷鍵（Ctrl+P 列印、Ctrl+F 尋找、Ctrl+M 等），
+     不要同時觸發暫停/飛彈/靜音；Shift 本身是飛彈鍵、Shift+F 也要能射，所以不擋 shift */
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
   const k=e.key.toLowerCase();
   if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k)) e.preventDefault();
   keys[k]=true;
@@ -631,6 +649,7 @@ const endTouch=e=>{
 };
 canvas.addEventListener('touchend',endTouch);
 canvas.addEventListener('touchcancel',endTouch);
+const holdResets=[]; /* 每顆按住鈕的內部狀態重置：失焦時 touchend 可能收不到，殘留的手指紀錄會讓之後放開還停不下來 */
 function bindHold(id,on,off){
   const el=$(id);
   /* 記住按在這顆按鈕上的每一指：兩指都按著射擊時放開一指，
@@ -649,6 +668,7 @@ function bindHold(id,on,off){
   const endMouse=()=>{ if(mouseHeld){ mouseHeld=false; release(); } };
   el.addEventListener('mouseup',endMouse);
   el.addEventListener('mouseleave',endMouse);
+  holdResets.push(()=>{ touches.clear(); mouseHeld=false; });
 }
 bindHold('tfire',()=>{touchFire=true;},()=>{touchFire=false;});
 bindHold('tmissile',()=>{ if(state==='playing')fireMissile(); });
@@ -656,6 +676,7 @@ bindHold('tmissile',()=>{ if(state==='playing')fireMissile(); });
 function clearInputs(){
   for(const k in keys) keys[k]=false;
   mouse.down=false; touchFire=false; touchMove=null; canvasTouches.clear();
+  for(const r of holdResets) r(); /* 觸控射擊/飛彈鈕內部按住紀錄一併清掉，不要殘留假手指 */
 }
 /* 失焦（點到其他視窗/Alt+Tab）也要自動暫停，不然回來時戰機已被打爆 */
 window.addEventListener('blur',()=>{ clearInputs(); if(state==='playing') pauseGame(); });
@@ -695,10 +716,11 @@ function fireCannon(){
     vy:(target.y-by)/t+rand(-0.03,0.03), vz:950});
   sShoot();
 }
+let lockedEnemy=null; /* 目前鎖定框鎖的那架：兩架差不多近時不要每幀換來換去、鎖定框亂跳 */
 function lockTarget(minZ){
   /* 鎖定最接近準星、且在前方夠近的敵機；沒有就鎖最近的。
      minZ 給飛行中的飛彈用：只鎖還在飛彈前方的敵機，不要回頭鎖身後的 */
-  const aim=aimPoint(); let bestE=null,bestD=1e9;
+  const aim=aimPoint(); let bestE=null,bestD=1e9,curD=1e9;
   for(const e of enemies){
     if(e.dead||e.z<Math.max(40,minZ||40)||e.z>1150) continue;
     const p=project(e.x,e.y,e.z);
@@ -706,7 +728,14 @@ function lockTarget(minZ){
        鎖定框看不到、飛彈射出去也多半追不上，等於浪費一枚 */
     if(p.x<-60||p.x>W+60||p.y<-60||p.y>H+60) continue;
     const d=Math.hypot(p.x-aim.x,p.y-aim.y)+e.z*0.12;
+    if(e===lockedEnemy) curD=d;
     if(d<bestD){bestD=d;bestE=e;}
+  }
+  /* 飛彈飛行中重新鎖定（minZ）不吃遲滯、直接鎖最佳；平常鎖定框則保留目前那架，
+     除非另一架明顯更接近準星（差 60 以上）才換，鎖定框不要在兩架之間閃爍 */
+  if(!minZ){
+    if(lockedEnemy&&curD<1e9&&curD<=bestD+60) return lockedEnemy;
+    lockedEnemy=bestE;
   }
   return bestE;
 }
@@ -1196,6 +1225,9 @@ function drawEnemy(e){
   const p=project(e.x,e.y,e.z);
   const s=Math.min(W,H)*0.30*p.s*(e.r/0.17);
   if(s<2) return;
+  /* 整架都在畫面外就不要畫：玩家貼一邊、敵機在另一邊近距離時投影在畫面外，
+     照樣畫十幾個多邊形只是白吃效能（血條同理在下面一起跳過） */
+  if(p.x<-s*1.6||p.x>W+s*1.6||p.y<-s*1.6||p.y>H+s*1.6) return;
   const pal=ENEMY_PAL[e.type];
   ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(e.bank);
   ctx.globalAlpha=clamp(1.18-e.z/1500,0.45,1); /* 空氣透視：遠機融入夕陽霧氣 */
@@ -1246,7 +1278,9 @@ function drawEnemy(e){
   if(e.charging){ /* 蓄力閃光：機頭兩側亮起紅光並快速脈動（怕暈/減少動態時改穩定亮著，不閃） */
     const pulse=REDUCED?0.9:0.55+0.45*Math.sin(time*34);
     ctx.fillStyle='rgba(190,74,64,'+(0.85*pulse)+')';
-    ctx.shadowColor='#9e3f38'; ctx.shadowBlur=16*pulse;
+    /* 自動畫質降到低檔時連 shadowBlur 一起關：陰影模糊是 Canvas 最吃效能的效果之一，
+       都已經卡到降畫質了還每幀算好幾處模糊，只會更卡（全檔陰影處皆同） */
+    ctx.shadowColor='#9e3f38'; ctx.shadowBlur=quality<0.8?0:(16*pulse);
     for(const dir of[-1,1]){
       ctx.beginPath(); ctx.ellipse(dir*0.30*s,0.30*s,0.055*s,0.085*s,0,0,TAU); ctx.fill();
     }
@@ -1339,7 +1373,7 @@ function drawPlayer(){
       const fl=(0.42+Math.random()*0.20)*s;
       /* 外層藍焰光暈（漸層在 resize 快取，長度隨機只改形狀） */
       ctx.save();
-      ctx.shadowColor='rgba(90,160,255,.8)'; ctx.shadowBlur=s*0.10;
+      ctx.shadowColor='rgba(90,160,255,.8)'; ctx.shadowBlur=quality<0.8?0:(s*0.10);
       poly([[dir*0.09*s-0.052*s,0.60*s],[dir*0.09*s+0.052*s,0.60*s],
             [dir*0.09*s,0.60*s+fl]],flameGrad);
       ctx.restore();
@@ -1364,6 +1398,7 @@ function drawPlayer(){
 }
 function drawTracer(b,color,width){
   const p1=project(b.x,b.y,b.z);
+  if(p1.x<-40||p1.x>W+40||p1.y<-40||p1.y>H+40) return; /* 畫面外的曳光不要畫，白吃效能 */
   const p2=project(b.x-b.vx*0.045,b.y-b.vy*0.045,b.z-b.vz*0.045);
   ctx.lineCap='round';
   /* 外層光暈 */
@@ -1381,8 +1416,9 @@ function drawPickup(p){
   const pr=project(p.x,p.y+Math.sin(p.phase)*0.05,p.z);
   const s=Math.min(W,H)*0.16*pr.s;
   if(s<3)return;
+  if(pr.x<-s||pr.x>W+s||pr.y<-s||pr.y>H+s)return; /* 畫面外的補給不要畫 */
   ctx.save(); ctx.translate(pr.x,pr.y);
-  ctx.shadowColor=p.kind==='missile'?'#c9a45c':'#8f9a72'; ctx.shadowBlur=10*pr.s;
+  ctx.shadowColor=p.kind==='missile'?'#c9a45c':'#8f9a72'; ctx.shadowBlur=quality<0.8?0:(10*pr.s);
   ctx.fillStyle='rgba(7,17,34,.92)';
   ctx.strokeStyle=p.kind==='missile'?'#c9a45c':'#8f9a72'; ctx.lineWidth=Math.max(1.5,3*pr.s);
   const r=s*0.52;
@@ -1413,7 +1449,7 @@ function drawWorld(){
     ctx.save(); ctx.translate(p.x,p.y); ctx.scale(p.s,p.s);
     /* 飛彈尾焰：白熱芯＋橘焰，拖著封面那種火尾（漸層 resize 快取，不要每枚每幀重建） */
     const mfl=s*(1.5+Math.random()*0.7);
-    ctx.shadowColor='rgba(255,160,70,.9)'; ctx.shadowBlur=12*p.s;
+    ctx.shadowColor='rgba(255,160,70,.9)'; ctx.shadowBlur=quality<0.8?0:(12*p.s);
     poly([[-s*0.20,s*0.7],[s*0.20,s*0.7],[0,s*0.7+mfl]],missileFlameGrad);
     ctx.shadowBlur=0;
     poly([[0,-s],[s*0.28,s*0.5],[s*0.62,s*0.95],[s*0.18,s*0.8],
@@ -1488,7 +1524,7 @@ function drawWorld(){
     ctx.globalAlpha=clamp(f.life,0,1);
     ctx.font='700 '+Math.max(14,30*p.s)+'px "Noto Sans TC",sans-serif';
     ctx.fillStyle=f.color;
-    ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=6;
+    ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=quality<0.8?0:(6);
     ctx.fillText(f.text,p.x,p.y);
     ctx.shadowBlur=0;
   }
@@ -1537,7 +1573,7 @@ function drawWorld(){
       const cx=clamp(aim.x,52,W-52), cy=Math.min(aim.y+48,H-92);
       ctx.font='700 15px "Noto Sans TC",sans-serif';
       ctx.fillStyle='#e3c47f';
-      ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=6;
+      ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=quality<0.8?0:(6);
       ctx.fillText('連擊 x'+combo,cx,cy);
       ctx.shadowBlur=0;
       ctx.fillStyle='rgba(255,255,255,.22)';
