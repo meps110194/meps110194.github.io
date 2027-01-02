@@ -94,12 +94,12 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   <script>/* homepage-round56：文字大小繪製前先套用（Alt+=/Alt+- 調整、Alt+0 還原，
      設定存本機；不要追蹤訊號時不讀不存）。先套用避免載入後文字跳一次大小。 */
   try{var hp56opt=navigator.globalPrivacyControl===true||navigator.doNotTrack==="1"||window.doNotTrack==="1";if(!hp56opt){var hp56v=parseInt(localStorage.getItem("homepage56-text-scale"),10);if([90,100,110,120,130].indexOf(hp56v)>-1&&hp56v!==100)document.documentElement.style.fontSize=hp56v+"%"}}catch(e){}</script>
-  <link rel="stylesheet" href="homepage-style.css?v=425">
+  <link rel="stylesheet" href="homepage-style.css?v=430">
   <script>/* homepage-round42：樣式表是全站唯一排版來源，網路抖一下載入失敗
      整頁就沒排版；失敗時自動重試一次（加參數避開壞快取），再失敗就
      標記 class，靠上方首繪底色維持可讀。離線單檔樣式已內嵌、無此連結，
      本 script 直接略過。 */
-  (function(){var l=document.getElementById("homepage-css");if(!l)return;var retried=false;l.addEventListener("error",function(){if(retried){document.documentElement.classList.add("homepage-css-failed");return}retried=true;l.setAttribute("href","assets/portfolio.css?v=20270101ny&r=1")})})();</script>
+  (function(){var l=document.getElementById("homepage-css");if(!l)return;var retried=false;l.addEventListener("error",function(){if(retried){document.documentElement.classList.add("homepage-css-failed");return}retried=true;l.setAttribute("href","assets/portfolio.css?v=20270101od&r=1")})})();</script>
   <noscript><style>.home-live-stats,.live-band,.bento-filter,.project-view{display:none!important}</style></noscript>
   <title>Polik 專案展示｜教學、創作與系統工具總覽</title>
   <meta property="og:type" content="website">
@@ -311,7 +311,7 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   <!-- homepage-round46：defer 腳本依文件順序執行，原本統計腳本排在 fx.js 前面，
        統計腳本下載慢時會擋住已下載好的 fx.js（搜尋、主題、篩選、星系）執行；
        改 fx.js 先行、統計殿後，數字晚幾毫秒出現不影響閱讀，互動先可用。 -->
-  <script src="homepage-script-3.js?v=425"></script>
+  <script src="homepage-script-3.js?v=430"></script>
   <script>
 (() => {
   'use strict';
@@ -3413,7 +3413,7 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   addEventListener("orientationchange", onResize);
 })();
 </script>
-<script src="homepage-script-1.js?v=425"></script>
+<script src="homepage-script-1.js?v=430"></script>
 <script>/* homepage-round55：教室投影全螢幕
    首頁常被老師投影到教室大螢幕，但原本沒有全螢幕入口，只能靠
    瀏覽器選單（F11 在部分筆電要加 Fn、iPad Safari 沒有），投影中
@@ -262978,7 +262978,7 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
 
 
 </script>
-<script src="homepage-script-2.js?v=425"></script>
+<script src="homepage-script-2.js?v=430"></script>
 <script>/* homepage-round281：課堂九分位距比
    接續百分位距系列，這一輪換九分
    位距：每組殘差排好，九分之八
@@ -451609,7 +451609,7 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   patchFoot();
 })();
 </script>
-<script src="homepage-script-38.js?v=425"></script>
+<script src="homepage-script-42.js?v=430"></script>
 <script>/* homepage-round366：課堂九十五分位距比
    接續分位距系列，這一輪換九十五
    分位距：每組殘差排好，九十五
@@ -460590,7 +460590,7 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   patchFoot();
 })();
 </script>
-<script src="homepage-script-41.js?v=425"></script>
+<script src="homepage-script-46.js?v=430"></script>
 <script>/* homepage-round371：課堂一百零一分位距比
    接續分位距系列，這一輪換九十八
    分位距：每組殘差排好，九十八
@@ -489763,7 +489763,7 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   patchFoot();
 })();
 </script>
-<script src="homepage-script-32.js?v=425"></script>
+<script src="homepage-script-36.js?v=430"></script>
 <script>/* homepage-round385：課堂一百一十五分位距比
    接續分位距系列，這一輪換一百一十五
    分位距：每組殘差排好，一百一十五
@@ -494252,7 +494252,7 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   patchFoot();
 })();
 </script>
-<script src="homepage-script-40.js?v=425"></script>
+<script src="homepage-script-44.js?v=430"></script>
 <script>/* homepage-round388：課堂一百一十八分位距比
    接續分位距系列，這一輪換一百一十八
    分位距：每組殘差排好，一百一十八
@@ -496497,7 +496497,7 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   patchFoot();
 })();
 </script>
-<script src="homepage-script-43.js?v=425"></script>
+<script src="homepage-script-48.js?v=430"></script>
 <script>/* homepage-round390：課堂一百二十分位距比
    接續分位距系列，這一輪換一百二十
    分位距：每組殘差排好，一百二十
@@ -498742,44 +498742,44 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   patchFoot();
 })();
 </script>
-<script src="homepage-script-39.js?v=425"></script>
-<script src="homepage-script-37.js?v=425"></script>
-<script src="homepage-script-35.js?v=425"></script>
-<script src="homepage-script-10.js?v=425"></script>
-<script src="homepage-script-27.js?v=425"></script>
-<script src="homepage-script-33.js?v=425"></script>
-<script src="homepage-script-21.js?v=425"></script>
-<script src="homepage-script-28.js?v=425"></script>
+<script src="homepage-script-43.js?v=430"></script>
+<script src="homepage-script-41.js?v=430"></script>
+<script src="homepage-script-39.js?v=430"></script>
+<script src="homepage-script-13.js?v=430"></script>
+<script src="homepage-script-31.js?v=430"></script>
+<script src="homepage-script-37.js?v=430"></script>
+<script src="homepage-script-25.js?v=430"></script>
+<script src="homepage-script-32.js?v=430"></script>
 
-<script src="homepage-script-24.js?v=425"></script>
+<script src="homepage-script-28.js?v=430"></script>
 
-<script src="homepage-script-42.js?v=425"></script>
+<script src="homepage-script-47.js?v=430"></script>
 
 
-<script src="homepage-script-36.js?v=425"></script>
-<script src="homepage-script-31.js?v=425"></script>
+<script src="homepage-script-40.js?v=430"></script>
+<script src="homepage-script-35.js?v=430"></script>
 
-<script src="homepage-script-30.js?v=425"></script>
+<script src="homepage-script-34.js?v=430"></script>
 
-<script src="homepage-script-9.js?v=425"></script>
+<script src="homepage-script-11.js?v=430"></script>
 
-<script src="homepage-script-13.js?v=425"></script>
+<script src="homepage-script-16.js?v=430"></script>
 
 
-<script src="homepage-script-29.js?v=425"></script>
+<script src="homepage-script-33.js?v=430"></script>
 
 
-<script src="homepage-script-16.js?v=425"></script>
+<script src="homepage-script-20.js?v=430"></script>
 
 
 
 
-<script src="homepage-script-25.js?v=425"></script>
+<script src="homepage-script-29.js?v=430"></script>
 
 
 
 
-<script src="homepage-script-22.js?v=425"></script>
+<script src="homepage-script-26.js?v=430"></script>
 
 
 
@@ -498789,7 +498789,7 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
 
 
 
-<script src="homepage-script-34.js?v=425"></script>
+<script src="homepage-script-38.js?v=430"></script>
 
 
 
@@ -498799,7 +498799,7 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
 
 
 
-<script src="homepage-script-23.js?v=425"></script>
+<script src="homepage-script-27.js?v=430"></script>
 
 
 
@@ -498810,7 +498810,7 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
 
 
 
-<script src="homepage-script-20.js?v=425"></script>
+<script src="homepage-script-24.js?v=430"></script>
 
 
 
@@ -498820,50 +498820,60 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
 
 
 
-<script src="homepage-script-18.js?v=425"></script>
+<script src="homepage-script-22.js?v=430"></script>
 
 
 
 
 
-<script src="homepage-script-7.js?v=425"></script>
+<script src="homepage-script-8.js?v=430"></script>
 
 
 
 
-<script src="homepage-script-6.js?v=425"></script>
+<script src="homepage-script-6.js?v=430"></script>
 
 
 
 
-<script src="homepage-script-17.js?v=425"></script>
+<script src="homepage-script-21.js?v=430"></script>
 
 
 
-<script src="homepage-script-11.js?v=425"></script>
+<script src="homepage-script-14.js?v=430"></script>
 
 
 
 
-<script src="homepage-script-12.js?v=425"></script>
+<script src="homepage-script-15.js?v=430"></script>
 
 
 
-<script src="homepage-script-8.js?v=425"></script>
+<script src="homepage-script-10.js?v=430"></script>
 
-<script src="homepage-script-26.js?v=425"></script>
+<script src="homepage-script-30.js?v=430"></script>
 
 
-<script src="homepage-script-19.js?v=425"></script>
+<script src="homepage-script-23.js?v=430"></script>
 
 
 
-<script src="homepage-script-15.js?v=425"></script>
-<script src="homepage-script-14.js?v=425"></script>
+<script src="homepage-script-19.js?v=430"></script>
+<script src="homepage-script-18.js?v=430"></script>
 
-<script src="homepage-script-5.js?v=425"></script>
+<script src="homepage-script-5.js?v=430"></script>
 
-<script src="homepage-script-4.js?v=425"></script>
+<script src="homepage-script-4.js?v=430"></script>
+
+<script src="homepage-script-17.js?v=430"></script>
+
+<script src="homepage-script-7.js?v=430"></script>
+
+<script src="homepage-script-12.js?v=430"></script>
+
+<script src="homepage-script-9.js?v=430"></script>
+
+<script src="homepage-script-45.js?v=430"></script>
 
 </body>
 
