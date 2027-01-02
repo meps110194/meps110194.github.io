@@ -8,7 +8,7 @@
 <style>
   :root{
     --ink:#eef4ff; --muted:#a9bce0; --gold:#f2c14e; --cyan:#38e1ff; --red:#ff5d6c;
-    --panel:rgba(8,18,40,.82); --line:rgba(242,193,78,.55);
+    --panel:rgba(8,18,40,.90); --line:rgba(242,193,78,.55);
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%}
@@ -26,7 +26,7 @@
   .stats{display:flex;gap:10px;flex-wrap:wrap;max-width:calc(100vw - 140px)}
   .stat{
     background:var(--panel);border:1px solid var(--line);border-radius:14px;
-    padding:8px 14px;min-width:92px;backdrop-filter:blur(6px);
+    padding:8px 14px;min-width:92px;
   }
   .stat small{display:block;color:var(--muted);font-size:12px;letter-spacing:.12em}
   .stat b{font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums}
@@ -84,7 +84,7 @@
   .card{
     max-width:600px;width:100%;text-align:center;background:var(--panel);
     border:1px solid var(--line);border-radius:24px;padding:32px 30px 28px;
-    box-shadow:0 24px 60px rgba(0,0,0,.6);backdrop-filter:blur(8px);margin:auto;
+    box-shadow:0 24px 60px rgba(0,0,0,.6);margin:auto;
   }
   .kicker{color:var(--cyan);letter-spacing:.35em;font-size:13px;font-weight:700}
   h1{
@@ -118,12 +118,19 @@
   }
   #toast.show{opacity:1}
   @media (max-width:640px){
-    .stats{max-width:calc(100vw - 124px);gap:7px}
-    .stat{min-width:72px;padding:6px 10px;border-radius:11px}
-    .stat b{font-size:18px}
-    .stat small{font-size:11px}
-    #missiles{font-size:14px}
-    .labbtn{height:48px;padding:0 14px;font-size:15px}
+    .hud{padding:0 10px;gap:8px}
+    .stats{max-width:calc(100vw - 108px);flex:1;display:grid;gap:5px;
+      grid-template-columns:1.05fr .62fr 1.15fr 1.18fr}
+    .stat{min-width:0;padding:5px 8px;border-radius:11px}
+    .stat b{font-size:17px}
+    .stat small{font-size:11px;letter-spacing:.04em;white-space:nowrap}
+    .stat .en{display:none}
+    #missiles{font-size:12px;letter-spacing:0}
+    .topbtns{gap:6px}
+    .labbtn{height:48px;padding:0 12px;font-size:14px}
+    .touch{flex-direction:column;gap:10px}
+    .tbtn{width:60px;height:60px;font-size:14px}
+    .tbtn.fire{width:72px;height:72px;font-size:16px}
     .homebtn{width:48px;height:48px;font-size:22px}
     .iconbtn{width:44px;height:44px;font-size:18px}
     .card{padding:24px 18px 22px}
@@ -137,10 +144,10 @@
 
 <div class="hud" aria-live="off">
   <div class="stats">
-    <div class="stat"><small>分數 SCORE</small><b id="score">0</b></div>
-    <div class="stat"><small>波次 WAVE</small><b id="wave">1</b></div>
+    <div class="stat"><small>分數 <span class="en">SCORE</span></small><b id="score">0</b></div>
+    <div class="stat"><small>波次 <span class="en">WAVE</span></small><b id="wave">1</b></div>
     <div class="stat"><small>機體 HP</small><div class="bar" id="hpbar"><i id="hpfill"></i></div></div>
-    <div class="stat"><small>飛彈 MISSILE</small><b id="missiles">◆◆◆◆◆◆</b></div>
+    <div class="stat"><small>飛彈 <span class="en">MISSILE</span></small><b id="missiles">◆◆◆◆◆◆</b></div>
   </div>
   <div class="topbtns">
     <button class="iconbtn" id="mutebtn" type="button" aria-label="切換音效" title="音效開／關（M）">🔊</button>
@@ -273,7 +280,7 @@ els.mutebtn.addEventListener('click',()=>{audio();setMuted(!muted);});
 const FOCAL=520;               /* 透視焦距：z 越大越遠、越小 */
 let state='menu';              /* menu | playing | paused | over */
 let score=0,kills=0,wave=1,best=+(localStorage.getItem('aircombat-best')||0);
-let time=0,shake=0,hurtFlash=0,toastTimer=0;
+let time=0,shake=0,hurtFlash=0,toastTimer=0,hitMark=0;
 const player={x:0,y:-0.15,vx:0,vy:0,roll:0,hp:100,invuln:0,
               fireCd:0,missileCd:0,missiles:6,regen:0,dead:0};
 let enemies=[],bullets=[],ebullets=[],missiles=[],parts=[],clouds=[],pickups=[],floaters=[];
@@ -338,9 +345,9 @@ function spawnEnemy(){
   else if(wave>=3&&roll<0.52){ type='armor'; hp=5; speed=rand(80,100)+wave*5; scoreV=300; r=0.21; }
   else if(wave>=4&&roll<0.60){ type='ace'; hp=8; speed=rand(120,145)+wave*6; scoreV=600; r=0.20; }
   enemies.push({
-    x:rand(-1.25,1.25), y:rand(-0.55,0.95), z:rand(1050,1250),
+    x:rand(-0.95,0.95), y:rand(-0.55,0.95), z:rand(1050,1250),
     baseX:0, phase:rand(0,TAU), weave:rand(0.35,0.8)+wave*0.03,
-    weaveAmp:rand(0.25,0.6), type, hp, maxHp:hp, speed, scoreV, r,
+    weaveAmp:rand(0.20,0.42), type, hp, maxHp:hp, speed, scoreV, r,
     fireCd:rand(1.2,2.6), flash:0, bank:0, dead:false
   });
   const e=enemies[enemies.length-1]; e.baseX=e.x;
@@ -351,9 +358,10 @@ function spawnCloud(z){
 }
 for(let i=0;i<26;i++) spawnCloud();
 function spawnPickup(x,y,z){
-  pickups.push({x,y,z,kind:Math.random()<0.55?'missile':'repair',phase:rand(0,TAU)});
+  pickups.push({x:clamp(x,-1.1,1.1),y:clamp(y,-0.8,0.9),z,kind:Math.random()<0.55?'missile':'repair',phase:rand(0,TAU)});
 }
 function explode(x,y,z,big){
+  if(parts.length>340) parts.splice(0,parts.length-340);
   const n=big?46:26;
   for(let i=0;i<n;i++){
     const a=rand(0,TAU),sp=rand(0.2,1.5)*(big?1.4:1);
@@ -375,6 +383,7 @@ window.addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();
   if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k)) e.preventDefault();
   keys[k]=true;
+  if(e.repeat) return; /* 按住不放的重複觸發不算新按鍵，避免飛彈連發、暫停來回切 */
   if(k==='p'||k==='escape'){ if(state==='playing')pauseGame(); else if(state==='paused')resumeGame(); }
   if(k==='m') setMuted(!muted);
   if((k==='shift'||k==='f')&&state==='playing') fireMissile();
@@ -480,6 +489,7 @@ function update(dt){
   if(toastTimer>0){ toastTimer-=dt; if(toastTimer<=0) els.toast.classList.remove('show'); }
   shake=Math.max(0,shake-dt*26);
   hurtFlash=Math.max(0,hurtFlash-dt*2.2);
+  hitMark=Math.max(0,hitMark-dt*5);
 
   /* 雲層永遠流動（選單也有飛行感） */
   for(const c of clouds){ c.z-=dt*(state==='playing'?190:110); if(c.z<-60){Object.assign(c,{x:rand(-2.4,2.4),y:rand(-0.9,1.5),z:rand(1250,1450)});} }
@@ -559,7 +569,7 @@ function update(dt){
     if(e.dead) continue;
     e.z-=e.speed*dt;
     const prevX=e.x;
-    e.x=e.baseX+Math.sin(time*e.weave*2+e.phase)*e.weaveAmp;
+    e.x=clamp(e.baseX+Math.sin(time*e.weave*2+e.phase)*e.weaveAmp,-1.3,1.3);
     e.y+=Math.sin(time*1.7+e.phase*2)*0.10*dt;
     e.bank=lerp(e.bank,clamp((e.x-prevX)/Math.max(dt,0.001)*0.35,-0.8,0.8),0.12);
     e.flash=Math.max(0,e.flash-dt*6);
@@ -587,7 +597,7 @@ function update(dt){
     for(const e of enemies){
       if(e.dead) continue;
       if(Math.abs(b.z-e.z)<46&&Math.hypot(b.x-e.x,b.y-e.y)<e.r+0.09){
-        b.z=9999; e.hp--; e.flash=1;
+        b.z=9999; e.hp--; e.flash=1; hitMark=e.hp<=0?1:0.7;
         explode(b.x,b.y,b.z,false);
         if(e.hp<=0) killEnemy(e); else tone(520,.06,'square',.06,300);
         break;
@@ -616,7 +626,7 @@ function update(dt){
       m.vy=lerp(m.vy,dy/dist*2.6,1-Math.pow(0.002,dt));
       m.vz=lerp(m.vz,clamp(dz*2.2,300,900),1-Math.pow(0.01,dt));
       if(Math.abs(m.z-t.z)<52&&Math.hypot(m.x-t.x,m.y-t.y)<t.r+0.10){
-        m.life=0; t.hp-=5; t.flash=1;
+        m.life=0; t.hp-=5; t.flash=1; hitMark=1;
         explode(m.x,m.y,m.z,true); sBoom();
         if(t.hp<=0) killEnemy(t);
       }
@@ -732,15 +742,14 @@ function drawCloud(c){
   const w=c.w*W*0.34*p.s, h=w*0.30;
   const alpha=clamp(p.s*1.5,0.10,0.82);
   ctx.save(); ctx.translate(p.x,p.y);
-  for(let i=0;i<6;i++){
+  for(let i=0;i<4;i++){
     const ox=Math.sin(c.seed+i*2.1)*w*0.30;
     const oy=Math.cos(c.seed*2+i*1.7)*h*0.28;
     const r=w*(0.20+0.10*Math.abs(Math.sin(c.seed+i)));
-    const g=ctx.createRadialGradient(ox,oy-r*0.3,r*0.1,ox,oy,r);
-    g.addColorStop(0,'rgba(255,255,255,'+alpha+')');
-    g.addColorStop(1,'rgba(220,238,255,0)');
-    ctx.fillStyle=g;
+    ctx.fillStyle='rgba(235,246,255,'+(alpha*0.55)+')';
     ctx.beginPath(); ctx.ellipse(ox,oy,r,r*0.55,0,0,TAU); ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,'+(alpha*0.65)+')';
+    ctx.beginPath(); ctx.ellipse(ox,oy-r*0.18,r*0.62,r*0.36,0,0,TAU); ctx.fill();
   }
   ctx.restore();
 }
@@ -976,6 +985,16 @@ function drawWorld(){
     ctx.stroke();
     ctx.fillStyle='#fff';
     ctx.beginPath(); ctx.arc(aim.x,aim.y,2.2,0,TAU); ctx.fill();
+    if(hitMark>0){ /* 命中標記：準星旁金色 X，擊落時更大 */
+      const r=10+(1-hitMark)*8;
+      ctx.strokeStyle='rgba(255,210,62,'+hitMark+')'; ctx.lineWidth=3; ctx.lineCap='round';
+      ctx.beginPath();
+      for(const[dx,dy]of[[1,1],[1,-1],[-1,1],[-1,-1]]){
+        ctx.moveTo(aim.x+dx*7,aim.y+dy*7);
+        ctx.lineTo(aim.x+dx*(7+r),aim.y+dy*(7+r));
+      }
+      ctx.stroke();
+    }
   }
   /* 受擊紅色暈影 */
   if(hurtFlash>0){
@@ -1021,6 +1040,8 @@ function gameOver(){
   els.menubest.textContent=best;
   showOverlay('over');
 }
+for(const id of['startbtn','againbtn','resumebtn','pausebtn','mutebtn'])
+  $(id).addEventListener('click',e=>e.currentTarget.blur());
 $('startbtn').addEventListener('click',startGame);
 $('againbtn').addEventListener('click',startGame);
 $('resumebtn').addEventListener('click',resumeGame);
