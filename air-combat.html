@@ -369,9 +369,18 @@ const store={
   get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
   set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 };
-let AC=null, muted=store.get('aircombat-muted')==='1';
+let AC=null, masterOut=null, muted=store.get('aircombat-muted')==='1';
 function audio(){
-  if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
+  if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){}
+    /* 所有音效先過一顆壓縮器再出聲：連環爆炸＋機炮＋受擊同時響時
+       直接疊加會爆音破音，壓縮器把音量峰值壓住、聽起來不刺耳 */
+    if(AC){ try{
+      const comp=AC.createDynamicsCompressor();
+      comp.threshold.value=-18; comp.ratio.value=8;
+      masterOut=AC.createGain(); masterOut.gain.value=0.9;
+      masterOut.connect(comp); comp.connect(AC.destination);
+    }catch(e){ masterOut=null; } }
+  }
   /* 不只 suspended：手機來電/切到其他 App 後 AudioContext 會變 interrupted，
      只處理 suspended 的話回來就一直沒聲音、要重新整理頁面才好 */
   if(AC&&AC.state!=='running'&&AC.state!=='closed') AC.resume();
@@ -384,7 +393,7 @@ function tone(freq,dur,type,vol,slideTo){
   if(slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20,slideTo),t+dur);
   g.gain.setValueAtTime(vol||.12,t);
   g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  o.connect(g).connect(AC.destination); o.start(t); o.stop(t+dur+.02);
+  o.connect(g).connect(masterOut||AC.destination); o.start(t); o.stop(t+dur+.02);
 }
 let noiseBuf=null; /* 噪音緩衝建一次就好：爆炸/受擊/飛彈每次都重建一整段取樣，連環爆炸時白白吃 CPU */
 function noise(dur,vol,freq){
@@ -399,7 +408,7 @@ function noise(dur,vol,freq){
   const f=AC.createBiquadFilter(); f.type='lowpass'; f.frequency.value=freq||900;
   const g=AC.createGain(); g.gain.setValueAtTime(vol,t);
   g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  src.connect(f).connect(g).connect(AC.destination);
+  src.connect(f).connect(g).connect(masterOut||AC.destination);
   /* 每次從隨機位置播，聽起來不會每聲都一模一樣；播滿 dur 就停 */
   src.start(t,Math.random()*Math.max(0,0.95-dur)); src.stop(t+dur+.02);
 }
@@ -460,9 +469,14 @@ function unproject(sx,sy,z){
   };
 }
 
-function toast(msg){
+let toastPri=0; /* 目前提示的優先級：重要警告顯示期間不要被一般提示蓋掉 */
+function toast(msg,pri){
+  pri=pri||1;
+  /* 低 HP 警告（pri=2）才跳出來，下一秒波次提示就把它蓋掉的話，
+     玩家根本沒看到機體嚴重受損；重要警告播完之前一般提示先讓路 */
+  if(toastTimer>0&&pri<toastPri) return;
   els.toast.textContent=msg; els.toast.classList.add('show');
-  toastTimer=1.8;
+  toastTimer=1.8; toastPri=pri;
 }
 function updateHUD(){
   /* 最高分即時存：破紀錄後中途關掉分頁也不會遺失 */
@@ -490,6 +504,7 @@ function resetGame(){
     fireCd:0,missileCd:0,missiles:MAXMISSILE,regen:0,dead:0,denyCd:0});
   enemies=[];bullets=[];ebullets=[];missiles=[];parts=[];pickups=[];floaters=[];
   cannonSide=1; missileSide=1; lockedEnemy=null;
+  toastTimer=0; toastPri=0; /* 上一局的警告不要擋住新局的第 1 波提示 */
   startWave(1);
   updateHUD();
 }
@@ -505,9 +520,13 @@ function spawnEnemy(){
   /* 速度成長在第 12 波封頂：之後靠數量與射速變難，不要快到人類反應不及 */
   const wv=Math.min(wave,12);
   let type='normal',hp=2,speed=rand(105,135)+wv*7,scoreV=100,r=0.17;
-  if(wave>=2&&roll<0.30){ type='fast'; hp=1; speed=rand(165,200)+wv*8; scoreV=150; r=0.15; }
+  /* 後期難度不要停滯：數量第 13 波封頂、速度/蛇行第 12 波封頂、射速也封頂後，
+     第 13 波跟第 30 波幾乎一模一樣。12 波之後逐漸把一般/高速機換成裝甲與王牌
+     （每波 +1%、第 24 波封頂），前 12 波比例完全不變 */
+  const late=Math.min(0.12,Math.max(0,wave-12)*0.01);
+  if(wave>=2&&roll<0.30-late){ type='fast'; hp=1; speed=rand(165,200)+wv*8; scoreV=150; r=0.15; }
   else if(wave>=3&&roll<0.52){ type='armor'; hp=5; speed=rand(80,100)+wv*5; scoreV=300; r=0.21; }
-  else if(wave>=4&&roll<0.60){ type='ace'; hp=8; speed=rand(120,145)+wv*6; scoreV=600; r=0.20; }
+  else if(wave>=4&&roll<0.60+late){ type='ace'; hp=8; speed=rand(120,145)+wv*6; scoreV=600; r=0.20; }
   /* 出生位置跟還在遠處的敵機拉開距離：兩架疊在同一個點看起來像一架、
      血量卻是兩倍，打半天打不掉還不知道為什麼；試幾個位置挑最不擠的 */
   let sx=rand(-0.95,0.95),sy=rand(-0.55,0.95),bestSep=-1;
@@ -621,6 +640,9 @@ window.addEventListener('mousedown',e=>{
 });
 window.addEventListener('mouseup',()=>{ mouse.down=false; });
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
+/* 右鍵是射飛彈：游標剛好在暫停/靜音/導覽/觸控按鈕上時，事件不在 canvas 上，
+   瀏覽器選單會跳出來擋住戰場；遊玩中整頁都擋，選單/暫停畫面照常可用右鍵 */
+document.addEventListener('contextmenu',e=>{ if(state==='playing') e.preventDefault(); });
 canvas.addEventListener('touchstart',e=>{
   for(const t of e.changedTouches)
     canvasTouches.set(t.identifier,{x:t.clientX,y:t.clientY});
@@ -654,9 +676,9 @@ function bindHold(id,on,off){
   const el=$(id);
   /* 記住按在這顆按鈕上的每一指：兩指都按著射擊時放開一指，
      另一指還按著就不要停火（同第 50 輪畫布雙指接手的道理） */
-  const touches=new Set(); let mouseHeld=false;
+  const touches=new Set(); let mouseHeld=false,lastPointer=0;
   const release=()=>{ if(!touches.size&&!mouseHeld&&off) off(); };
-  el.addEventListener('touchstart',e=>{ e.preventDefault(); audio();
+  el.addEventListener('touchstart',e=>{ e.preventDefault(); audio(); lastPointer=Date.now();
     for(const t of e.changedTouches) touches.add(t.identifier);
     on(); },{passive:false});
   const endTouch=e=>{ e.preventDefault();
@@ -664,10 +686,18 @@ function bindHold(id,on,off){
     release(); };
   el.addEventListener('touchend',endTouch,{passive:false});
   el.addEventListener('touchcancel',endTouch,{passive:false});
-  el.addEventListener('mousedown',e=>{ e.preventDefault(); audio(); mouseHeld=true; on(); });
+  el.addEventListener('mousedown',e=>{ e.preventDefault(); audio(); lastPointer=Date.now(); mouseHeld=true; on(); });
   const endMouse=()=>{ if(mouseHeld){ mouseHeld=false; release(); } };
   el.addEventListener('mouseup',endMouse);
   el.addEventListener('mouseleave',endMouse);
+  /* 鍵盤/螢幕閱讀器啟動按鈕只會送 click（detail=0）、沒有 mousedown/touchstart，
+     原本按了完全沒反應；補上 click 觸發。滑鼠/觸控的 click 會在剛按過之後跟著來，
+     用 lastPointer 擋掉避免射擊/飛彈變兩次 */
+  el.addEventListener('click',e=>{
+    if(e.detail!==0||Date.now()-lastPointer<700) return;
+    audio(); on();
+    if(off) setTimeout(()=>{ if(!touches.size&&!mouseHeld) off(); },140);
+  });
   holdResets.push(()=>{ touches.clear(); mouseHeld=false; });
 }
 bindHold('tfire',()=>{touchFire=true;},()=>{touchFire=false;});
@@ -773,7 +803,7 @@ function damagePlayer(dmg){
   sHit(); updateHUD();
   /* HP 剛跌破 30 時警告一次（只看紅邊容易忽略）；治療回 30 以上後再跌破會再警告 */
   if(prevHp>30&&player.hp<=30&&player.hp>0){
-    toast('⚠ 機體嚴重受損！');
+    toast('⚠ 機體嚴重受損！',2);
     tone(220,.16,'square',.10,165);
     setTimeout(()=>tone(220,.16,'square',.10,165),180);
   }
@@ -801,7 +831,7 @@ function killEnemy(e){
 /* ---------- 更新 ---------- */
 function update(dt){
   time+=dt;
-  if(toastTimer>0){ toastTimer-=dt; if(toastTimer<=0) els.toast.classList.remove('show'); }
+  if(toastTimer>0){ toastTimer-=dt; if(toastTimer<=0){ els.toast.classList.remove('show'); toastPri=0; } }
   shake=Math.max(0,shake-dt*26);
   hurtFlash=Math.max(0,hurtFlash-dt*2.2);
   hitMark=Math.max(0,hitMark-dt*5);
@@ -850,6 +880,10 @@ function update(dt){
   if(!player.dead){
     player.x=clamp(player.x+player.vx*dt,-1.2,1.2);
     player.y=clamp(player.y+player.vy*dt,-0.9,1.0);
+    /* 貼到邊界就把往外推的速度歸零：不然按住方向鍵貼牆時速度一直是滿的，
+       戰機明明沒在動卻整架側傾像還在轉彎（roll 是看 vx 算的），看起來卡在牆上 */
+    if((player.x<=-1.2&&player.vx<0)||(player.x>=1.2&&player.vx>0)) player.vx=0;
+    if((player.y<=-0.9&&player.vy<0)||(player.y>=1.0&&player.vy>0)) player.vy=0;
   }
   player.roll=lerp(player.roll,clamp(-player.vx*0.42,-0.95,0.95),1-Math.pow(0.0005,dt));
   player.invuln=Math.max(0,player.invuln-dt);
@@ -916,9 +950,11 @@ function update(dt){
        玩家根本不知道誰在打自己（同第 83 輪不要鎖畫面外敵機的道理） */
     const ep=project(e.x,e.y,e.z);
     const onScreen=ep.x>=0&&ep.x<=W&&ep.y>=0&&ep.y<=H;
-    /* 還沒進射程（z>=700）或還在畫面外時開火計時最低停在 0.3：不然計時在遠處就歸零，
-       敵機一跨進射程立刻開火，第 13 輪的蓄力閃光預警等於沒有 */
-    e.fireCd=(wasFar||!onScreen)?Math.max(0.3,e.fireCd-dt):e.fireCd-dt;
+    /* 還沒進射程（z>=700）或還在畫面外時開火計時先凍結（但最低保留 0.3 蓄力）：
+       原本在遠處也一直倒數、只擋在 0.3，出生時隨機的 1.2–2.6 秒全被磨平，
+       每架敵機都剛好在跨進射程 0.3 秒後一起開火，變成整齊齊射、閃都沒得閃。
+       凍結後隨機間隔保留下來，進射程後各打各的節奏 */
+    e.fireCd=(wasFar||!onScreen)?Math.max(0.3,e.fireCd):e.fireCd-dt;
     /* 開火前 0.3 秒蓄力閃光，給玩家閃躲的反應時間 */
     e.charging=e.fireCd<=0.3&&e.z>120&&e.z<700&&onScreen&&!player.dead;
     if(e.fireCd<=0&&e.z>120&&e.z<700&&onScreen&&!player.dead){
@@ -1071,10 +1107,14 @@ function poly(pts,fill){
 }
 function drawSky(){
   const hy=horizonY();
+  /* 自動畫質降到低檔時，天空裝飾（星星/卷雲/島嶼/波紋/碎光）也要減量：
+     原本只減了雲瓣、粒子、速度線與陰影，天空每幀還是畫好幾百個圖形，
+     都已經卡到降畫質了，背景裝飾不減只會繼續卡。夕陽雲海的樣子保留、只是密度降低 */
+  const lowQ=quality<0.8;
   ctx.fillStyle=skyGrad; ctx.fillRect(0,0,W,hy+1);
   /* 星星（高空） */
   ctx.fillStyle='rgba(232,226,212,.58)';
-  for(let i=0;i<70;i++){
+  for(let i=0;i<(lowQ?36:70);i++){
     /* 星星位置要用不會重複的比例散開：原本 i*173.3 取小數只有 10 種值，
        70 顆星星全排在 10 條直線上，看起來像假的 */
     const sx=((i*0.6180339887)%1)*W, sy=((i*0.7548776662)%1)*hy*0.5;
@@ -1085,13 +1125,14 @@ function drawSky(){
   }
   ctx.globalAlpha=1;
   /* 高空卷雲：細長的夕陽色雲帶，慢慢飄，給天空層次（封面感） */
-  for(let i=0;i<9;i++){
-    const cy=hy*(0.16+0.09*i)+Math.sin(i*3.1)*6;
+  const cirrus=lowQ?5:9;
+  for(let i=0;i<cirrus;i++){
+    const cy=hy*(0.16+0.72*(cirrus>1?i/(cirrus-1):0))+Math.sin(i*3.1)*6;
     const cx=((i*0.37+time*0.004*(1+i*0.2))%1.3-0.15)*W;
     const cw=W*(0.20+0.05*Math.abs(Math.sin(i*2.3)));
-    ctx.fillStyle='rgba(255,'+(150+((i*13)%50))+',110,'+(0.05+0.10*(i/9))+')';
+    ctx.fillStyle='rgba(255,'+(150+((i*13)%50))+',110,'+(0.05+0.10*(i/cirrus))+')';
     ctx.beginPath(); ctx.ellipse(cx,cy,cw,cw*0.045,0,0,TAU); ctx.fill();
-    ctx.fillStyle='rgba(70,80,120,'+(0.10*(1-i/9))+')';
+    ctx.fillStyle='rgba(70,80,120,'+(0.10*(1-i/cirrus))+')';
     ctx.beginPath(); ctx.ellipse(cx,cy+cw*0.05,cw*0.9,cw*0.04,0,0,TAU); ctx.fill();
   }
   /* 太陽＋耀光 */
@@ -1112,8 +1153,9 @@ function drawSky(){
   ctx.fillStyle=seaGrad; ctx.fillRect(0,hy,W,H-hy);
   ctx.fillStyle='rgba(255,186,110,.55)'; ctx.fillRect(0,hy,W,1.5);
   /* 遠處島嶼剪影：深藍島影＋夕陽鑲邊，像封面下方的群島 */
-  for(let i=0;i<6;i++){
-    const ix=((i*0.23+0.06)%1.15-0.05)*W-player.x*(14+i*7);
+  const islands=lowQ?4:6;
+  for(let i=0;i<islands;i++){
+    const ix=((i*(lowQ?1.15/islands:0.23)+0.06)%1.15-0.05)*W-player.x*(14+i*7);
     const iw=W*(0.07+0.035*Math.abs(Math.sin(i*4.7)));
     const ih=H*(0.016+0.02*Math.abs(Math.cos(i*3.3)));
     const iy=hy+ (H-hy)*(0.05+0.10*((i*37)%5)/5);
@@ -1127,8 +1169,9 @@ function drawSky(){
   }
   /* 海面透視波紋線：往玩家流動 */
   ctx.lineWidth=2;
-  for(let i=0;i<16;i++){
-    const p=((i/16)+(time*0.14)%(1/16)*16/16)%1;
+  const waveLines=lowQ?9:16;
+  for(let i=0;i<waveLines;i++){
+    const p=((i/waveLines)+(time*0.14)%(1/waveLines))%1;
     const yy=hy+Math.pow(p,2.1)*(H-hy);
     ctx.strokeStyle='rgba(190,198,202,'+(0.035+p*0.20)+')';
     ctx.beginPath();
@@ -1146,7 +1189,7 @@ function drawSky(){
   ctx.closePath(); ctx.fill();
   /* 反光碎光：水面上一閃一閃的金色短線 */
   ctx.lineCap='round';
-  for(let i=0;i<26;i++){
+  for(let i=0;i<(lowQ?13:26);i++){
     const p=((i*0.618+time*0.05)%1);
     const yy=hy+Math.pow(p,1.7)*(H-hy);
     const spread=14+p*W*0.06;
@@ -1370,7 +1413,9 @@ function drawPlayer(){
   /* 引擎噴口與藍色後燃器尾焰（封面戰機的藍焰） */
   for(const dir of[-1,1]){
     if(!player.dead){
-      const fl=(0.42+Math.random()*0.20)*s;
+      /* 尾焰長度用 time 算不要用亂數：暫停時 time 凍結、畫面就靜止，
+         不然暫停卡片後面的尾焰還一直跳；減少動態時長度固定不閃 */
+      const fl=(REDUCED?0.52:0.52+0.10*Math.sin(time*43+dir*1.7))*s;
       /* 外層藍焰光暈（漸層在 resize 快取，長度隨機只改形狀） */
       ctx.save();
       ctx.shadowColor='rgba(90,160,255,.8)'; ctx.shadowBlur=quality<0.8?0:(s*0.10);
@@ -1434,7 +1479,8 @@ function drawPickup(p){
 }
 function drawWorld(){
   ctx.save();
-  if(shake>0&&!REDUCED) ctx.translate(rand(-shake,shake),rand(-shake,shake));
+  /* 暫停時 update 不跑、shake 不會衰減，若照樣震，暫停卡片後面的畫面會一直抖個不停 */
+  if(shake>0&&!REDUCED&&state!=='paused') ctx.translate(rand(-shake,shake),rand(-shake,shake));
   drawSky();
   /* 遠到近排序繪製，營造深度；原地排序就好，不要每幀複製兩份新陣列增加垃圾回收 */
   clouds.sort((a,b)=>b.z-a.z);
@@ -1446,9 +1492,13 @@ function drawWorld(){
   for(const b of ebullets) drawTracer(b,'rgba(196,92,76,.92)',3.4);
   for(const m of missiles){
     const p=project(m.x,m.y,m.z), s=Math.min(W,H)*0.10;
+    /* 整枚飛彈（含尾焰）在畫面外就不要畫：同第 104 輪敵機/曳光/補給，
+       飛彈追著畫面另一邊的目標時投影在畫面外，照畫只是白吃效能 */
+    const ms=s*p.s;
+    if(p.x<-ms*3||p.x>W+ms*3||p.y<-ms*3||p.y>H+ms*4) continue;
     ctx.save(); ctx.translate(p.x,p.y); ctx.scale(p.s,p.s);
     /* 飛彈尾焰：白熱芯＋橘焰，拖著封面那種火尾（漸層 resize 快取，不要每枚每幀重建） */
-    const mfl=s*(1.5+Math.random()*0.7);
+    const mfl=s*(REDUCED?1.85:1.85+0.35*Math.sin(time*39+m.z*0.05)); /* 同玩家尾焰：暫停要靜止、減少動態不閃 */
     ctx.shadowColor='rgba(255,160,70,.9)'; ctx.shadowBlur=quality<0.8?0:(12*p.s);
     poly([[-s*0.20,s*0.7],[s*0.20,s*0.7],[0,s*0.7+mfl]],missileFlameGrad);
     ctx.shadowBlur=0;
@@ -1463,6 +1513,10 @@ function drawWorld(){
   /* 粒子 */
   for(const p of parts){
     const pr=project(p.x,p.y,p.z);
+    /* 整顆粒子在畫面外就不要畫：爆炸在畫面邊緣時大半粒子飛出畫面外，
+       340 顆上限裡看不見的那些每幀照算弧線與漸層、純浪費 */
+    const prr=p.size*pr.s*2.4+4;
+    if(pr.x<-prr||pr.x>W+prr||pr.y<-prr||pr.y>H+prr) continue;
     const a=clamp(p.life/p.max,0,1);
     if(p.hue==='flash'){
       const r=p.size*pr.s*(1.6-a);
