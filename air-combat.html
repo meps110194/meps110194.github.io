@@ -2538,7 +2538,151 @@ const KEY_CODES={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyP:'p',KeyM:'m',
   ChaletLightToggle:'chaletlighttoggle',
   LodgeLightToggle:'lodgelighttoggle',
   IglooLightToggle:'igloolighttoggle',
-  YurtLightToggle:'yurtlighttoggle'};
+  YurtLightToggle:'yurtlighttoggle',
+  /* 帳篷屋燈/茅屋燈/樹屋燈/船屋燈/城堡燈專用鍵
+     （第 906–910 輪）：TeepeeLightToggle/HutLightToggle/
+     TreehouseLightToggle/HouseboatLightToggle/CastleLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換帳篷屋燈/茅屋燈/樹屋燈/船屋燈/城堡燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 YurtLightToggle。
+     對到 teepeelighttoggle/hutlighttoggle/
+     treehouselighttoggle/houseboatlighttoggle/castlelighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  TeepeeLightToggle:'teepeelighttoggle',
+  HutLightToggle:'hutlighttoggle',
+  TreehouseLightToggle:'treehouselighttoggle',
+  HouseboatLightToggle:'houseboatlighttoggle',
+  CastleLightToggle:'castlelighttoggle',
+  /* 宮殿燈/寺廟燈/教堂燈/清真寺燈/神社燈專用鍵
+     （第 911–915 輪）：PalaceLightToggle/TempleLightToggle/
+     ChurchLightToggle/MosqueLightToggle/ShrineLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換宮殿燈/寺廟燈/教堂燈/清真寺燈/神社燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 CastleLightToggle。
+     對到 palacelighttoggle/templelighttoggle/
+     churchlighttoggle/mosquelighttoggle/shrinelighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  PalaceLightToggle:'palacelighttoggle',
+  TempleLightToggle:'templelighttoggle',
+  ChurchLightToggle:'churchlighttoggle',
+  MosqueLightToggle:'mosquelighttoggle',
+  ShrineLightToggle:'shrinelighttoggle',
+  /* 猶太會堂燈/大教堂燈/禮拜堂燈/佛塔燈/修道院燈專用鍵
+     （第 916–920 輪）：SynagogueLightToggle/CathedralLightToggle/
+     ChapelLightToggle/PagodaLightToggle/MonasteryLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換猶太會堂燈/大教堂燈/禮拜堂燈/佛塔燈/修道院燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 ShrineLightToggle。
+     對到 synagoguelighttoggle/cathedrallighttoggle/
+     chapellighttoggle/pagodalighttoggle/monasterylighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SynagogueLightToggle:'synagoguelighttoggle',
+  CathedralLightToggle:'cathedrallighttoggle',
+  ChapelLightToggle:'chapellighttoggle',
+  PagodaLightToggle:'pagodalighttoggle',
+  MonasteryLightToggle:'monasterylighttoggle',
+  /* 聖殿燈/大修道院燈/隱修院燈/傳教站燈/聖所燈專用鍵
+     （第 921–925 輪）：BasilicaLightToggle/AbbeyLightToggle/
+     HermitageLightToggle/MissionLightToggle/SanctuaryLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換聖殿燈/大修道院燈/隱修院燈/傳教站燈/聖所燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 MonasteryLightToggle。
+     對到 basilicalighttoggle/abbeylighttoggle/
+     hermitagelighttoggle/missionlighttoggle/sanctuarylighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  BasilicaLightToggle:'basilicalighttoggle',
+  AbbeyLightToggle:'abbeylighttoggle',
+  HermitageLightToggle:'hermitagelighttoggle',
+  MissionLightToggle:'missionlighttoggle',
+  SanctuaryLightToggle:'sanctuarylighttoggle',
+  /* 宣禮塔燈/尖塔燈/迴廊燈/牧師館燈/教區牧師住宅燈專用鍵
+     （第 926–930 輪）：MinaretLightToggle/SteepleLightToggle/
+     CloisterLightToggle/RectoryLightToggle/ParsonageLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換宣禮塔燈/尖塔燈/迴廊燈/牧師館燈/教區牧師住宅燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 SanctuaryLightToggle。
+     對到 minaretlighttoggle/steeplelighttoggle/
+     cloisterlighttoggle/rectorylighttoggle/parsonagelighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  MinaretLightToggle:'minaretlighttoggle',
+  SteepleLightToggle:'steeplelighttoggle',
+  CloisterLightToggle:'cloisterlighttoggle',
+  RectoryLightToggle:'rectorylighttoggle',
+  ParsonageLightToggle:'parsonagelighttoggle',
+  /* 牧師住宅燈/女修道院燈/男修道院燈/小修道院燈/神學院燈專用鍵
+     （第 931–935 輪）：VicarageLightToggle/ConventLightToggle/
+     FriaryLightToggle/PrioryLightToggle/SeminaryLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換牧師住宅燈/女修道院燈/男修道院燈/小修道院燈/神學院燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 ParsonageLightToggle。
+     對到 vicaragelighttoggle/conventlighttoggle/
+     friarylighttoggle/priorylighttoggle/seminarylighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  VicarageLightToggle:'vicaragelighttoggle',
+  ConventLightToggle:'conventlighttoggle',
+  FriaryLightToggle:'friarylighttoggle',
+  PrioryLightToggle:'priorylighttoggle',
+  SeminaryLightToggle:'seminarylighttoggle',
+  /* 猶太神學院燈/伊斯蘭學校燈/修行所燈/錫克廟燈/禪堂燈專用鍵
+     （第 936–940 輪）：YeshivaLightToggle/MadrasaLightToggle/
+     AshramLightToggle/GurdwaraLightToggle/ZendoLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換猶太神學院燈/伊斯蘭學校燈/修行所燈/錫克廟燈/禪堂燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 SeminaryLightToggle。
+     對到 yeshivalighttoggle/madrasalighttoggle/
+     ashramlighttoggle/gurdwaralighttoggle/zendolighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  YeshivaLightToggle:'yeshivalighttoggle',
+  MadrasaLightToggle:'madrasalighttoggle',
+  AshramLightToggle:'ashramlighttoggle',
+  GurdwaraLightToggle:'gurdwaralighttoggle',
+  ZendoLightToggle:'zendolighttoggle',
+  /* 道場燈/精舍燈/藏傳寺院燈/耆那廟燈/火神廟燈專用鍵
+     （第 941–945 輪）：DojoLightToggle/ViharaLightToggle/
+     GompaLightToggle/DerasarLightToggle/FireTempleLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換道場燈/精舍燈/藏傳寺院燈/耆那廟燈/火神廟燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 ZendoLightToggle。
+     對到 dojolighttoggle/viharalighttoggle/
+     gompalighttoggle/derasarlighttoggle/firetemplelighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  DojoLightToggle:'dojolighttoggle',
+  ViharaLightToggle:'viharalighttoggle',
+  GompaLightToggle:'gompalighttoggle',
+  DerasarLightToggle:'derasarlighttoggle',
+  FireTempleLightToggle:'firetemplelighttoggle',
+  /* 燈塔燈/信標燈/信號燈/港灣燈/機場燈專用鍵
+     （第 946–950 輪）：LighthouseLightToggle/BeaconLightToggle/
+     SignalLightToggle/HarborLightToggle/AirportLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換燈塔燈/信標燈/信號燈/港灣燈/機場燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 FireTempleLightToggle。
+     對到 lighthouselighttoggle/beaconlighttoggle/
+     signallighttoggle/harborlighttoggle/airportlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  LighthouseLightToggle:'lighthouselighttoggle',
+  BeaconLightToggle:'beaconlighttoggle',
+  SignalLightToggle:'signallighttoggle',
+  HarborLightToggle:'harborlighttoggle',
+  AirportLightToggle:'airportlighttoggle'};
 const keyName=e=>KEY_CODES[e.code]||(e.key||'').toLowerCase();
 window.addEventListener('keydown',e=>{
   /* 輸入法組字中（注音/拼音選字）的按鍵是給輸入法的：按空白選字不要開火/開新局、
@@ -3485,6 +3629,96 @@ window.addEventListener('keydown',e=>{
     else if(state==='playing'&&(k==='farmhouselighttoggle'||
       k==='chaletlighttoggle'||k==='lodgelighttoggle'||
       k==='igloolighttoggle'||k==='yurtlighttoggle'))
+      e.preventDefault();
+    /* TeepeeLightToggle/HutLightToggle/TreehouseLightToggle/
+       HouseboatLightToggle/CastleLightToggle 專用鍵
+       （第 906–910 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換帳篷屋燈/茅屋燈/樹屋燈/船屋燈/
+       城堡燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='teepeelighttoggle'||
+      k==='hutlighttoggle'||k==='treehouselighttoggle'||
+      k==='houseboatlighttoggle'||k==='castlelighttoggle'))
+      e.preventDefault();
+    /* PalaceLightToggle/TempleLightToggle/ChurchLightToggle/
+       MosqueLightToggle/ShrineLightToggle 專用鍵
+       （第 911–915 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換宮殿燈/寺廟燈/教堂燈/清真寺燈/
+       神社燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='palacelighttoggle'||
+      k==='templelighttoggle'||k==='churchlighttoggle'||
+      k==='mosquelighttoggle'||k==='shrinelighttoggle'))
+      e.preventDefault();
+    /* SynagogueLightToggle/CathedralLightToggle/ChapelLightToggle/
+       PagodaLightToggle/MonasteryLightToggle 專用鍵
+       （第 916–920 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換猶太會堂燈/大教堂燈/禮拜堂燈/佛塔燈/
+       修道院燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='synagoguelighttoggle'||
+      k==='cathedrallighttoggle'||k==='chapellighttoggle'||
+      k==='pagodalighttoggle'||k==='monasterylighttoggle'))
+      e.preventDefault();
+    /* BasilicaLightToggle/AbbeyLightToggle/HermitageLightToggle/
+       MissionLightToggle/SanctuaryLightToggle 專用鍵
+       （第 921–925 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換聖殿燈/大修道院燈/隱修院燈/傳教站燈/
+       聖所燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='basilicalighttoggle'||
+      k==='abbeylighttoggle'||k==='hermitagelighttoggle'||
+      k==='missionlighttoggle'||k==='sanctuarylighttoggle'))
+      e.preventDefault();
+    /* MinaretLightToggle/SteepleLightToggle/CloisterLightToggle/
+       RectoryLightToggle/ParsonageLightToggle 專用鍵
+       （第 926–930 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換宣禮塔燈/尖塔燈/迴廊燈/牧師館燈/
+       教區牧師住宅燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='minaretlighttoggle'||
+      k==='steeplelighttoggle'||k==='cloisterlighttoggle'||
+      k==='rectorylighttoggle'||k==='parsonagelighttoggle'))
+      e.preventDefault();
+    /* VicarageLightToggle/ConventLightToggle/FriaryLightToggle/
+       PrioryLightToggle/SeminaryLightToggle 專用鍵
+       （第 931–935 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換牧師住宅燈/女修道院燈/男修道院燈/
+       小修道院燈/神學院燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='vicaragelighttoggle'||
+      k==='conventlighttoggle'||k==='friarylighttoggle'||
+      k==='priorylighttoggle'||k==='seminarylighttoggle'))
+      e.preventDefault();
+    /* YeshivaLightToggle/MadrasaLightToggle/AshramLightToggle/
+       GurdwaraLightToggle/ZendoLightToggle 專用鍵
+       （第 936–940 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換猶太神學院燈/伊斯蘭學校燈/修行所燈/
+       錫克廟燈/禪堂燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='yeshivalighttoggle'||
+      k==='madrasalighttoggle'||k==='ashramlighttoggle'||
+      k==='gurdwaralighttoggle'||k==='zendolighttoggle'))
+      e.preventDefault();
+    /* DojoLightToggle/ViharaLightToggle/GompaLightToggle/
+       DerasarLightToggle/FireTempleLightToggle 專用鍵
+       （第 941–945 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換道場燈/精舍燈/藏傳寺院燈/
+       耆那廟燈/火神廟燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='dojolighttoggle'||
+      k==='viharalighttoggle'||k==='gompalighttoggle'||
+      k==='derasarlighttoggle'||k==='firetemplelighttoggle'))
+      e.preventDefault();
+    /* LighthouseLightToggle/BeaconLightToggle/SignalLightToggle/
+       HarborLightToggle/AirportLightToggle 專用鍵
+       （第 946–950 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換燈塔燈/信標燈/信號燈/
+       港灣燈/機場燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='lighthouselighttoggle'||
+      k==='beaconlighttoggle'||k==='signallighttoggle'||
+      k==='harborlighttoggle'||k==='airportlighttoggle'))
       e.preventDefault();
     /* Menu 鍵（ContextMenu，就在右 Ctrl 旁邊）遊玩中誤按會跳出
        右鍵選單蓋住戰場、焦點被搶走，敵機照樣開火（canvas 的
