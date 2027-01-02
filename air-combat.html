@@ -2874,7 +2874,835 @@ const KEY_CODES={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyP:'p',KeyM:'m',
   GymnasiumLightToggle:'gymnasiumlighttoggle',
   LaboratoryLightToggle:'laboratorylighttoggle',
   CafeteriaLightToggle:'cafeterialighttoggle',
-  PlaygroundLightToggle:'playgroundlighttoggle'};
+  PlaygroundLightToggle:'playgroundlighttoggle',
+  /* 校園燈/中庭燈/走廊燈/大廳燈/接待區燈專用鍵
+     （第 1011–1015 輪）：CampusLightToggle/CourtyardLightToggle/
+     CorridorLightToggle/LobbyLightToggle/ReceptionLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換校園燈/中庭燈/走廊燈/大廳燈/接待區燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 PlaygroundLightToggle。
+     對到 campuslighttoggle/courtyardlighttoggle/
+     corridorlighttoggle/lobbylighttoggle/receptionlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  CampusLightToggle:'campuslighttoggle',
+  CourtyardLightToggle:'courtyardlighttoggle',
+  CorridorLightToggle:'corridorlighttoggle',
+  LobbyLightToggle:'lobbylighttoggle',
+  ReceptionLightToggle:'receptionlighttoggle',
+  /* 等候區燈/電梯燈/樓梯間燈/洗手間燈/會議室燈專用鍵
+     （第 1016–1020 輪）：WaitingRoomLightToggle/ElevatorLightToggle/
+     StaircaseLightToggle/RestroomLightToggle/MeetingRoomLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換等候區燈/電梯燈/樓梯間燈/洗手間燈/會議室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 ReceptionLightToggle。
+     對到 waitingroomlighttoggle/elevatorlighttoggle/
+     staircaselighttoggle/restroomlighttoggle/meetingroomlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  WaitingRoomLightToggle:'waitingroomlighttoggle',
+  ElevatorLightToggle:'elevatorlighttoggle',
+  StaircaseLightToggle:'staircaselighttoggle',
+  RestroomLightToggle:'restroomlighttoggle',
+  MeetingRoomLightToggle:'meetingroomlighttoggle',
+  /* 會議廳燈/董事會室燈/休息室燈/更衣室燈/儲藏室燈專用鍵
+     （第 1021–1025 輪）：ConferenceRoomLightToggle/BoardRoomLightToggle/
+     BreakRoomLightToggle/LockerRoomLightToggle/StorageRoomLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換會議廳燈/董事會室燈/休息室燈/更衣室燈/儲藏室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 MeetingRoomLightToggle。
+     對到 conferenceroomlighttoggle/boardroomlighttoggle/
+     breakroomlighttoggle/lockerroomlighttoggle/storageroomlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ConferenceRoomLightToggle:'conferenceroomlighttoggle',
+  BoardRoomLightToggle:'boardroomlighttoggle',
+  BreakRoomLightToggle:'breakroomlighttoggle',
+  LockerRoomLightToggle:'lockerroomlighttoggle',
+  StorageRoomLightToggle:'storageroomlighttoggle',
+  /* 機房燈/郵件室燈/列印室燈/影印室燈/檔案室燈專用鍵
+     （第 1026–1030 輪）：ServerRoomLightToggle/MailRoomLightToggle/
+     PrintRoomLightToggle/CopyRoomLightToggle/ArchiveRoomLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換機房燈/郵件室燈/列印室燈/影印室燈/檔案室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 StorageRoomLightToggle。
+     對到 serverroomlighttoggle/mailroomlighttoggle/
+     printroomlighttoggle/copyroomlighttoggle/archiveroomlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ServerRoomLightToggle:'serverroomlighttoggle',
+  MailRoomLightToggle:'mailroomlighttoggle',
+  PrintRoomLightToggle:'printroomlighttoggle',
+  CopyRoomLightToggle:'copyroomlighttoggle',
+  ArchiveRoomLightToggle:'archiveroomlighttoggle',
+  /* 訓練室燈/面試室燈/考場燈/攝影棚燈/控制室燈專用鍵
+     （第 1031–1035 輪）：TrainingRoomLightToggle/InterviewRoomLightToggle/
+     ExamRoomLightToggle/StudioRoomLightToggle/ControlRoomLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換訓練室燈/面試室燈/考場燈/攝影棚燈/控制室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 ArchiveRoomLightToggle。
+     對到 trainingroomlighttoggle/interviewroomlighttoggle/
+     examroomlighttoggle/studioroomlighttoggle/controlroomlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  TrainingRoomLightToggle:'trainingroomlighttoggle',
+  InterviewRoomLightToggle:'interviewroomlighttoggle',
+  ExamRoomLightToggle:'examroomlighttoggle',
+  StudioRoomLightToggle:'studioroomlighttoggle',
+  ControlRoomLightToggle:'controlroomlighttoggle',
+  /* 調度室燈/警衛室燈/醫務室燈/觀察室燈/簡報室燈專用鍵
+     （第 1036–1040 輪）：DispatchRoomLightToggle/SecurityRoomLightToggle/
+     MedicalRoomLightToggle/ObservationRoomLightToggle/BriefingRoomLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換調度室燈/警衛室燈/醫務室燈/觀察室燈/簡報室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 ControlRoomLightToggle。
+     對到 dispatchroomlighttoggle/securityroomlighttoggle/
+     medicalroomlighttoggle/observationroomlighttoggle/briefingroomlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  DispatchRoomLightToggle:'dispatchroomlighttoggle',
+  SecurityRoomLightToggle:'securityroomlighttoggle',
+  MedicalRoomLightToggle:'medicalroomlighttoggle',
+  ObservationRoomLightToggle:'observationroomlighttoggle',
+  BriefingRoomLightToggle:'briefingroomlighttoggle',
+  /* 指揮室燈/作戰室燈/情勢室燈/營運室燈/規劃室燈專用鍵
+     （第 1041–1045 輪）：CommandRoomLightToggle/WarRoomLightToggle/
+     SituationRoomLightToggle/OperationsRoomLightToggle/PlanningRoomLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換指揮室燈/作戰室燈/情勢室燈/營運室燈/規劃室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 BriefingRoomLightToggle。
+     對到 commandroomlighttoggle/warroomlighttoggle/
+     situationroomlighttoggle/operationsroomlighttoggle/planningroomlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  CommandRoomLightToggle:'commandroomlighttoggle',
+  WarRoomLightToggle:'warroomlighttoggle',
+  SituationRoomLightToggle:'situationroomlighttoggle',
+  OperationsRoomLightToggle:'operationsroomlighttoggle',
+  PlanningRoomLightToggle:'planningroomlighttoggle',
+  /* 策略室燈/情報室燈/後勤室燈/維修室燈/通訊室燈專用鍵
+     （第 1046–1050 輪）：StrategyRoomLightToggle/IntelligenceRoomLightToggle/
+     LogisticsRoomLightToggle/MaintenanceRoomLightToggle/CommunicationsRoomLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換策略室燈/情報室燈/後勤室燈/維修室燈/通訊室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 PlanningRoomLightToggle。
+     對到 strategyroomlighttoggle/intelligenceroomlighttoggle/
+     logisticsroomlighttoggle/maintenanceroomlighttoggle/communicationsroomlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  StrategyRoomLightToggle:'strategyroomlighttoggle',
+  IntelligenceRoomLightToggle:'intelligenceroomlighttoggle',
+  LogisticsRoomLightToggle:'logisticsroomlighttoggle',
+  MaintenanceRoomLightToggle:'maintenanceroomlighttoggle',
+  CommunicationsRoomLightToggle:'communicationsroomlighttoggle',
+  /* 工程室燈/設計室燈/研究室燈/品質室燈/安全室燈專用鍵
+     （第 1051–1055 輪）：EngineeringRoomLightToggle/DesignRoomLightToggle/
+     ResearchRoomLightToggle/QualityRoomLightToggle/SafetyRoomLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換工程室燈/設計室燈/研究室燈/品質室燈/安全室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 CommunicationsRoomLightToggle。
+     對到 engineeringroomlighttoggle/designroomlighttoggle/
+     researchroomlighttoggle/qualityroomlighttoggle/safetyroomlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  EngineeringRoomLightToggle:'engineeringroomlighttoggle',
+  DesignRoomLightToggle:'designroomlighttoggle',
+  ResearchRoomLightToggle:'researchroomlighttoggle',
+  QualityRoomLightToggle:'qualityroomlighttoggle',
+  SafetyRoomLightToggle:'safetyroomlighttoggle',
+  /* 合規室燈/法務室燈/財務室燈/人資室燈/採購室燈專用鍵
+     （第 1056–1060 輪）：ComplianceRoomLightToggle/LegalRoomLightToggle/
+     FinanceRoomLightToggle/HumanResourcesRoomLightToggle/ProcurementRoomLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換合規室燈/法務室燈/財務室燈/人資室燈/採購室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 SafetyRoomLightToggle。
+     對到 complianceroomlighttoggle/legalroomlighttoggle/
+     financeroomlighttoggle/humanresourcesroomlighttoggle/procurementroomlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ComplianceRoomLightToggle:'complianceroomlighttoggle',
+  LegalRoomLightToggle:'legalroomlighttoggle',
+  FinanceRoomLightToggle:'financeroomlighttoggle',
+  HumanResourcesRoomLightToggle:'humanresourcesroomlighttoggle',
+  ProcurementRoomLightToggle:'procurementroomlighttoggle',
+  /* 業務室燈/行銷室燈/支援室燈/客服室燈/行政室燈專用鍵
+     （第 1061–1065 輪）：SalesRoomLightToggle/MarketingRoomLightToggle/
+     SupportRoomLightToggle/CustomerServiceRoomLightToggle/AdministrationRoomLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換業務室燈/行銷室燈/支援室燈/客服室燈/行政室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 ProcurementRoomLightToggle。
+     對到 salesroomlighttoggle/marketingroomlighttoggle/
+     supportroomlighttoggle/customerserviceroomlighttoggle/administrationroomlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SalesRoomLightToggle:'salesroomlighttoggle',
+  MarketingRoomLightToggle:'marketingroomlighttoggle',
+  SupportRoomLightToggle:'supportroomlighttoggle',
+  CustomerServiceRoomLightToggle:'customerserviceroomlighttoggle',
+  AdministrationRoomLightToggle:'administrationroomlighttoggle',
+  /* 會計室燈/稽核室燈/薪資室燈/福利室燈/招募室燈專用鍵
+     （第 1066–1070 輪）：AccountingRoomLightToggle/AuditRoomLightToggle/
+     PayrollRoomLightToggle/BenefitsRoomLightToggle/RecruitingRoomLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換會計室燈/稽核室燈/薪資室燈/福利室燈/招募室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 AdministrationRoomLightToggle。
+     對到 accountingroomlighttoggle/auditroomlighttoggle/
+     payrollroomlighttoggle/benefitsroomlighttoggle/recruitingroomlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  AccountingRoomLightToggle:'accountingroomlighttoggle',
+  AuditRoomLightToggle:'auditroomlighttoggle',
+  PayrollRoomLightToggle:'payrollroomlighttoggle',
+  BenefitsRoomLightToggle:'benefitsroomlighttoggle',
+  RecruitingRoomLightToggle:'recruitingroomlighttoggle',
+  /* 公關室燈/投資人關係室燈/企業事務室燈/業務發展室燈/產品室燈專用鍵
+     （第 1071–1075 輪）：PublicRelationsRoomLightToggle/InvestorRelationsRoomLightToggle/
+     CorporateAffairsRoomLightToggle/BusinessDevelopmentRoomLightToggle/ProductRoomLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換公關室燈/投資人關係室燈/企業事務室燈/業務發展室燈/產品室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 RecruitingRoomLightToggle。
+     對到 publicrelationsroomlighttoggle/investorrelationsroomlighttoggle/
+     corporateaffairsroomlighttoggle/businessdevelopmentroomlighttoggle/productroomlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  PublicRelationsRoomLightToggle:'publicrelationsroomlighttoggle',
+  InvestorRelationsRoomLightToggle:'investorrelationsroomlighttoggle',
+  CorporateAffairsRoomLightToggle:'corporateaffairsroomlighttoggle',
+  BusinessDevelopmentRoomLightToggle:'businessdevelopmentroomlighttoggle',
+  ProductRoomLightToggle:'productroomlighttoggle',
+  /* 產品管理室燈/使用者體驗室燈/資料室燈/分析室燈/創新室燈專用鍵
+     （第 1076–1080 輪）：ProductManagementRoomLightToggle/UserExperienceRoomLightToggle/
+     DataRoomLightToggle/AnalyticsRoomLightToggle/InnovationRoomLightToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換產品管理室燈/使用者體驗室燈/資料室燈/分析室燈/創新室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 ProductRoomLightToggle。
+     對到 productmanagementroomlighttoggle/userexperienceroomlighttoggle/
+     dataroomlighttoggle/analyticsroomlighttoggle/innovationroomlighttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ProductManagementRoomLightToggle:'productmanagementroomlighttoggle',
+  UserExperienceRoomLightToggle:'userexperienceroomlighttoggle',
+  DataRoomLightToggle:'dataroomlighttoggle',
+  AnalyticsRoomLightToggle:'analyticsroomlighttoggle',
+  InnovationRoomLightToggle:'innovationroomlighttoggle',
+  /* 轉型室燈/數位室燈/科技室燈/資訊室燈/人工智慧室燈專用鍵
+     （第 1081–1085 輪）：TransformationRoomLightToggle/DigitalRoomLightToggle/
+     TechnologyRoomLightToggle/InformationRoomLightToggle/
+     ArtificialIntelligenceRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換轉型室燈/數位室燈/科技室燈/資訊室燈/
+     人工智慧室燈改變畫面，焦點被搶走，敵機照樣開火，同 InnovationRoomLightToggle。
+     對到 transformationroomlighttoggle/digitalroomlighttoggle/
+     technologyroomlighttoggle/informationroomlighttoggle/
+     artificialintelligenceroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  TransformationRoomLightToggle:'transformationroomlighttoggle',
+  DigitalRoomLightToggle:'digitalroomlighttoggle',
+  TechnologyRoomLightToggle:'technologyroomlighttoggle',
+  InformationRoomLightToggle:'informationroomlighttoggle',
+  ArtificialIntelligenceRoomLightToggle:'artificialintelligenceroomlighttoggle',
+  /* 機器學習室燈/雲端室燈/資安室燈/機器人室燈/自動化室燈專用鍵
+     （第 1086–1090 輪）：MachineLearningRoomLightToggle/CloudRoomLightToggle/
+     CybersecurityRoomLightToggle/RoboticsRoomLightToggle/
+     AutomationRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換機器學習室燈/雲端室燈/資安室燈/機器人室燈/
+     自動化室燈改變畫面，焦點被搶走，敵機照樣開火，同 ArtificialIntelligenceRoomLightToggle。
+     對到 machinelearningroomlighttoggle/cloudroomlighttoggle/
+     cybersecurityroomlighttoggle/roboticsroomlighttoggle/
+     automationroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  MachineLearningRoomLightToggle:'machinelearningroomlighttoggle',
+  CloudRoomLightToggle:'cloudroomlighttoggle',
+  CybersecurityRoomLightToggle:'cybersecurityroomlighttoggle',
+  RoboticsRoomLightToggle:'roboticsroomlighttoggle',
+  AutomationRoomLightToggle:'automationroomlighttoggle',
+  /* 量子室燈/區塊鏈室燈/元宇宙室燈/虛擬實境室燈/擴增實境室燈專用鍵
+     （第 1091–1095 輪）：QuantumRoomLightToggle/BlockchainRoomLightToggle/
+     MetaverseRoomLightToggle/VirtualRealityRoomLightToggle/
+     AugmentedRealityRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換量子室燈/區塊鏈室燈/元宇宙室燈/虛擬實境室燈/
+     擴增實境室燈改變畫面，焦點被搶走，敵機照樣開火，同 AutomationRoomLightToggle。
+     對到 quantumroomlighttoggle/blockchainroomlighttoggle/
+     metaverseroomlighttoggle/virtualrealityroomlighttoggle/
+     augmentedrealityroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  QuantumRoomLightToggle:'quantumroomlighttoggle',
+  BlockchainRoomLightToggle:'blockchainroomlighttoggle',
+  MetaverseRoomLightToggle:'metaverseroomlighttoggle',
+  VirtualRealityRoomLightToggle:'virtualrealityroomlighttoggle',
+  AugmentedRealityRoomLightToggle:'augmentedrealityroomlighttoggle',
+  /* 混合實境室燈/延展實境室燈/空間運算室燈/數位孿生室燈/物聯網室燈專用鍵
+     （第 1096–1100 輪）：MixedRealityRoomLightToggle/ExtendedRealityRoomLightToggle/
+     SpatialComputingRoomLightToggle/DigitalTwinRoomLightToggle/
+     InternetOfThingsRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換混合實境室燈/延展實境室燈/空間運算室燈/數位孿生室燈/
+     物聯網室燈改變畫面，焦點被搶走，敵機照樣開火，同 AugmentedRealityRoomLightToggle。
+     對到 mixedrealityroomlighttoggle/extendedrealityroomlighttoggle/
+     spatialcomputingroomlighttoggle/digitaltwinroomlighttoggle/
+     internetofthingsroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  MixedRealityRoomLightToggle:'mixedrealityroomlighttoggle',
+  ExtendedRealityRoomLightToggle:'extendedrealityroomlighttoggle',
+  SpatialComputingRoomLightToggle:'spatialcomputingroomlighttoggle',
+  DigitalTwinRoomLightToggle:'digitaltwinroomlighttoggle',
+  InternetOfThingsRoomLightToggle:'internetofthingsroomlighttoggle',
+  /* 邊緣運算室燈/生成式AI室燈/大型語言模型室燈/電腦視覺室燈/
+     自然語言處理室燈專用鍵（第 1101–1105 輪）：
+     EdgeComputingRoomLightToggle/GenerativeAIRoomLightToggle/
+     LargeLanguageModelRoomLightToggle/ComputerVisionRoomLightToggle/
+     NaturalLanguageProcessingRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換邊緣運算室燈/生成式AI室燈/大型語言模型室燈/
+     電腦視覺室燈/自然語言處理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 InternetOfThingsRoomLightToggle。
+     對到 edgecomputingroomlighttoggle/generativeairoomlighttoggle/
+     largelanguagemodelroomlighttoggle/computervisionroomlighttoggle/
+     naturallanguageprocessingroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  EdgeComputingRoomLightToggle:'edgecomputingroomlighttoggle',
+  GenerativeAIRoomLightToggle:'generativeairoomlighttoggle',
+  LargeLanguageModelRoomLightToggle:'largelanguagemodelroomlighttoggle',
+  ComputerVisionRoomLightToggle:'computervisionroomlighttoggle',
+  NaturalLanguageProcessingRoomLightToggle:'naturallanguageprocessingroomlighttoggle',
+  /* 語音辨識室燈/推薦室燈/個人化室燈/詐欺偵測室燈/
+     預測分析室燈專用鍵（第 1106–1110 輪）：
+     SpeechRecognitionRoomLightToggle/RecommendationRoomLightToggle/
+     PersonalizationRoomLightToggle/FraudDetectionRoomLightToggle/
+     PredictiveAnalyticsRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換語音辨識室燈/推薦室燈/個人化室燈/
+     詐欺偵測室燈/預測分析室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 NaturalLanguageProcessingRoomLightToggle。
+     對到 speechrecognitionroomlighttoggle/recommendationroomlighttoggle/
+     personalizationroomlighttoggle/frauddetectionroomlighttoggle/
+     predictiveanalyticsroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SpeechRecognitionRoomLightToggle:'speechrecognitionroomlighttoggle',
+  RecommendationRoomLightToggle:'recommendationroomlighttoggle',
+  PersonalizationRoomLightToggle:'personalizationroomlighttoggle',
+  FraudDetectionRoomLightToggle:'frauddetectionroomlighttoggle',
+  PredictiveAnalyticsRoomLightToggle:'predictiveanalyticsroomlighttoggle',
+  /* 情緒分析室燈/影像辨識室燈/物件偵測室燈/強化學習室燈/
+     深度學習室燈專用鍵（第 1111–1115 輪）：
+     SentimentAnalysisRoomLightToggle/ImageRecognitionRoomLightToggle/
+     ObjectDetectionRoomLightToggle/ReinforcementLearningRoomLightToggle/
+     DeepLearningRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換情緒分析室燈/影像辨識室燈/物件偵測室燈/
+     強化學習室燈/深度學習室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 PredictiveAnalyticsRoomLightToggle。
+     對到 sentimentanalysisroomlighttoggle/imagerecognitionroomlighttoggle/
+     objectdetectionroomlighttoggle/reinforcementlearningroomlighttoggle/
+     deeplearningroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SentimentAnalysisRoomLightToggle:'sentimentanalysisroomlighttoggle',
+  ImageRecognitionRoomLightToggle:'imagerecognitionroomlighttoggle',
+  ObjectDetectionRoomLightToggle:'objectdetectionroomlighttoggle',
+  ReinforcementLearningRoomLightToggle:'reinforcementlearningroomlighttoggle',
+  DeepLearningRoomLightToggle:'deeplearningroomlighttoggle',
+  /* 神經網路室燈/轉換器室燈/擴散模型室燈/提示工程室燈/
+     微調室燈專用鍵（第 1116–1120 輪）：
+     NeuralNetworkRoomLightToggle/TransformerRoomLightToggle/
+     DiffusionModelRoomLightToggle/PromptEngineeringRoomLightToggle/
+     FineTuningRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換神經網路室燈/轉換器室燈/擴散模型室燈/
+     提示工程室燈/微調室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 DeepLearningRoomLightToggle。
+     對到 neuralnetworkroomlighttoggle/transformerroomlighttoggle/
+     diffusionmodelroomlighttoggle/promptengineeringroomlighttoggle/
+     finetuningroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  NeuralNetworkRoomLightToggle:'neuralnetworkroomlighttoggle',
+  TransformerRoomLightToggle:'transformerroomlighttoggle',
+  DiffusionModelRoomLightToggle:'diffusionmodelroomlighttoggle',
+  PromptEngineeringRoomLightToggle:'promptengineeringroomlighttoggle',
+  FineTuningRoomLightToggle:'finetuningroomlighttoggle',
+  /* 嵌入室燈/向量資料庫室燈/推論室燈/模型訓練室燈/
+     資料標註室燈專用鍵（第 1121–1125 輪）：
+     EmbeddingRoomLightToggle/VectorDatabaseRoomLightToggle/
+     InferenceRoomLightToggle/ModelTrainingRoomLightToggle/
+     DataLabelingRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換嵌入室燈/向量資料庫室燈/推論室燈/
+     模型訓練室燈/資料標註室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 FineTuningRoomLightToggle。
+     對到 embeddingroomlighttoggle/vectordatabaseroomlighttoggle/
+     inferenceroomlighttoggle/modeltrainingroomlighttoggle/
+     datalabelingroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  EmbeddingRoomLightToggle:'embeddingroomlighttoggle',
+  VectorDatabaseRoomLightToggle:'vectordatabaseroomlighttoggle',
+  InferenceRoomLightToggle:'inferenceroomlighttoggle',
+  ModelTrainingRoomLightToggle:'modeltrainingroomlighttoggle',
+  DataLabelingRoomLightToggle:'datalabelingroomlighttoggle',
+  /* 特徵工程室燈/超參數室燈/模型部署室燈/資料管線室燈/
+     合成資料室燈專用鍵（第 1126–1130 輪）：
+     FeatureEngineeringRoomLightToggle/HyperparameterRoomLightToggle/
+     ModelDeploymentRoomLightToggle/DataPipelineRoomLightToggle/
+     SyntheticDataRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換特徵工程室燈/超參數室燈/模型部署室燈/
+     資料管線室燈/合成資料室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 DataLabelingRoomLightToggle。
+     對到 featureengineeringroomlighttoggle/hyperparameterroomlighttoggle/
+     modeldeploymentroomlighttoggle/datapipelineroomlighttoggle/
+     syntheticdataroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  FeatureEngineeringRoomLightToggle:'featureengineeringroomlighttoggle',
+  HyperparameterRoomLightToggle:'hyperparameterroomlighttoggle',
+  ModelDeploymentRoomLightToggle:'modeldeploymentroomlighttoggle',
+  DataPipelineRoomLightToggle:'datapipelineroomlighttoggle',
+  SyntheticDataRoomLightToggle:'syntheticdataroomlighttoggle',
+  /* 知識圖譜室燈/可解釋AI室燈/聯邦學習室燈/遷移學習室燈/
+     主動學習室燈專用鍵（第 1131–1135 輪）：
+     KnowledgeGraphRoomLightToggle/ExplainableAIRoomLightToggle/
+     FederatedLearningRoomLightToggle/TransferLearningRoomLightToggle/
+     ActiveLearningRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換知識圖譜室燈/可解釋AI室燈/聯邦學習室燈/
+     遷移學習室燈/主動學習室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 SyntheticDataRoomLightToggle。
+     對到 knowledgegraphroomlighttoggle/explainableairoomlighttoggle/
+     federatedlearningroomlighttoggle/transferlearningroomlighttoggle/
+     activelearningroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  KnowledgeGraphRoomLightToggle:'knowledgegraphroomlighttoggle',
+  ExplainableAIRoomLightToggle:'explainableairoomlighttoggle',
+  FederatedLearningRoomLightToggle:'federatedlearningroomlighttoggle',
+  TransferLearningRoomLightToggle:'transferlearningroomlighttoggle',
+  ActiveLearningRoomLightToggle:'activelearningroomlighttoggle',
+  /* 半監督學習室燈/非監督學習室燈/監督學習室燈/自監督學習室燈/
+     元學習室燈專用鍵（第 1136–1140 輪）：
+     SemiSupervisedLearningRoomLightToggle/UnsupervisedLearningRoomLightToggle/
+     SupervisedLearningRoomLightToggle/SelfSupervisedLearningRoomLightToggle/
+     MetaLearningRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換半監督學習室燈/非監督學習室燈/監督學習室燈/
+     自監督學習室燈/元學習室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 ActiveLearningRoomLightToggle。
+     對到 semisupervisedlearningroomlighttoggle/unsupervisedlearningroomlighttoggle/
+     supervisedlearningroomlighttoggle/selfsupervisedlearningroomlighttoggle/
+     metalearningroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SemiSupervisedLearningRoomLightToggle:'semisupervisedlearningroomlighttoggle',
+  UnsupervisedLearningRoomLightToggle:'unsupervisedlearningroomlighttoggle',
+  SupervisedLearningRoomLightToggle:'supervisedlearningroomlighttoggle',
+  SelfSupervisedLearningRoomLightToggle:'selfsupervisedlearningroomlighttoggle',
+  MetaLearningRoomLightToggle:'metalearningroomlighttoggle',
+  /* 持續學習室燈/課程學習室燈/少樣本學習室燈/零樣本學習室燈/
+     單樣本學習室燈專用鍵（第 1141–1145 輪）：
+     ContinualLearningRoomLightToggle/CurriculumLearningRoomLightToggle/
+     FewShotLearningRoomLightToggle/ZeroShotLearningRoomLightToggle/
+     OneShotLearningRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換持續學習室燈/課程學習室燈/少樣本學習室燈/
+     零樣本學習室燈/單樣本學習室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 MetaLearningRoomLightToggle。
+     對到 continuallearningroomlighttoggle/curriculumlearningroomlighttoggle/
+     fewshotlearningroomlighttoggle/zeroshotlearningroomlighttoggle/
+     oneshotlearningroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ContinualLearningRoomLightToggle:'continuallearningroomlighttoggle',
+  CurriculumLearningRoomLightToggle:'curriculumlearningroomlighttoggle',
+  FewShotLearningRoomLightToggle:'fewshotlearningroomlighttoggle',
+  ZeroShotLearningRoomLightToggle:'zeroshotlearningroomlighttoggle',
+  OneShotLearningRoomLightToggle:'oneshotlearningroomlighttoggle',
+  /* 模仿學習室燈/多任務學習室燈/線上學習室燈/離線學習室燈/
+     批次學習室燈專用鍵（第 1146–1150 輪）：
+     ImitationLearningRoomLightToggle/MultiTaskLearningRoomLightToggle/
+     OnlineLearningRoomLightToggle/OfflineLearningRoomLightToggle/
+     BatchLearningRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換模仿學習室燈/多任務學習室燈/線上學習室燈/
+     離線學習室燈/批次學習室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 OneShotLearningRoomLightToggle。
+     對到 imitationlearningroomlighttoggle/multitasklearningroomlighttoggle/
+     onlinelearningroomlighttoggle/offlinelearningroomlighttoggle/
+     batchlearningroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ImitationLearningRoomLightToggle:'imitationlearningroomlighttoggle',
+  MultiTaskLearningRoomLightToggle:'multitasklearningroomlighttoggle',
+  OnlineLearningRoomLightToggle:'onlinelearningroomlighttoggle',
+  OfflineLearningRoomLightToggle:'offlinelearningroomlighttoggle',
+  BatchLearningRoomLightToggle:'batchlearningroomlighttoggle',
+  /* 增量學習室燈/集成學習室燈/對抗學習室燈/對比學習室燈/
+     知識蒸餾室燈專用鍵（第 1151–1155 輪）：
+     IncrementalLearningRoomLightToggle/EnsembleLearningRoomLightToggle/
+     AdversarialLearningRoomLightToggle/ContrastiveLearningRoomLightToggle/
+     KnowledgeDistillationRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換增量學習室燈/集成學習室燈/對抗學習室燈/
+     對比學習室燈/知識蒸餾室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 BatchLearningRoomLightToggle。
+     對到 incrementallearningroomlighttoggle/ensemblelearningroomlighttoggle/
+     adversariallearningroomlighttoggle/contrastivelearningroomlighttoggle/
+     knowledgedistillationroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  IncrementalLearningRoomLightToggle:'incrementallearningroomlighttoggle',
+  EnsembleLearningRoomLightToggle:'ensemblelearningroomlighttoggle',
+  AdversarialLearningRoomLightToggle:'adversariallearningroomlighttoggle',
+  ContrastiveLearningRoomLightToggle:'contrastivelearningroomlighttoggle',
+  KnowledgeDistillationRoomLightToggle:'knowledgedistillationroomlighttoggle',
+  /* 模型壓縮室燈/模型剪枝室燈/量化室燈/稀疏化室燈/
+     神經架構搜尋室燈專用鍵（第 1156–1160 輪）：
+     ModelCompressionRoomLightToggle/ModelPruningRoomLightToggle/
+     QuantizationRoomLightToggle/SparsificationRoomLightToggle/
+     NeuralArchitectureSearchRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換模型壓縮室燈/模型剪枝室燈/量化室燈/
+     稀疏化室燈/神經架構搜尋室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 KnowledgeDistillationRoomLightToggle。
+     對到 modelcompressionroomlighttoggle/modelpruningroomlighttoggle/
+     quantizationroomlighttoggle/sparsificationroomlighttoggle/
+     neuralarchitecturesearchroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ModelCompressionRoomLightToggle:'modelcompressionroomlighttoggle',
+  ModelPruningRoomLightToggle:'modelpruningroomlighttoggle',
+  QuantizationRoomLightToggle:'quantizationroomlighttoggle',
+  SparsificationRoomLightToggle:'sparsificationroomlighttoggle',
+  NeuralArchitectureSearchRoomLightToggle:'neuralarchitecturesearchroomlighttoggle',
+  /* 自動機器學習室燈/超參數最佳化室燈/模型選擇室燈/交叉驗證室燈/
+     資料擴增室燈專用鍵（第 1161–1165 輪）：
+     AutoMLRoomLightToggle/HyperparameterOptimizationRoomLightToggle/
+     ModelSelectionRoomLightToggle/CrossValidationRoomLightToggle/
+     DataAugmentationRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換自動機器學習室燈/超參數最佳化室燈/模型選擇室燈/
+     交叉驗證室燈/資料擴增室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 NeuralArchitectureSearchRoomLightToggle。
+     對到 automlroomlighttoggle/hyperparameteroptimizationroomlighttoggle/
+     modelselectionroomlighttoggle/crossvalidationroomlighttoggle/
+     dataaugmentationroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  AutoMLRoomLightToggle:'automlroomlighttoggle',
+  HyperparameterOptimizationRoomLightToggle:'hyperparameteroptimizationroomlighttoggle',
+  ModelSelectionRoomLightToggle:'modelselectionroomlighttoggle',
+  CrossValidationRoomLightToggle:'crossvalidationroomlighttoggle',
+  DataAugmentationRoomLightToggle:'dataaugmentationroomlighttoggle',
+  /* 正則化室燈/隨機失活室燈/批次正規化室燈/梯度下降室燈/
+     反向傳播室燈專用鍵（第 1166–1170 輪）：
+     RegularizationRoomLightToggle/DropoutRoomLightToggle/
+     BatchNormalizationRoomLightToggle/GradientDescentRoomLightToggle/
+     BackpropagationRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換正則化室燈/隨機失活室燈/批次正規化室燈/
+     梯度下降室燈/反向傳播室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 DataAugmentationRoomLightToggle。
+     對到 regularizationroomlighttoggle/dropoutroomlighttoggle/
+     batchnormalizationroomlighttoggle/gradientdescentroomlighttoggle/
+     backpropagationroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  RegularizationRoomLightToggle:'regularizationroomlighttoggle',
+  DropoutRoomLightToggle:'dropoutroomlighttoggle',
+  BatchNormalizationRoomLightToggle:'batchnormalizationroomlighttoggle',
+  GradientDescentRoomLightToggle:'gradientdescentroomlighttoggle',
+  BackpropagationRoomLightToggle:'backpropagationroomlighttoggle',
+  /* 啟用函數室燈/損失函數室燈/最佳化器室燈/學習率室燈/
+     權重衰減室燈專用鍵（第 1171–1175 輪）：
+     ActivationFunctionRoomLightToggle/LossFunctionRoomLightToggle/
+     OptimizerRoomLightToggle/LearningRateRoomLightToggle/
+     WeightDecayRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換啟用函數室燈/損失函數室燈/最佳化器室燈/
+     學習率室燈/權重衰減室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 BackpropagationRoomLightToggle。
+     對到 activationfunctionroomlighttoggle/lossfunctionroomlighttoggle/
+     optimizerroomlighttoggle/learningrateroomlighttoggle/
+     weightdecayroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ActivationFunctionRoomLightToggle:'activationfunctionroomlighttoggle',
+  LossFunctionRoomLightToggle:'lossfunctionroomlighttoggle',
+  OptimizerRoomLightToggle:'optimizerroomlighttoggle',
+  LearningRateRoomLightToggle:'learningrateroomlighttoggle',
+  WeightDecayRoomLightToggle:'weightdecayroomlighttoggle',
+  /* 動量室燈/提前停止室燈/梯度裁剪室燈/層正規化室燈/
+     注意力機制室燈專用鍵（第 1176–1180 輪）：
+     MomentumRoomLightToggle/EarlyStoppingRoomLightToggle/
+     GradientClippingRoomLightToggle/LayerNormalizationRoomLightToggle/
+     AttentionMechanismRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換動量室燈/提前停止室燈/梯度裁剪室燈/
+     層正規化室燈/注意力機制室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 WeightDecayRoomLightToggle。
+     對到 momentumroomlighttoggle/earlystoppingroomlighttoggle/
+     gradientclippingroomlighttoggle/layernormalizationroomlighttoggle/
+     attentionmechanismroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  MomentumRoomLightToggle:'momentumroomlighttoggle',
+  EarlyStoppingRoomLightToggle:'earlystoppingroomlighttoggle',
+  GradientClippingRoomLightToggle:'gradientclippingroomlighttoggle',
+  LayerNormalizationRoomLightToggle:'layernormalizationroomlighttoggle',
+  AttentionMechanismRoomLightToggle:'attentionmechanismroomlighttoggle',
+  /* 自注意力室燈/多頭注意力室燈/位置編碼室燈/前饋網路室燈/
+     殘差連接室燈專用鍵（第 1181–1185 輪）：
+     SelfAttentionRoomLightToggle/MultiHeadAttentionRoomLightToggle/
+     PositionalEncodingRoomLightToggle/FeedForwardNetworkRoomLightToggle/
+     ResidualConnectionRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換自注意力室燈/多頭注意力室燈/位置編碼室燈/
+     前饋網路室燈/殘差連接室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 AttentionMechanismRoomLightToggle。
+     對到 selfattentionroomlighttoggle/multiheadattentionroomlighttoggle/
+     positionalencodingroomlighttoggle/feedforwardnetworkroomlighttoggle/
+     residualconnectionroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SelfAttentionRoomLightToggle:'selfattentionroomlighttoggle',
+  MultiHeadAttentionRoomLightToggle:'multiheadattentionroomlighttoggle',
+  PositionalEncodingRoomLightToggle:'positionalencodingroomlighttoggle',
+  FeedForwardNetworkRoomLightToggle:'feedforwardnetworkroomlighttoggle',
+  ResidualConnectionRoomLightToggle:'residualconnectionroomlighttoggle',
+  /* 詞彙切分室燈/詞彙表室燈/上下文視窗室燈/溫度採樣室燈/
+     TopK採樣室燈專用鍵（第 1186–1190 輪）：
+     TokenizationRoomLightToggle/VocabularyRoomLightToggle/
+     ContextWindowRoomLightToggle/TemperatureSamplingRoomLightToggle/
+     TopKSamplingRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換詞彙切分室燈/詞彙表室燈/上下文視窗室燈/
+     溫度採樣室燈/TopK採樣室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 ResidualConnectionRoomLightToggle。
+     對到 tokenizationroomlighttoggle/vocabularyroomlighttoggle/
+     contextwindowroomlighttoggle/temperaturesamplingroomlighttoggle/
+     topksamplingroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  TokenizationRoomLightToggle:'tokenizationroomlighttoggle',
+  VocabularyRoomLightToggle:'vocabularyroomlighttoggle',
+  ContextWindowRoomLightToggle:'contextwindowroomlighttoggle',
+  TemperatureSamplingRoomLightToggle:'temperaturesamplingroomlighttoggle',
+  TopKSamplingRoomLightToggle:'topksamplingroomlighttoggle',
+  /* 核採樣室燈/束搜尋室燈/貪婪解碼室燈/重複懲罰室燈/
+     出現懲罰室燈專用鍵（第 1191–1195 輪）：
+     TopPSamplingRoomLightToggle/BeamSearchRoomLightToggle/
+     GreedyDecodingRoomLightToggle/RepetitionPenaltyRoomLightToggle/
+     PresencePenaltyRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換核採樣室燈/束搜尋室燈/貪婪解碼室燈/
+     重複懲罰室燈/出現懲罰室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 TopKSamplingRoomLightToggle。
+     對到 toppsamplingroomlighttoggle/beamsearchroomlighttoggle/
+     greedydecodingroomlighttoggle/repetitionpenaltyroomlighttoggle/
+     presencepenaltyroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  TopPSamplingRoomLightToggle:'toppsamplingroomlighttoggle',
+  BeamSearchRoomLightToggle:'beamsearchroomlighttoggle',
+  GreedyDecodingRoomLightToggle:'greedydecodingroomlighttoggle',
+  RepetitionPenaltyRoomLightToggle:'repetitionpenaltyroomlighttoggle',
+  PresencePenaltyRoomLightToggle:'presencepenaltyroomlighttoggle',
+  /* 頻率懲罰室燈/Logit偏置室燈/種子採樣室燈/隨機採樣室燈/
+     核採樣室燈專用鍵（第 1196–1200 輪）：
+     FrequencyPenaltyRoomLightToggle/LogitBiasRoomLightToggle/
+     SeedSamplingRoomLightToggle/StochasticSamplingRoomLightToggle/
+     NucleusSamplingRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換頻率懲罰室燈/Logit偏置室燈/種子採樣室燈/
+     隨機採樣室燈/核採樣室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 PresencePenaltyRoomLightToggle。
+     對到 frequencypenaltyroomlighttoggle/logitbiasroomlighttoggle/
+     seedsamplingroomlighttoggle/stochasticsamplingroomlighttoggle/
+     nucleussamplingroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  FrequencyPenaltyRoomLightToggle:'frequencypenaltyroomlighttoggle',
+  LogitBiasRoomLightToggle:'logitbiasroomlighttoggle',
+  SeedSamplingRoomLightToggle:'seedsamplingroomlighttoggle',
+  StochasticSamplingRoomLightToggle:'stochasticsamplingroomlighttoggle',
+  NucleusSamplingRoomLightToggle:'nucleussamplingroomlighttoggle',
+  /* 對比解碼室燈/推測解碼室燈/約束解碼室燈/引導解碼室燈/
+     結構化輸出室燈專用鍵（第 1201–1205 輪）：
+     ContrastiveDecodingRoomLightToggle/SpeculativeDecodingRoomLightToggle/
+     ConstrainedDecodingRoomLightToggle/GuidedDecodingRoomLightToggle/
+     StructuredOutputRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換對比解碼室燈/推測解碼室燈/約束解碼室燈/
+     引導解碼室燈/結構化輸出室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 NucleusSamplingRoomLightToggle。
+     對到 contrastivedecodingroomlighttoggle/speculativedecodingroomlighttoggle/
+     constraineddecodingroomlighttoggle/guideddecodingroomlighttoggle/
+     structuredoutputroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ContrastiveDecodingRoomLightToggle:'contrastivedecodingroomlighttoggle',
+  SpeculativeDecodingRoomLightToggle:'speculativedecodingroomlighttoggle',
+  ConstrainedDecodingRoomLightToggle:'constraineddecodingroomlighttoggle',
+  GuidedDecodingRoomLightToggle:'guideddecodingroomlighttoggle',
+  StructuredOutputRoomLightToggle:'structuredoutputroomlighttoggle',
+  /* 函數呼叫室燈/工具使用室燈/檢索增強生成室燈/提示範本室燈/
+     思維鏈室燈專用鍵（第 1206–1210 輪）：
+     FunctionCallingRoomLightToggle/ToolUseRoomLightToggle/
+     RetrievalAugmentedGenerationRoomLightToggle/PromptTemplateRoomLightToggle/
+     ChainOfThoughtRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換函數呼叫室燈/工具使用室燈/檢索增強生成室燈/
+     提示範本室燈/思維鏈室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 StructuredOutputRoomLightToggle。
+     對到 functioncallingroomlighttoggle/tooluseroomlighttoggle/
+     retrievalaugmentedgenerationroomlighttoggle/prompttemplateroomlighttoggle/
+     chainofthoughtroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  FunctionCallingRoomLightToggle:'functioncallingroomlighttoggle',
+  ToolUseRoomLightToggle:'tooluseroomlighttoggle',
+  RetrievalAugmentedGenerationRoomLightToggle:'retrievalaugmentedgenerationroomlighttoggle',
+  PromptTemplateRoomLightToggle:'prompttemplateroomlighttoggle',
+  ChainOfThoughtRoomLightToggle:'chainofthoughtroomlighttoggle',
+  /* 思維樹室燈/自我一致性室燈/ReAct代理室燈/反思代理室燈/
+     規劃代理室燈專用鍵（第 1211–1215 輪）：
+     TreeOfThoughtRoomLightToggle/SelfConsistencyRoomLightToggle/
+     ReActAgentRoomLightToggle/ReflectionAgentRoomLightToggle/
+     PlanningAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換思維樹室燈/自我一致性室燈/ReAct代理室燈/
+     反思代理室燈/規劃代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 ChainOfThoughtRoomLightToggle。
+     對到 treeofthoughtroomlighttoggle/selfconsistencyroomlighttoggle/
+     reactagentroomlighttoggle/reflectionagentroomlighttoggle/
+     planningagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  TreeOfThoughtRoomLightToggle:'treeofthoughtroomlighttoggle',
+  SelfConsistencyRoomLightToggle:'selfconsistencyroomlighttoggle',
+  ReActAgentRoomLightToggle:'reactagentroomlighttoggle',
+  ReflectionAgentRoomLightToggle:'reflectionagentroomlighttoggle',
+  PlanningAgentRoomLightToggle:'planningagentroomlighttoggle',
+  /* 記憶代理室燈/多代理室燈/自主代理室燈/主管代理室燈/
+     工作代理室燈專用鍵（第 1216–1220 輪）：
+     MemoryAgentRoomLightToggle/MultiAgentRoomLightToggle/
+     AutonomousAgentRoomLightToggle/SupervisorAgentRoomLightToggle/
+     WorkerAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換記憶代理室燈/多代理室燈/自主代理室燈/
+     主管代理室燈/工作代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 PlanningAgentRoomLightToggle。
+     對到 memoryagentroomlighttoggle/multiagentroomlighttoggle/
+     autonomousagentroomlighttoggle/supervisoragentroomlighttoggle/
+     workeragentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  MemoryAgentRoomLightToggle:'memoryagentroomlighttoggle',
+  MultiAgentRoomLightToggle:'multiagentroomlighttoggle',
+  AutonomousAgentRoomLightToggle:'autonomousagentroomlighttoggle',
+  SupervisorAgentRoomLightToggle:'supervisoragentroomlighttoggle',
+  WorkerAgentRoomLightToggle:'workeragentroomlighttoggle',
+  /* 編排代理室燈/協調代理室燈/研究代理室燈/編碼代理室燈/
+     審查代理室燈專用鍵（第 1221–1225 輪）：
+     OrchestratorAgentRoomLightToggle/CoordinatorAgentRoomLightToggle/
+     ResearchAgentRoomLightToggle/CodingAgentRoomLightToggle/
+     ReviewAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換編排代理室燈/協調代理室燈/研究代理室燈/
+     編碼代理室燈/審查代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 WorkerAgentRoomLightToggle。
+     對到 orchestratoragentroomlighttoggle/coordinatoragentroomlighttoggle/
+     researchagentroomlighttoggle/codingagentroomlighttoggle/
+     reviewagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  OrchestratorAgentRoomLightToggle:'orchestratoragentroomlighttoggle',
+  CoordinatorAgentRoomLightToggle:'coordinatoragentroomlighttoggle',
+  ResearchAgentRoomLightToggle:'researchagentroomlighttoggle',
+  CodingAgentRoomLightToggle:'codingagentroomlighttoggle',
+  ReviewAgentRoomLightToggle:'reviewagentroomlighttoggle',
+  /* 測試代理室燈/除錯代理室燈/部署代理室燈/監控代理室燈/
+     支援代理室燈專用鍵（第 1226–1230 輪）：
+     TestingAgentRoomLightToggle/DebuggingAgentRoomLightToggle/
+     DeploymentAgentRoomLightToggle/MonitoringAgentRoomLightToggle/
+     SupportAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換測試代理室燈/除錯代理室燈/部署代理室燈/
+     監控代理室燈/支援代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 ReviewAgentRoomLightToggle。
+     對到 testingagentroomlighttoggle/debuggingagentroomlighttoggle/
+     deploymentagentroomlighttoggle/monitoringagentroomlighttoggle/
+     supportagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  TestingAgentRoomLightToggle:'testingagentroomlighttoggle',
+  DebuggingAgentRoomLightToggle:'debuggingagentroomlighttoggle',
+  DeploymentAgentRoomLightToggle:'deploymentagentroomlighttoggle',
+  MonitoringAgentRoomLightToggle:'monitoringagentroomlighttoggle',
+  SupportAgentRoomLightToggle:'supportagentroomlighttoggle',
+  /* 業務代理室燈/行銷代理室燈/財務代理室燈/法務代理室燈/
+     安全代理室燈專用鍵（第 1231–1235 輪）：
+     SalesAgentRoomLightToggle/MarketingAgentRoomLightToggle/
+     FinanceAgentRoomLightToggle/LegalAgentRoomLightToggle/
+     SecurityAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換業務代理室燈/行銷代理室燈/財務代理室燈/
+     法務代理室燈/安全代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 SupportAgentRoomLightToggle。
+     對到 salesagentroomlighttoggle/marketingagentroomlighttoggle/
+     financeagentroomlighttoggle/legalagentroomlighttoggle/
+     securityagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SalesAgentRoomLightToggle:'salesagentroomlighttoggle',
+  MarketingAgentRoomLightToggle:'marketingagentroomlighttoggle',
+  FinanceAgentRoomLightToggle:'financeagentroomlighttoggle',
+  LegalAgentRoomLightToggle:'legalagentroomlighttoggle',
+  SecurityAgentRoomLightToggle:'securityagentroomlighttoggle',
+  /* 人資代理室燈/採購代理室燈/營運代理室燈/分析代理室燈/
+     設計代理室燈專用鍵（第 1236–1240 輪）：
+     HumanResourcesAgentRoomLightToggle/ProcurementAgentRoomLightToggle/
+     OperationsAgentRoomLightToggle/AnalyticsAgentRoomLightToggle/
+     DesignAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換人資代理室燈/採購代理室燈/營運代理室燈/
+     分析代理室燈/設計代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 SecurityAgentRoomLightToggle。
+     對到 humanresourcesagentroomlighttoggle/procurementagentroomlighttoggle/
+     operationsagentroomlighttoggle/analyticsagentroomlighttoggle/
+     designagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  HumanResourcesAgentRoomLightToggle:'humanresourcesagentroomlighttoggle',
+  ProcurementAgentRoomLightToggle:'procurementagentroomlighttoggle',
+  OperationsAgentRoomLightToggle:'operationsagentroomlighttoggle',
+  AnalyticsAgentRoomLightToggle:'analyticsagentroomlighttoggle',
+  DesignAgentRoomLightToggle:'designagentroomlighttoggle',
+  /* 產品代理室燈/工程代理室燈/資料代理室燈/品質代理室燈/
+     合規代理室燈專用鍵（第 1241–1245 輪）：
+     ProductAgentRoomLightToggle/EngineeringAgentRoomLightToggle/
+     DataAgentRoomLightToggle/QualityAgentRoomLightToggle/
+     ComplianceAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換產品代理室燈/工程代理室燈/資料代理室燈/
+     品質代理室燈/合規代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 DesignAgentRoomLightToggle。
+     對到 productagentroomlighttoggle/engineeringagentroomlighttoggle/
+     dataagentroomlighttoggle/qualityagentroomlighttoggle/
+     complianceagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ProductAgentRoomLightToggle:'productagentroomlighttoggle',
+  EngineeringAgentRoomLightToggle:'engineeringagentroomlighttoggle',
+  DataAgentRoomLightToggle:'dataagentroomlighttoggle',
+  QualityAgentRoomLightToggle:'qualityagentroomlighttoggle',
+  ComplianceAgentRoomLightToggle:'complianceagentroomlighttoggle',
+  /* 隱私代理室燈/風險代理室燈/稽核代理室燈/策略代理室燈/
+     創新代理室燈專用鍵（第 1246–1250 輪）：
+     PrivacyAgentRoomLightToggle/RiskAgentRoomLightToggle/
+     AuditAgentRoomLightToggle/StrategyAgentRoomLightToggle/
+     InnovationAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換隱私代理室燈/風險代理室燈/稽核代理室燈/
+     策略代理室燈/創新代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 ComplianceAgentRoomLightToggle。
+     對到 privacyagentroomlighttoggle/riskagentroomlighttoggle/
+     auditagentroomlighttoggle/strategyagentroomlighttoggle/
+     innovationagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  PrivacyAgentRoomLightToggle:'privacyagentroomlighttoggle',
+  RiskAgentRoomLightToggle:'riskagentroomlighttoggle',
+  AuditAgentRoomLightToggle:'auditagentroomlighttoggle',
+  StrategyAgentRoomLightToggle:'strategyagentroomlighttoggle',
+  InnovationAgentRoomLightToggle:'innovationagentroomlighttoggle'};
 const keyName=e=>KEY_CODES[e.code]||(e.key||'').toLowerCase();
 window.addEventListener('keydown',e=>{
   /* 輸入法組字中（注音/拼音選字）的按鍵是給輸入法的：按空白選字不要開火/開新局、
@@ -4031,6 +4859,586 @@ window.addEventListener('keydown',e=>{
     else if(state==='playing'&&(k==='auditoriumlighttoggle'||
       k==='gymnasiumlighttoggle'||k==='laboratorylighttoggle'||
       k==='cafeterialighttoggle'||k==='playgroundlighttoggle'))
+      e.preventDefault();
+    /* CampusLightToggle/CourtyardLightToggle/CorridorLightToggle/
+       LobbyLightToggle/ReceptionLightToggle 專用鍵
+       （第 1011–1015 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換校園燈/中庭燈/走廊燈/
+       大廳燈/接待區燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='campuslighttoggle'||
+      k==='courtyardlighttoggle'||k==='corridorlighttoggle'||
+      k==='lobbylighttoggle'||k==='receptionlighttoggle'))
+      e.preventDefault();
+    /* WaitingRoomLightToggle/ElevatorLightToggle/StaircaseLightToggle/
+       RestroomLightToggle/MeetingRoomLightToggle 專用鍵
+       （第 1016–1020 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換等候區燈/電梯燈/樓梯間燈/
+       洗手間燈/會議室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='waitingroomlighttoggle'||
+      k==='elevatorlighttoggle'||k==='staircaselighttoggle'||
+      k==='restroomlighttoggle'||k==='meetingroomlighttoggle'))
+      e.preventDefault();
+    /* ConferenceRoomLightToggle/BoardRoomLightToggle/BreakRoomLightToggle/
+       LockerRoomLightToggle/StorageRoomLightToggle 專用鍵
+       （第 1021–1025 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換會議廳燈/董事會室燈/休息室燈/
+       更衣室燈/儲藏室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='conferenceroomlighttoggle'||
+      k==='boardroomlighttoggle'||k==='breakroomlighttoggle'||
+      k==='lockerroomlighttoggle'||k==='storageroomlighttoggle'))
+      e.preventDefault();
+    /* ServerRoomLightToggle/MailRoomLightToggle/PrintRoomLightToggle/
+       CopyRoomLightToggle/ArchiveRoomLightToggle 專用鍵
+       （第 1026–1030 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換機房燈/郵件室燈/列印室燈/
+       影印室燈/檔案室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='serverroomlighttoggle'||
+      k==='mailroomlighttoggle'||k==='printroomlighttoggle'||
+      k==='copyroomlighttoggle'||k==='archiveroomlighttoggle'))
+      e.preventDefault();
+    /* TrainingRoomLightToggle/InterviewRoomLightToggle/ExamRoomLightToggle/
+       StudioRoomLightToggle/ControlRoomLightToggle 專用鍵
+       （第 1031–1035 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換訓練室燈/面試室燈/考場燈/
+       攝影棚燈/控制室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='trainingroomlighttoggle'||
+      k==='interviewroomlighttoggle'||k==='examroomlighttoggle'||
+      k==='studioroomlighttoggle'||k==='controlroomlighttoggle'))
+      e.preventDefault();
+    /* DispatchRoomLightToggle/SecurityRoomLightToggle/MedicalRoomLightToggle/
+       ObservationRoomLightToggle/BriefingRoomLightToggle 專用鍵
+       （第 1036–1040 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換調度室燈/警衛室燈/醫務室燈/
+       觀察室燈/簡報室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='dispatchroomlighttoggle'||
+      k==='securityroomlighttoggle'||k==='medicalroomlighttoggle'||
+      k==='observationroomlighttoggle'||k==='briefingroomlighttoggle'))
+      e.preventDefault();
+    /* CommandRoomLightToggle/WarRoomLightToggle/SituationRoomLightToggle/
+       OperationsRoomLightToggle/PlanningRoomLightToggle 專用鍵
+       （第 1041–1045 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換指揮室燈/作戰室燈/情勢室燈/
+       營運室燈/規劃室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='commandroomlighttoggle'||
+      k==='warroomlighttoggle'||k==='situationroomlighttoggle'||
+      k==='operationsroomlighttoggle'||k==='planningroomlighttoggle'))
+      e.preventDefault();
+    /* StrategyRoomLightToggle/IntelligenceRoomLightToggle/LogisticsRoomLightToggle/
+       MaintenanceRoomLightToggle/CommunicationsRoomLightToggle 專用鍵
+       （第 1046–1050 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換策略室燈/情報室燈/後勤室燈/
+       維修室燈/通訊室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='strategyroomlighttoggle'||
+      k==='intelligenceroomlighttoggle'||k==='logisticsroomlighttoggle'||
+      k==='maintenanceroomlighttoggle'||k==='communicationsroomlighttoggle'))
+      e.preventDefault();
+    /* EngineeringRoomLightToggle/DesignRoomLightToggle/ResearchRoomLightToggle/
+       QualityRoomLightToggle/SafetyRoomLightToggle 專用鍵
+       （第 1051–1055 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換工程室燈/設計室燈/研究室燈/
+       品質室燈/安全室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='engineeringroomlighttoggle'||
+      k==='designroomlighttoggle'||k==='researchroomlighttoggle'||
+      k==='qualityroomlighttoggle'||k==='safetyroomlighttoggle'))
+      e.preventDefault();
+    /* ComplianceRoomLightToggle/LegalRoomLightToggle/FinanceRoomLightToggle/
+       HumanResourcesRoomLightToggle/ProcurementRoomLightToggle 專用鍵
+       （第 1056–1060 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換合規室燈/法務室燈/財務室燈/
+       人資室燈/採購室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='complianceroomlighttoggle'||
+      k==='legalroomlighttoggle'||k==='financeroomlighttoggle'||
+      k==='humanresourcesroomlighttoggle'||k==='procurementroomlighttoggle'))
+      e.preventDefault();
+    /* SalesRoomLightToggle/MarketingRoomLightToggle/SupportRoomLightToggle/
+       CustomerServiceRoomLightToggle/AdministrationRoomLightToggle 專用鍵
+       （第 1061–1065 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換業務室燈/行銷室燈/支援室燈/
+       客服室燈/行政室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='salesroomlighttoggle'||
+      k==='marketingroomlighttoggle'||k==='supportroomlighttoggle'||
+      k==='customerserviceroomlighttoggle'||k==='administrationroomlighttoggle'))
+      e.preventDefault();
+    /* AccountingRoomLightToggle/AuditRoomLightToggle/PayrollRoomLightToggle/
+       BenefitsRoomLightToggle/RecruitingRoomLightToggle 專用鍵
+       （第 1066–1070 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換會計室燈/稽核室燈/薪資室燈/
+       福利室燈/招募室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='accountingroomlighttoggle'||
+      k==='auditroomlighttoggle'||k==='payrollroomlighttoggle'||
+      k==='benefitsroomlighttoggle'||k==='recruitingroomlighttoggle'))
+      e.preventDefault();
+    /* PublicRelationsRoomLightToggle/InvestorRelationsRoomLightToggle/
+       CorporateAffairsRoomLightToggle/BusinessDevelopmentRoomLightToggle/
+       ProductRoomLightToggle 專用鍵
+       （第 1071–1075 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換公關室燈/投資人關係室燈/企業事務室燈/
+       業務發展室燈/產品室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='publicrelationsroomlighttoggle'||
+      k==='investorrelationsroomlighttoggle'||k==='corporateaffairsroomlighttoggle'||
+      k==='businessdevelopmentroomlighttoggle'||k==='productroomlighttoggle'))
+      e.preventDefault();
+    /* ProductManagementRoomLightToggle/UserExperienceRoomLightToggle/
+       DataRoomLightToggle/AnalyticsRoomLightToggle/
+       InnovationRoomLightToggle 專用鍵
+       （第 1076–1080 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換產品管理室燈/使用者體驗室燈/資料室燈/
+       分析室燈/創新室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='productmanagementroomlighttoggle'||
+      k==='userexperienceroomlighttoggle'||k==='dataroomlighttoggle'||
+      k==='analyticsroomlighttoggle'||k==='innovationroomlighttoggle'))
+      e.preventDefault();
+    /* TransformationRoomLightToggle/DigitalRoomLightToggle/
+       TechnologyRoomLightToggle/InformationRoomLightToggle/
+       ArtificialIntelligenceRoomLightToggle 專用鍵
+       （第 1081–1085 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換轉型室燈/數位室燈/科技室燈/資訊室燈/
+       人工智慧室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='transformationroomlighttoggle'||
+      k==='digitalroomlighttoggle'||k==='technologyroomlighttoggle'||
+      k==='informationroomlighttoggle'||
+      k==='artificialintelligenceroomlighttoggle'))
+      e.preventDefault();
+    /* MachineLearningRoomLightToggle/CloudRoomLightToggle/
+       CybersecurityRoomLightToggle/RoboticsRoomLightToggle/
+       AutomationRoomLightToggle 專用鍵
+       （第 1086–1090 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換機器學習室燈/雲端室燈/資安室燈/機器人室燈/
+       自動化室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='machinelearningroomlighttoggle'||
+      k==='cloudroomlighttoggle'||k==='cybersecurityroomlighttoggle'||
+      k==='roboticsroomlighttoggle'||k==='automationroomlighttoggle'))
+      e.preventDefault();
+    /* QuantumRoomLightToggle/BlockchainRoomLightToggle/
+       MetaverseRoomLightToggle/VirtualRealityRoomLightToggle/
+       AugmentedRealityRoomLightToggle 專用鍵
+       （第 1091–1095 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換量子室燈/區塊鏈室燈/元宇宙室燈/
+       虛擬實境室燈/擴增實境室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='quantumroomlighttoggle'||
+      k==='blockchainroomlighttoggle'||k==='metaverseroomlighttoggle'||
+      k==='virtualrealityroomlighttoggle'||
+      k==='augmentedrealityroomlighttoggle'))
+      e.preventDefault();
+    /* MixedRealityRoomLightToggle/ExtendedRealityRoomLightToggle/
+       SpatialComputingRoomLightToggle/DigitalTwinRoomLightToggle/
+       InternetOfThingsRoomLightToggle 專用鍵
+       （第 1096–1100 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換混合實境室燈/延展實境室燈/空間運算室燈/
+       數位孿生室燈/物聯網室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='mixedrealityroomlighttoggle'||
+      k==='extendedrealityroomlighttoggle'||
+      k==='spatialcomputingroomlighttoggle'||
+      k==='digitaltwinroomlighttoggle'||
+      k==='internetofthingsroomlighttoggle'))
+      e.preventDefault();
+    /* EdgeComputingRoomLightToggle/GenerativeAIRoomLightToggle/
+       LargeLanguageModelRoomLightToggle/ComputerVisionRoomLightToggle/
+       NaturalLanguageProcessingRoomLightToggle 專用鍵
+       （第 1101–1105 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換邊緣運算室燈/生成式AI室燈/大型語言模型室燈/
+       電腦視覺室燈/自然語言處理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='edgecomputingroomlighttoggle'||
+      k==='generativeairoomlighttoggle'||
+      k==='largelanguagemodelroomlighttoggle'||
+      k==='computervisionroomlighttoggle'||
+      k==='naturallanguageprocessingroomlighttoggle'))
+      e.preventDefault();
+    /* SpeechRecognitionRoomLightToggle/RecommendationRoomLightToggle/
+       PersonalizationRoomLightToggle/FraudDetectionRoomLightToggle/
+       PredictiveAnalyticsRoomLightToggle 專用鍵
+       （第 1106–1110 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換語音辨識室燈/推薦室燈/個人化室燈/
+       詐欺偵測室燈/預測分析室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='speechrecognitionroomlighttoggle'||
+      k==='recommendationroomlighttoggle'||
+      k==='personalizationroomlighttoggle'||
+      k==='frauddetectionroomlighttoggle'||
+      k==='predictiveanalyticsroomlighttoggle'))
+      e.preventDefault();
+    /* SentimentAnalysisRoomLightToggle/ImageRecognitionRoomLightToggle/
+       ObjectDetectionRoomLightToggle/ReinforcementLearningRoomLightToggle/
+       DeepLearningRoomLightToggle 專用鍵
+       （第 1111–1115 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換情緒分析室燈/影像辨識室燈/物件偵測室燈/
+       強化學習室燈/深度學習室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='sentimentanalysisroomlighttoggle'||
+      k==='imagerecognitionroomlighttoggle'||
+      k==='objectdetectionroomlighttoggle'||
+      k==='reinforcementlearningroomlighttoggle'||
+      k==='deeplearningroomlighttoggle'))
+      e.preventDefault();
+    /* NeuralNetworkRoomLightToggle/TransformerRoomLightToggle/
+       DiffusionModelRoomLightToggle/PromptEngineeringRoomLightToggle/
+       FineTuningRoomLightToggle 專用鍵
+       （第 1116–1120 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換神經網路室燈/轉換器室燈/擴散模型室燈/
+       提示工程室燈/微調室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='neuralnetworkroomlighttoggle'||
+      k==='transformerroomlighttoggle'||
+      k==='diffusionmodelroomlighttoggle'||
+      k==='promptengineeringroomlighttoggle'||
+      k==='finetuningroomlighttoggle'))
+      e.preventDefault();
+    /* EmbeddingRoomLightToggle/VectorDatabaseRoomLightToggle/
+       InferenceRoomLightToggle/ModelTrainingRoomLightToggle/
+       DataLabelingRoomLightToggle 專用鍵
+       （第 1121–1125 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換嵌入室燈/向量資料庫室燈/推論室燈/
+       模型訓練室燈/資料標註室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='embeddingroomlighttoggle'||
+      k==='vectordatabaseroomlighttoggle'||
+      k==='inferenceroomlighttoggle'||
+      k==='modeltrainingroomlighttoggle'||
+      k==='datalabelingroomlighttoggle'))
+      e.preventDefault();
+    /* FeatureEngineeringRoomLightToggle/HyperparameterRoomLightToggle/
+       ModelDeploymentRoomLightToggle/DataPipelineRoomLightToggle/
+       SyntheticDataRoomLightToggle 專用鍵
+       （第 1126–1130 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換特徵工程室燈/超參數室燈/模型部署室燈/
+       資料管線室燈/合成資料室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='featureengineeringroomlighttoggle'||
+      k==='hyperparameterroomlighttoggle'||
+      k==='modeldeploymentroomlighttoggle'||
+      k==='datapipelineroomlighttoggle'||
+      k==='syntheticdataroomlighttoggle'))
+      e.preventDefault();
+    /* KnowledgeGraphRoomLightToggle/ExplainableAIRoomLightToggle/
+       FederatedLearningRoomLightToggle/TransferLearningRoomLightToggle/
+       ActiveLearningRoomLightToggle 專用鍵
+       （第 1131–1135 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換知識圖譜室燈/可解釋AI室燈/聯邦學習室燈/
+       遷移學習室燈/主動學習室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='knowledgegraphroomlighttoggle'||
+      k==='explainableairoomlighttoggle'||
+      k==='federatedlearningroomlighttoggle'||
+      k==='transferlearningroomlighttoggle'||
+      k==='activelearningroomlighttoggle'))
+      e.preventDefault();
+    /* SemiSupervisedLearningRoomLightToggle/UnsupervisedLearningRoomLightToggle/
+       SupervisedLearningRoomLightToggle/SelfSupervisedLearningRoomLightToggle/
+       MetaLearningRoomLightToggle 專用鍵
+       （第 1136–1140 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換半監督學習室燈/非監督學習室燈/監督學習室燈/
+       自監督學習室燈/元學習室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='semisupervisedlearningroomlighttoggle'||
+      k==='unsupervisedlearningroomlighttoggle'||
+      k==='supervisedlearningroomlighttoggle'||
+      k==='selfsupervisedlearningroomlighttoggle'||
+      k==='metalearningroomlighttoggle'))
+      e.preventDefault();
+    /* ContinualLearningRoomLightToggle/CurriculumLearningRoomLightToggle/
+       FewShotLearningRoomLightToggle/ZeroShotLearningRoomLightToggle/
+       OneShotLearningRoomLightToggle 專用鍵
+       （第 1141–1145 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換持續學習室燈/課程學習室燈/少樣本學習室燈/
+       零樣本學習室燈/單樣本學習室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='continuallearningroomlighttoggle'||
+      k==='curriculumlearningroomlighttoggle'||
+      k==='fewshotlearningroomlighttoggle'||
+      k==='zeroshotlearningroomlighttoggle'||
+      k==='oneshotlearningroomlighttoggle'))
+      e.preventDefault();
+    /* ImitationLearningRoomLightToggle/MultiTaskLearningRoomLightToggle/
+       OnlineLearningRoomLightToggle/OfflineLearningRoomLightToggle/
+       BatchLearningRoomLightToggle 專用鍵
+       （第 1146–1150 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換模仿學習室燈/多任務學習室燈/線上學習室燈/
+       離線學習室燈/批次學習室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='imitationlearningroomlighttoggle'||
+      k==='multitasklearningroomlighttoggle'||
+      k==='onlinelearningroomlighttoggle'||
+      k==='offlinelearningroomlighttoggle'||
+      k==='batchlearningroomlighttoggle'))
+      e.preventDefault();
+    /* IncrementalLearningRoomLightToggle/EnsembleLearningRoomLightToggle/
+       AdversarialLearningRoomLightToggle/ContrastiveLearningRoomLightToggle/
+       KnowledgeDistillationRoomLightToggle 專用鍵
+       （第 1151–1155 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換增量學習室燈/集成學習室燈/對抗學習室燈/
+       對比學習室燈/知識蒸餾室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='incrementallearningroomlighttoggle'||
+      k==='ensemblelearningroomlighttoggle'||
+      k==='adversariallearningroomlighttoggle'||
+      k==='contrastivelearningroomlighttoggle'||
+      k==='knowledgedistillationroomlighttoggle'))
+      e.preventDefault();
+    /* ModelCompressionRoomLightToggle/ModelPruningRoomLightToggle/
+       QuantizationRoomLightToggle/SparsificationRoomLightToggle/
+       NeuralArchitectureSearchRoomLightToggle 專用鍵
+       （第 1156–1160 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換模型壓縮室燈/模型剪枝室燈/量化室燈/
+       稀疏化室燈/神經架構搜尋室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='modelcompressionroomlighttoggle'||
+      k==='modelpruningroomlighttoggle'||
+      k==='quantizationroomlighttoggle'||
+      k==='sparsificationroomlighttoggle'||
+      k==='neuralarchitecturesearchroomlighttoggle'))
+      e.preventDefault();
+    /* AutoMLRoomLightToggle/HyperparameterOptimizationRoomLightToggle/
+       ModelSelectionRoomLightToggle/CrossValidationRoomLightToggle/
+       DataAugmentationRoomLightToggle 專用鍵
+       （第 1161–1165 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換自動機器學習室燈/超參數最佳化室燈/模型選擇室燈/
+       交叉驗證室燈/資料擴增室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='automlroomlighttoggle'||
+      k==='hyperparameteroptimizationroomlighttoggle'||
+      k==='modelselectionroomlighttoggle'||
+      k==='crossvalidationroomlighttoggle'||
+      k==='dataaugmentationroomlighttoggle'))
+      e.preventDefault();
+    /* RegularizationRoomLightToggle/DropoutRoomLightToggle/
+       BatchNormalizationRoomLightToggle/GradientDescentRoomLightToggle/
+       BackpropagationRoomLightToggle 專用鍵
+       （第 1166–1170 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換正則化室燈/隨機失活室燈/批次正規化室燈/
+       梯度下降室燈/反向傳播室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='regularizationroomlighttoggle'||
+      k==='dropoutroomlighttoggle'||
+      k==='batchnormalizationroomlighttoggle'||
+      k==='gradientdescentroomlighttoggle'||
+      k==='backpropagationroomlighttoggle'))
+      e.preventDefault();
+    /* ActivationFunctionRoomLightToggle/LossFunctionRoomLightToggle/
+       OptimizerRoomLightToggle/LearningRateRoomLightToggle/
+       WeightDecayRoomLightToggle 專用鍵
+       （第 1171–1175 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換啟用函數室燈/損失函數室燈/最佳化器室燈/
+       學習率室燈/權重衰減室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='activationfunctionroomlighttoggle'||
+      k==='lossfunctionroomlighttoggle'||
+      k==='optimizerroomlighttoggle'||
+      k==='learningrateroomlighttoggle'||
+      k==='weightdecayroomlighttoggle'))
+      e.preventDefault();
+    /* MomentumRoomLightToggle/EarlyStoppingRoomLightToggle/
+       GradientClippingRoomLightToggle/LayerNormalizationRoomLightToggle/
+       AttentionMechanismRoomLightToggle 專用鍵
+       （第 1176–1180 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換動量室燈/提前停止室燈/梯度裁剪室燈/
+       層正規化室燈/注意力機制室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='momentumroomlighttoggle'||
+      k==='earlystoppingroomlighttoggle'||
+      k==='gradientclippingroomlighttoggle'||
+      k==='layernormalizationroomlighttoggle'||
+      k==='attentionmechanismroomlighttoggle'))
+      e.preventDefault();
+    /* SelfAttentionRoomLightToggle/MultiHeadAttentionRoomLightToggle/
+       PositionalEncodingRoomLightToggle/FeedForwardNetworkRoomLightToggle/
+       ResidualConnectionRoomLightToggle 專用鍵
+       （第 1181–1185 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換自注意力室燈/多頭注意力室燈/位置編碼室燈/
+       前饋網路室燈/殘差連接室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='selfattentionroomlighttoggle'||
+      k==='multiheadattentionroomlighttoggle'||
+      k==='positionalencodingroomlighttoggle'||
+      k==='feedforwardnetworkroomlighttoggle'||
+      k==='residualconnectionroomlighttoggle'))
+      e.preventDefault();
+    /* TokenizationRoomLightToggle/VocabularyRoomLightToggle/
+       ContextWindowRoomLightToggle/TemperatureSamplingRoomLightToggle/
+       TopKSamplingRoomLightToggle 專用鍵
+       （第 1186–1190 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換詞彙切分室燈/詞彙表室燈/上下文視窗室燈/
+       溫度採樣室燈/TopK採樣室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='tokenizationroomlighttoggle'||
+      k==='vocabularyroomlighttoggle'||
+      k==='contextwindowroomlighttoggle'||
+      k==='temperaturesamplingroomlighttoggle'||
+      k==='topksamplingroomlighttoggle'))
+      e.preventDefault();
+    /* TopPSamplingRoomLightToggle/BeamSearchRoomLightToggle/
+       GreedyDecodingRoomLightToggle/RepetitionPenaltyRoomLightToggle/
+       PresencePenaltyRoomLightToggle 專用鍵
+       （第 1191–1195 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換核採樣室燈/束搜尋室燈/貪婪解碼室燈/
+       重複懲罰室燈/出現懲罰室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='toppsamplingroomlighttoggle'||
+      k==='beamsearchroomlighttoggle'||
+      k==='greedydecodingroomlighttoggle'||
+      k==='repetitionpenaltyroomlighttoggle'||
+      k==='presencepenaltyroomlighttoggle'))
+      e.preventDefault();
+    /* FrequencyPenaltyRoomLightToggle/LogitBiasRoomLightToggle/
+       SeedSamplingRoomLightToggle/StochasticSamplingRoomLightToggle/
+       NucleusSamplingRoomLightToggle 專用鍵
+       （第 1196–1200 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換頻率懲罰室燈/Logit偏置室燈/種子採樣室燈/
+       隨機採樣室燈/核採樣室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='frequencypenaltyroomlighttoggle'||
+      k==='logitbiasroomlighttoggle'||
+      k==='seedsamplingroomlighttoggle'||
+      k==='stochasticsamplingroomlighttoggle'||
+      k==='nucleussamplingroomlighttoggle'))
+      e.preventDefault();
+    /* ContrastiveDecodingRoomLightToggle/SpeculativeDecodingRoomLightToggle/
+       ConstrainedDecodingRoomLightToggle/GuidedDecodingRoomLightToggle/
+       StructuredOutputRoomLightToggle 專用鍵
+       （第 1201–1205 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換對比解碼室燈/推測解碼室燈/約束解碼室燈/
+       引導解碼室燈/結構化輸出室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='contrastivedecodingroomlighttoggle'||
+      k==='speculativedecodingroomlighttoggle'||
+      k==='constraineddecodingroomlighttoggle'||
+      k==='guideddecodingroomlighttoggle'||
+      k==='structuredoutputroomlighttoggle'))
+      e.preventDefault();
+    /* FunctionCallingRoomLightToggle/ToolUseRoomLightToggle/
+       RetrievalAugmentedGenerationRoomLightToggle/PromptTemplateRoomLightToggle/
+       ChainOfThoughtRoomLightToggle 專用鍵
+       （第 1206–1210 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換函數呼叫室燈/工具使用室燈/檢索增強生成室燈/
+       提示範本室燈/思維鏈室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='functioncallingroomlighttoggle'||
+      k==='tooluseroomlighttoggle'||
+      k==='retrievalaugmentedgenerationroomlighttoggle'||
+      k==='prompttemplateroomlighttoggle'||
+      k==='chainofthoughtroomlighttoggle'))
+      e.preventDefault();
+    /* TreeOfThoughtRoomLightToggle/SelfConsistencyRoomLightToggle/
+       ReActAgentRoomLightToggle/ReflectionAgentRoomLightToggle/
+       PlanningAgentRoomLightToggle 專用鍵
+       （第 1211–1215 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換思維樹室燈/自我一致性室燈/ReAct代理室燈/
+       反思代理室燈/規劃代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='treeofthoughtroomlighttoggle'||
+      k==='selfconsistencyroomlighttoggle'||
+      k==='reactagentroomlighttoggle'||
+      k==='reflectionagentroomlighttoggle'||
+      k==='planningagentroomlighttoggle'))
+      e.preventDefault();
+    /* MemoryAgentRoomLightToggle/MultiAgentRoomLightToggle/
+       AutonomousAgentRoomLightToggle/SupervisorAgentRoomLightToggle/
+       WorkerAgentRoomLightToggle 專用鍵
+       （第 1216–1220 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換記憶代理室燈/多代理室燈/自主代理室燈/
+       主管代理室燈/工作代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='memoryagentroomlighttoggle'||
+      k==='multiagentroomlighttoggle'||
+      k==='autonomousagentroomlighttoggle'||
+      k==='supervisoragentroomlighttoggle'||
+      k==='workeragentroomlighttoggle'))
+      e.preventDefault();
+    /* OrchestratorAgentRoomLightToggle/CoordinatorAgentRoomLightToggle/
+       ResearchAgentRoomLightToggle/CodingAgentRoomLightToggle/
+       ReviewAgentRoomLightToggle 專用鍵
+       （第 1221–1225 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換編排代理室燈/協調代理室燈/研究代理室燈/
+       編碼代理室燈/審查代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='orchestratoragentroomlighttoggle'||
+      k==='coordinatoragentroomlighttoggle'||
+      k==='researchagentroomlighttoggle'||
+      k==='codingagentroomlighttoggle'||
+      k==='reviewagentroomlighttoggle'))
+      e.preventDefault();
+    /* TestingAgentRoomLightToggle/DebuggingAgentRoomLightToggle/
+       DeploymentAgentRoomLightToggle/MonitoringAgentRoomLightToggle/
+       SupportAgentRoomLightToggle 專用鍵
+       （第 1226–1230 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換測試代理室燈/除錯代理室燈/部署代理室燈/
+       監控代理室燈/支援代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='testingagentroomlighttoggle'||
+      k==='debuggingagentroomlighttoggle'||
+      k==='deploymentagentroomlighttoggle'||
+      k==='monitoringagentroomlighttoggle'||
+      k==='supportagentroomlighttoggle'))
+      e.preventDefault();
+    /* SalesAgentRoomLightToggle/MarketingAgentRoomLightToggle/
+       FinanceAgentRoomLightToggle/LegalAgentRoomLightToggle/
+       SecurityAgentRoomLightToggle 專用鍵
+       （第 1231–1235 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換業務代理室燈/行銷代理室燈/財務代理室燈/
+       法務代理室燈/安全代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='salesagentroomlighttoggle'||
+      k==='marketingagentroomlighttoggle'||
+      k==='financeagentroomlighttoggle'||
+      k==='legalagentroomlighttoggle'||
+      k==='securityagentroomlighttoggle'))
+      e.preventDefault();
+    /* HumanResourcesAgentRoomLightToggle/ProcurementAgentRoomLightToggle/
+       OperationsAgentRoomLightToggle/AnalyticsAgentRoomLightToggle/
+       DesignAgentRoomLightToggle 專用鍵
+       （第 1236–1240 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換人資代理室燈/採購代理室燈/營運代理室燈/
+       分析代理室燈/設計代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='humanresourcesagentroomlighttoggle'||
+      k==='procurementagentroomlighttoggle'||
+      k==='operationsagentroomlighttoggle'||
+      k==='analyticsagentroomlighttoggle'||
+      k==='designagentroomlighttoggle'))
+      e.preventDefault();
+    /* ProductAgentRoomLightToggle/EngineeringAgentRoomLightToggle/
+       DataAgentRoomLightToggle/QualityAgentRoomLightToggle/
+       ComplianceAgentRoomLightToggle 專用鍵
+       （第 1241–1245 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換產品代理室燈/工程代理室燈/資料代理室燈/
+       品質代理室燈/合規代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='productagentroomlighttoggle'||
+      k==='engineeringagentroomlighttoggle'||
+      k==='dataagentroomlighttoggle'||
+      k==='qualityagentroomlighttoggle'||
+      k==='complianceagentroomlighttoggle'))
+      e.preventDefault();
+    /* PrivacyAgentRoomLightToggle/RiskAgentRoomLightToggle/
+       AuditAgentRoomLightToggle/StrategyAgentRoomLightToggle/
+       InnovationAgentRoomLightToggle 專用鍵
+       （第 1246–1250 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換隱私代理室燈/風險代理室燈/稽核代理室燈/
+       策略代理室燈/創新代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='privacyagentroomlighttoggle'||
+      k==='riskagentroomlighttoggle'||
+      k==='auditagentroomlighttoggle'||
+      k==='strategyagentroomlighttoggle'||
+      k==='innovationagentroomlighttoggle'))
       e.preventDefault();
     /* Menu 鍵（ContextMenu，就在右 Ctrl 旁邊）遊玩中誤按會跳出
        右鍵選單蓋住戰場、焦點被搶走，敵機照樣開火（canvas 的
