@@ -1941,6 +1941,114 @@
   @media (prefers-reduced-motion:reduce){
     .kart-false-start.show,.kart-coins.pop{animation:none!important}
   }
+  /* 第151輪：後方飛彈預警——紅色大箭頭指出閃避方向，只在來襲時短暫出現 */
+  .kart-missile-warning{position:fixed;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 278px);z-index:11;
+    transform:translate(-50%,10px) scale(.94);opacity:0;visibility:hidden;pointer-events:none;
+    display:flex;align-items:center;gap:14px;max-width:calc(100vw - 28px);padding:10px 22px 12px 16px;
+    border-radius:28px;background:rgba(255,241,242,.98);border:5px solid #e33b47;color:#173a6b;
+    box-shadow:0 8px 0 rgba(23,58,107,.34);transition:opacity .14s,transform .14s,visibility .14s}
+  .kart-missile-warning.show{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);
+    animation:kartmissileflash .28s ease-in-out infinite alternate}
+  .kart-missile-warning .missile-arrow{font-size:64px;line-height:.9;font-weight:1000;color:#e33b47}
+  .kart-missile-warning b{display:block;font-size:31px;line-height:1.05;font-weight:1000;color:#b42335;white-space:nowrap}
+  .kart-missile-warning small{display:block;margin-top:3px;font-size:18px;font-weight:1000;color:#33506f;white-space:nowrap}
+  .kart-missile-warning .missile-meter{display:block;width:220px;height:10px;margin-top:7px;overflow:hidden;
+    border:2px solid #173a6b;border-radius:999px;background:rgba(23,58,107,.14)}
+  .kart-missile-warning .missile-meter i{display:block;height:100%;width:var(--missile-progress,0%);
+    border-radius:999px;background:linear-gradient(90deg,#ffb400,#e33b47)}
+  @keyframes kartmissileflash{from{box-shadow:0 8px 0 rgba(23,58,107,.34),0 0 0 rgba(227,59,71,0)}
+    to{box-shadow:0 8px 0 rgba(23,58,107,.34),0 0 28px rgba(227,59,71,.65)}}
+  /* 第152輪：草地減速大提示——開上草地才出現，箭頭指回賽道 */
+  .kart-grass-warning{position:fixed;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 278px);z-index:10;
+    transform:translate(-50%,10px) scale(.94);opacity:0;visibility:hidden;pointer-events:none;
+    display:flex;align-items:center;gap:14px;max-width:calc(100vw - 28px);padding:10px 22px 12px 16px;
+    border-radius:28px;background:rgba(240,255,231,.98);border:5px solid #3f9e2c;color:#173a6b;
+    box-shadow:0 8px 0 rgba(23,58,107,.32);transition:opacity .14s,transform .14s,visibility .14s}
+  .kart-grass-warning.show{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);
+    animation:kartgrassshake .13s ease-in-out infinite alternate}
+  .kart-grass-warning .grass-icon{font-size:54px;line-height:1}
+  .kart-grass-warning b{display:block;font-size:32px;line-height:1.05;font-weight:1000;color:#287a3d;white-space:nowrap}
+  .kart-grass-warning small{display:block;margin-top:3px;font-size:18px;font-weight:1000;color:#33506f;white-space:nowrap}
+  @keyframes kartgrassshake{from{transform:translate(calc(-50% - 3px),0) scale(1)}
+    to{transform:translate(calc(-50% + 3px),1px) scale(1)}}
+  /* 第153輪：完美起跑——綠燈瞬間加速的大字獎勵，短暫顯示後收起 */
+  .kart-perfect-start{position:fixed;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 238px);z-index:11;
+    transform:translate(-50%,-10px) scale(.88);opacity:0;visibility:hidden;pointer-events:none;
+    display:flex;align-items:center;gap:15px;max-width:calc(100vw - 28px);padding:13px 28px 15px 20px;
+    border-radius:30px;background:linear-gradient(180deg,#fff7cf,#ffffff);border:5px solid #27a83e;color:#173a6b;
+    box-shadow:0 8px 0 rgba(23,58,107,.34),0 0 30px rgba(39,168,62,.35);
+    transition:opacity .15s,transform .15s,visibility .15s;text-align:left}
+  .kart-perfect-start.show{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);
+    animation:kartperfectpop .45s cubic-bezier(.2,.9,.3,1.45) both}
+  .kart-perfect-start .perfect-icon{font-size:62px;line-height:1}
+  .kart-perfect-start b{display:block;font-size:40px;line-height:1.05;font-weight:1000;color:#178a32;white-space:nowrap}
+  .kart-perfect-start small{display:block;margin-top:4px;font-size:19px;font-weight:1000;color:#33506f;white-space:nowrap}
+  @keyframes kartperfectpop{from{transform:translate(-50%,-14px) scale(.78)}to{transform:translate(-50%,0) scale(1)}}
+  @media (max-width:640px){
+    .kart-missile-warning,.kart-grass-warning{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 232px);
+      gap:10px;padding:8px 16px 10px 12px;border-width:4px;border-radius:24px}
+    .kart-missile-warning .missile-arrow{font-size:48px}.kart-missile-warning b{font-size:25px}
+    .kart-missile-warning small{font-size:15px}.kart-missile-warning .missile-meter{width:170px}
+    .kart-grass-warning .grass-icon{font-size:42px}.kart-grass-warning b{font-size:26px}
+    .kart-grass-warning small{font-size:15px}
+    .kart-perfect-start{top:calc(max(12px,env(safe-area-inset-top)) + 196px);gap:10px;
+      padding:10px 18px 12px 14px;border-width:4px;border-radius:25px}
+    .kart-perfect-start .perfect-icon{font-size:46px}.kart-perfect-start b{font-size:31px}
+    .kart-perfect-start small{font-size:15px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .kart-missile-warning.show,.kart-grass-warning.show,.kart-perfect-start.show{animation:none!important}
+  }
+
+  /* 第154輪：連續超車連擊大字——4秒內連超才累積，短暫跳出 */
+  .kart-combo-pop{position:fixed;left:50%;top:47%;z-index:10;pointer-events:none;text-align:center;
+    transform:translate(-50%,-50%) scale(.8) rotate(-2deg);opacity:0;visibility:hidden;
+    padding:10px 34px 13px;border-radius:30px;background:linear-gradient(180deg,#fff7cf,#ffd23f);
+    border:5px solid #ff8a00;color:#173a6b;box-shadow:0 8px 0 rgba(23,58,107,.34),0 0 30px rgba(255,138,0,.45);
+    transition:opacity .14s,transform .14s,visibility .14s}
+  .kart-combo-pop.show{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1) rotate(-2deg);
+    animation:kartcombopop .4s cubic-bezier(.2,.9,.3,1.5) both}
+  .kart-combo-pop b{display:block;font-size:58px;line-height:1;font-weight:1000;color:#e85d00;white-space:nowrap;
+    text-shadow:0 3px 0 #fff}
+  .kart-combo-pop small{display:block;margin-top:4px;font-size:19px;font-weight:1000;white-space:nowrap}
+  @keyframes kartcombopop{from{transform:translate(-50%,-50%) scale(.6) rotate(3deg)}to{transform:translate(-50%,-50%) scale(1) rotate(-2deg)}}
+  /* 第155輪：維修站大招牌箭頭 HUD——接近時指右進站補給 */
+  .kart-pit-guide{position:fixed;right:max(16px,env(safe-area-inset-right));top:calc(max(14px,env(safe-area-inset-top)) + 324px);z-index:9;
+    pointer-events:none;display:flex;align-items:center;gap:11px;max-width:calc(100vw - 32px);
+    padding:10px 18px 11px 14px;border-radius:26px;background:rgba(255,255,255,.97);
+    border:5px solid #287a3d;color:#173a6b;box-shadow:0 7px 0 rgba(23,58,107,.32);
+    opacity:0;visibility:hidden;transform:translateX(14px) scale(.94);
+    transition:opacity .15s,transform .15s,visibility .15s}
+  .kart-pit-guide.show{opacity:1;visibility:visible;transform:translateX(0) scale(1)}
+  .kart-pit-guide .pit-icon{font-size:50px;line-height:1}
+  .kart-pit-guide b{display:block;font-size:27px;line-height:1.05;font-weight:1000;color:#287a3d;white-space:nowrap}
+  .kart-pit-guide small{display:block;margin-top:3px;font-size:16px;font-weight:1000;color:#33506f;white-space:nowrap}
+  .kart-pit-guide .pit-arrows{font-size:40px;line-height:1;font-weight:1000;color:#ff8a00;
+    animation:kartpitarrow .45s ease-in-out infinite alternate}
+  @keyframes kartpitarrow{from{transform:translateX(-4px)}to{transform:translateX(6px)}}
+  /* 第156輪：雨天滑溜提示圖示——下雨才出現，貼在天氣小藥丸下方 */
+  .kart-rain-slip{position:fixed;right:calc(max(16px,env(safe-area-inset-right)) + 150px);
+    top:calc(max(14px,env(safe-area-inset-top)) + 150px);z-index:7;pointer-events:none;
+    display:flex;align-items:center;gap:8px;padding:5px 15px 6px 11px;border-radius:999px;
+    background:rgba(216,241,255,.97);border:4px solid #1597d6;color:#173a6b;
+    box-shadow:0 5px 0 rgba(23,58,107,.30);font-size:18px;font-weight:1000;white-space:nowrap;
+    opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .16s,transform .16s,visibility .16s}
+  .kart-rain-slip.show{opacity:1;visibility:visible;transform:translateY(0)}
+  .kart-rain-slip .slip-icon{font-size:27px;line-height:1;animation:kartslipwiggle .5s ease-in-out infinite alternate}
+  @keyframes kartslipwiggle{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+  @media (max-width:640px){
+    .kart-combo-pop{padding:8px 24px 10px;border-width:4px}.kart-combo-pop b{font-size:42px}.kart-combo-pop small{font-size:16px}
+    .kart-pit-guide{right:max(10px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 238px);
+      gap:8px;padding:8px 13px 9px 10px;border-width:4px;border-radius:22px}
+    .kart-pit-guide .pit-icon{font-size:38px}.kart-pit-guide b{font-size:22px}.kart-pit-guide small{font-size:14px}
+    .kart-pit-guide .pit-arrows{font-size:30px}
+    .kart-rain-slip{right:calc(max(10px,env(safe-area-inset-right)) + 112px);top:calc(max(12px,env(safe-area-inset-top)) + 124px);
+      font-size:15px;padding:4px 11px 5px 8px;border-width:3px}
+    .kart-rain-slip .slip-icon{font-size:22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .kart-combo-pop.show,.kart-pit-guide .pit-arrows,.kart-rain-slip .slip-icon{animation:none!important}
+  }
 </style>
 </head>
 <body class="hud-clean">
@@ -1980,6 +2088,12 @@
   <div class="kart-item-card" id="kartItemCard" aria-hidden="true"><span class="item-card-icon" id="kartItemCardIcon">🍄</span><span><b id="kartItemCardName">蘑菇加速</b><small id="kartItemCardHelp">按空白鍵，立刻加速衝刺！</small></span></div>
   <div class="kart-finish" id="kartFinish" aria-hidden="true"><span class="flag">🏁</span><span><b id="kartFinishTitle">最後一圈！</b><small id="kartFinishSub">終點還剩 1500 m</small></span></div>
   <div class="kart-rank-pop" id="kartRankPop" aria-hidden="true"><b id="kartRankPopTitle">第 3 名！</b><small id="kartRankPopSub">超車成功！</small></div>
+  <div class="kart-missile-warning" id="kartMissileWarning" aria-hidden="true"><span class="missile-arrow" id="kartMissileArrow">⬅</span><span><b>🚀 後面飛彈來了！</b><small id="kartMissileSub">快往左閃！</small><span class="missile-meter" aria-hidden="true"><i></i></span></span></div>
+  <div class="kart-grass-warning" id="kartGrassWarning" aria-hidden="true"><span class="grass-icon" aria-hidden="true">🌿</span><span><b>草地會變慢！</b><small id="kartGrassSub">⬅ 快回賽道</small></span></div>
+  <div class="kart-perfect-start" id="kartPerfectStart" aria-hidden="true"><span class="perfect-icon" aria-hidden="true">🟢</span><span><b>完美起跑！</b><small id="kartPerfectStartSub">反應 0ms · 衝刺加速！</small></span></div>
+  <div class="kart-combo-pop" id="kartComboPop" aria-hidden="true"><b id="kartComboTitle">COMBO x2</b><small id="kartComboSub">連續超車！</small></div>
+  <div class="kart-pit-guide" id="kartPitGuide" aria-hidden="true"><span class="pit-icon" aria-hidden="true">🔧</span><span><b id="kartPitTitle">維修站 200m</b><small>靠右進站補給 ♥ 油 胎</small></span><span class="pit-arrows" aria-hidden="true">➡➡</span></div>
+  <div class="kart-rain-slip" id="kartRainSlip" aria-hidden="true"><span class="slip-icon" aria-hidden="true">💧</span><span>路面滑溜，轉彎慢一點</span></div>
 </div>
 <div class="start-lights" id="startLights" aria-hidden="true" hidden><div class="lights"><span class="light red" id="lightRed"></span><span class="light yellow" id="lightYellow"></span><span class="light green" id="lightGreen"></span></div><b id="startLightText">準備…</b></div>
 <div id="timeHud" aria-label="極速挑戰剩餘時間"><span id="timeLeft">60</span> 秒</div>
@@ -2831,6 +2945,10 @@ const G = {
   startLightState:"off",finalLapPopT:0,finishHudCache:"", // 第127／128輪：起跑燈號／終點提示
   rankPopT:0,rankPopRank:8,rankPopDir:0,lastRankSeen:8, // 第129輪：名次變化大提示
   falseStartShowT:0,falseStartSmokeT:0,coinPopT:0,coinHudCache:-1, // 第148／149輪：偷跑提示／金幣藥丸
+  enemyShellT:16,enemyShell:null,enemyShellDodges:0,enemyShellHits:0, // 第151輪：後方飛彈預警
+  grassActive:false,grassParticleT:0, // 第152輪：草地減速與抖動
+  perfectStartT:0,perfectStartShowT:0,perfectStarts:0, // 第153輪：完美起跑衝刺
+  passCombo:0,passComboAt:-99,comboPopT:0,comboPopN:0,maxPassCombo:0, // 第154輪：連續超車連擊
 };
 $("bestStart").textContent = G.best.toLocaleString();
 
@@ -7018,7 +7136,9 @@ function startRace(){
     catchupLevel:0,catchupT:0,catchupBoostT:0,shortcutGates:[],shortcutT:4,
     catchupCount:0,shortcutCount:0,shortcutMissed:0,
     startLightState:"off",finalLapPopT:0,finishHudCache:"",
-    rankPopT:0,rankPopRank:8,rankPopDir:0,lastRankSeen:8,falseStartShowT:0,falseStartSmokeT:0,coinPopT:0,coinHudCache:-1}); // 卡丁道具／第124–129／148–149輪重置
+    rankPopT:0,rankPopRank:8,rankPopDir:0,lastRankSeen:8,falseStartShowT:0,falseStartSmokeT:0,coinPopT:0,coinHudCache:-1,
+    enemyShellT:16,enemyShell:null,enemyShellDodges:0,enemyShellHits:0,grassActive:false,grassParticleT:0,
+    perfectStartT:0,perfectStartShowT:0,perfectStarts:0,passCombo:0,passComboAt:-99,comboPopT:0,comboPopN:0,maxPassCombo:0}); // 卡丁道具／第124–129／148–154輪重置
   if(G.weatherRadar&&G.weatherRadar.sequence&&G.weatherRadar.sequence.length){
     G.weatherTimer=G.weatherRadar.sequence[0].eta; G.weatherPending=G.weatherRadar.sequence[0].weather;
   }
@@ -7100,7 +7220,14 @@ function registerLaunch(){
   G.launchMs=Math.round(G.launchT*1000);
   const pts=launchPointsFor(G.launchMs);
   G.launchPoints=pts>0?award(pts):0;
-  if(pts>=350){ G.nitro=Math.min(nitroMax(),G.nitro+20); G.speed=Math.min(G.speed+14,120); }
+  const perfectStart=G.launchMs<=220; // 第153輪：綠燈 GO 後 220ms 內加速＝完美起跑
+  if(perfectStart){
+    G.perfectStarts=(G.perfectStarts||0)+1;
+    G.perfectStartT=1.7; G.perfectStartShowT=2.0;
+    G.speed=Math.min(128,Math.max(G.speed+42,112)); // 立刻衝刺，不用慢慢加速
+    G.nitro=Math.min(nitroMax(),G.nitro+20);
+    if(settings.shake && navigator.vibrate) navigator.vibrate([35,35,55]);
+  }else if(pts>=350){ G.nitro=Math.min(nitroMax(),G.nitro+20); G.speed=Math.min(G.speed+14,120); }
   let bestNote="";
   if(!isPractice() && G.launchMs>=60 && (!G.bestLaunchMs || G.launchMs<G.bestLaunchMs)){
     G.bestLaunchMs=G.launchMs;
@@ -7108,13 +7235,19 @@ function registerLaunch(){
     bestNote=" · 新的最佳反應紀錄！";
     renderRecordWall();
   }
-  toast(pts>0
+  toast(perfectStart
+    ? "🟢 完美起跑！反應 "+G.launchMs+"ms，衝刺加速！ +"+G.launchPoints+bestNote
+    : pts>0
     ? "起跑反應 "+G.launchMs+"ms！"+(pts>=500?"閃電起步":pts>=350?"漂亮起步":pts>=200?"反應不錯":"起步完成")+" +"+G.launchPoints+bestNote
     : "起跑反應 "+G.launchMs+"ms，慢了一點，下次 GO 一亮就按加速",2100);
-  beep(pts>=350?1318:880,.16,"triangle",.12,pts>=350?1760:1174);
-  pushRaceEvent("起跑反應 "+G.launchMs+"ms"+(G.launchPoints?"，獎勵 +"+G.launchPoints:""));
+  beep(perfectStart?1568:pts>=350?1318:880,.18,"triangle",.13,perfectStart?2093:pts>=350?1760:1174);
+  if(perfectStart) setTimeout(()=>beep(2093,.22,"triangle",.12,2637),110);
+  pushRaceEvent((perfectStart?"完美起跑 · ":"")+"起跑反應 "+G.launchMs+"ms"+(G.launchPoints?"，獎勵 +"+G.launchPoints:""));
+  syncKartHud();
 }
 function updateLaunch(dt){
+  if(G.perfectStartT>0) G.perfectStartT=Math.max(0,G.perfectStartT-dt); // 第153輪：衝刺倒數
+  if(G.perfectStartShowT>0) G.perfectStartShowT=Math.max(0,G.perfectStartShowT-dt); // 第153輪：大字倒數
   if(G.falseStartShowT>0) G.falseStartShowT=Math.max(0,G.falseStartShowT-dt); // 第148輪：大提示倒數
   if(G.launchLockT>0){ // 第148輪：罰慢期間車尾持續冒煙
     G.falseStartSmokeT-=dt;
@@ -8818,13 +8951,58 @@ function spawnBananaHazard(){
   const b={x:lane,z:1,hit:false,hazard:true,warned:false,passed:false};
   G.bananas.push(b); return b;
 }
+/* 第151輪：對手從後面射飛彈——先給紅色大箭頭預警，換道閃開有獎勵；被打中打滑減速、不扣愛心 */
+function spawnEnemyShellWarning(force){
+  if(G.enemyShell || G.mode!=="playing" || G.raceMode==="duo") return null;
+  if(!force && (G.dist<650 || G.raceT<18 || G.pitT>0 || G.safetyCarT>0 || G.hearts<=0)) return null;
+  const dir=G.playerX>0.55?-1:G.playerX<-0.55?1:(G.playerX>=0?-1:1); // 箭頭指往賽道中央那邊
+  G.enemyShell={x:G.playerX,dir,t:0,duration:2.2,warned:false};
+  toast("🚀 後面飛彈來了！快往"+(dir<0?"左":"右")+"閃！",1900);
+  beep(880,.14,"square",.12); setTimeout(()=>beep(880,.14,"square",.12),170);
+  if(settings.shake && navigator.vibrate) navigator.vibrate([45,45,45]);
+  syncKartHud();
+  return G.enemyShell;
+}
+function updateEnemyShell(dt){
+  if(G.mode!=="playing" || G.raceMode==="duo"){ G.enemyShell=null; return null; }
+  if(!G.enemyShell){
+    G.enemyShellT=Math.max(0,(G.enemyShellT??16)-dt);
+    if(G.enemyShellT<=0){
+      if(!spawnEnemyShellWarning(false)) G.enemyShellT=2.5; // 條件未到就稍後再試，不連發
+    }
+    return null;
+  }
+  const sh=G.enemyShell;
+  sh.t+=dt;
+  if(!sh.warned && sh.duration-sh.t<=0.75){
+    sh.warned=true; beep(1174,.16,"square",.13); // 快到了再響一次
+  }
+  if(sh.t<sh.duration) return sh;
+  G.enemyShell=null; G.enemyShellT=rand(18,28); // 下一發至少隔 18 秒，不塞畫面
+  if(G.starT>0 || G.invincible>0){
+    const pts=award(80); toast("⭐ 擋下後面飛彈！+"+pts,1500); beep(1046,.14,"triangle",.12,1568);
+  }else if(Math.abs(G.playerX-sh.x)>=0.38){
+    G.enemyShellDodges++; const pts=award(100); bumpCombo();
+    toast("🚀 閃開飛彈！漂亮 +"+pts,1600); beep(988,.13,"sine",.11,1480);
+  }else{
+    G.enemyShellHits++; G.playerSpinT=1.0; G.combo=0; G.shake=Math.max(G.shake,0.65);
+    G.speed*=0.55; G.boostPressure*=0.4;
+    toast("🚀 被後面飛彈打中！打滑了，穩住方向！",1900);
+    beep(220,.24,"sawtooth",.13,90);
+    if(settings.shake && navigator.vibrate) navigator.vibrate(110);
+  }
+  syncKartHud();
+  return null;
+}
 function updateKartItems(dt){
   if(G.raceMode==="duo") return;
+  updateEnemyShell(dt); // 第151輪：後方飛彈預警與命中判定
   if(G.kartItemCardT>0){ // 第125輪：道具說明只停留約 2.6 秒
     G.kartItemCardT=Math.max(0,G.kartItemCardT-dt);
     if(G.kartItemCardT<=0) G.kartItemCardId=null;
   }
   G.rankPopT=Math.max(0,(G.rankPopT||0)-dt); // 第129輪：名次大提示約 1.6 秒
+  G.comboPopT=Math.max(0,(G.comboPopT||0)-dt); // 第154輪：超車連擊大字約 1.5 秒
   G.finalLapPopT=Math.max(0,(G.finalLapPopT||0)-dt); // 第128輪：最後一圈大提示
   G.playerSpinT=Math.max(0,(G.playerSpinT||0)-dt); // 第131輪：壓香蕉打滑計時
   G.starT=Math.max(0,(G.starT||0)-dt);
@@ -9303,10 +9481,83 @@ function syncKartHud(){
       }
     }else G.finishHudCache="";
   }
-  /* 第129輪：名次變化大提示——變好綠色、變差紅色，短暫跳出 */
+  /* 第151輪：後方飛彈紅色預警箭頭（飛彈來襲時優先，草地提示先讓位不重疊） */
+  const missileEl=document.getElementById("kartMissileWarning");
+  const showMissile=!!G.enemyShell && G.mode==="playing" && G.raceMode!=="duo";
+  if(missileEl){
+    missileEl.classList.toggle("show",showMissile);
+    missileEl.setAttribute("aria-hidden",showMissile?"false":"true");
+    if(showMissile){
+      const dir=G.enemyShell.dir<0?-1:1;
+      document.getElementById("kartMissileArrow").textContent=dir<0?"⬅":"➡";
+      document.getElementById("kartMissileSub").textContent="快往"+(dir<0?"左":"右")+"閃！";
+      missileEl.style.setProperty("--missile-progress",
+        (clamp(G.enemyShell.t/Math.max(0.1,G.enemyShell.duration),0,1)*100).toFixed(1)+"%");
+    }
+  }
+  /* 第152輪：草地大提示——只在草地上顯示，箭頭指回賽道 */
+  const grassEl=document.getElementById("kartGrassWarning");
+  if(grassEl){
+    const showGrass=!!G.grassActive && !showMissile && G.mode==="playing" && G.raceMode!=="duo";
+    grassEl.classList.toggle("show",showGrass);
+    grassEl.setAttribute("aria-hidden",showGrass?"false":"true");
+    if(showGrass) document.getElementById("kartGrassSub").textContent=
+      G.playerX>0?"⬅ 快回賽道":"快回賽道 ➡";
+  }
+  /* 第153輪：完美起跑大字（約 2 秒後自動收起） */
+  const perfectEl=document.getElementById("kartPerfectStart");
+  if(perfectEl){
+    const showPerfect=G.perfectStartShowT>0 && G.mode==="playing" && G.raceMode!=="duo";
+    perfectEl.classList.toggle("show",showPerfect);
+    perfectEl.setAttribute("aria-hidden",showPerfect?"false":"true");
+    if(showPerfect) document.getElementById("kartPerfectStartSub").textContent=
+      "反應 "+Math.round(G.launchMs||0)+"ms · 衝刺加速！";
+  }
+  /* 第129／154輪：名次變化大提示＋連續超車連擊（4 秒內連超累積 x2、x3…） */
   if(G.mode==="playing" && G.raceMode!=="duo" && G.rank!==G.lastRankSeen){
-    G.rankPopDir=G.rank<G.lastRankSeen?1:-1;
+    const gained=G.lastRankSeen-G.rank;
+    G.rankPopDir=gained>0?1:-1;
     G.rankPopRank=G.rank; G.rankPopT=1.6; G.lastRankSeen=G.rank;
+    if(gained>0){
+      G.passCombo=(G.t-(G.passComboAt||-99)<=4)?(G.passCombo||0)+gained:Math.max(1,gained);
+      G.passComboAt=G.t;
+      G.maxPassCombo=Math.max(G.maxPassCombo||0,G.passCombo);
+      if(G.passCombo>=2){
+        G.comboPopN=G.passCombo; G.comboPopT=1.5;
+        const pts=award(50*(G.passCombo-1)); G.comboBonusPts=pts;
+        try{ beep(760+G.passCombo*90,.16,"square",.11,1180+G.passCombo*120); }catch(e){}
+      }
+    }else{ G.passCombo=0; G.comboPopT=0; }
+  }
+  if(G.t-(G.passComboAt||-99)>4) G.passCombo=0;
+  const comboEl=document.getElementById("kartComboPop");
+  if(comboEl){
+    const showCombo=G.comboPopT>0 && G.mode==="playing" && G.raceMode!=="duo";
+    comboEl.classList.toggle("show",!!showCombo);
+    comboEl.setAttribute("aria-hidden",showCombo?"false":"true");
+    if(showCombo){
+      document.getElementById("kartComboTitle").textContent="🔥 COMBO x"+G.comboPopN;
+      document.getElementById("kartComboSub").textContent=
+        "連續超車 "+G.comboPopN+" 台！獎勵 +"+(G.comboBonusPts||0);
+    }
+  }
+  /* 第155輪：維修站大招牌箭頭——接近 260m 內顯示距離，箭頭指右進站 */
+  const pitGuideEl=document.getElementById("kartPitGuide");
+  if(pitGuideEl){
+    const pitRemain=G.pit?Math.max(0,Math.round(G.pit.at-G.dist)):9999;
+    const showPit=!!G.pit && !G.pit.entered && G.pitT<=0 && pitRemain<=260 &&
+      G.mode==="playing" && G.raceMode!=="duo";
+    pitGuideEl.classList.toggle("show",!!showPit);
+    pitGuideEl.setAttribute("aria-hidden",showPit?"false":"true");
+    if(showPit) document.getElementById("kartPitTitle").textContent=
+      "🔧 維修站 "+pitRemain+"m";
+  }
+  /* 第156輪：雨天滑溜提示——下雨比賽中才顯示 */
+  const rainSlipEl=document.getElementById("kartRainSlip");
+  if(rainSlipEl){
+    const showSlip=G.weather==="rain" && G.mode==="playing" && G.raceMode!=="duo";
+    rainSlipEl.classList.toggle("show",!!showSlip);
+    rainSlipEl.setAttribute("aria-hidden",showSlip?"false":"true");
   }
   const popEl=document.getElementById("kartRankPop");
   if(popEl){
@@ -9379,7 +9630,7 @@ function update(dt){
     }
   }
   const wantBoost = !inPit && !safetyOn && G.fuel>0 && (keys[settings.keybinds.nitro]||keys["__touchnitro"]||G.autoBoostT>0) && G.nitro>0 && G.speed>40; // 第32輪沒油不能噴；第45輪自訂氮氣鍵；第71輪安全車不能噴
-  if(G.mushroomT>0||G.kartDriftBoostT>0) G.speed=Math.min(310,G.speed+95*dt); // 蘑菇／漂移放開加速
+  if(G.mushroomT>0||G.kartDriftBoostT>0||G.perfectStartT>0) G.speed=Math.min(310,G.speed+95*dt); // 蘑菇／漂移／完美起跑加速
   G.boosting = updateEngineTemp(dt,!!wantBoost,inPit); // 第65輪：過熱時鎖氮氣直到冷卻
   const turboF=updateTurbo(dt,!!wantBoost,inPit,!!up||G.boosting); // 第121輪：進氣冷卻／渦輪壓力決定動力係數
   recordSpeedSample(dt); // 第66輪：速度曲線取樣
@@ -9387,11 +9638,23 @@ function update(dt){
   if(down) G.brakeTime+=dt;
   const brakeF=updateBrakeTemp(dt,!!down&&!inPit&&!safetyOn,inPit); // 第79輪：碟溫決定煞車力道
   if(G.fuel<=25) G.lowFuelTime+=dt;
-  if(Math.abs(G.playerX)>1.02){ // 第112輪：壓路肩掉速與震動依懸吊軟硬
+  G.grassActive=Math.abs(G.playerX)>1.02 && !inPit; // 第152輪：開出賽道上草地
+  if(G.grassActive){ // 第112／152輪：草地明顯拖慢＋抖動，懸吊軟硬影響程度
     G.offroadTime+=dt;
-    if(!inPit && !safetyOn && G.speed>40){
-      G.speed=Math.max(40,G.speed-11*suspensionOf().kerbDrag*dt);
-      if(settings.shake) G.shake=Math.max(G.shake,0.10*suspensionOf().kerbShake);
+    if(!safetyOn && G.speed>40){
+      G.speed=Math.max(40,G.speed-92*suspensionOf().kerbDrag*dt);
+      if(settings.shake) G.shake=Math.max(G.shake,0.20*suspensionOf().kerbShake);
+    }
+    G.grassParticleT-=dt; // 草葉／泥土小粒子（有上限、lowQ 減半）
+    if(G.grassParticleT<=0 && G.speed>35){
+      G.grassParticleT=lowQ?0.11:0.055;
+      const pwG=Math.min(W*0.44,390), pxG=W/2+G.steer*pwG*0.05, pyG=H*0.885;
+      for(const sx of [-0.42,0.42]){
+        if(G.smoke.length<64) G.smoke.push({kind:"grass",
+          x:pxG+sx*pwG+rand(-8,8),y:pyG+pwG*0.15,
+          vx:-G.steer*rand(25,65)+rand(-18,18),vy:rand(28,72),
+          r:rand(6,13),life:0.75});
+      }
     }
   }
   G.topSpeed=Math.max(G.topSpeed,G.speed);
@@ -9437,6 +9700,10 @@ function update(dt){
     G.speed=Math.max(maxSpeed,G.speed-decay*dt);
   }
   G.speed = clamp(G.speed, 0, 360);
+  if(G.grassActive && !safetyOn){ // 第152輪：草地上速度被壓下來，回賽道才恢復
+    const grassCap=(G.boosting||G.mushroomT>0||G.perfectStartT>0)?118:92;
+    if(G.speed>grassCap) G.speed=Math.max(grassCap,G.speed-165*dt);
+  }
   if(G.launchLockT>0) G.speed=Math.min(G.speed,34); // 第148輪：偷跑冒煙減速，罰完才恢復加速
   if(G.boosting && G.launchLockT<=0) G.speed = Math.min(maxSpeed, G.speed + 95*dt);
   if(G.padBoostT>0 && !safetyOn && G.launchLockT<=0) G.speed = Math.min(maxSpeed, G.speed + 130*dt); // 第20／148輪加速帶推力（偷跑罰期間不推）
@@ -10293,7 +10560,7 @@ function drawCar(x,y,w,color,isPlayer,tilt,type,boostOn,showIdentity){ // 第69�
       ctx.fillStyle="#90a4ae"; ctx.beginPath(); ctx.ellipse(sx*w,h*0.38,w*0.065,h*0.065,0,0,Math.PI*2); ctx.fill();
       ctx.fillStyle="#263238"; ctx.beginPath(); ctx.ellipse(sx*w,h*0.38,w*0.038,h*0.04,0,0,Math.PI*2); ctx.fill();
     }
-    if(isPlayer && (G.boosting||G.mushroomT>0||G.kartDriftBoostT>0||G.padBoostT>0)){
+    if(isPlayer && (G.boosting||G.mushroomT>0||G.kartDriftBoostT>0||G.padBoostT>0||G.perfectStartT>0)){ // 第153輪完美起跑火焰
       for(const sx of [-0.20,0.20]){
         const fl=h*(0.62+Math.random()*0.45);
         const fg=ctx.createLinearGradient(0,h*0.42,0,h*0.42+fl);
@@ -10985,16 +11252,44 @@ function draw(){
     // 維修小屋
     const bp=project(1.62,Math.min(1,pz+0.10)), bs=bp.s;
     const bw2=Math.max(10,190*bs), bh2=Math.max(8,120*bs);
-    ctx.fillStyle="#12264d"; roundRect(bp.x-bw2/2,bp.y-bh2,bw2,bh2,Math.max(2,10*bs)); ctx.fill();
-    ctx.fillStyle="#d6455b"; roundRect(bp.x-bw2/2,bp.y-bh2,bw2,Math.max(3,bh2*0.20),Math.max(2,8*bs)); ctx.fill();
-    ctx.fillStyle="rgba(160,230,255,.85)";
+    ctx.fillStyle="#ffffff"; roundRect(bp.x-bw2/2,bp.y-bh2,bw2,bh2,Math.max(2,10*bs)); ctx.fill();
+    ctx.strokeStyle="#173a6b"; ctx.lineWidth=Math.max(2,6*bs); ctx.stroke();
+    ctx.fillStyle="#27a83e"; roundRect(bp.x-bw2/2,bp.y-bh2,bw2,Math.max(3,bh2*0.22),Math.max(2,8*bs)); ctx.fill();
+    ctx.fillStyle="rgba(140,220,255,.9)";
     ctx.fillRect(bp.x-bw2*0.36,bp.y-bh2*0.62,bw2*0.72,Math.max(2,bh2*0.34));
-    if(bs>0.05){
-      ctx.fillStyle="#e0c476"; ctx.font="900 "+Math.max(11,34*bs)+"px sans-serif";
+    if(bs>0.04){
+      // 第155輪：大招牌（白底綠框大字＋剩餘距離）＋指向右邊維修道的跳動大箭頭
+      const remainM=Math.max(0,Math.round(G.pit.at-G.dist));
+      const signW=Math.max(120,330*bs), signH=Math.max(44,118*bs);
+      const signY=bp.y-bh2-signH-Math.max(10,34*bs);
+      ctx.fillStyle="#ffffff"; roundRect(bp.x-signW/2,signY,signW,signH,Math.max(6,22*bs)); ctx.fill();
+      ctx.strokeStyle="#287a3d"; ctx.lineWidth=Math.max(3,10*bs); ctx.stroke();
       ctx.textAlign="center"; ctx.textBaseline="middle";
-      ctx.fillText("🔧 維修站 PIT",bp.x,bp.y-bh2-Math.max(8,26*bs));
-      ctx.fillStyle="#eef4ff"; ctx.font="700 "+Math.max(10,24*bs)+"px sans-serif";
-      ctx.fillText(G.pit.entered?"維修中…":"靠右進站 ♥＋氮氣＋油量補滿",bp.x,bp.y+Math.max(8,22*bs));
+      ctx.fillStyle="#287a3d"; ctx.font="1000 "+Math.max(20,58*bs)+"px sans-serif";
+      ctx.fillText(G.pit.entered?"🔧 維修中…":"🔧 維修站",bp.x,signY+signH*0.34);
+      ctx.fillStyle="#173a6b"; ctx.font="1000 "+Math.max(15,42*bs)+"px sans-serif";
+      ctx.fillText(G.pit.entered?"補給中，馬上出站":"還有 "+remainM+"m · 靠右進站 ➡",bp.x,signY+signH*0.74);
+      if(!G.pit.entered){
+        const bounce=lowQ?0:Math.sin(G.t*7)*Math.max(3,14*bs);
+        ctx.font="1000 "+Math.max(30,96*bs)+"px sans-serif";
+        ctx.lineJoin="round"; ctx.strokeStyle="#173a6b"; ctx.lineWidth=Math.max(3,10*bs);
+        const arrowTxt="➡➡➡";
+        ctx.strokeText(arrowTxt,bp.x+bounce,signY+signH+Math.max(22,58*bs));
+        ctx.fillStyle="#ff8a00"; ctx.fillText(arrowTxt,bp.x+bounce,signY+signH+Math.max(22,58*bs));
+        // 地面大箭頭：從賽道指向右邊維修道
+        for(let i=0;i<3;i++){
+          const az=clamp(pz+0.03+i*0.055,0,1), ap=project(1.02,az);
+          const aw=Math.max(10,120*ap.s), ah=Math.max(6,54*ap.s);
+          ctx.globalAlpha*=0.55+0.45*((i+Math.floor(G.t*4))%3===0?1:0.35);
+          ctx.beginPath();
+          ctx.moveTo(ap.x-aw*0.5,ap.y-ah*0.5); ctx.lineTo(ap.x+aw*0.18,ap.y-ah*0.5);
+          ctx.lineTo(ap.x+aw*0.18,ap.y-ah); ctx.lineTo(ap.x+aw*0.62,ap.y);
+          ctx.lineTo(ap.x+aw*0.18,ap.y+ah); ctx.lineTo(ap.x+aw*0.18,ap.y+ah*0.5);
+          ctx.lineTo(ap.x-aw*0.5,ap.y+ah*0.5); ctx.closePath();
+          ctx.fillStyle="#ffb400"; ctx.fill();
+          ctx.strokeStyle="#173a6b"; ctx.lineWidth=Math.max(1.5,5*ap.s); ctx.stroke();
+        }
+      }
     }
     ctx.restore();
   }
@@ -11732,6 +12027,8 @@ function draw(){
       ? "rgba(54,58,66,"+(0.42*m.life)+")"       // 第81輪：車損黑煙
       : m.kind==="false-start"
       ? "rgba(92,98,110,"+(0.55*m.life)+")"      // 第148輪：偷跑灰煙，更濃看得清
+      : m.kind==="grass"
+      ? "rgba(76,160,52,"+(0.62*m.life)+")"       // 第152輪：草葉綠粒子
       : "rgba(215,228,245,"+(0.34*m.life)+")";
     ctx.beginPath(); ctx.arc(m.x,m.y,m.r,0,Math.PI*2); ctx.fill();
   }
@@ -11892,6 +12189,18 @@ function draw(){
     ctx.fillText(label,bx+bw/2,by+bh/2+0.5);
     ctx.restore();
   }
+  /* 第151輪：後方飛彈從畫面下方追上來，越接近越大（在玩家車後方畫，不遮住車） */
+  if(G.enemyShell && G.mode==="playing"){
+    const sh=G.enemyShell, prog=clamp(sh.t/Math.max(0.1,sh.duration),0,1);
+    const pwM=Math.min(W*0.44,390);
+    const mx=W/2+G.steer*pwM*0.05+(sh.x-G.playerX)*pwM*0.72;
+    const my=H+70-(H*0.115+70)*prog*prog;
+    const ms=34+86*prog;
+    ctx.save(); ctx.translate(mx,my); ctx.rotate(-Math.PI/4);
+    ctx.font=ms+"px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.shadowColor="rgba(227,59,71,.75)"; ctx.shadowBlur=lowQ?0:18;
+    ctx.fillText("🚀",0,0); ctx.restore();
+  }
   // 玩家車
   /* 碰撞修復：無敵閃爍改半透明、永遠看得到玩家車；暫停時完整顯示，不會凍在隱藏相位 */
   const blinkOff = G.mode!=="paused" && G.invincible>0 && Math.floor(G.t*12)%2===0;
@@ -11948,6 +12257,40 @@ function draw(){
       ctx.moveTo(rx,ry); ctx.lineTo(rx-7,ry+20);
     }
     ctx.stroke();
+  }
+  /* 第156輪：雨天水花——輪胎濺水＋路面漣漪（確定性位置，lowQ 減半不關閉） */
+  if(G.rainAlpha>0.02 && G.mode==="playing"){
+    const a=clamp(G.rainAlpha,0,1);
+    ctx.save(); ctx.lineCap="round";
+    // 路面漣漪：下半部賽道一圈圈擴散
+    const ripples=lowQ?8:18;
+    for(let i=0;i<ripples;i++){
+      const phase=((G.t*0.9+i*0.618)%1);
+      const rx=W*(0.18+((i*0.37)%0.64)), ry=H*(0.62+((i*0.23)%0.33));
+      ctx.strokeStyle="rgba(190,230,255,"+(0.55*a*(1-phase))+")";
+      ctx.lineWidth=2;
+      ctx.beginPath(); ctx.ellipse(rx,ry,6+phase*26,(6+phase*26)*0.32,0,0,Math.PI*2); ctx.stroke();
+    }
+    // 玩家輪胎水花：速度越快濺越高
+    if(G.speed>35){
+      const pwS=Math.min(W*0.44,390), pxS=W/2+G.steer*pwS*0.05, pyS=H*0.885;
+      const splashH=clamp(G.speed/180,0.35,1.25);
+      const drops2=lowQ?10:22;
+      for(let i=0;i<drops2;i++){
+        const side=i%2?1:-1, phase=((G.t*2.6+i*0.381)%1);
+        const sx=pxS+side*pwS*0.42, sy=pyS+pwS*0.16;
+        const dx=side*(14+phase*pwS*0.30), dy=-Math.sin(phase*Math.PI)*pwS*0.34*splashH+phase*pwS*0.10;
+        ctx.strokeStyle="rgba(200,238,255,"+(0.85*a*(1-phase*0.7))+")";
+        ctx.lineWidth=2.4-phase*1.2;
+        ctx.beginPath(); ctx.moveTo(sx+dx*0.55,sy+dy*0.55); ctx.lineTo(sx+dx,sy+dy); ctx.stroke();
+        ctx.fillStyle="rgba(220,245,255,"+(0.9*a*(1-phase))+")";
+        ctx.beginPath(); ctx.arc(sx+dx,sy+dy,2.6-phase*1.4,0,Math.PI*2); ctx.fill();
+      }
+      // 車後水霧
+      ctx.fillStyle="rgba(200,235,255,"+(0.16*a*splashH)+")";
+      ctx.beginPath(); ctx.ellipse(pxS,pyS+pwS*0.20,pwS*0.52,pwS*0.13,0,0,Math.PI*2); ctx.fill();
+    }
+    ctx.restore();
   }
   /* 第19輪：雪地雪花（數量固定、lowQ 關閉） */
   if(G.theme==="snow" && !lowQ && G.mode!=="menu"){
@@ -12158,6 +12501,17 @@ function sanitizeRaceState(){
   G.falseStart=!!G.falseStart;
   G.falseStartShowT=num(G.falseStartShowT,0,0,5); G.falseStartSmokeT=num(G.falseStartSmokeT,0,0,1); // 第148輪
   G.coinPopT=num(G.coinPopT,0,0,1); G.coinHudCache=clamp(Math.floor(Number(G.coinHudCache)||0),-1,999999); // 第149輪
+  G.enemyShellT=num(G.enemyShellT,16,0,60); // 第151輪
+  G.enemyShellDodges=clamp(Math.floor(Number(G.enemyShellDodges)||0),0,9999);
+  G.enemyShellHits=clamp(Math.floor(Number(G.enemyShellHits)||0),0,9999);
+  if(G.enemyShell && typeof G.enemyShell==="object" &&
+     Number.isFinite(G.enemyShell.x) && Number.isFinite(G.enemyShell.t) && Number.isFinite(G.enemyShell.duration)){
+    G.enemyShell={x:clamp(G.enemyShell.x,-1.12,1.12),dir:G.enemyShell.dir<0?-1:1,
+      t:clamp(G.enemyShell.t,0,5),duration:clamp(G.enemyShell.duration,0.5,5),warned:!!G.enemyShell.warned};
+  }else G.enemyShell=null;
+  G.grassActive=!!G.grassActive && Math.abs(G.playerX)>1.02; G.grassParticleT=num(G.grassParticleT,0,0,1); // 第152輪
+  G.perfectStartT=num(G.perfectStartT,0,0,3); G.perfectStartShowT=num(G.perfectStartShowT,0,0,3); // 第153輪
+  G.perfectStarts=clamp(Math.floor(Number(G.perfectStarts)||0),0,9999);
   G.bestLaunchMs=clamp(Math.floor(Number(G.bestLaunchMs)||0),0,5000);
   G.practiceBestDist=Math.max(0,Math.floor(Number(G.practiceBestDist)||0)); // 第75輪
   G.slipActive=!!G.slipActive; G.slipStrength=num(G.slipStrength,0,0,1); // 第74輪
@@ -12378,7 +12732,7 @@ function frame(now){
     G.invincible=0; G.shake=0; G.boosting=false; G.slipActive=false; G.slipStrength=0; G.drsOpen=false; G.drsCharge=0; G.gearShiftT=0; // 第74／76／82輪
     if(frameErrorCount>=2){ // 連續出錯就清掉最可能壞掉的暫時物件，保留比賽進度繼續開
       G.traffic=[]; G.roadworks=[]; G.smoke=[]; G.skids=[]; G.replayBuf=[]; G.landmarks=[]; G.markets=[];
-      G.shortcutGates=[]; G.kartBoxes=[]; G.bananas=[]; G.shells=[]; G.kartItemCardId=null; G.kartItemCardT=0;
+      G.shortcutGates=[]; G.kartBoxes=[]; G.bananas=[]; G.shells=[]; G.enemyShell=null; G.kartItemCardId=null; G.kartItemCardT=0;
       G.rankPopT=0; G.finalLapPopT=0;
       G.tunnel=null; G.tunnelDark=0; ghost=null;
     }
