@@ -4458,7 +4458,551 @@ const KEY_CODES={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyP:'p',KeyM:'m',
   CrabAgentRoomLightToggle:'crabagentroomlighttoggle',
   LobsterAgentRoomLightToggle:'lobsteragentroomlighttoggle',
   SealAgentRoomLightToggle:'sealagentroomlighttoggle',
-  PenguinAgentRoomLightToggle:'penguinagentroomlighttoggle'};
+  PenguinAgentRoomLightToggle:'penguinagentroomlighttoggle',
+  /* 海象代理室燈/水獺代理室燈/魟魚代理室燈/鰻魚代理室燈/
+     魷魚代理室燈專用鍵（第 1461–1465 輪）：
+     WalrusAgentRoomLightToggle/OtterAgentRoomLightToggle/
+     StingrayAgentRoomLightToggle/EelAgentRoomLightToggle/
+     SquidAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換海象代理室燈/水獺代理室燈/魟魚代理室燈/
+     鰻魚代理室燈/魷魚代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 PenguinAgentRoomLightToggle。
+     對到 walrusagentroomlighttoggle/otteragentroomlighttoggle/
+     stingrayagentroomlighttoggle/eelagentroomlighttoggle/
+     squidagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  WalrusAgentRoomLightToggle:'walrusagentroomlighttoggle',
+  OtterAgentRoomLightToggle:'otteragentroomlighttoggle',
+  StingrayAgentRoomLightToggle:'stingrayagentroomlighttoggle',
+  EelAgentRoomLightToggle:'eelagentroomlighttoggle',
+  SquidAgentRoomLightToggle:'squidagentroomlighttoggle',
+  /* 蛤蜊代理室燈/牡蠣代理室燈/蝦子代理室燈/海星代理室燈/
+     海馬代理室燈專用鍵（第 1466–1470 輪）：
+     ClamAgentRoomLightToggle/OysterAgentRoomLightToggle/
+     ShrimpAgentRoomLightToggle/StarfishAgentRoomLightToggle/
+     SeahorseAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換蛤蜊代理室燈/牡蠣代理室燈/蝦子代理室燈/
+     海星代理室燈/海馬代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 SquidAgentRoomLightToggle。
+     對到 clamagentroomlighttoggle/oysteragentroomlighttoggle/
+     shrimpagentroomlighttoggle/starfishagentroomlighttoggle/
+     seahorseagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ClamAgentRoomLightToggle:'clamagentroomlighttoggle',
+  OysterAgentRoomLightToggle:'oysteragentroomlighttoggle',
+  ShrimpAgentRoomLightToggle:'shrimpagentroomlighttoggle',
+  StarfishAgentRoomLightToggle:'starfishagentroomlighttoggle',
+  SeahorseAgentRoomLightToggle:'seahorseagentroomlighttoggle',
+  /* 獨角鯨代理室燈/海牛代理室燈/儒艮代理室燈/白鯨代理室燈/
+     虎鯨代理室燈專用鍵（第 1471–1475 輪）：
+     NarwhalAgentRoomLightToggle/ManateeAgentRoomLightToggle/
+     DugongAgentRoomLightToggle/BelugaAgentRoomLightToggle/
+     OrcaAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換獨角鯨代理室燈/海牛代理室燈/儒艮代理室燈/
+     白鯨代理室燈/虎鯨代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 SeahorseAgentRoomLightToggle。
+     對到 narwhalagentroomlighttoggle/manateeagentroomlighttoggle/
+     dugongagentroomlighttoggle/belugaagentroomlighttoggle/
+     orcaagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  NarwhalAgentRoomLightToggle:'narwhalagentroomlighttoggle',
+  ManateeAgentRoomLightToggle:'manateeagentroomlighttoggle',
+  DugongAgentRoomLightToggle:'dugongagentroomlighttoggle',
+  BelugaAgentRoomLightToggle:'belugaagentroomlighttoggle',
+  OrcaAgentRoomLightToggle:'orcaagentroomlighttoggle',
+  /* 鼠海豚代理室燈/抹香鯨代理室燈/大翅鯨代理室燈/藍鯨代理室燈/
+     灰鯨代理室燈專用鍵（第 1476–1480 輪）：
+     PorpoiseAgentRoomLightToggle/SpermWhaleAgentRoomLightToggle/
+     HumpbackAgentRoomLightToggle/BlueWhaleAgentRoomLightToggle/
+     GrayWhaleAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換鼠海豚代理室燈/抹香鯨代理室燈/大翅鯨代理室燈/
+     藍鯨代理室燈/灰鯨代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 OrcaAgentRoomLightToggle。
+     對到 porpoiseagentroomlighttoggle/spermwhaleagentroomlighttoggle/
+     humpbackagentroomlighttoggle/bluewhaleagentroomlighttoggle/
+     graywhaleagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  PorpoiseAgentRoomLightToggle:'porpoiseagentroomlighttoggle',
+  SpermWhaleAgentRoomLightToggle:'spermwhaleagentroomlighttoggle',
+  HumpbackAgentRoomLightToggle:'humpbackagentroomlighttoggle',
+  BlueWhaleAgentRoomLightToggle:'bluewhaleagentroomlighttoggle',
+  GrayWhaleAgentRoomLightToggle:'graywhaleagentroomlighttoggle',
+  /* 小鬚鯨代理室燈/長鬚鯨代理室燈/塞鯨代理室燈/露脊鯨代理室燈/
+     弓頭鯨代理室燈專用鍵（第 1481–1485 輪）：
+     MinkeWhaleAgentRoomLightToggle/FinWhaleAgentRoomLightToggle/
+     SeiWhaleAgentRoomLightToggle/RightWhaleAgentRoomLightToggle/
+     BowheadAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換小鬚鯨代理室燈/長鬚鯨代理室燈/塞鯨代理室燈/
+     露脊鯨代理室燈/弓頭鯨代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 GrayWhaleAgentRoomLightToggle。
+     對到 minkewhaleagentroomlighttoggle/finwhaleagentroomlighttoggle/
+     seiwhaleagentroomlighttoggle/rightwhaleagentroomlighttoggle/
+     bowheadagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  MinkeWhaleAgentRoomLightToggle:'minkewhaleagentroomlighttoggle',
+  FinWhaleAgentRoomLightToggle:'finwhaleagentroomlighttoggle',
+  SeiWhaleAgentRoomLightToggle:'seiwhaleagentroomlighttoggle',
+  RightWhaleAgentRoomLightToggle:'rightwhaleagentroomlighttoggle',
+  BowheadAgentRoomLightToggle:'bowheadagentroomlighttoggle',
+  /* 布氏鯨代理室燈/領航鯨代理室燈/偽虎鯨代理室燈/小抹香鯨代理室燈/
+     侏儒抹香鯨代理室燈專用鍵（第 1486–1490 輪）：
+     BrydeWhaleAgentRoomLightToggle/PilotWhaleAgentRoomLightToggle/
+     FalseKillerWhaleAgentRoomLightToggle/PygmySpermWhaleAgentRoomLightToggle/
+     DwarfSpermWhaleAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換布氏鯨代理室燈/領航鯨代理室燈/偽虎鯨代理室燈/
+     小抹香鯨代理室燈/侏儒抹香鯨代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 BowheadAgentRoomLightToggle。
+     對到 brydewhaleagentroomlighttoggle/pilotwhaleagentroomlighttoggle/
+     falsekillerwhaleagentroomlighttoggle/pygmyspermwhaleagentroomlighttoggle/
+     dwarfspermwhaleagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  BrydeWhaleAgentRoomLightToggle:'brydewhaleagentroomlighttoggle',
+  PilotWhaleAgentRoomLightToggle:'pilotwhaleagentroomlighttoggle',
+  FalseKillerWhaleAgentRoomLightToggle:'falsekillerwhaleagentroomlighttoggle',
+  PygmySpermWhaleAgentRoomLightToggle:'pygmyspermwhaleagentroomlighttoggle',
+  DwarfSpermWhaleAgentRoomLightToggle:'dwarfspermwhaleagentroomlighttoggle',
+  /* 瓜頭鯨代理室燈/小虎鯨代理室燈/柯氏喙鯨代理室燈/銀杏齒喙鯨代理室燈/
+     史氏喙鯨代理室燈專用鍵（第 1491–1495 輪）：
+     MelonHeadedWhaleAgentRoomLightToggle/PygmyKillerWhaleAgentRoomLightToggle/
+     CuvierBeakedWhaleAgentRoomLightToggle/BlainvilleBeakedWhaleAgentRoomLightToggle/
+     StejnegerBeakedWhaleAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換瓜頭鯨代理室燈/小虎鯨代理室燈/柯氏喙鯨代理室燈/
+     銀杏齒喙鯨代理室燈/史氏喙鯨代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 DwarfSpermWhaleAgentRoomLightToggle。
+     對到 melonheadedwhaleagentroomlighttoggle/pygmykillerwhaleagentroomlighttoggle/
+     cuvierbeakedwhaleagentroomlighttoggle/blainvillebeakedwhaleagentroomlighttoggle/
+     stejnegerbeakedwhaleagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  MelonHeadedWhaleAgentRoomLightToggle:'melonheadedwhaleagentroomlighttoggle',
+  PygmyKillerWhaleAgentRoomLightToggle:'pygmykillerwhaleagentroomlighttoggle',
+  CuvierBeakedWhaleAgentRoomLightToggle:'cuvierbeakedwhaleagentroomlighttoggle',
+  BlainvilleBeakedWhaleAgentRoomLightToggle:'blainvillebeakedwhaleagentroomlighttoggle',
+  StejnegerBeakedWhaleAgentRoomLightToggle:'stejnegerbeakedwhaleagentroomlighttoggle',
+  /* 傑氏喙鯨代理室燈/赫氏喙鯨代理室燈/索氏喙鯨代理室燈/特氏喙鯨代理室燈/
+     安氏喙鯨代理室燈專用鍵（第 1496–1500 輪）：
+     GervaisBeakedWhaleAgentRoomLightToggle/HubbsBeakedWhaleAgentRoomLightToggle/
+     SowerbyBeakedWhaleAgentRoomLightToggle/TrueBeakedWhaleAgentRoomLightToggle/
+     AndrewsBeakedWhaleAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換傑氏喙鯨代理室燈/赫氏喙鯨代理室燈/索氏喙鯨代理室燈/
+     特氏喙鯨代理室燈/安氏喙鯨代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 StejnegerBeakedWhaleAgentRoomLightToggle。
+     對到 gervaisbeakedwhaleagentroomlighttoggle/hubbsbeakedwhaleagentroomlighttoggle/
+     sowerbybeakedwhaleagentroomlighttoggle/truebeakedwhaleagentroomlighttoggle/
+     andrewsbeakedwhaleagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  GervaisBeakedWhaleAgentRoomLightToggle:'gervaisbeakedwhaleagentroomlighttoggle',
+  HubbsBeakedWhaleAgentRoomLightToggle:'hubbsbeakedwhaleagentroomlighttoggle',
+  SowerbyBeakedWhaleAgentRoomLightToggle:'sowerbybeakedwhaleagentroomlighttoggle',
+  TrueBeakedWhaleAgentRoomLightToggle:'truebeakedwhaleagentroomlighttoggle',
+  AndrewsBeakedWhaleAgentRoomLightToggle:'andrewsbeakedwhaleagentroomlighttoggle',
+  /* 貝氏喙鯨代理室燈/阿氏喙鯨代理室燈/謝氏喙鯨代理室燈/赫克托喙鯨代理室燈/
+     佩氏喙鯨代理室燈專用鍵（第 1501–1505 輪）：
+     BairdBeakedWhaleAgentRoomLightToggle/ArnouxBeakedWhaleAgentRoomLightToggle/
+     ShepherdBeakedWhaleAgentRoomLightToggle/HectorBeakedWhaleAgentRoomLightToggle/
+     PerrinBeakedWhaleAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換貝氏喙鯨代理室燈/阿氏喙鯨代理室燈/謝氏喙鯨代理室燈/
+     赫克托喙鯨代理室燈/佩氏喙鯨代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 AndrewsBeakedWhaleAgentRoomLightToggle。
+     對到 bairdbeakedwhaleagentroomlighttoggle/arnouxbeakedwhaleagentroomlighttoggle/
+     shepherdbeakedwhaleagentroomlighttoggle/hectorbeakedwhaleagentroomlighttoggle/
+     perrinbeakedwhaleagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  BairdBeakedWhaleAgentRoomLightToggle:'bairdbeakedwhaleagentroomlighttoggle',
+  ArnouxBeakedWhaleAgentRoomLightToggle:'arnouxbeakedwhaleagentroomlighttoggle',
+  ShepherdBeakedWhaleAgentRoomLightToggle:'shepherdbeakedwhaleagentroomlighttoggle',
+  HectorBeakedWhaleAgentRoomLightToggle:'hectorbeakedwhaleagentroomlighttoggle',
+  PerrinBeakedWhaleAgentRoomLightToggle:'perrinbeakedwhaleagentroomlighttoggle',
+  /* 格氏喙鯨代理室燈/德氏喙鯨代理室燈/拉氏喙鯨代理室燈/佐藤喙鯨代理室燈/
+     鏟齒喙鯨代理室燈專用鍵（第 1506–1510 輪）：
+     GrayBeakedWhaleAgentRoomLightToggle/DeraniyagalaBeakedWhaleAgentRoomLightToggle/
+     RamariBeakedWhaleAgentRoomLightToggle/SatoBeakedWhaleAgentRoomLightToggle/
+     SpadeToothedWhaleAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換格氏喙鯨代理室燈/德氏喙鯨代理室燈/拉氏喙鯨代理室燈/
+     佐藤喙鯨代理室燈/鏟齒喙鯨代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 PerrinBeakedWhaleAgentRoomLightToggle。
+     對到 graybeakedwhaleagentroomlighttoggle/deraniyagalabeakedwhaleagentroomlighttoggle/
+     ramaribeakedwhaleagentroomlighttoggle/satobeakedwhaleagentroomlighttoggle/
+     spadetoothedwhaleagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  GrayBeakedWhaleAgentRoomLightToggle:'graybeakedwhaleagentroomlighttoggle',
+  DeraniyagalaBeakedWhaleAgentRoomLightToggle:'deraniyagalabeakedwhaleagentroomlighttoggle',
+  RamariBeakedWhaleAgentRoomLightToggle:'ramaribeakedwhaleagentroomlighttoggle',
+  SatoBeakedWhaleAgentRoomLightToggle:'satobeakedwhaleagentroomlighttoggle',
+  SpadeToothedWhaleAgentRoomLightToggle:'spadetoothedwhaleagentroomlighttoggle',
+  /* 帶齒喙鯨代理室燈/萊氏喙鯨代理室燈/朗氏喙鯨代理室燈/北瓶鼻鯨代理室燈/
+     南瓶鼻鯨代理室燈專用鍵（第 1511–1515 輪）：
+     StrapToothedWhaleAgentRoomLightToggle/LayardBeakedWhaleAgentRoomLightToggle/
+     LongmanBeakedWhaleAgentRoomLightToggle/NorthernBottlenoseWhaleAgentRoomLightToggle/
+     SouthernBottlenoseWhaleAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換帶齒喙鯨代理室燈/萊氏喙鯨代理室燈/朗氏喙鯨代理室燈/
+     北瓶鼻鯨代理室燈/南瓶鼻鯨代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 SpadeToothedWhaleAgentRoomLightToggle。
+     對到 straptoothedwhaleagentroomlighttoggle/layardbeakedwhaleagentroomlighttoggle/
+     longmanbeakedwhaleagentroomlighttoggle/northernbottlenosewhaleagentroomlighttoggle/
+     southernbottlenosewhaleagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  StrapToothedWhaleAgentRoomLightToggle:'straptoothedwhaleagentroomlighttoggle',
+  LayardBeakedWhaleAgentRoomLightToggle:'layardbeakedwhaleagentroomlighttoggle',
+  LongmanBeakedWhaleAgentRoomLightToggle:'longmanbeakedwhaleagentroomlighttoggle',
+  NorthernBottlenoseWhaleAgentRoomLightToggle:'northernbottlenosewhaleagentroomlighttoggle',
+  SouthernBottlenoseWhaleAgentRoomLightToggle:'southernbottlenosewhaleagentroomlighttoggle',
+  /* 弗氏海豚代理室燈/飛旋海豚代理室燈/條紋海豚代理室燈/熱帶斑海豚代理室燈/
+     大西洋斑海豚代理室燈專用鍵（第 1516–1520 輪）：
+     FraserDolphinAgentRoomLightToggle/SpinnerDolphinAgentRoomLightToggle/
+     StripedDolphinAgentRoomLightToggle/PantropicalSpottedDolphinAgentRoomLightToggle/
+     AtlanticSpottedDolphinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換弗氏海豚代理室燈/飛旋海豚代理室燈/條紋海豚代理室燈/
+     熱帶斑海豚代理室燈/大西洋斑海豚代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 SouthernBottlenoseWhaleAgentRoomLightToggle。
+     對到 fraserdolphinagentroomlighttoggle/spinnerdolphinagentroomlighttoggle/
+     stripeddolphinagentroomlighttoggle/pantropicalspotteddolphinagentroomlighttoggle/
+     atlanticspotteddolphinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  FraserDolphinAgentRoomLightToggle:'fraserdolphinagentroomlighttoggle',
+  SpinnerDolphinAgentRoomLightToggle:'spinnerdolphinagentroomlighttoggle',
+  StripedDolphinAgentRoomLightToggle:'stripeddolphinagentroomlighttoggle',
+  PantropicalSpottedDolphinAgentRoomLightToggle:'pantropicalspotteddolphinagentroomlighttoggle',
+  AtlanticSpottedDolphinAgentRoomLightToggle:'atlanticspotteddolphinagentroomlighttoggle',
+  /* 糙齒海豚代理室燈/花紋海豚代理室燈/康氏矮海豚代理室燈/賀氏矮海豚代理室燈/
+     伊河海豚代理室燈專用鍵（第 1521–1525 輪）：
+     RoughToothedDolphinAgentRoomLightToggle/RissoDolphinAgentRoomLightToggle/
+     CommersonDolphinAgentRoomLightToggle/HectorDolphinAgentRoomLightToggle/
+     IrrawaddyDolphinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換糙齒海豚代理室燈/花紋海豚代理室燈/康氏矮海豚代理室燈/
+     賀氏矮海豚代理室燈/伊河海豚代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 AtlanticSpottedDolphinAgentRoomLightToggle。
+     對到 roughtootheddolphinagentroomlighttoggle/rissodolphinagentroomlighttoggle/
+     commersondolphinagentroomlighttoggle/hectordolphinagentroomlighttoggle/
+     irrawaddydolphinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  RoughToothedDolphinAgentRoomLightToggle:'roughtootheddolphinagentroomlighttoggle',
+  RissoDolphinAgentRoomLightToggle:'rissodolphinagentroomlighttoggle',
+  CommersonDolphinAgentRoomLightToggle:'commersondolphinagentroomlighttoggle',
+  HectorDolphinAgentRoomLightToggle:'hectordolphinagentroomlighttoggle',
+  IrrawaddyDolphinAgentRoomLightToggle:'irrawaddydolphinagentroomlighttoggle',
+  /* 澳洲短鰭海豚代理室燈/印太駝海豚代理室燈/大西洋駝海豚代理室燈/印度駝海豚代理室燈/
+     太平洋斑紋海豚代理室燈專用鍵（第 1526–1530 輪）：
+     AustralianSnubfinDolphinAgentRoomLightToggle/IndoPacificHumpbackDolphinAgentRoomLightToggle/
+     AtlanticHumpbackDolphinAgentRoomLightToggle/IndianHumpbackDolphinAgentRoomLightToggle/
+     PacificWhiteSidedDolphinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換澳洲短鰭海豚代理室燈/印太駝海豚代理室燈/大西洋駝海豚代理室燈/
+     印度駝海豚代理室燈/太平洋斑紋海豚代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 IrrawaddyDolphinAgentRoomLightToggle。
+     對到 australiansnubfindolphinagentroomlighttoggle/indopacifichumpbackdolphinagentroomlighttoggle/
+     atlantichumpbackdolphinagentroomlighttoggle/indianhumpbackdolphinagentroomlighttoggle/
+     pacificwhitesideddolphinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  AustralianSnubfinDolphinAgentRoomLightToggle:'australiansnubfindolphinagentroomlighttoggle',
+  IndoPacificHumpbackDolphinAgentRoomLightToggle:'indopacifichumpbackdolphinagentroomlighttoggle',
+  AtlanticHumpbackDolphinAgentRoomLightToggle:'atlantichumpbackdolphinagentroomlighttoggle',
+  IndianHumpbackDolphinAgentRoomLightToggle:'indianhumpbackdolphinagentroomlighttoggle',
+  PacificWhiteSidedDolphinAgentRoomLightToggle:'pacificwhitesideddolphinagentroomlighttoggle',
+  /* 大西洋斑紋海豚代理室燈/白喙斑紋海豚代理室燈/暗色斑紋海豚代理室燈/皮氏斑紋海豚代理室燈/
+     沙漏斑紋海豚代理室燈專用鍵（第 1531–1535 輪）：
+     AtlanticWhiteSidedDolphinAgentRoomLightToggle/WhiteBeakedDolphinAgentRoomLightToggle/
+     DuskyDolphinAgentRoomLightToggle/PealeDolphinAgentRoomLightToggle/
+     HourglassDolphinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換大西洋斑紋海豚代理室燈/白喙斑紋海豚代理室燈/暗色斑紋海豚代理室燈/
+     皮氏斑紋海豚代理室燈/沙漏斑紋海豚代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 PacificWhiteSidedDolphinAgentRoomLightToggle。
+     對到 atlanticwhitesideddolphinagentroomlighttoggle/whitebeakeddolphinagentroomlighttoggle/
+     duskydolphinagentroomlighttoggle/pealedolphinagentroomlighttoggle/
+     hourglassdolphinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  AtlanticWhiteSidedDolphinAgentRoomLightToggle:'atlanticwhitesideddolphinagentroomlighttoggle',
+  WhiteBeakedDolphinAgentRoomLightToggle:'whitebeakeddolphinagentroomlighttoggle',
+  DuskyDolphinAgentRoomLightToggle:'duskydolphinagentroomlighttoggle',
+  PealeDolphinAgentRoomLightToggle:'pealedolphinagentroomlighttoggle',
+  HourglassDolphinAgentRoomLightToggle:'hourglassdolphinagentroomlighttoggle',
+  /* 智利海豚代理室燈/蓋亞那海豚代理室燈/土庫海豚代理室燈/短喙真海豚代理室燈/
+     長喙真海豚代理室燈專用鍵（第 1536–1540 輪）：
+     ChileanDolphinAgentRoomLightToggle/GuianaDolphinAgentRoomLightToggle/
+     TucuxiDolphinAgentRoomLightToggle/ShortBeakedCommonDolphinAgentRoomLightToggle/
+     LongBeakedCommonDolphinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換智利海豚代理室燈/蓋亞那海豚代理室燈/土庫海豚代理室燈/
+     短喙真海豚代理室燈/長喙真海豚代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 HourglassDolphinAgentRoomLightToggle。
+     對到 chileandolphinagentroomlighttoggle/guianadolphinagentroomlighttoggle/
+     tucuxidolphinagentroomlighttoggle/shortbeakedcommondolphinagentroomlighttoggle/
+     longbeakedcommondolphinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ChileanDolphinAgentRoomLightToggle:'chileandolphinagentroomlighttoggle',
+  GuianaDolphinAgentRoomLightToggle:'guianadolphinagentroomlighttoggle',
+  TucuxiDolphinAgentRoomLightToggle:'tucuxidolphinagentroomlighttoggle',
+  ShortBeakedCommonDolphinAgentRoomLightToggle:'shortbeakedcommondolphinagentroomlighttoggle',
+  LongBeakedCommonDolphinAgentRoomLightToggle:'longbeakedcommondolphinagentroomlighttoggle',
+  /* 瓶鼻海豚代理室燈/印太瓶鼻海豚代理室燈/亞馬遜河豚代理室燈/阿拉瓜亞河豚代理室燈/
+     拉普拉塔河豚代理室燈專用鍵（第 1541–1545 輪）：
+     BottlenoseDolphinAgentRoomLightToggle/IndoPacificBottlenoseDolphinAgentRoomLightToggle/
+     AmazonRiverDolphinAgentRoomLightToggle/AraguaianRiverDolphinAgentRoomLightToggle/
+     LaPlataDolphinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換瓶鼻海豚代理室燈/印太瓶鼻海豚代理室燈/亞馬遜河豚代理室燈/
+     阿拉瓜亞河豚代理室燈/拉普拉塔河豚代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 LongBeakedCommonDolphinAgentRoomLightToggle。
+     對到 bottlenosedolphinagentroomlighttoggle/indopacificbottlenosedolphinagentroomlighttoggle/
+     amazonriverdolphinagentroomlighttoggle/araguaianriverdolphinagentroomlighttoggle/
+     laplatadolphinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  BottlenoseDolphinAgentRoomLightToggle:'bottlenosedolphinagentroomlighttoggle',
+  IndoPacificBottlenoseDolphinAgentRoomLightToggle:'indopacificbottlenosedolphinagentroomlighttoggle',
+  AmazonRiverDolphinAgentRoomLightToggle:'amazonriverdolphinagentroomlighttoggle',
+  AraguaianRiverDolphinAgentRoomLightToggle:'araguaianriverdolphinagentroomlighttoggle',
+  LaPlataDolphinAgentRoomLightToggle:'laplatadolphinagentroomlighttoggle',
+  /* 恆河豚代理室燈/印度河豚代理室燈/白鱀豚代理室燈/長江江豚代理室燈/
+     江豚代理室燈專用鍵（第 1546–1550 輪）：
+     GangesRiverDolphinAgentRoomLightToggle/IndusRiverDolphinAgentRoomLightToggle/
+     BaijiAgentRoomLightToggle/YangtzeFinlessPorpoiseAgentRoomLightToggle/
+     FinlessPorpoiseAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換恆河豚代理室燈/印度河豚代理室燈/白鱀豚代理室燈/
+     長江江豚代理室燈/江豚代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 LaPlataDolphinAgentRoomLightToggle。
+     對到 gangesriverdolphinagentroomlighttoggle/indusriverdolphinagentroomlighttoggle/
+     baijiagentroomlighttoggle/yangtzefinlessporpoiseagentroomlighttoggle/
+     finlessporpoiseagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  GangesRiverDolphinAgentRoomLightToggle:'gangesriverdolphinagentroomlighttoggle',
+  IndusRiverDolphinAgentRoomLightToggle:'indusriverdolphinagentroomlighttoggle',
+  BaijiAgentRoomLightToggle:'baijiagentroomlighttoggle',
+  YangtzeFinlessPorpoiseAgentRoomLightToggle:'yangtzefinlessporpoiseagentroomlighttoggle',
+  FinlessPorpoiseAgentRoomLightToggle:'finlessporpoiseagentroomlighttoggle',
+  /* 鼠海豚代理室燈/加灣鼠海豚代理室燈/布氏鼠海豚代理室燈/眼鏡鼠海豚代理室燈/
+     白腰鼠海豚代理室燈專用鍵（第 1551–1555 輪）：
+     HarborPorpoiseAgentRoomLightToggle/VaquitaAgentRoomLightToggle/
+     BurmeisterPorpoiseAgentRoomLightToggle/SpectacledPorpoiseAgentRoomLightToggle/
+     DallPorpoiseAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換鼠海豚代理室燈/加灣鼠海豚代理室燈/布氏鼠海豚代理室燈/
+     眼鏡鼠海豚代理室燈/白腰鼠海豚代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 FinlessPorpoiseAgentRoomLightToggle。
+     對到 harborporpoiseagentroomlighttoggle/vaquitaagentroomlighttoggle/
+     burmeisterporpoiseagentroomlighttoggle/spectacledporpoiseagentroomlighttoggle/
+     dallporpoiseagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  HarborPorpoiseAgentRoomLightToggle:'harborporpoiseagentroomlighttoggle',
+  VaquitaAgentRoomLightToggle:'vaquitaagentroomlighttoggle',
+  BurmeisterPorpoiseAgentRoomLightToggle:'burmeisterporpoiseagentroomlighttoggle',
+  SpectacledPorpoiseAgentRoomLightToggle:'spectacledporpoiseagentroomlighttoggle',
+  DallPorpoiseAgentRoomLightToggle:'dallporpoiseagentroomlighttoggle',
+  /* 威德爾海豹代理室燈/豹海豹代理室燈/食蟹海豹代理室燈/羅斯海豹代理室燈/
+     象海豹代理室燈專用鍵（第 1556–1560 輪）：
+     WeddellSealAgentRoomLightToggle/LeopardSealAgentRoomLightToggle/
+     CrabeaterSealAgentRoomLightToggle/RossSealAgentRoomLightToggle/
+     ElephantSealAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換威德爾海豹代理室燈/豹海豹代理室燈/食蟹海豹代理室燈/
+     羅斯海豹代理室燈/象海豹代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 DallPorpoiseAgentRoomLightToggle。
+     對到 weddellsealagentroomlighttoggle/leopardsealagentroomlighttoggle/
+     crabeatersealagentroomlighttoggle/rosssealagentroomlighttoggle/
+     elephantsealagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  WeddellSealAgentRoomLightToggle:'weddellsealagentroomlighttoggle',
+  LeopardSealAgentRoomLightToggle:'leopardsealagentroomlighttoggle',
+  CrabeaterSealAgentRoomLightToggle:'crabeatersealagentroomlighttoggle',
+  RossSealAgentRoomLightToggle:'rosssealagentroomlighttoggle',
+  ElephantSealAgentRoomLightToggle:'elephantsealagentroomlighttoggle',
+  /* 北象海豹代理室燈/南象海豹代理室燈/夏威夷僧海豹代理室燈/
+     地中海僧海豹代理室燈/鬚海豹代理室燈專用鍵（第 1561–1565 輪）：
+     NorthernElephantSealAgentRoomLightToggle/
+     SouthernElephantSealAgentRoomLightToggle/
+     HawaiianMonkSealAgentRoomLightToggle/
+     MediterraneanMonkSealAgentRoomLightToggle/
+     BeardedSealAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換北象海豹代理室燈/南象海豹代理室燈/
+     夏威夷僧海豹代理室燈/地中海僧海豹代理室燈/鬚海豹代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 ElephantSealAgentRoomLightToggle。
+     對到 northernelephantsealagentroomlighttoggle/
+     southernelephantsealagentroomlighttoggle/
+     hawaiianmonksealagentroomlighttoggle/
+     mediterraneanmonksealagentroomlighttoggle/
+     beardedsealagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  NorthernElephantSealAgentRoomLightToggle:'northernelephantsealagentroomlighttoggle',
+  SouthernElephantSealAgentRoomLightToggle:'southernelephantsealagentroomlighttoggle',
+  HawaiianMonkSealAgentRoomLightToggle:'hawaiianmonksealagentroomlighttoggle',
+  MediterraneanMonkSealAgentRoomLightToggle:'mediterraneanmonksealagentroomlighttoggle',
+  BeardedSealAgentRoomLightToggle:'beardedsealagentroomlighttoggle',
+  /* 緞帶海豹代理室燈/豎琴海豹代理室燈/冠海豹代理室燈/
+     灰海豹代理室燈/港海豹代理室燈專用鍵（第 1566–1570 輪）：
+     RibbonSealAgentRoomLightToggle/HarpSealAgentRoomLightToggle/
+     HoodedSealAgentRoomLightToggle/GreySealAgentRoomLightToggle/
+     HarborSealAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換緞帶海豹代理室燈/豎琴海豹代理室燈/
+     冠海豹代理室燈/灰海豹代理室燈/港海豹代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 BeardedSealAgentRoomLightToggle。
+     對到 ribbonsealagentroomlighttoggle/harpsealagentroomlighttoggle/
+     hoodedsealagentroomlighttoggle/greysealagentroomlighttoggle/
+     harborsealagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  RibbonSealAgentRoomLightToggle:'ribbonsealagentroomlighttoggle',
+  HarpSealAgentRoomLightToggle:'harpsealagentroomlighttoggle',
+  HoodedSealAgentRoomLightToggle:'hoodedsealagentroomlighttoggle',
+  GreySealAgentRoomLightToggle:'greysealagentroomlighttoggle',
+  HarborSealAgentRoomLightToggle:'harborsealagentroomlighttoggle',
+  /* 斑海豹代理室燈/環斑海豹代理室燈/貝加爾海豹代理室燈/
+     裡海海豹代理室燈/拉多加海豹代理室燈專用鍵（第 1571–1575 輪）：
+     SpottedSealAgentRoomLightToggle/RingedSealAgentRoomLightToggle/
+     BaikalSealAgentRoomLightToggle/CaspianSealAgentRoomLightToggle/
+     LadogaSealAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換斑海豹代理室燈/環斑海豹代理室燈/
+     貝加爾海豹代理室燈/裡海海豹代理室燈/拉多加海豹代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 HarborSealAgentRoomLightToggle。
+     對到 spottedsealagentroomlighttoggle/ringedsealagentroomlighttoggle/
+     baikalsealagentroomlighttoggle/caspiansealagentroomlighttoggle/
+     ladogasealagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SpottedSealAgentRoomLightToggle:'spottedsealagentroomlighttoggle',
+  RingedSealAgentRoomLightToggle:'ringedsealagentroomlighttoggle',
+  BaikalSealAgentRoomLightToggle:'baikalsealagentroomlighttoggle',
+  CaspianSealAgentRoomLightToggle:'caspiansealagentroomlighttoggle',
+  LadogaSealAgentRoomLightToggle:'ladogasealagentroomlighttoggle',
+  /* 塞馬海豹代理室燈/北海狗代理室燈/南海狗代理室燈/
+     瓜達盧佩海狗代理室燈/加拉巴哥海狗代理室燈專用鍵（第 1576–1580 輪）：
+     SaimaaSealAgentRoomLightToggle/NorthernFurSealAgentRoomLightToggle/
+     SouthernFurSealAgentRoomLightToggle/GuadalupeFurSealAgentRoomLightToggle/
+     GalapagosFurSealAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換塞馬海豹代理室燈/北海狗代理室燈/
+     南海狗代理室燈/瓜達盧佩海狗代理室燈/加拉巴哥海狗代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 LadogaSealAgentRoomLightToggle。
+     對到 saimaasealagentroomlighttoggle/northernfursealagentroomlighttoggle/
+     southernfursealagentroomlighttoggle/guadalupefursealagentroomlighttoggle/
+     galapagosfursealagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SaimaaSealAgentRoomLightToggle:'saimaasealagentroomlighttoggle',
+  NorthernFurSealAgentRoomLightToggle:'northernfursealagentroomlighttoggle',
+  SouthernFurSealAgentRoomLightToggle:'southernfursealagentroomlighttoggle',
+  GuadalupeFurSealAgentRoomLightToggle:'guadalupefursealagentroomlighttoggle',
+  GalapagosFurSealAgentRoomLightToggle:'galapagosfursealagentroomlighttoggle',
+  /* 胡安費爾南德斯海狗代理室燈/南極海狗代理室燈/亞南極海狗代理室燈/
+     紐西蘭海狗代理室燈/澳洲海狗代理室燈專用鍵（第 1581–1585 輪）：
+     JuanFernandezFurSealAgentRoomLightToggle/AntarcticFurSealAgentRoomLightToggle/
+     SubantarcticFurSealAgentRoomLightToggle/NewZealandFurSealAgentRoomLightToggle/
+     AustralianFurSealAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換胡安費爾南德斯海狗代理室燈/南極海狗代理室燈/
+     亞南極海狗代理室燈/紐西蘭海狗代理室燈/澳洲海狗代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 GalapagosFurSealAgentRoomLightToggle。
+     對到 juanfernandezfursealagentroomlighttoggle/antarcticfursealagentroomlighttoggle/
+     subantarcticfursealagentroomlighttoggle/newzealandfursealagentroomlighttoggle/
+     australianfursealagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  JuanFernandezFurSealAgentRoomLightToggle:'juanfernandezfursealagentroomlighttoggle',
+  AntarcticFurSealAgentRoomLightToggle:'antarcticfursealagentroomlighttoggle',
+  SubantarcticFurSealAgentRoomLightToggle:'subantarcticfursealagentroomlighttoggle',
+  NewZealandFurSealAgentRoomLightToggle:'newzealandfursealagentroomlighttoggle',
+  AustralianFurSealAgentRoomLightToggle:'australianfursealagentroomlighttoggle',
+  /* 加州海獅代理室燈/北海獅代理室燈/南美海獅代理室燈/
+     澳洲海獅代理室燈/紐西蘭海獅代理室燈專用鍵（第 1586–1590 輪）：
+     CaliforniaSeaLionAgentRoomLightToggle/StellerSeaLionAgentRoomLightToggle/
+     SouthAmericanSeaLionAgentRoomLightToggle/AustralianSeaLionAgentRoomLightToggle/
+     NewZealandSeaLionAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換加州海獅代理室燈/北海獅代理室燈/
+     南美海獅代理室燈/澳洲海獅代理室燈/紐西蘭海獅代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 AustralianFurSealAgentRoomLightToggle。
+     對到 californiasealionagentroomlighttoggle/stellersealionagentroomlighttoggle/
+     southamericansealionagentroomlighttoggle/australiansealionagentroomlighttoggle/
+     newzealandsealionagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  CaliforniaSeaLionAgentRoomLightToggle:'californiasealionagentroomlighttoggle',
+  StellerSeaLionAgentRoomLightToggle:'stellersealionagentroomlighttoggle',
+  SouthAmericanSeaLionAgentRoomLightToggle:'southamericansealionagentroomlighttoggle',
+  AustralianSeaLionAgentRoomLightToggle:'australiansealionagentroomlighttoggle',
+  NewZealandSeaLionAgentRoomLightToggle:'newzealandsealionagentroomlighttoggle',
+  /* 加拉巴哥海獅代理室燈/日本海獅代理室燈/皇帝企鵝代理室燈/
+     國王企鵝代理室燈/阿德利企鵝代理室燈專用鍵（第 1591–1595 輪）：
+     GalapagosSeaLionAgentRoomLightToggle/JapaneseSeaLionAgentRoomLightToggle/
+     EmperorPenguinAgentRoomLightToggle/KingPenguinAgentRoomLightToggle/
+     AdeliePenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換加拉巴哥海獅代理室燈/日本海獅代理室燈/
+     皇帝企鵝代理室燈/國王企鵝代理室燈/阿德利企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 NewZealandSeaLionAgentRoomLightToggle。
+     對到 galapagossealionagentroomlighttoggle/japanesesealionagentroomlighttoggle/
+     emperorpenguinagentroomlighttoggle/kingpenguinagentroomlighttoggle/
+     adeliepenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  GalapagosSeaLionAgentRoomLightToggle:'galapagossealionagentroomlighttoggle',
+  JapaneseSeaLionAgentRoomLightToggle:'japanesesealionagentroomlighttoggle',
+  EmperorPenguinAgentRoomLightToggle:'emperorpenguinagentroomlighttoggle',
+  KingPenguinAgentRoomLightToggle:'kingpenguinagentroomlighttoggle',
+  AdeliePenguinAgentRoomLightToggle:'adeliepenguinagentroomlighttoggle',
+  /* 帽帶企鵝代理室燈/巴布亞企鵝代理室燈/馬可羅尼企鵝代理室燈/
+     跳岩企鵝代理室燈/皇家企鵝代理室燈專用鍵（第 1596–1600 輪）：
+     ChinstrapPenguinAgentRoomLightToggle/GentooPenguinAgentRoomLightToggle/
+     MacaroniPenguinAgentRoomLightToggle/RockhopperPenguinAgentRoomLightToggle/
+     RoyalPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換帽帶企鵝代理室燈/巴布亞企鵝代理室燈/
+     馬可羅尼企鵝代理室燈/跳岩企鵝代理室燈/皇家企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 AdeliePenguinAgentRoomLightToggle。
+     對到 chinstrappenguinagentroomlighttoggle/gentoopenguinagentroomlighttoggle/
+     macaronipenguinagentroomlighttoggle/rockhopperpenguinagentroomlighttoggle/
+     royalpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ChinstrapPenguinAgentRoomLightToggle:'chinstrappenguinagentroomlighttoggle',
+  GentooPenguinAgentRoomLightToggle:'gentoopenguinagentroomlighttoggle',
+  MacaroniPenguinAgentRoomLightToggle:'macaronipenguinagentroomlighttoggle',
+  RockhopperPenguinAgentRoomLightToggle:'rockhopperpenguinagentroomlighttoggle',
+  RoyalPenguinAgentRoomLightToggle:'royalpenguinagentroomlighttoggle',
+  /* 史納爾企鵝代理室燈/峽灣企鵝代理室燈/豎冠企鵝代理室燈/
+     黃眼企鵝代理室燈/小藍企鵝代理室燈專用鍵（第 1601–1605 輪）：
+     SnaresPenguinAgentRoomLightToggle/FiordlandPenguinAgentRoomLightToggle/
+     ErectCrestedPenguinAgentRoomLightToggle/YellowEyedPenguinAgentRoomLightToggle/
+     LittlePenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換史納爾企鵝代理室燈/峽灣企鵝代理室燈/
+     豎冠企鵝代理室燈/黃眼企鵝代理室燈/小藍企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 RoyalPenguinAgentRoomLightToggle。
+     對到 snarespenguinagentroomlighttoggle/fiordlandpenguinagentroomlighttoggle/
+     erectcrestedpenguinagentroomlighttoggle/yelloweyedpenguinagentroomlighttoggle/
+     littlepenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SnaresPenguinAgentRoomLightToggle:'snarespenguinagentroomlighttoggle',
+  FiordlandPenguinAgentRoomLightToggle:'fiordlandpenguinagentroomlighttoggle',
+  ErectCrestedPenguinAgentRoomLightToggle:'erectcrestedpenguinagentroomlighttoggle',
+  YellowEyedPenguinAgentRoomLightToggle:'yelloweyedpenguinagentroomlighttoggle',
+  LittlePenguinAgentRoomLightToggle:'littlepenguinagentroomlighttoggle',
+  /* 非洲企鵝代理室燈/洪堡企鵝代理室燈/麥哲倫企鵝代理室燈/
+     加拉巴哥企鵝代理室燈/白鰭企鵝代理室燈專用鍵（第 1606–1610 輪）：
+     AfricanPenguinAgentRoomLightToggle/HumboldtPenguinAgentRoomLightToggle/
+     MagellanicPenguinAgentRoomLightToggle/GalapagosPenguinAgentRoomLightToggle/
+     WhiteFlipperedPenguinAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換非洲企鵝代理室燈/洪堡企鵝代理室燈/
+     麥哲倫企鵝代理室燈/加拉巴哥企鵝代理室燈/白鰭企鵝代理室燈改變畫面，
+     焦點被搶走，敵機照樣開火，同 LittlePenguinAgentRoomLightToggle。
+     對到 africanpenguinagentroomlighttoggle/humboldtpenguinagentroomlighttoggle/
+     magellanicpenguinagentroomlighttoggle/galapagospenguinagentroomlighttoggle/
+     whiteflipperedpenguinagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  AfricanPenguinAgentRoomLightToggle:'africanpenguinagentroomlighttoggle',
+  HumboldtPenguinAgentRoomLightToggle:'humboldtpenguinagentroomlighttoggle',
+  MagellanicPenguinAgentRoomLightToggle:'magellanicpenguinagentroomlighttoggle',
+  GalapagosPenguinAgentRoomLightToggle:'galapagospenguinagentroomlighttoggle',
+  WhiteFlipperedPenguinAgentRoomLightToggle:'whiteflipperedpenguinagentroomlighttoggle'};
 const keyName=e=>KEY_CODES[e.code]||(e.key||'').toLowerCase();
 window.addEventListener('keydown',e=>{
   /* 輸入法組字中（注音/拼音選字）的按鍵是給輸入法的：按空白選字不要開火/開新局、
@@ -6741,6 +7285,408 @@ window.addEventListener('keydown',e=>{
       k==='lobsteragentroomlighttoggle'||
       k==='sealagentroomlighttoggle'||
       k==='penguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* WalrusAgentRoomLightToggle/OtterAgentRoomLightToggle/
+       StingrayAgentRoomLightToggle/EelAgentRoomLightToggle/
+       SquidAgentRoomLightToggle 專用鍵
+       （第 1461–1465 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換海象代理室燈/水獺代理室燈/魟魚代理室燈/
+       鰻魚代理室燈/魷魚代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='walrusagentroomlighttoggle'||
+      k==='otteragentroomlighttoggle'||
+      k==='stingrayagentroomlighttoggle'||
+      k==='eelagentroomlighttoggle'||
+      k==='squidagentroomlighttoggle'))
+      e.preventDefault();
+    /* ClamAgentRoomLightToggle/OysterAgentRoomLightToggle/
+       ShrimpAgentRoomLightToggle/StarfishAgentRoomLightToggle/
+       SeahorseAgentRoomLightToggle 專用鍵
+       （第 1466–1470 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換蛤蜊代理室燈/牡蠣代理室燈/蝦子代理室燈/
+       海星代理室燈/海馬代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='clamagentroomlighttoggle'||
+      k==='oysteragentroomlighttoggle'||
+      k==='shrimpagentroomlighttoggle'||
+      k==='starfishagentroomlighttoggle'||
+      k==='seahorseagentroomlighttoggle'))
+      e.preventDefault();
+    /* NarwhalAgentRoomLightToggle/ManateeAgentRoomLightToggle/
+       DugongAgentRoomLightToggle/BelugaAgentRoomLightToggle/
+       OrcaAgentRoomLightToggle 專用鍵
+       （第 1471–1475 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換獨角鯨代理室燈/海牛代理室燈/儒艮代理室燈/
+       白鯨代理室燈/虎鯨代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='narwhalagentroomlighttoggle'||
+      k==='manateeagentroomlighttoggle'||
+      k==='dugongagentroomlighttoggle'||
+      k==='belugaagentroomlighttoggle'||
+      k==='orcaagentroomlighttoggle'))
+      e.preventDefault();
+    /* PorpoiseAgentRoomLightToggle/SpermWhaleAgentRoomLightToggle/
+       HumpbackAgentRoomLightToggle/BlueWhaleAgentRoomLightToggle/
+       GrayWhaleAgentRoomLightToggle 專用鍵
+       （第 1476–1480 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換鼠海豚代理室燈/抹香鯨代理室燈/大翅鯨代理室燈/
+       藍鯨代理室燈/灰鯨代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='porpoiseagentroomlighttoggle'||
+      k==='spermwhaleagentroomlighttoggle'||
+      k==='humpbackagentroomlighttoggle'||
+      k==='bluewhaleagentroomlighttoggle'||
+      k==='graywhaleagentroomlighttoggle'))
+      e.preventDefault();
+    /* MinkeWhaleAgentRoomLightToggle/FinWhaleAgentRoomLightToggle/
+       SeiWhaleAgentRoomLightToggle/RightWhaleAgentRoomLightToggle/
+       BowheadAgentRoomLightToggle 專用鍵
+       （第 1481–1485 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換小鬚鯨代理室燈/長鬚鯨代理室燈/塞鯨代理室燈/
+       露脊鯨代理室燈/弓頭鯨代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='minkewhaleagentroomlighttoggle'||
+      k==='finwhaleagentroomlighttoggle'||
+      k==='seiwhaleagentroomlighttoggle'||
+      k==='rightwhaleagentroomlighttoggle'||
+      k==='bowheadagentroomlighttoggle'))
+      e.preventDefault();
+    /* BrydeWhaleAgentRoomLightToggle/PilotWhaleAgentRoomLightToggle/
+       FalseKillerWhaleAgentRoomLightToggle/PygmySpermWhaleAgentRoomLightToggle/
+       DwarfSpermWhaleAgentRoomLightToggle 專用鍵
+       （第 1486–1490 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換布氏鯨代理室燈/領航鯨代理室燈/偽虎鯨代理室燈/
+       小抹香鯨代理室燈/侏儒抹香鯨代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='brydewhaleagentroomlighttoggle'||
+      k==='pilotwhaleagentroomlighttoggle'||
+      k==='falsekillerwhaleagentroomlighttoggle'||
+      k==='pygmyspermwhaleagentroomlighttoggle'||
+      k==='dwarfspermwhaleagentroomlighttoggle'))
+      e.preventDefault();
+    /* MelonHeadedWhaleAgentRoomLightToggle/PygmyKillerWhaleAgentRoomLightToggle/
+       CuvierBeakedWhaleAgentRoomLightToggle/BlainvilleBeakedWhaleAgentRoomLightToggle/
+       StejnegerBeakedWhaleAgentRoomLightToggle 專用鍵
+       （第 1491–1495 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換瓜頭鯨代理室燈/小虎鯨代理室燈/柯氏喙鯨代理室燈/
+       銀杏齒喙鯨代理室燈/史氏喙鯨代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='melonheadedwhaleagentroomlighttoggle'||
+      k==='pygmykillerwhaleagentroomlighttoggle'||
+      k==='cuvierbeakedwhaleagentroomlighttoggle'||
+      k==='blainvillebeakedwhaleagentroomlighttoggle'||
+      k==='stejnegerbeakedwhaleagentroomlighttoggle'))
+      e.preventDefault();
+    /* GervaisBeakedWhaleAgentRoomLightToggle/HubbsBeakedWhaleAgentRoomLightToggle/
+       SowerbyBeakedWhaleAgentRoomLightToggle/TrueBeakedWhaleAgentRoomLightToggle/
+       AndrewsBeakedWhaleAgentRoomLightToggle 專用鍵
+       （第 1496–1500 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換傑氏喙鯨代理室燈/赫氏喙鯨代理室燈/索氏喙鯨代理室燈/
+       特氏喙鯨代理室燈/安氏喙鯨代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='gervaisbeakedwhaleagentroomlighttoggle'||
+      k==='hubbsbeakedwhaleagentroomlighttoggle'||
+      k==='sowerbybeakedwhaleagentroomlighttoggle'||
+      k==='truebeakedwhaleagentroomlighttoggle'||
+      k==='andrewsbeakedwhaleagentroomlighttoggle'))
+      e.preventDefault();
+    /* BairdBeakedWhaleAgentRoomLightToggle/ArnouxBeakedWhaleAgentRoomLightToggle/
+       ShepherdBeakedWhaleAgentRoomLightToggle/HectorBeakedWhaleAgentRoomLightToggle/
+       PerrinBeakedWhaleAgentRoomLightToggle 專用鍵
+       （第 1501–1505 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換貝氏喙鯨代理室燈/阿氏喙鯨代理室燈/謝氏喙鯨代理室燈/
+       赫克托喙鯨代理室燈/佩氏喙鯨代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='bairdbeakedwhaleagentroomlighttoggle'||
+      k==='arnouxbeakedwhaleagentroomlighttoggle'||
+      k==='shepherdbeakedwhaleagentroomlighttoggle'||
+      k==='hectorbeakedwhaleagentroomlighttoggle'||
+      k==='perrinbeakedwhaleagentroomlighttoggle'))
+      e.preventDefault();
+    /* GrayBeakedWhaleAgentRoomLightToggle/DeraniyagalaBeakedWhaleAgentRoomLightToggle/
+       RamariBeakedWhaleAgentRoomLightToggle/SatoBeakedWhaleAgentRoomLightToggle/
+       SpadeToothedWhaleAgentRoomLightToggle 專用鍵
+       （第 1506–1510 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換格氏喙鯨代理室燈/德氏喙鯨代理室燈/拉氏喙鯨代理室燈/
+       佐藤喙鯨代理室燈/鏟齒喙鯨代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='graybeakedwhaleagentroomlighttoggle'||
+      k==='deraniyagalabeakedwhaleagentroomlighttoggle'||
+      k==='ramaribeakedwhaleagentroomlighttoggle'||
+      k==='satobeakedwhaleagentroomlighttoggle'||
+      k==='spadetoothedwhaleagentroomlighttoggle'))
+      e.preventDefault();
+    /* StrapToothedWhaleAgentRoomLightToggle/LayardBeakedWhaleAgentRoomLightToggle/
+       LongmanBeakedWhaleAgentRoomLightToggle/NorthernBottlenoseWhaleAgentRoomLightToggle/
+       SouthernBottlenoseWhaleAgentRoomLightToggle 專用鍵
+       （第 1511–1515 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換帶齒喙鯨代理室燈/萊氏喙鯨代理室燈/朗氏喙鯨代理室燈/
+       北瓶鼻鯨代理室燈/南瓶鼻鯨代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='straptoothedwhaleagentroomlighttoggle'||
+      k==='layardbeakedwhaleagentroomlighttoggle'||
+      k==='longmanbeakedwhaleagentroomlighttoggle'||
+      k==='northernbottlenosewhaleagentroomlighttoggle'||
+      k==='southernbottlenosewhaleagentroomlighttoggle'))
+      e.preventDefault();
+    /* FraserDolphinAgentRoomLightToggle/SpinnerDolphinAgentRoomLightToggle/
+       StripedDolphinAgentRoomLightToggle/PantropicalSpottedDolphinAgentRoomLightToggle/
+       AtlanticSpottedDolphinAgentRoomLightToggle 專用鍵
+       （第 1516–1520 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換弗氏海豚代理室燈/飛旋海豚代理室燈/條紋海豚代理室燈/
+       熱帶斑海豚代理室燈/大西洋斑海豚代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='fraserdolphinagentroomlighttoggle'||
+      k==='spinnerdolphinagentroomlighttoggle'||
+      k==='stripeddolphinagentroomlighttoggle'||
+      k==='pantropicalspotteddolphinagentroomlighttoggle'||
+      k==='atlanticspotteddolphinagentroomlighttoggle'))
+      e.preventDefault();
+    /* RoughToothedDolphinAgentRoomLightToggle/RissoDolphinAgentRoomLightToggle/
+       CommersonDolphinAgentRoomLightToggle/HectorDolphinAgentRoomLightToggle/
+       IrrawaddyDolphinAgentRoomLightToggle 專用鍵
+       （第 1521–1525 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換糙齒海豚代理室燈/花紋海豚代理室燈/康氏矮海豚代理室燈/
+       賀氏矮海豚代理室燈/伊河海豚代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='roughtootheddolphinagentroomlighttoggle'||
+      k==='rissodolphinagentroomlighttoggle'||
+      k==='commersondolphinagentroomlighttoggle'||
+      k==='hectordolphinagentroomlighttoggle'||
+      k==='irrawaddydolphinagentroomlighttoggle'))
+      e.preventDefault();
+    /* AustralianSnubfinDolphinAgentRoomLightToggle/IndoPacificHumpbackDolphinAgentRoomLightToggle/
+       AtlanticHumpbackDolphinAgentRoomLightToggle/IndianHumpbackDolphinAgentRoomLightToggle/
+       PacificWhiteSidedDolphinAgentRoomLightToggle 專用鍵
+       （第 1526–1530 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換澳洲短鰭海豚代理室燈/印太駝海豚代理室燈/大西洋駝海豚代理室燈/
+       印度駝海豚代理室燈/太平洋斑紋海豚代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='australiansnubfindolphinagentroomlighttoggle'||
+      k==='indopacifichumpbackdolphinagentroomlighttoggle'||
+      k==='atlantichumpbackdolphinagentroomlighttoggle'||
+      k==='indianhumpbackdolphinagentroomlighttoggle'||
+      k==='pacificwhitesideddolphinagentroomlighttoggle'))
+      e.preventDefault();
+    /* AtlanticWhiteSidedDolphinAgentRoomLightToggle/WhiteBeakedDolphinAgentRoomLightToggle/
+       DuskyDolphinAgentRoomLightToggle/PealeDolphinAgentRoomLightToggle/
+       HourglassDolphinAgentRoomLightToggle 專用鍵
+       （第 1531–1535 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換大西洋斑紋海豚代理室燈/白喙斑紋海豚代理室燈/暗色斑紋海豚代理室燈/
+       皮氏斑紋海豚代理室燈/沙漏斑紋海豚代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='atlanticwhitesideddolphinagentroomlighttoggle'||
+      k==='whitebeakeddolphinagentroomlighttoggle'||
+      k==='duskydolphinagentroomlighttoggle'||
+      k==='pealedolphinagentroomlighttoggle'||
+      k==='hourglassdolphinagentroomlighttoggle'))
+      e.preventDefault();
+    /* ChileanDolphinAgentRoomLightToggle/GuianaDolphinAgentRoomLightToggle/
+       TucuxiDolphinAgentRoomLightToggle/ShortBeakedCommonDolphinAgentRoomLightToggle/
+       LongBeakedCommonDolphinAgentRoomLightToggle 專用鍵
+       （第 1536–1540 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換智利海豚代理室燈/蓋亞那海豚代理室燈/土庫海豚代理室燈/
+       短喙真海豚代理室燈/長喙真海豚代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='chileandolphinagentroomlighttoggle'||
+      k==='guianadolphinagentroomlighttoggle'||
+      k==='tucuxidolphinagentroomlighttoggle'||
+      k==='shortbeakedcommondolphinagentroomlighttoggle'||
+      k==='longbeakedcommondolphinagentroomlighttoggle'))
+      e.preventDefault();
+    /* BottlenoseDolphinAgentRoomLightToggle/IndoPacificBottlenoseDolphinAgentRoomLightToggle/
+       AmazonRiverDolphinAgentRoomLightToggle/AraguaianRiverDolphinAgentRoomLightToggle/
+       LaPlataDolphinAgentRoomLightToggle 專用鍵
+       （第 1541–1545 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換瓶鼻海豚代理室燈/印太瓶鼻海豚代理室燈/亞馬遜河豚代理室燈/
+       阿拉瓜亞河豚代理室燈/拉普拉塔河豚代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='bottlenosedolphinagentroomlighttoggle'||
+      k==='indopacificbottlenosedolphinagentroomlighttoggle'||
+      k==='amazonriverdolphinagentroomlighttoggle'||
+      k==='araguaianriverdolphinagentroomlighttoggle'||
+      k==='laplatadolphinagentroomlighttoggle'))
+      e.preventDefault();
+    /* GangesRiverDolphinAgentRoomLightToggle/IndusRiverDolphinAgentRoomLightToggle/
+       BaijiAgentRoomLightToggle/YangtzeFinlessPorpoiseAgentRoomLightToggle/
+       FinlessPorpoiseAgentRoomLightToggle 專用鍵
+       （第 1546–1550 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換恆河豚代理室燈/印度河豚代理室燈/白鱀豚代理室燈/
+       長江江豚代理室燈/江豚代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='gangesriverdolphinagentroomlighttoggle'||
+      k==='indusriverdolphinagentroomlighttoggle'||
+      k==='baijiagentroomlighttoggle'||
+      k==='yangtzefinlessporpoiseagentroomlighttoggle'||
+      k==='finlessporpoiseagentroomlighttoggle'))
+      e.preventDefault();
+    /* HarborPorpoiseAgentRoomLightToggle/VaquitaAgentRoomLightToggle/
+       BurmeisterPorpoiseAgentRoomLightToggle/SpectacledPorpoiseAgentRoomLightToggle/
+       DallPorpoiseAgentRoomLightToggle 專用鍵
+       （第 1551–1555 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換鼠海豚代理室燈/加灣鼠海豚代理室燈/布氏鼠海豚代理室燈/
+       眼鏡鼠海豚代理室燈/白腰鼠海豚代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='harborporpoiseagentroomlighttoggle'||
+      k==='vaquitaagentroomlighttoggle'||
+      k==='burmeisterporpoiseagentroomlighttoggle'||
+      k==='spectacledporpoiseagentroomlighttoggle'||
+      k==='dallporpoiseagentroomlighttoggle'))
+      e.preventDefault();
+    /* WeddellSealAgentRoomLightToggle/LeopardSealAgentRoomLightToggle/
+       CrabeaterSealAgentRoomLightToggle/RossSealAgentRoomLightToggle/
+       ElephantSealAgentRoomLightToggle 專用鍵
+       （第 1556–1560 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換威德爾海豹代理室燈/豹海豹代理室燈/食蟹海豹代理室燈/
+       羅斯海豹代理室燈/象海豹代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='weddellsealagentroomlighttoggle'||
+      k==='leopardsealagentroomlighttoggle'||
+      k==='crabeatersealagentroomlighttoggle'||
+      k==='rosssealagentroomlighttoggle'||
+      k==='elephantsealagentroomlighttoggle'))
+      e.preventDefault();
+    /* NorthernElephantSealAgentRoomLightToggle/
+       SouthernElephantSealAgentRoomLightToggle/
+       HawaiianMonkSealAgentRoomLightToggle/
+       MediterraneanMonkSealAgentRoomLightToggle/
+       BeardedSealAgentRoomLightToggle 專用鍵
+       （第 1561–1565 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換北象海豹代理室燈/南象海豹代理室燈/
+       夏威夷僧海豹代理室燈/地中海僧海豹代理室燈/鬚海豹代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='northernelephantsealagentroomlighttoggle'||
+      k==='southernelephantsealagentroomlighttoggle'||
+      k==='hawaiianmonksealagentroomlighttoggle'||
+      k==='mediterraneanmonksealagentroomlighttoggle'||
+      k==='beardedsealagentroomlighttoggle'))
+      e.preventDefault();
+    /* RibbonSealAgentRoomLightToggle/HarpSealAgentRoomLightToggle/
+       HoodedSealAgentRoomLightToggle/GreySealAgentRoomLightToggle/
+       HarborSealAgentRoomLightToggle 專用鍵
+       （第 1566–1570 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換緞帶海豹代理室燈/豎琴海豹代理室燈/
+       冠海豹代理室燈/灰海豹代理室燈/港海豹代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='ribbonsealagentroomlighttoggle'||
+      k==='harpsealagentroomlighttoggle'||
+      k==='hoodedsealagentroomlighttoggle'||
+      k==='greysealagentroomlighttoggle'||
+      k==='harborsealagentroomlighttoggle'))
+      e.preventDefault();
+    /* SpottedSealAgentRoomLightToggle/RingedSealAgentRoomLightToggle/
+       BaikalSealAgentRoomLightToggle/CaspianSealAgentRoomLightToggle/
+       LadogaSealAgentRoomLightToggle 專用鍵
+       （第 1571–1575 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換斑海豹代理室燈/環斑海豹代理室燈/
+       貝加爾海豹代理室燈/裡海海豹代理室燈/拉多加海豹代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='spottedsealagentroomlighttoggle'||
+      k==='ringedsealagentroomlighttoggle'||
+      k==='baikalsealagentroomlighttoggle'||
+      k==='caspiansealagentroomlighttoggle'||
+      k==='ladogasealagentroomlighttoggle'))
+      e.preventDefault();
+    /* SaimaaSealAgentRoomLightToggle/NorthernFurSealAgentRoomLightToggle/
+       SouthernFurSealAgentRoomLightToggle/GuadalupeFurSealAgentRoomLightToggle/
+       GalapagosFurSealAgentRoomLightToggle 專用鍵
+       （第 1576–1580 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換塞馬海豹代理室燈/北海狗代理室燈/
+       南海狗代理室燈/瓜達盧佩海狗代理室燈/加拉巴哥海狗代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='saimaasealagentroomlighttoggle'||
+      k==='northernfursealagentroomlighttoggle'||
+      k==='southernfursealagentroomlighttoggle'||
+      k==='guadalupefursealagentroomlighttoggle'||
+      k==='galapagosfursealagentroomlighttoggle'))
+      e.preventDefault();
+    /* JuanFernandezFurSealAgentRoomLightToggle/AntarcticFurSealAgentRoomLightToggle/
+       SubantarcticFurSealAgentRoomLightToggle/NewZealandFurSealAgentRoomLightToggle/
+       AustralianFurSealAgentRoomLightToggle 專用鍵
+       （第 1581–1585 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換胡安費爾南德斯海狗代理室燈/南極海狗代理室燈/
+       亞南極海狗代理室燈/紐西蘭海狗代理室燈/澳洲海狗代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='juanfernandezfursealagentroomlighttoggle'||
+      k==='antarcticfursealagentroomlighttoggle'||
+      k==='subantarcticfursealagentroomlighttoggle'||
+      k==='newzealandfursealagentroomlighttoggle'||
+      k==='australianfursealagentroomlighttoggle'))
+      e.preventDefault();
+    /* CaliforniaSeaLionAgentRoomLightToggle/StellerSeaLionAgentRoomLightToggle/
+       SouthAmericanSeaLionAgentRoomLightToggle/AustralianSeaLionAgentRoomLightToggle/
+       NewZealandSeaLionAgentRoomLightToggle 專用鍵
+       （第 1586–1590 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換加州海獅代理室燈/北海獅代理室燈/
+       南美海獅代理室燈/澳洲海獅代理室燈/紐西蘭海獅代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='californiasealionagentroomlighttoggle'||
+      k==='stellersealionagentroomlighttoggle'||
+      k==='southamericansealionagentroomlighttoggle'||
+      k==='australiansealionagentroomlighttoggle'||
+      k==='newzealandsealionagentroomlighttoggle'))
+      e.preventDefault();
+    /* GalapagosSeaLionAgentRoomLightToggle/JapaneseSeaLionAgentRoomLightToggle/
+       EmperorPenguinAgentRoomLightToggle/KingPenguinAgentRoomLightToggle/
+       AdeliePenguinAgentRoomLightToggle 專用鍵
+       （第 1591–1595 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換加拉巴哥海獅代理室燈/日本海獅代理室燈/
+       皇帝企鵝代理室燈/國王企鵝代理室燈/阿德利企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='galapagossealionagentroomlighttoggle'||
+      k==='japanesesealionagentroomlighttoggle'||
+      k==='emperorpenguinagentroomlighttoggle'||
+      k==='kingpenguinagentroomlighttoggle'||
+      k==='adeliepenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* ChinstrapPenguinAgentRoomLightToggle/GentooPenguinAgentRoomLightToggle/
+       MacaroniPenguinAgentRoomLightToggle/RockhopperPenguinAgentRoomLightToggle/
+       RoyalPenguinAgentRoomLightToggle 專用鍵
+       （第 1596–1600 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換帽帶企鵝代理室燈/巴布亞企鵝代理室燈/
+       馬可羅尼企鵝代理室燈/跳岩企鵝代理室燈/皇家企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='chinstrappenguinagentroomlighttoggle'||
+      k==='gentoopenguinagentroomlighttoggle'||
+      k==='macaronipenguinagentroomlighttoggle'||
+      k==='rockhopperpenguinagentroomlighttoggle'||
+      k==='royalpenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* SnaresPenguinAgentRoomLightToggle/FiordlandPenguinAgentRoomLightToggle/
+       ErectCrestedPenguinAgentRoomLightToggle/YellowEyedPenguinAgentRoomLightToggle/
+       LittlePenguinAgentRoomLightToggle 專用鍵
+       （第 1601–1605 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換史納爾企鵝代理室燈/峽灣企鵝代理室燈/
+       豎冠企鵝代理室燈/黃眼企鵝代理室燈/小藍企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='snarespenguinagentroomlighttoggle'||
+      k==='fiordlandpenguinagentroomlighttoggle'||
+      k==='erectcrestedpenguinagentroomlighttoggle'||
+      k==='yelloweyedpenguinagentroomlighttoggle'||
+      k==='littlepenguinagentroomlighttoggle'))
+      e.preventDefault();
+    /* AfricanPenguinAgentRoomLightToggle/HumboldtPenguinAgentRoomLightToggle/
+       MagellanicPenguinAgentRoomLightToggle/GalapagosPenguinAgentRoomLightToggle/
+       WhiteFlipperedPenguinAgentRoomLightToggle 專用鍵
+       （第 1606–1610 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換非洲企鵝代理室燈/洪堡企鵝代理室燈/
+       麥哲倫企鵝代理室燈/加拉巴哥企鵝代理室燈/白鰭企鵝代理室燈
+       改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='africanpenguinagentroomlighttoggle'||
+      k==='humboldtpenguinagentroomlighttoggle'||
+      k==='magellanicpenguinagentroomlighttoggle'||
+      k==='galapagospenguinagentroomlighttoggle'||
+      k==='whiteflipperedpenguinagentroomlighttoggle'))
       e.preventDefault();
     /* Menu 鍵（ContextMenu，就在右 Ctrl 旁邊）遊玩中誤按會跳出
        右鍵選單蓋住戰場、焦點被搶走，敵機照樣開火（canvas 的
