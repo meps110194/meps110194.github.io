@@ -515,7 +515,15 @@ function toast(msg,pri){
   /* 低 HP 警告（pri=2）才跳出來，下一秒波次提示就把它蓋掉的話，
      玩家根本沒看到機體嚴重受損；重要警告播完之前一般提示先讓路，
      但讓路不等於丟掉——波次清除的獎勵/回血資訊玩家還是要看到 */
-  if(toastTimer>0&&pri<toastPri){
+  if(toastTimer>0&&pri<=toastPri){
+    /* 同優先級也不要互相覆蓋：清波獎勵才跳出來就按飛彈、跳「沒有可鎖定的敵機」，
+       獎勵與回血資訊就直接消失了。一般提示排隊接著顯示；
+       同一則重複跳只刷新顯示時間，不要排一串一模一樣的 */
+    if(msg===toastMsg){ toastTimer=1.8; return; }
+    /* 已經在排隊的同一則不要再排第二次：飛彈提示節流 0.8 秒、提示顯示 1.8 秒，
+       連按兩三次就會把「沒有可鎖定的敵機」排成兩則接著播，
+       還把真正要排隊的清波獎勵擠掉 */
+    if(pendingToasts.some(t=>t.msg===msg)) return;
     /* 排隊最多兩則：只留一則的話，先排的清波獎勵會被後來的提示覆蓋；
        無上限排下去又會播一串過期提示。滿了丟最舊的 */
     pendingToasts.push({msg,pri});
@@ -524,7 +532,8 @@ function toast(msg,pri){
   }
   /* 反過來也一樣：警告蓋掉正在顯示的一般提示時，被蓋的那則排到最前面，
      警告播完補播，不要清波獎勵才跳出來就被警告吃掉 */
-  if(toastTimer>0&&pri>toastPri&&toastMsg){
+  if(toastTimer>0&&pri>toastPri&&toastMsg&&
+     !pendingToasts.some(t=>t.msg===toastMsg)){
     pendingToasts.unshift({msg:toastMsg,pri:toastPri});
     if(pendingToasts.length>2) pendingToasts.length=2;
   }
@@ -693,7 +702,11 @@ window.addEventListener('keydown',e=>{
   /* 空白鍵是拿來開始/繼續、而且還按著沒放時，後續的重複 keydown 全部忽略：
      原本只清掉第一次的 keys[' ']，按住不放的重複事件馬上又把它設回 true，
      一進戰場機炮就自己開火（暫停中按住空白再繼續也一樣），要放開重按才算射擊 */
-  if(k===' '&&suppressSpace){ keys[' ']=false; e.preventDefault(); return; }
+  /* 只擋重複事件：真的重新按下（非 repeat）代表 keyup 漏收了（例如按住空白
+     暫停、切到別的視窗放開再回來），這一按是新的輸入，不要第一次按下去沒反應、
+     要放開再按第二次才開始/繼續/射擊 */
+  if(k===' '&&suppressSpace&&e.repeat){ keys[' ']=false; e.preventDefault(); return; }
+  if(k===' '&&suppressSpace) suppressSpace=false;
   if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k)) e.preventDefault();
   keys[k]=true;
   if(e.repeat){ /* 按住不放的重複觸發不算新按鍵，避免飛彈連發、暫停來回切 */
@@ -897,7 +910,9 @@ function fireCannon(){
     if(e.dead||e.z<40||e.z>1250) continue;
     const p=project(e.x,e.y,e.z);
     const d=Math.hypot(p.x-aim.x,p.y-aim.y);
-    if(d<bestD){ bestD=d; depth=clamp(e.z,80,1250); }
+    /* 匯聚深度下限就是敵機自己的深度：原本夾在 80 以上，z=50 的近敵
+       準星明明正對，子彈飛到敵機深度時只匯聚到一半多、從旁邊偏過去 */
+    if(d<bestD){ bestD=d; depth=clamp(e.z,40,1250); }
   }
   const target=unproject(aim.x,aim.y,depth);
   const side=cannonSide*0.14; cannonSide*=-1;
@@ -1026,8 +1041,11 @@ function updateStep(dt){
   hurtFlash=Math.max(0,hurtFlash-dt*2.2);
   hitMark=Math.max(0,hitMark-dt*5);
   /* 波次之間的休息時間連擊計時先凍結：清波休息 2.2 秒＋下一波敵機飛進來，
-     連擊 3 秒一定斷掉，等於每波結束連擊自動歸零、不是玩家打不好 */
-  if(comboTimer>0&&!(state==='playing'&&waveState==='clear')){
+     連擊 3 秒一定斷掉，等於每波結束連擊自動歸零、不是玩家打不好。
+     同一波裡也一樣：場上敵機打完了、下一架還沒出生（出生間隔最長約 1.9 秒），
+     沒東西可打時連擊照樣流失，等於被出生節奏罰掉；沒敵機時先凍結，
+     敵機一出現就照常倒數 */
+  if(comboTimer>0&&!(state==='playing'&&(waveState==='clear'||enemies.length===0))){
     comboTimer-=dt; if(comboTimer<=0) combo=0; }
 
   /* 雲層永遠流動（選單也有飛行感） */
@@ -1629,11 +1647,16 @@ function drawEnemy(e){
   /* 血條（裝甲/王牌）：跟著機身一起淡入，不要飛機還沒浮現血條先跳出來 */
   if(e.maxHp>2&&s>16){
     const bw=s*1.15;
+    /* 血條要夾在畫面內：敵機近距離又貼邊時，血條中心跟著機身跑，
+       整條會衝出畫面右邊或上方（實測 x 到 1137、y 到 -168），
+       玩家看不到裝甲/王牌還剩多少血；夾回畫面內、避開上方 HUD */
+    const bx=clamp(p.x-bw/2,4,Math.max(4,W-bw-4));
+    const by=clamp(p.y-s*0.92,78,Math.max(78,H-12));
     ctx.globalAlpha=fade;
     ctx.fillStyle='rgba(0,0,0,.45)';
-    ctx.fillRect(p.x-bw/2,p.y-s*0.92,bw,5);
+    ctx.fillRect(bx,by,bw,5);
     ctx.fillStyle=e.type==='ace'?'#d2ae68':'#b0644a';
-    ctx.fillRect(p.x-bw/2,p.y-s*0.92,bw*clamp(e.hp/e.maxHp,0,1),5);
+    ctx.fillRect(bx,by,bw*clamp(e.hp/e.maxHp,0,1),5);
     ctx.globalAlpha=1;
   }
 }
@@ -1770,52 +1793,13 @@ function drawPickup(p){
   ctx.fillText(p.kind==='missile'?'◆':'+',0,s*0.03);
   ctx.restore();
 }
-function drawWorld(){
-  ctx.save();
-  /* 暫停時 update 不跑、shake 不會衰減，若照樣震，暫停卡片後面的畫面會一直抖個不停 */
-  if(shake>0&&!REDUCED&&state!=='paused') ctx.translate(rand(-shake,shake),rand(-shake,shake));
-  drawSky();
-  /* 遠到近排序繪製，營造深度；原地排序就好，不要每幀複製兩份新陣列增加垃圾回收。
-     雲與敵機要合併依深度畫：原本雲分遠（z>500）近兩批，z=450 的雲
-     明明在 z=200 敵機後面，卻被排到近雲批、畫在敵機前面把敵機蓋住；
-     反過來近雲也該擋住遠處敵機。兩份都已排序，用雙指標合併不另配陣列 */
-  clouds.sort((a,b)=>b.z-a.z);
-  enemies.sort((a,b)=>b.z-a.z);
-  for(let ci=0,ei=0;ci<clouds.length||ei<enemies.length;){
-    if(ei>=enemies.length||(ci<clouds.length&&clouds[ci].z>=enemies[ei].z))
-      drawCloud(clouds[ci++]);
-    else drawEnemy(enemies[ei++]);
-  }
-  for(const p of pickups) drawPickup(p);
-  for(const b of bullets) drawTracer(b,'rgba(238,213,154,.92)','rgba(238,213,154,.28)',3.0);
-  for(const b of ebullets) drawTracer(b,'rgba(196,92,76,.92)','rgba(196,92,76,.28)',3.4);
-  for(const m of missiles){
-    const p=project(m.x,m.y,m.z), s=Math.min(W,H)*0.10;
-    /* 整枚飛彈（含尾焰）在畫面外就不要畫：同第 104 輪敵機/曳光/補給，
-       飛彈追著畫面另一邊的目標時投影在畫面外，照畫只是白吃效能 */
-    const ms=s*p.s;
-    if(p.x<-ms*3||p.x>W+ms*3||p.y<-ms*3||p.y>H+ms*4) continue;
-    ctx.save(); ctx.translate(p.x,p.y); ctx.scale(p.s,p.s);
-    /* 飛彈尾焰：白熱芯＋橘焰，拖著封面那種火尾（漸層 resize 快取，不要每枚每幀重建） */
-    const mfl=s*(REDUCED?1.85:1.85+0.35*Math.sin(time*39+m.z*0.05)); /* 同玩家尾焰：暫停要靜止、減少動態不閃 */
-    ctx.shadowColor='rgba(255,160,70,.9)'; ctx.shadowBlur=quality<0.8?0:(12*p.s);
-    poly([[-s*0.20,s*0.7],[s*0.20,s*0.7],[0,s*0.7+mfl]],missileFlameGrad);
-    ctx.shadowBlur=0;
-    poly([[0,-s],[s*0.28,s*0.5],[s*0.62,s*0.95],[s*0.18,s*0.8],
-          [-s*0.18,s*0.8],[-s*0.62,s*0.95],[-s*0.28,s*0.5]],'#d5d9dc');
-    poly([[0,-s],[s*0.28,s*0.5],[s*0.10,s*0.8],[0,s*0.8]],'#8d99a6'); /* 彈體右側陰影 */
-    poly([[0,-s],[s*0.28,s*0.1],[-s*0.28,s*0.1]],'#8e3f3a');
-    ctx.strokeStyle='rgba(255,210,160,.8)'; ctx.lineWidth=Math.max(1/Math.max(p.s,0.05),s*0.07);
-    ctx.beginPath(); ctx.moveTo(0,-s); ctx.lineTo(s*0.24,s*0.4); ctx.stroke();
-    ctx.restore();
-  }
-  /* 粒子 */
-  for(const p of parts){
+/* 單顆粒子繪製：抽出來跟雲/敵機/補給照深度合併畫（見 drawWorld） */
+function drawParticle(p){
     const pr=project(p.x,p.y,p.z);
     /* 整顆粒子在畫面外就不要畫：爆炸在畫面邊緣時大半粒子飛出畫面外，
        340 顆上限裡看不見的那些每幀照算弧線與漸層、純浪費 */
     const prr=p.size*pr.s*2.4+4;
-    if(pr.x<-prr||pr.x>W+prr||pr.y<-prr||pr.y>H+prr) continue;
+    if(pr.x<-prr||pr.x>W+prr||pr.y<-prr||pr.y>H+prr) return;
     const a=clamp(p.life/p.max,0,1);
     if(p.hue==='flash'){
       const r=p.size*pr.s*(1.6-a);
@@ -1846,6 +1830,63 @@ function drawWorld(){
         ctx.beginPath(); ctx.arc(pr.x+r*0.25,pr.y-r*0.3,r*0.6,0,TAU); ctx.fill();
       }
     }
+}
+function drawWorld(){
+  ctx.save();
+  /* 暫停時 update 不跑、shake 不會衰減，若照樣震，暫停卡片後面的畫面會一直抖個不停 */
+  if(shake>0&&!REDUCED&&state!=='paused') ctx.translate(rand(-shake,shake),rand(-shake,shake));
+  drawSky();
+  /* 遠到近排序繪製，營造深度；原地排序就好，不要每幀複製兩份新陣列增加垃圾回收。
+     雲與敵機要合併依深度畫：原本雲分遠（z>500）近兩批，z=450 的雲
+     明明在 z=200 敵機後面，卻被排到近雲批、畫在敵機前面把敵機蓋住；
+     反過來近雲也該擋住遠處敵機。兩份都已排序，用雙指標合併不另配陣列 */
+  clouds.sort((a,b)=>b.z-a.z);
+  enemies.sort((a,b)=>b.z-a.z);
+  /* 補給也照深度合併：原本敵機/雲畫完才畫全部補給，z=1000 的遠處補給
+     會蓋在 z=100 的近處敵機前面，深度前後關係是錯的（同第 180 輪雲與敵機） */
+  pickups.sort((a,b)=>b.z-a.z);
+  /* 粒子也照深度合併：原本全部粒子在敵機/雲之後才畫，遠處爆炸的火球
+     會蓋在近處敵機與近雲前面，深度前後關係是錯的；同深度時粒子最後畫，
+     爆炸照樣蓋在被打中的敵機上 */
+  parts.sort((a,b)=>b.z-a.z);
+  for(let ci=0,ei=0,pi=0,ti=0;
+      ci<clouds.length||ei<enemies.length||pi<pickups.length||ti<parts.length;){
+    /* 空陣列用 -Infinity 當哨兵：粒子/補給的 z 可以是負的（飛過玩家平面），
+       用 -1 的話空陣列會被誤判成最遠、去畫不存在的雲而出錯 */
+    const cz=ci<clouds.length?clouds[ci].z:-Infinity;
+    const ez=ei<enemies.length?enemies[ei].z:-Infinity;
+    const pz=pi<pickups.length?pickups[pi].z:-Infinity;
+    const tz=ti<parts.length?parts[ti].z:-Infinity;
+    if(cz>=ez&&cz>=pz&&cz>=tz) drawCloud(clouds[ci++]);
+    else if(ez>=pz&&ez>=tz) drawEnemy(enemies[ei++]);
+    else if(pz>=tz) drawPickup(pickups[pi++]);
+    else drawParticle(parts[ti++]);
+  }
+  for(const b of bullets) drawTracer(b,'rgba(238,213,154,.92)','rgba(238,213,154,.28)',3.0);
+  for(const b of ebullets) drawTracer(b,'rgba(196,92,76,.92)','rgba(196,92,76,.28)',3.4);
+  for(const m of missiles){
+    const p=project(m.x,m.y,m.z), s=Math.min(W,H)*0.10;
+    /* 整枚飛彈（含尾焰）在畫面外就不要畫：同第 104 輪敵機/曳光/補給，
+       飛彈追著畫面另一邊的目標時投影在畫面外，照畫只是白吃效能 */
+    const ms=s*p.s;
+    if(p.x<-ms*3||p.x>W+ms*3||p.y<-ms*3||p.y>H+ms*4) continue;
+    /* 彈體要跟著橫向速度傾斜：飛彈追畫面另一邊的目標時明明橫著飛，
+       彈體卻永遠直直朝上，看起來像在平移、不是在追蹤 */
+    ctx.save(); ctx.translate(p.x,p.y);
+    ctx.rotate(clamp(m.vx*0.14,-0.38,0.38));
+    ctx.scale(p.s,p.s);
+    /* 飛彈尾焰：白熱芯＋橘焰，拖著封面那種火尾（漸層 resize 快取，不要每枚每幀重建） */
+    const mfl=s*(REDUCED?1.85:1.85+0.35*Math.sin(time*39+m.z*0.05)); /* 同玩家尾焰：暫停要靜止、減少動態不閃 */
+    ctx.shadowColor='rgba(255,160,70,.9)'; ctx.shadowBlur=quality<0.8?0:(12*p.s);
+    poly([[-s*0.20,s*0.7],[s*0.20,s*0.7],[0,s*0.7+mfl]],missileFlameGrad);
+    ctx.shadowBlur=0;
+    poly([[0,-s],[s*0.28,s*0.5],[s*0.62,s*0.95],[s*0.18,s*0.8],
+          [-s*0.18,s*0.8],[-s*0.62,s*0.95],[-s*0.28,s*0.5]],'#d5d9dc');
+    poly([[0,-s],[s*0.28,s*0.5],[s*0.10,s*0.8],[0,s*0.8]],'#8d99a6'); /* 彈體右側陰影 */
+    poly([[0,-s],[s*0.28,s*0.1],[-s*0.28,s*0.1]],'#8e3f3a');
+    ctx.strokeStyle='rgba(255,210,160,.8)'; ctx.lineWidth=Math.max(1/Math.max(p.s,0.05),s*0.07);
+    ctx.beginPath(); ctx.moveTo(0,-s); ctx.lineTo(s*0.24,s*0.4); ctx.stroke();
+    ctx.restore();
   }
   /* 速度線 */
   if(state==='playing'&&!REDUCED){
@@ -1896,6 +1937,9 @@ function drawWorld(){
       const r=Math.max(20,Math.min(W,H)*0.20*p.s);
       /* 減少動態時鎖定框不要旋轉：菱形框一直轉對怕暈的人一樣不友善，改穩定顯示 */
       ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(REDUCED?0:time*1.6);
+      /* 鎖定框跟著敵機出生淡入（同第 174 輪機身與血條）：敵機還在霧裡
+         沒浮現，紅框先完整跳出來，看起來像框住一架不存在的飛機 */
+      ctx.globalAlpha=clamp((target.age||0)/0.35,0,1);
       ctx.strokeStyle=player.missileCd>0?'rgba(201,138,75,.85)':'#b84a4a';
       ctx.lineWidth=2.5;
       ctx.beginPath();
