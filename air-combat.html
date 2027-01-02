@@ -285,7 +285,7 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 const rand=(a,b)=>a+Math.random()*(b-a);
 const TAU=Math.PI*2;
 
-let W=0,H=0,DPR=1,skyGrad=null,seaGrad=null,wingGrad=null,bodyGrad=null,canopyGrad=null,sunGrad=null,reflectGrad=null,vignetteGrad=null,flareGrad=null,flameGrad=null,flameCoreGrad=null,missileFlameGrad=null,hurtGrad=null;
+let W=0,H=0,DPR=1,skyGrad=null,seaGrad=null,wingGrad=null,bodyGrad=null,canopyGrad=null,sunGrad=null,reflectGrad=null,vignetteGrad=null,flareGrad=null,flameGrad=null,flameCoreGrad=null,missileFlameGrad=null,hurtGrad=null,flashGrad=null;
 let quality=1; /* 自動畫質：幀率低時減少雲瓣/粒子/速度線，守住流暢（封面感升級） */
 function resize(){
   DPR=Math.min(window.devicePixelRatio||1,2);
@@ -350,6 +350,12 @@ function resize(){
   hurtGrad=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.3,W/2,H/2,Math.max(W,H)*0.72);
   hurtGrad.addColorStop(0,'rgba(142,53,53,0)');
   hurtGrad.addColorStop(1,'rgba(142,53,53,.42)');
+  /* 爆炸閃光也快取（單位圓漸層，繪圖時縮放到閃光大小、濃度用 globalAlpha）：
+     原本每顆閃光粒子每一幀都重建一組放射漸層，連環爆炸時一幀好幾組 */
+  flashGrad=ctx.createRadialGradient(0,0,0.01,0,0,1);
+  flashGrad.addColorStop(0,'rgba(240,224,184,.82)');
+  flashGrad.addColorStop(0.4,'rgba(190,116,58,.58)');
+  flashGrad.addColorStop(1,'rgba(120,58,38,0)');
 }
 window.addEventListener('resize',resize); resize();
 
@@ -581,6 +587,9 @@ window.addEventListener('keyup',e=>{ keys[e.key.toLowerCase()]=false; });
    事件不會落在 canvas，準星與戰機跟隨會凍結在舊位置，像突然失控 */
 window.addEventListener('mousemove',e=>{
   mouse.x=e.clientX; mouse.y=e.clientY; mouse.active=true; mouse.lastMove=time;
+  /* 在視窗外放開左鍵收不到 mouseup：游標回來時若已沒按著左鍵，
+     就結束按住射擊，不要戰機自己一直開火停不下來 */
+  if(mouse.down&&e.buttons!==undefined&&(e.buttons&1)===0) mouse.down=false;
 });
 window.addEventListener('mousedown',e=>{
   mouse.x=e.clientX; mouse.y=e.clientY; mouse.active=true; mouse.lastMove=time;
@@ -624,14 +633,22 @@ canvas.addEventListener('touchend',endTouch);
 canvas.addEventListener('touchcancel',endTouch);
 function bindHold(id,on,off){
   const el=$(id);
-  const start=e=>{e.preventDefault();audio();on();};
-  const end=e=>{e.preventDefault();off&&off();};
-  el.addEventListener('touchstart',start,{passive:false});
-  el.addEventListener('touchend',end,{passive:false});
-  el.addEventListener('touchcancel',end,{passive:false});
-  el.addEventListener('mousedown',start);
-  el.addEventListener('mouseup',end);
-  el.addEventListener('mouseleave',()=>off&&off());
+  /* 記住按在這顆按鈕上的每一指：兩指都按著射擊時放開一指，
+     另一指還按著就不要停火（同第 50 輪畫布雙指接手的道理） */
+  const touches=new Set(); let mouseHeld=false;
+  const release=()=>{ if(!touches.size&&!mouseHeld&&off) off(); };
+  el.addEventListener('touchstart',e=>{ e.preventDefault(); audio();
+    for(const t of e.changedTouches) touches.add(t.identifier);
+    on(); },{passive:false});
+  const endTouch=e=>{ e.preventDefault();
+    for(const t of e.changedTouches) touches.delete(t.identifier);
+    release(); };
+  el.addEventListener('touchend',endTouch,{passive:false});
+  el.addEventListener('touchcancel',endTouch,{passive:false});
+  el.addEventListener('mousedown',e=>{ e.preventDefault(); audio(); mouseHeld=true; on(); });
+  const endMouse=()=>{ if(mouseHeld){ mouseHeld=false; release(); } };
+  el.addEventListener('mouseup',endMouse);
+  el.addEventListener('mouseleave',endMouse);
 }
 bindHold('tfire',()=>{touchFire=true;},()=>{touchFire=false;});
 bindHold('tmissile',()=>{ if(state==='playing')fireMissile(); });
@@ -737,6 +754,9 @@ function damagePlayer(dmg){
   }
 }
 function killEnemy(e){
+  /* 戰機已墜落後，飛行中的子彈/飛彈打掉敵機只炸給你看，
+     不再加分、累連擊或掉補給（同第 21 輪墜落後不結算波次的道理） */
+  if(player.dead){ e.dead=true; explode(e.x,e.y,e.z,e.type==='ace'||e.type==='armor'); sBoom(); return; }
   e.dead=true; kills++;
   combo=comboTimer>0?Math.min(10,combo+1):1; comboTimer=3;
   const bonus=combo>=2?Math.round(e.scoreV*0.1*(combo-1)):0;
@@ -756,7 +776,10 @@ function update(dt){
   shake=Math.max(0,shake-dt*26);
   hurtFlash=Math.max(0,hurtFlash-dt*2.2);
   hitMark=Math.max(0,hitMark-dt*5);
-  if(comboTimer>0){ comboTimer-=dt; if(comboTimer<=0) combo=0; }
+  /* 波次之間的休息時間連擊計時先凍結：清波休息 2.2 秒＋下一波敵機飛進來，
+     連擊 3 秒一定斷掉，等於每波結束連擊自動歸零、不是玩家打不好 */
+  if(comboTimer>0&&!(state==='playing'&&waveState==='clear')){
+    comboTimer-=dt; if(comboTimer<=0) combo=0; }
 
   /* 雲層永遠流動（選單也有飛行感） */
   for(const c of clouds){ c.z-=dt*(state==='playing'?190:110); if(c.z<-60){Object.assign(c,{x:rand(-2.4,2.4),y:rand(-0.9,1.5),z:rand(1250,1450)});} }
@@ -833,6 +856,9 @@ function update(dt){
         spawnTimer=Math.max(0.45,1.5-wave*0.11)*rand(0.7,1.25); }
     }else if(enemies.every(e=>e.dead)){
       waveState='clear'; waveTimer=2.2;
+      /* 清波後把還在飛的敵彈清掉：都跳「第 X 波清除」了，
+         休息的 2.2 秒還被上一波的殘彈打死，會覺得死得很冤 */
+      ebullets=[];
       const bonus=200+wave*50; score+=bonus;
       /* 回血要講實際補到的量：HP 90 只補 10、滿血補 0，不要讓玩家以為自己回了 12 */
       const healed=Math.min(12,100-player.hp);
@@ -856,12 +882,17 @@ function update(dt){
     e.bank=lerp(e.bank,clamp((e.x-prevX)/Math.max(dt,0.001)*0.35,-0.8,0.8),
       1-Math.pow(0.88,dt*60)); /* 依 dt 換算，120Hz 螢幕不會傾斜得比較快 */
     e.flash=Math.max(0,e.flash-dt*6);
-    /* 還沒進射程（z>=700）時開火計時最低停在 0.3：不然計時在遠處就歸零，
+    /* 還在畫面外的敵機不要開火：玩家貼一邊、敵機在另一邊近距離時，
+       投影位置在畫面外，蓄力閃光看不到、子彈卻從畫面外射進來，
+       玩家根本不知道誰在打自己（同第 83 輪不要鎖畫面外敵機的道理） */
+    const ep=project(e.x,e.y,e.z);
+    const onScreen=ep.x>=0&&ep.x<=W&&ep.y>=0&&ep.y<=H;
+    /* 還沒進射程（z>=700）或還在畫面外時開火計時最低停在 0.3：不然計時在遠處就歸零，
        敵機一跨進射程立刻開火，第 13 輪的蓄力閃光預警等於沒有 */
-    e.fireCd=wasFar?Math.max(0.3,e.fireCd-dt):e.fireCd-dt;
+    e.fireCd=(wasFar||!onScreen)?Math.max(0.3,e.fireCd-dt):e.fireCd-dt;
     /* 開火前 0.3 秒蓄力閃光，給玩家閃躲的反應時間 */
-    e.charging=e.fireCd<=0.3&&e.z>120&&e.z<700&&!player.dead;
-    if(e.fireCd<=0&&e.z>120&&e.z<700&&!player.dead){
+    e.charging=e.fireCd<=0.3&&e.z>120&&e.z<700&&onScreen&&!player.dead;
+    if(e.fireCd<=0&&e.z>120&&e.z<700&&onScreen&&!player.dead){
       e.fireCd=rand(2.0,3.6)*Math.max(0.55,1-wave*0.045);
       const t=e.z/460;
       ebullets.push({x:e.x-(e.type==='ace'?0.07:0),y:e.y-0.03,z:e.z,
@@ -937,7 +968,7 @@ function update(dt){
       m.vy=lerp(m.vy,dy/dist*2.6,1-Math.pow(0.002,dt));
       m.vz=lerp(m.vz,clamp(dz*2.2,300,900),1-Math.pow(0.01,dt));
       if(Math.abs(m.z-t.z)<52&&Math.hypot(m.x-t.x,m.y-t.y)<t.r+0.10){
-        m.life=0; t.hp-=5; t.flash=1; hitMark=1;
+        m.life=0; m.hit=true; t.hp-=5; t.flash=1; hitMark=1;
         explode(m.x,m.y,m.z,true); sBoom();
         if(t.hp<=0) killEnemy(t);
       }
@@ -949,6 +980,10 @@ function update(dt){
         life:.85,max:.85,size:4.4,hue:'trail'});
     }
   }
+  /* 飛彈飛到壽命結束還沒打中就自爆給你看：原本直接消失，
+     玩家不知道那枚飛彈是打中了、飛走了還是憑空不見 */
+  for(const m of missiles)
+    if(m.life<=0&&!m.hit&&m.z<1250) explode(m.x,m.y,m.z,false);
   missiles=missiles.filter(m=>m.life>0&&m.z<1400);
 
   /* 補給 */
@@ -1011,8 +1046,11 @@ function drawSky(){
   /* 星星（高空） */
   ctx.fillStyle='rgba(232,226,212,.58)';
   for(let i=0;i<70;i++){
-    const sx=((i*173.3)%1)*W, sy=((i*97.7)%1)*hy*0.5;
-    const tw=0.4+0.6*Math.abs(Math.sin(time*1.3+i));
+    /* 星星位置要用不會重複的比例散開：原本 i*173.3 取小數只有 10 種值，
+       70 顆星星全排在 10 條直線上，看起來像假的 */
+    const sx=((i*0.6180339887)%1)*W, sy=((i*0.7548776662)%1)*hy*0.5;
+    /* 減少動態時星星不要閃爍（同第 48、77 輪：怕暈/怕閃就穩定顯示） */
+    const tw=REDUCED?0.7:0.4+0.6*Math.abs(Math.sin(time*1.3+i));
     ctx.globalAlpha=tw*(1-sy/(hy*0.55));
     ctx.fillRect(sx,sy,1.5,1.5);
   }
@@ -1392,12 +1430,11 @@ function drawWorld(){
     const a=clamp(p.life/p.max,0,1);
     if(p.hue==='flash'){
       const r=p.size*pr.s*(1.6-a);
-      const g=ctx.createRadialGradient(pr.x,pr.y,1,pr.x,pr.y,r);
-      g.addColorStop(0,'rgba(240,224,184,'+(0.82*a)+')');
-      g.addColorStop(0.4,'rgba(190,116,58,'+(0.58*a)+')');
-      g.addColorStop(1,'rgba(120,58,38,0)');
-      ctx.fillStyle=g;
-      ctx.beginPath(); ctx.arc(pr.x,pr.y,r,0,TAU); ctx.fill();
+      /* 用 resize 快取的單位圓漸層縮放繪製，不要每顆閃光每幀重建放射漸層 */
+      ctx.save(); ctx.translate(pr.x,pr.y); ctx.scale(r,r);
+      ctx.globalAlpha=a; ctx.fillStyle=flashGrad;
+      ctx.beginPath(); ctx.arc(0,0,1,0,TAU); ctx.fill();
+      ctx.restore();
     }else if(p.hue==='spark'){
       ctx.fillStyle='rgba(255,'+(200+Math.floor(40*a))+',140,'+(0.95*a)+')';
       ctx.beginPath(); ctx.arc(pr.x,pr.y,Math.max(0.8,p.size*pr.s),0,TAU); ctx.fill();
