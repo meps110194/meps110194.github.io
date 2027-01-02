@@ -199,6 +199,22 @@
     .sub{font-size:15px}
     .how span{font-size:13px;padding:6px 11px}
   }
+  /* 窄直放螢幕（320x568 這類）：卡片內寬只剩約 244px，六個操作說明
+     幾乎一顆一行，卡片高到開始按鈕被擠出畫面、要捲動才看得到。
+     說明改兩欄並略縮標題/內距（字仍有 12px 以上、不要縮到看不清），
+     開始按鈕在第一屏就看得到；一般手機寬度與桌面版面不變 */
+  @media (max-width:480px){
+    .card{padding:18px 18px 16px}
+    .kicker{font-size:11px;padding:6px 4px}
+    h1{font-size:34px;margin:12px 0 6px}
+    .sub{font-size:14px;line-height:1.55;margin:10px 0 2px}
+    .how{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 2px}
+    .how span{font-size:12px;padding:6px 8px}
+    .btn{margin-top:14px;padding:12px 34px;font-size:18px}
+    .best{margin-top:10px}
+    .result{gap:14px}
+    .result div{min-width:70px}
+  }
   /* 矮螢幕（手機橫放、視窗拉扁）：選單卡片壓縮，開始按鈕不要被擠到畫面外還要捲動才看得到 */
   /* 減少動態也要管 CSS：HP 條與提示的淡入淡出過渡一樣會動，怕暈的人開了減少動態就直接切換 */
   @media (prefers-reduced-motion:reduce){
@@ -323,6 +339,9 @@ let hudBottom=78; /* HUD 實際底部（resize 時量測）：瀏海機直放時
                      浮字/血條/連擊字寫死避開 78–92px 還是會壓在 HUD 面板後面 */
 let hudBlockRight=0,topBtnLeft=Infinity; /* 上方左右兩塊面板的水平範圍（resize/HUD 位數變化時量測）：
                      準星避 HUD 只需要避開真的有面板的地方，中央沒面板不要一起擋（見 aimPoint） */
+let navBlockRight=0,navBlockTop=Infinity,touchBlockLeft=Infinity,touchBlockTop=Infinity;
+                     /* 下方左右兩排按鈕的範圍：準星移到左下/右下時同理要避開，
+                        不然整顆準星壓在回首頁/實驗室或觸控射擊鈕後面看不見 */
 let hudMeasureKey=''; /* HUD 文字位數變了面板才會變寬，位數沒變不要每幀讀版面 */
 let floaters=[]; /* 浮字先宣告在這裡：resize 要清掉字寬快取（見 resize），
                      宣告在後面的話第一次 resize 時還在暫時死區、會直接出錯 */
@@ -330,6 +349,23 @@ function measureHudBlocks(){
   const statsEl=document.querySelector('.stats'),topEl=document.querySelector('.topbtns');
   if(statsEl) hudBlockRight=statsEl.getBoundingClientRect().right;
   if(topEl) topBtnLeft=topEl.getBoundingClientRect().left;
+  /* HUD 高度也要在這裡重量：分數/波次/HP 位數變多時面板可能換行變高，
+     updateHUD 只在位數變化時呼叫這裡，原本只量水平範圍、hudBottom
+     還停在舊值，浮字/血條/連擊字/準星與提示（CSS 變數）避讓全用舊高度，
+     字照樣壓在變高後的 HUD 面板後面，要等下一次 resize 才修正 */
+  const hudEl=document.querySelector('.hud');
+  const nb=Math.max(hudEl?hudEl.getBoundingClientRect().bottom:0,
+                    topEl?topEl.getBoundingClientRect().bottom:0);
+  if(nb>0&&nb!==hudBottom){ hudBottom=nb; pausedDrawn=false;
+    if(document.documentElement&&document.documentElement.style)
+      document.documentElement.style.setProperty('--hud-bottom',nb+'px'); }
+  const navEl=document.querySelector('.navbtns'),touchEl=document.querySelector('.touch');
+  if(navEl){ const r=navEl.getBoundingClientRect();
+    if(r.width>0){ navBlockRight=r.right; navBlockTop=r.top; } }
+  if(touchEl){ const r=touchEl.getBoundingClientRect();
+    /* 觸控鈕藏起來時 rect 是 0，不要拿 0 當左緣把整個下方都擋住 */
+    if(r.width>0){ touchBlockLeft=r.left; touchBlockTop=r.top; }
+    else{ touchBlockLeft=Infinity; touchBlockTop=Infinity; } }
 }
 let quality=1; /* 自動畫質：幀率低時減少雲瓣/粒子/速度線，守住流暢（封面感升級） */
 let qualityHold=0; /* 降畫質後先穩住幾秒再准升回：邊界裝置高畫質卡、低畫質順，
@@ -560,7 +596,18 @@ function setMuted(m){
   els.mutebtn.setAttribute('aria-label',m?'音效已關閉，點按開啟':'音效開啟中，點按關閉');
 }
 setMuted(muted);
-els.mutebtn.addEventListener('click',()=>{ setMuted(!muted); if(!muted) audio(); });
+/* 取消靜音要有一聲確認音：原本只換圖示、建立 AudioContext，
+   玩家按了開啟卻什麼都沒聽到，要等下一個爆炸/射擊才知道聲音真的回來了，
+   容易以為按鈕沒生效又按回去。context 還在喚醒中就稍等再響，
+   這段時間又按回靜音就不要響 */
+function toggleMuted(){
+  setMuted(!muted);
+  if(muted) return;
+  audio();
+  if(AC&&AC.state==='running') tone(880,.08,'sine',.08,1320);
+  else setTimeout(()=>{ if(!muted) tone(880,.08,'sine',.08,1320); },80);
+}
+els.mutebtn.addEventListener('click',toggleMuted);
 
 /* ---------- 遊戲狀態 ---------- */
 const FOCAL=520;               /* 透視焦距：z 越大越遠、越小 */
@@ -853,7 +900,7 @@ window.addEventListener('keydown',e=>{
     return;
   }
   if(k==='p'||k==='escape'){ if(state==='playing')pauseGame(); else if(state==='paused')resumeGame(); }
-  if(k==='m'){ setMuted(!muted); if(!muted) audio(); }
+  if(k==='m') toggleMuted();
   if((k==='shift'||k==='f')&&state==='playing') fireMissile();
   /* 空白鍵/Enter 在選單與結束畫面開始、暫停畫面繼續（按住射擊的重複觸發已在上面擋掉，不會誤開新局） */
   /* 但焦點在按鈕/連結上時（例如 Tab 到靜音鈕或回首頁），Enter 是要按那顆按鈕，不要同時開新局 */
@@ -956,6 +1003,7 @@ canvas.addEventListener('touchcancel',endTouch);
    媒體查詢會誤判成純滑鼠裝置、把觸控射擊/飛彈鈕藏掉，手指玩家就沒鈕可按 */
 document.addEventListener('touchstart',()=>{
   document.body.classList.add('touch-used');
+  measureHudBlocks(); /* 觸控鈕剛顯示出來，準星下方避讓的範圍要跟著量 */
 },{passive:true});
 const holdResets=[]; /* 每顆按住鈕的內部狀態重置：失焦時 touchend 可能收不到，殘留的手指紀錄會讓之後放開還停不下來 */
 function bindHold(id,on,off){
@@ -1052,7 +1100,14 @@ function aimPoint(){
      矮畫面封頂不要把準星推到畫面外 */
   const underHud=a.x<hudBlockRight+30||a.x>topBtnLeft-30;
   const aimTop=underHud?Math.min(Math.max(30,hudBottom+30),Math.max(30,H-30)):30;
-  a.y=clamp(a.y,aimTop,Math.max(aimTop,H-30));
+  /* 下方同理只避真的有按鈕的左右兩邊：左下回首頁/實驗室、右下觸控鈕
+     都是 DOM 按鈕蓋在畫布上，準星中心夾到 H-30 時正好整顆壓在按鈕後面，
+     瞄左下/右下敵機時看不到準星在哪；中央下方沒按鈕，照常可以到 H-30。
+     矮畫面避讓封頂在 aimTop，不要上下夾到反過來 */
+  let aimBottom=Math.max(30,H-30);
+  if(a.x<navBlockRight+30) aimBottom=Math.min(aimBottom,navBlockTop-30);
+  if(a.x>touchBlockLeft-30) aimBottom=Math.min(aimBottom,touchBlockTop-30);
+  a.y=clamp(a.y,aimTop,Math.max(aimTop,aimBottom));
   return a;
 }
 /* 滑鼠/觸控跟隨的斜向速度封頂：水平上限 2.4、垂直上限 2.0 分開夾的話，
@@ -2199,8 +2254,12 @@ function drawPlayer(){
   poly([[ 0.92*s,0.30*s],[ 0.64*s,0.23*s],[ 0.66*s,0.44*s],[ 0.90*s,0.48*s]],'#1d4e9e');
   poly([[-0.64*s,0.23*s],[-0.60*s,0.22*s],[-0.62*s,0.43*s],[-0.66*s,0.44*s]],'#c9a45c');
   poly([[ 0.64*s,0.23*s],[ 0.60*s,0.22*s],[ 0.62*s,0.43*s],[ 0.66*s,0.44*s]],'#c9a45c');
-  /* 翼下掛載飛彈：小小兩枚，封面戰機的武裝感 */
+  /* 翼下掛載飛彈：小小兩枚，封面戰機的武裝感。
+     掛載要跟剩餘飛彈數一致：原本打完 6 枚翼下還是掛著兩枚，
+     跟 HUD 空格與暗灰鎖定框對不上，玩家會以為還能射。
+     剩 1 枚只掛下一發要射的那一側（missileSide），剩 2 枚以上兩側都掛 */
   for(const dir of[-1,1]){
+    if(player.missiles<=0||(player.missiles===1&&dir!==missileSide)) continue;
     ctx.save(); ctx.translate(dir*0.52*s,0.40*s);
     poly([[0,-0.16*s],[0.035*s,0.02*s],[0.035*s,0.14*s],[-0.035*s,0.14*s],[-0.035*s,0.02*s]],'#c8cfd6');
     poly([[0,-0.16*s],[0.035*s,-0.04*s],[-0.035*s,-0.04*s]],'#1d4e9e');
@@ -2585,6 +2644,7 @@ function showOverlay(which){
   els.pause.hidden=which!=='pause';
   els.over.hidden=which!=='over';
   document.body.classList.toggle('playing',state==='playing');
+  measureHudBlocks(); /* 觸控鈕只在遊玩中顯示，進出戰場時下方避讓範圍要重量 */
   /* 暫停鈕跟著狀態走：暫停中顯示▶繼續，選單/結束畫面不能按（按了也沒反應） */
   const paused=state==='paused';
   els.pausebtn.textContent=paused?'▶':'Ⅱ';
