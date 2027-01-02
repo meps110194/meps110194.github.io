@@ -1574,7 +1574,91 @@ const KEY_CODES={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyP:'p',KeyM:'m',
   AudioBassBoostToggle:'audiobassboosttoggle',
   AudioSurroundModeNext:'audiosurroundmodenext',
   MicrophoneToggle:'microphonetoggle',
-  BrightnessUp:'brightnessup'};
+  BrightnessUp:'brightnessup',
+  /* 亮度調低/前後音場/左右平衡專用鍵（第 601–605 輪）：
+     BrightnessDown/AudioFaderFront/AudioFaderRear/
+     AudioBalanceLeft/AudioBalanceRight 實體鍵遊玩中誤按會
+     跳顯示或音效設定面板蓋住戰場、焦點被搶走，敵機照樣
+     開火，同 BrightnessUp/AudioBassBoostToggle。對到
+     brightnessdown/audiofaderfront/audiofaderrear/
+     audiobalanceleft/audiobalanceright，遊玩中在
+     preventKeyDefault 擋下；選單/暫停/結束畫面照常可用
+     （無 code 時 e.key 本來就是這些名字、轉小寫一樣對得上） */
+  BrightnessDown:'brightnessdown',
+  AudioFaderFront:'audiofaderfront',
+  AudioFaderRear:'audiofaderrear',
+  AudioBalanceLeft:'audiobalanceleft',
+  AudioBalanceRight:'audiobalanceright',
+  /* 高音/低音/麥克風音量專用鍵（第 606–610 輪）：
+     AudioTrebleUp/AudioTrebleDown/AudioBassUp/AudioBassDown/
+     MicrophoneVolumeUp 實體鍵遊玩中誤按會跳音效或麥克風
+     設定面板蓋住戰場、焦點被搶走，敵機照樣開火，同
+     AudioBalanceLeft/MicrophoneToggle。對到 audiotrebleup/
+     audiotrebledown/audiobassup/audiobassdown/
+     microphonevolumeup，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來
+     就是這些名字、轉小寫一樣對得上） */
+  AudioTrebleUp:'audiotrebleup',
+  AudioTrebleDown:'audiotrebledown',
+  AudioBassUp:'audiobassup',
+  AudioBassDown:'audiobassdown',
+  MicrophoneVolumeUp:'microphonevolumeup',
+  /* 麥克風音量調低/麥克風靜音/語音輸入/語音修正/聽寫專用鍵
+     （第 611–615 輪）：MicrophoneVolumeDown/MicrophoneMute/
+     SpeechInputToggle/SpeechCorrectionList/Dictate 實體鍵
+     遊玩中誤按會跳麥克風或語音輸入面板蓋住戰場、焦點被
+     搶走，敵機照樣開火，同 MicrophoneVolumeUp。對到
+     microphonevolumedown/microphonemute/speechinputtoggle/
+     speechcorrectionlist/dictate，遊玩中在 preventKeyDefault
+     擋下；選單/暫停/結束畫面照常可用（無 code 時 e.key
+     本來就是這些名字、轉小寫一樣對得上） */
+  MicrophoneVolumeDown:'microphonevolumedown',
+  MicrophoneMute:'microphonemute',
+  SpeechInputToggle:'speechinputtoggle',
+  SpeechCorrectionList:'speechcorrectionlist',
+  Dictate:'dictate',
+  /* 語音撥號/語音信箱/切換應用程式/分割畫面/通話專用鍵
+     （第 616–620 輪）：VoiceDial/VoiceMail/AppSwitch/
+     SplitScreenToggle/Call 實體鍵遊玩中誤按會跳撥號、信箱、
+     應用程式切換、分割畫面或通話面板蓋住戰場、焦點被
+     搶走，敵機照樣開火，同 Dictate。對到 voicedial/
+     voicemail/appswitch/splitscreentoggle/call，遊玩中在
+     preventKeyDefault 擋下；選單/暫停/結束畫面照常可用
+     （無 code 時 e.key 本來就是這些名字、轉小寫一樣對得上） */
+  VoiceDial:'voicedial',
+  VoiceMail:'voicemail',
+  AppSwitch:'appswitch',
+  SplitScreenToggle:'splitscreentoggle',
+  Call:'call',
+  /* 結束通話/相機/截圖/通知中心/鎖定畫面專用鍵
+     （第 621–625 輪）：EndCall/Camera/Screenshot/
+     NotificationCenter/LockScreen 實體鍵遊玩中誤按會跳
+     通話、相機、截圖或通知面板蓋住戰場、甚至鎖定畫面
+     整局不見、焦點被搶走，敵機照樣開火，同 Call。對到
+     endcall/camera/screenshot/notificationcenter/lockscreen，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束畫面
+     照常可用（無 code 時 e.key 本來就是這些名字、轉小寫
+     一樣對得上） */
+  EndCall:'endcall',
+  Camera:'camera',
+  Screenshot:'screenshot',
+  NotificationCenter:'notificationcenter',
+  LockScreen:'lockscreen',
+  /* 手電筒/勿擾/飛航模式/觸控板開關/顯示切換專用鍵
+     （第 626–630 輪）：FlashlightToggle/DoNotDisturbToggle/
+     AirplaneModeToggle/TouchpadToggle/DisplayToggle 實體鍵
+     遊玩中誤按會跳手電筒、勿擾、飛航、觸控板或顯示設定
+     面板蓋住戰場、甚至切走顯示畫面整局不見、焦點被搶走，
+     敵機照樣開火，同 LockScreen。對到 flashlighttoggle/
+     donotdisturbtoggle/airplanemodetoggle/touchpadtoggle/
+     displaytoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來
+     就是這些名字、轉小寫一樣對得上） */
+  FlashlightToggle:'flashlighttoggle',
+  DoNotDisturbToggle:'donotdisturbtoggle',
+  AirplaneModeToggle:'airplanemodetoggle',
+  TouchpadToggle:'touchpadtoggle',
+  DisplayToggle:'displaytoggle'};
 const keyName=e=>KEY_CODES[e.code]||(e.key||'').toLowerCase();
 window.addEventListener('keydown',e=>{
   /* 輸入法組字中（注音/拼音選字）的按鍵是給輸入法的：按空白選字不要開火/開新局、
@@ -1925,6 +2009,55 @@ window.addEventListener('keydown',e=>{
     else if(state==='playing'&&(k==='repeattoggle'||
       k==='audiobassboosttoggle'||k==='audiosurroundmodenext'||
       k==='microphonetoggle'||k==='brightnessup'))
+      e.preventDefault();
+    /* BrightnessDown/AudioFaderFront/AudioFaderRear/
+       AudioBalanceLeft/AudioBalanceRight 專用鍵（第 601–605
+       輪）：遊玩中誤按跳顯示或音效設定面板蓋住戰場、焦點
+       被搶走。遊玩中擋下；選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='brightnessdown'||
+      k==='audiofaderfront'||k==='audiofaderrear'||
+      k==='audiobalanceleft'||k==='audiobalanceright'))
+      e.preventDefault();
+    /* AudioTrebleUp/AudioTrebleDown/AudioBassUp/AudioBassDown/
+       MicrophoneVolumeUp 專用鍵（第 606–610 輪）：遊玩中誤按
+       跳音效或麥克風設定面板蓋住戰場、焦點被搶走。遊玩中
+       擋下；選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='audiotrebleup'||
+      k==='audiotrebledown'||k==='audiobassup'||
+      k==='audiobassdown'||k==='microphonevolumeup'))
+      e.preventDefault();
+    /* MicrophoneVolumeDown/MicrophoneMute/SpeechInputToggle/
+       SpeechCorrectionList/Dictate 專用鍵（第 611–615 輪）：
+       遊玩中誤按跳麥克風或語音輸入面板蓋住戰場、焦點被
+       搶走。遊玩中擋下；選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='microphonevolumedown'||
+      k==='microphonemute'||k==='speechinputtoggle'||
+      k==='speechcorrectionlist'||k==='dictate'))
+      e.preventDefault();
+    /* VoiceDial/VoiceMail/AppSwitch/SplitScreenToggle/Call
+       專用鍵（第 616–620 輪）：遊玩中誤按跳撥號、信箱、
+       應用程式切換、分割畫面或通話面板蓋住戰場、焦點被
+       搶走。遊玩中擋下；選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='voicedial'||
+      k==='voicemail'||k==='appswitch'||
+      k==='splitscreentoggle'||k==='call'))
+      e.preventDefault();
+    /* EndCall/Camera/Screenshot/NotificationCenter/LockScreen
+       專用鍵（第 621–625 輪）：遊玩中誤按跳通話、相機、
+       截圖或通知面板蓋住戰場、甚至鎖定畫面整局不見、
+       焦點被搶走。遊玩中擋下；選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='endcall'||
+      k==='camera'||k==='screenshot'||
+      k==='notificationcenter'||k==='lockscreen'))
+      e.preventDefault();
+    /* FlashlightToggle/DoNotDisturbToggle/AirplaneModeToggle/
+       TouchpadToggle/DisplayToggle 專用鍵（第 626–630 輪）：
+       遊玩中誤按跳手電筒、勿擾、飛航、觸控板或顯示設定
+       面板蓋住戰場、甚至切走顯示畫面整局不見、焦點被
+       搶走。遊玩中擋下；選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='flashlighttoggle'||
+      k==='donotdisturbtoggle'||k==='airplanemodetoggle'||
+      k==='touchpadtoggle'||k==='displaytoggle'))
       e.preventDefault();
     /* Menu 鍵（ContextMenu，就在右 Ctrl 旁邊）遊玩中誤按會跳出
        右鍵選單蓋住戰場、焦點被搶走，敵機照樣開火（canvas 的
