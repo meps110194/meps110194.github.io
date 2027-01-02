@@ -3702,7 +3702,295 @@ const KEY_CODES={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyP:'p',KeyM:'m',
   RiskAgentRoomLightToggle:'riskagentroomlighttoggle',
   AuditAgentRoomLightToggle:'auditagentroomlighttoggle',
   StrategyAgentRoomLightToggle:'strategyagentroomlighttoggle',
-  InnovationAgentRoomLightToggle:'innovationagentroomlighttoggle'};
+  InnovationAgentRoomLightToggle:'innovationagentroomlighttoggle',
+  /* 轉型代理室燈/數位代理室燈/成長代理室燈/客戶成功代理室燈/
+     合作代理室燈專用鍵（第 1251–1255 輪）：
+     TransformationAgentRoomLightToggle/DigitalAgentRoomLightToggle/
+     GrowthAgentRoomLightToggle/CustomerSuccessAgentRoomLightToggle/
+     PartnershipAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換轉型代理室燈/數位代理室燈/成長代理室燈/
+     客戶成功代理室燈/合作代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 InnovationAgentRoomLightToggle。
+     對到 transformationagentroomlighttoggle/digitalagentroomlighttoggle/
+     growthagentroomlighttoggle/customersuccessagentroomlighttoggle/
+     partnershipagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  TransformationAgentRoomLightToggle:'transformationagentroomlighttoggle',
+  DigitalAgentRoomLightToggle:'digitalagentroomlighttoggle',
+  GrowthAgentRoomLightToggle:'growthagentroomlighttoggle',
+  CustomerSuccessAgentRoomLightToggle:'customersuccessagentroomlighttoggle',
+  PartnershipAgentRoomLightToggle:'partnershipagentroomlighttoggle',
+  /* 業務發展代理室燈/投資人關係代理室燈/公關代理室燈/企業事務代理室燈/
+     永續代理室燈專用鍵（第 1256–1260 輪）：
+     BusinessDevelopmentAgentRoomLightToggle/InvestorRelationsAgentRoomLightToggle/
+     PublicRelationsAgentRoomLightToggle/CorporateAffairsAgentRoomLightToggle/
+     SustainabilityAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換業務發展代理室燈/投資人關係代理室燈/公關代理室燈/
+     企業事務代理室燈/永續代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 PartnershipAgentRoomLightToggle。
+     對到 businessdevelopmentagentroomlighttoggle/investorrelationsagentroomlighttoggle/
+     publicrelationsagentroomlighttoggle/corporateaffairsagentroomlighttoggle/
+     sustainabilityagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  BusinessDevelopmentAgentRoomLightToggle:'businessdevelopmentagentroomlighttoggle',
+  InvestorRelationsAgentRoomLightToggle:'investorrelationsagentroomlighttoggle',
+  PublicRelationsAgentRoomLightToggle:'publicrelationsagentroomlighttoggle',
+  CorporateAffairsAgentRoomLightToggle:'corporateaffairsagentroomlighttoggle',
+  SustainabilityAgentRoomLightToggle:'sustainabilityagentroomlighttoggle',
+  /* 政府事務代理室燈/社區代理室燈/慈善代理室燈/倫理代理室燈/
+     治理代理室燈專用鍵（第 1261–1265 輪）：
+     GovernmentAffairsAgentRoomLightToggle/CommunityAgentRoomLightToggle/
+     PhilanthropyAgentRoomLightToggle/EthicsAgentRoomLightToggle/
+     GovernanceAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換政府事務代理室燈/社區代理室燈/慈善代理室燈/
+     倫理代理室燈/治理代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 SustainabilityAgentRoomLightToggle。
+     對到 governmentaffairsagentroomlighttoggle/communityagentroomlighttoggle/
+     philanthropyagentroomlighttoggle/ethicsagentroomlighttoggle/
+     governanceagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  GovernmentAffairsAgentRoomLightToggle:'governmentaffairsagentroomlighttoggle',
+  CommunityAgentRoomLightToggle:'communityagentroomlighttoggle',
+  PhilanthropyAgentRoomLightToggle:'philanthropyagentroomlighttoggle',
+  EthicsAgentRoomLightToggle:'ethicsagentroomlighttoggle',
+  GovernanceAgentRoomLightToggle:'governanceagentroomlighttoggle',
+  /* 多元代理室燈/包容代理室燈/公平代理室燈/無障礙代理室燈/
+     歸屬代理室燈專用鍵（第 1266–1270 輪）：
+     DiversityAgentRoomLightToggle/InclusionAgentRoomLightToggle/
+     EquityAgentRoomLightToggle/AccessibilityAgentRoomLightToggle/
+     BelongingAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換多元代理室燈/包容代理室燈/公平代理室燈/
+     無障礙代理室燈/歸屬代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 GovernanceAgentRoomLightToggle。
+     對到 diversityagentroomlighttoggle/inclusionagentroomlighttoggle/
+     equityagentroomlighttoggle/accessibilityagentroomlighttoggle/
+     belongingagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  DiversityAgentRoomLightToggle:'diversityagentroomlighttoggle',
+  InclusionAgentRoomLightToggle:'inclusionagentroomlighttoggle',
+  EquityAgentRoomLightToggle:'equityagentroomlighttoggle',
+  AccessibilityAgentRoomLightToggle:'accessibilityagentroomlighttoggle',
+  BelongingAgentRoomLightToggle:'belongingagentroomlighttoggle',
+  /* 文化代理室燈/人才代理室燈/參與代理室燈/福祉代理室燈/
+     領導代理室燈專用鍵（第 1271–1275 輪）：
+     CultureAgentRoomLightToggle/TalentAgentRoomLightToggle/
+     EngagementAgentRoomLightToggle/WellbeingAgentRoomLightToggle/
+     LeadershipAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換文化代理室燈/人才代理室燈/參與代理室燈/
+     福祉代理室燈/領導代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 BelongingAgentRoomLightToggle。
+     對到 cultureagentroomlighttoggle/talentagentroomlighttoggle/
+     engagementagentroomlighttoggle/wellbeingagentroomlighttoggle/
+     leadershipagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  CultureAgentRoomLightToggle:'cultureagentroomlighttoggle',
+  TalentAgentRoomLightToggle:'talentagentroomlighttoggle',
+  EngagementAgentRoomLightToggle:'engagementagentroomlighttoggle',
+  WellbeingAgentRoomLightToggle:'wellbeingagentroomlighttoggle',
+  LeadershipAgentRoomLightToggle:'leadershipagentroomlighttoggle',
+  /* 教練代理室燈/導師代理室燈/入職代理室燈/招募代理室燈/
+     留任代理室燈專用鍵（第 1276–1280 輪）：
+     CoachingAgentRoomLightToggle/MentoringAgentRoomLightToggle/
+     OnboardingAgentRoomLightToggle/RecruitmentAgentRoomLightToggle/
+     RetentionAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換教練代理室燈/導師代理室燈/入職代理室燈/
+     招募代理室燈/留任代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 LeadershipAgentRoomLightToggle。
+     對到 coachingagentroomlighttoggle/mentoringagentroomlighttoggle/
+     onboardingagentroomlighttoggle/recruitmentagentroomlighttoggle/
+     retentionagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  CoachingAgentRoomLightToggle:'coachingagentroomlighttoggle',
+  MentoringAgentRoomLightToggle:'mentoringagentroomlighttoggle',
+  OnboardingAgentRoomLightToggle:'onboardingagentroomlighttoggle',
+  RecruitmentAgentRoomLightToggle:'recruitmentagentroomlighttoggle',
+  RetentionAgentRoomLightToggle:'retentionagentroomlighttoggle',
+  /* 薪酬代理室燈/福利代理室燈/薪資代理室燈/訓練代理室燈/
+     績效代理室燈專用鍵（第 1281–1285 輪）：
+     CompensationAgentRoomLightToggle/BenefitsAgentRoomLightToggle/
+     PayrollAgentRoomLightToggle/TrainingAgentRoomLightToggle/
+     PerformanceAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換薪酬代理室燈/福利代理室燈/薪資代理室燈/
+     訓練代理室燈/績效代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 RetentionAgentRoomLightToggle。
+     對到 compensationagentroomlighttoggle/benefitsagentroomlighttoggle/
+     payrollagentroomlighttoggle/trainingagentroomlighttoggle/
+     performanceagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  CompensationAgentRoomLightToggle:'compensationagentroomlighttoggle',
+  BenefitsAgentRoomLightToggle:'benefitsagentroomlighttoggle',
+  PayrollAgentRoomLightToggle:'payrollagentroomlighttoggle',
+  TrainingAgentRoomLightToggle:'trainingagentroomlighttoggle',
+  PerformanceAgentRoomLightToggle:'performanceagentroomlighttoggle',
+  /* 接班代理室燈/職涯代理室燈/學習代理室燈/表揚代理室燈/
+     獎勵代理室燈專用鍵（第 1286–1290 輪）：
+     SuccessionAgentRoomLightToggle/CareerAgentRoomLightToggle/
+     LearningAgentRoomLightToggle/RecognitionAgentRoomLightToggle/
+     RewardAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換接班代理室燈/職涯代理室燈/學習代理室燈/
+     表揚代理室燈/獎勵代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 PerformanceAgentRoomLightToggle。
+     對到 successionagentroomlighttoggle/careeragentroomlighttoggle/
+     learningagentroomlighttoggle/recognitionagentroomlighttoggle/
+     rewardagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SuccessionAgentRoomLightToggle:'successionagentroomlighttoggle',
+  CareerAgentRoomLightToggle:'careeragentroomlighttoggle',
+  LearningAgentRoomLightToggle:'learningagentroomlighttoggle',
+  RecognitionAgentRoomLightToggle:'recognitionagentroomlighttoggle',
+  RewardAgentRoomLightToggle:'rewardagentroomlighttoggle',
+  /* 激勵代理室燈/獎金代理室燈/晉升代理室燈/回饋代理室燈/
+     考核代理室燈專用鍵（第 1291–1295 輪）：
+     IncentiveAgentRoomLightToggle/BonusAgentRoomLightToggle/
+     PromotionAgentRoomLightToggle/FeedbackAgentRoomLightToggle/
+     AppraisalAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換激勵代理室燈/獎金代理室燈/晉升代理室燈/
+     回饋代理室燈/考核代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 RewardAgentRoomLightToggle。
+     對到 incentiveagentroomlighttoggle/bonusagentroomlighttoggle/
+     promotionagentroomlighttoggle/feedbackagentroomlighttoggle/
+     appraisalagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  IncentiveAgentRoomLightToggle:'incentiveagentroomlighttoggle',
+  BonusAgentRoomLightToggle:'bonusagentroomlighttoggle',
+  PromotionAgentRoomLightToggle:'promotionagentroomlighttoggle',
+  FeedbackAgentRoomLightToggle:'feedbackagentroomlighttoggle',
+  AppraisalAgentRoomLightToggle:'appraisalagentroomlighttoggle',
+  /* 目標代理室燈/技能代理室燈/職能代理室燈/調查代理室燈/
+     離職代理室燈專用鍵（第 1296–1300 輪）：
+     GoalAgentRoomLightToggle/SkillAgentRoomLightToggle/
+     CompetencyAgentRoomLightToggle/SurveyAgentRoomLightToggle/
+     ExitAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換目標代理室燈/技能代理室燈/職能代理室燈/
+     調查代理室燈/離職代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 AppraisalAgentRoomLightToggle。
+     對到 goalagentroomlighttoggle/skillagentroomlighttoggle/
+     competencyagentroomlighttoggle/surveyagentroomlighttoggle/
+     exitagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  GoalAgentRoomLightToggle:'goalagentroomlighttoggle',
+  SkillAgentRoomLightToggle:'skillagentroomlighttoggle',
+  CompetencyAgentRoomLightToggle:'competencyagentroomlighttoggle',
+  SurveyAgentRoomLightToggle:'surveyagentroomlighttoggle',
+  ExitAgentRoomLightToggle:'exitagentroomlighttoggle',
+  /* 面試代理室燈/聘用代理室燈/迎新代理室燈/試用代理室燈/
+     解僱代理室燈專用鍵（第 1301–1305 輪）：
+     InterviewAgentRoomLightToggle/HiringAgentRoomLightToggle/
+     OrientationAgentRoomLightToggle/ProbationAgentRoomLightToggle/
+     TerminationAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換面試代理室燈/聘用代理室燈/迎新代理室燈/
+     試用代理室燈/解僱代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 ExitAgentRoomLightToggle。
+     對到 interviewagentroomlighttoggle/hiringagentroomlighttoggle/
+     orientationagentroomlighttoggle/probationagentroomlighttoggle/
+     terminationagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  InterviewAgentRoomLightToggle:'interviewagentroomlighttoggle',
+  HiringAgentRoomLightToggle:'hiringagentroomlighttoggle',
+  OrientationAgentRoomLightToggle:'orientationagentroomlighttoggle',
+  ProbationAgentRoomLightToggle:'probationagentroomlighttoggle',
+  TerminationAgentRoomLightToggle:'terminationagentroomlighttoggle',
+  /* 辭職代理室燈/退休代理室燈/調職代理室燈/降職代理室燈/
+     請假代理室燈專用鍵（第 1306–1310 輪）：
+     ResignationAgentRoomLightToggle/RetirementAgentRoomLightToggle/
+     TransferAgentRoomLightToggle/DemotionAgentRoomLightToggle/
+     LeaveAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換辭職代理室燈/退休代理室燈/調職代理室燈/
+     降職代理室燈/請假代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 TerminationAgentRoomLightToggle。
+     對到 resignationagentroomlighttoggle/retirementagentroomlighttoggle/
+     transferagentroomlighttoggle/demotionagentroomlighttoggle/
+     leaveagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ResignationAgentRoomLightToggle:'resignationagentroomlighttoggle',
+  RetirementAgentRoomLightToggle:'retirementagentroomlighttoggle',
+  TransferAgentRoomLightToggle:'transferagentroomlighttoggle',
+  DemotionAgentRoomLightToggle:'demotionagentroomlighttoggle',
+  LeaveAgentRoomLightToggle:'leaveagentroomlighttoggle',
+  /* 休假代理室燈/出勤代理室燈/加班代理室燈/排程代理室燈/
+     輪班代理室燈專用鍵（第 1311–1315 輪）：
+     VacationAgentRoomLightToggle/AttendanceAgentRoomLightToggle/
+     OvertimeAgentRoomLightToggle/ScheduleAgentRoomLightToggle/
+     ShiftAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換休假代理室燈/出勤代理室燈/加班代理室燈/
+     排程代理室燈/輪班代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 LeaveAgentRoomLightToggle。
+     對到 vacationagentroomlighttoggle/attendanceagentroomlighttoggle/
+     overtimeagentroomlighttoggle/scheduleagentroomlighttoggle/
+     shiftagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  VacationAgentRoomLightToggle:'vacationagentroomlighttoggle',
+  AttendanceAgentRoomLightToggle:'attendanceagentroomlighttoggle',
+  OvertimeAgentRoomLightToggle:'overtimeagentroomlighttoggle',
+  ScheduleAgentRoomLightToggle:'scheduleagentroomlighttoggle',
+  ShiftAgentRoomLightToggle:'shiftagentroomlighttoggle',
+  /* 遠端代理室燈/混合代理室燈/勞動力代理室燈/編制代理室燈/
+     流動率代理室燈專用鍵（第 1316–1320 輪）：
+     RemoteAgentRoomLightToggle/HybridAgentRoomLightToggle/
+     WorkforceAgentRoomLightToggle/HeadcountAgentRoomLightToggle/
+     TurnoverAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換遠端代理室燈/混合代理室燈/勞動力代理室燈/
+     編制代理室燈/流動率代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 ShiftAgentRoomLightToggle。
+     對到 remoteagentroomlighttoggle/hybridagentroomlighttoggle/
+     workforceagentroomlighttoggle/headcountagentroomlighttoggle/
+     turnoveragentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  RemoteAgentRoomLightToggle:'remoteagentroomlighttoggle',
+  HybridAgentRoomLightToggle:'hybridagentroomlighttoggle',
+  WorkforceAgentRoomLightToggle:'workforceagentroomlighttoggle',
+  HeadcountAgentRoomLightToggle:'headcountagentroomlighttoggle',
+  TurnoverAgentRoomLightToggle:'turnoveragentroomlighttoggle',
+  /* 缺勤代理室燈/病假代理室燈/準時代理室燈/考勤代理室燈/
+     名冊代理室燈專用鍵（第 1321–1325 輪）：
+     AbsenceAgentRoomLightToggle/SickLeaveAgentRoomLightToggle/
+     PunctualityAgentRoomLightToggle/TimekeepingAgentRoomLightToggle/
+     RosterAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換缺勤代理室燈/病假代理室燈/準時代理室燈/
+     考勤代理室燈/名冊代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 TurnoverAgentRoomLightToggle。
+     對到 absenceagentroomlighttoggle/sickleaveagentroomlighttoggle/
+     punctualityagentroomlighttoggle/timekeepingagentroomlighttoggle/
+     rosteragentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  AbsenceAgentRoomLightToggle:'absenceagentroomlighttoggle',
+  SickLeaveAgentRoomLightToggle:'sickleaveagentroomlighttoggle',
+  PunctualityAgentRoomLightToggle:'punctualityagentroomlighttoggle',
+  TimekeepingAgentRoomLightToggle:'timekeepingagentroomlighttoggle',
+  RosterAgentRoomLightToggle:'rosteragentroomlighttoggle',
+  /* 工時表代理室燈/上班打卡代理室燈/下班打卡代理室燈/休息代理室燈/
+     假日代理室燈專用鍵（第 1326–1330 輪）：
+     TimesheetAgentRoomLightToggle/ClockInAgentRoomLightToggle/
+     ClockOutAgentRoomLightToggle/BreakAgentRoomLightToggle/
+     HolidayAgentRoomLightToggle 實體鍵遊玩中誤按會跳系統面板
+     蓋住戰場、甚至切換工時表代理室燈/上班打卡代理室燈/下班打卡代理室燈/
+     休息代理室燈/假日代理室燈改變畫面，焦點被搶走，敵機照樣開火，
+     同 RosterAgentRoomLightToggle。
+     對到 timesheetagentroomlighttoggle/clockinagentroomlighttoggle/
+     clockoutagentroomlighttoggle/breakagentroomlighttoggle/
+     holidayagentroomlighttoggle，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  TimesheetAgentRoomLightToggle:'timesheetagentroomlighttoggle',
+  ClockInAgentRoomLightToggle:'clockinagentroomlighttoggle',
+  ClockOutAgentRoomLightToggle:'clockoutagentroomlighttoggle',
+  BreakAgentRoomLightToggle:'breakagentroomlighttoggle',
+  HolidayAgentRoomLightToggle:'holidayagentroomlighttoggle'};
 const keyName=e=>KEY_CODES[e.code]||(e.key||'').toLowerCase();
 window.addEventListener('keydown',e=>{
   /* 輸入法組字中（注音/拼音選字）的按鍵是給輸入法的：按空白選字不要開火/開新局、
@@ -5439,6 +5727,214 @@ window.addEventListener('keydown',e=>{
       k==='auditagentroomlighttoggle'||
       k==='strategyagentroomlighttoggle'||
       k==='innovationagentroomlighttoggle'))
+      e.preventDefault();
+    /* TransformationAgentRoomLightToggle/DigitalAgentRoomLightToggle/
+       GrowthAgentRoomLightToggle/CustomerSuccessAgentRoomLightToggle/
+       PartnershipAgentRoomLightToggle 專用鍵
+       （第 1251–1255 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換轉型代理室燈/數位代理室燈/成長代理室燈/
+       客戶成功代理室燈/合作代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='transformationagentroomlighttoggle'||
+      k==='digitalagentroomlighttoggle'||
+      k==='growthagentroomlighttoggle'||
+      k==='customersuccessagentroomlighttoggle'||
+      k==='partnershipagentroomlighttoggle'))
+      e.preventDefault();
+    /* BusinessDevelopmentAgentRoomLightToggle/InvestorRelationsAgentRoomLightToggle/
+       PublicRelationsAgentRoomLightToggle/CorporateAffairsAgentRoomLightToggle/
+       SustainabilityAgentRoomLightToggle 專用鍵
+       （第 1256–1260 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換業務發展代理室燈/投資人關係代理室燈/公關代理室燈/
+       企業事務代理室燈/永續代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='businessdevelopmentagentroomlighttoggle'||
+      k==='investorrelationsagentroomlighttoggle'||
+      k==='publicrelationsagentroomlighttoggle'||
+      k==='corporateaffairsagentroomlighttoggle'||
+      k==='sustainabilityagentroomlighttoggle'))
+      e.preventDefault();
+    /* GovernmentAffairsAgentRoomLightToggle/CommunityAgentRoomLightToggle/
+       PhilanthropyAgentRoomLightToggle/EthicsAgentRoomLightToggle/
+       GovernanceAgentRoomLightToggle 專用鍵
+       （第 1261–1265 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換政府事務代理室燈/社區代理室燈/慈善代理室燈/
+       倫理代理室燈/治理代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='governmentaffairsagentroomlighttoggle'||
+      k==='communityagentroomlighttoggle'||
+      k==='philanthropyagentroomlighttoggle'||
+      k==='ethicsagentroomlighttoggle'||
+      k==='governanceagentroomlighttoggle'))
+      e.preventDefault();
+    /* DiversityAgentRoomLightToggle/InclusionAgentRoomLightToggle/
+       EquityAgentRoomLightToggle/AccessibilityAgentRoomLightToggle/
+       BelongingAgentRoomLightToggle 專用鍵
+       （第 1266–1270 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換多元代理室燈/包容代理室燈/公平代理室燈/
+       無障礙代理室燈/歸屬代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='diversityagentroomlighttoggle'||
+      k==='inclusionagentroomlighttoggle'||
+      k==='equityagentroomlighttoggle'||
+      k==='accessibilityagentroomlighttoggle'||
+      k==='belongingagentroomlighttoggle'))
+      e.preventDefault();
+    /* CultureAgentRoomLightToggle/TalentAgentRoomLightToggle/
+       EngagementAgentRoomLightToggle/WellbeingAgentRoomLightToggle/
+       LeadershipAgentRoomLightToggle 專用鍵
+       （第 1271–1275 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換文化代理室燈/人才代理室燈/參與代理室燈/
+       福祉代理室燈/領導代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='cultureagentroomlighttoggle'||
+      k==='talentagentroomlighttoggle'||
+      k==='engagementagentroomlighttoggle'||
+      k==='wellbeingagentroomlighttoggle'||
+      k==='leadershipagentroomlighttoggle'))
+      e.preventDefault();
+    /* CoachingAgentRoomLightToggle/MentoringAgentRoomLightToggle/
+       OnboardingAgentRoomLightToggle/RecruitmentAgentRoomLightToggle/
+       RetentionAgentRoomLightToggle 專用鍵
+       （第 1276–1280 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換教練代理室燈/導師代理室燈/入職代理室燈/
+       招募代理室燈/留任代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='coachingagentroomlighttoggle'||
+      k==='mentoringagentroomlighttoggle'||
+      k==='onboardingagentroomlighttoggle'||
+      k==='recruitmentagentroomlighttoggle'||
+      k==='retentionagentroomlighttoggle'))
+      e.preventDefault();
+    /* CompensationAgentRoomLightToggle/BenefitsAgentRoomLightToggle/
+       PayrollAgentRoomLightToggle/TrainingAgentRoomLightToggle/
+       PerformanceAgentRoomLightToggle 專用鍵
+       （第 1281–1285 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換薪酬代理室燈/福利代理室燈/薪資代理室燈/
+       訓練代理室燈/績效代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='compensationagentroomlighttoggle'||
+      k==='benefitsagentroomlighttoggle'||
+      k==='payrollagentroomlighttoggle'||
+      k==='trainingagentroomlighttoggle'||
+      k==='performanceagentroomlighttoggle'))
+      e.preventDefault();
+    /* SuccessionAgentRoomLightToggle/CareerAgentRoomLightToggle/
+       LearningAgentRoomLightToggle/RecognitionAgentRoomLightToggle/
+       RewardAgentRoomLightToggle 專用鍵
+       （第 1286–1290 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換接班代理室燈/職涯代理室燈/學習代理室燈/
+       表揚代理室燈/獎勵代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='successionagentroomlighttoggle'||
+      k==='careeragentroomlighttoggle'||
+      k==='learningagentroomlighttoggle'||
+      k==='recognitionagentroomlighttoggle'||
+      k==='rewardagentroomlighttoggle'))
+      e.preventDefault();
+    /* IncentiveAgentRoomLightToggle/BonusAgentRoomLightToggle/
+       PromotionAgentRoomLightToggle/FeedbackAgentRoomLightToggle/
+       AppraisalAgentRoomLightToggle 專用鍵
+       （第 1291–1295 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換激勵代理室燈/獎金代理室燈/晉升代理室燈/
+       回饋代理室燈/考核代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='incentiveagentroomlighttoggle'||
+      k==='bonusagentroomlighttoggle'||
+      k==='promotionagentroomlighttoggle'||
+      k==='feedbackagentroomlighttoggle'||
+      k==='appraisalagentroomlighttoggle'))
+      e.preventDefault();
+    /* GoalAgentRoomLightToggle/SkillAgentRoomLightToggle/
+       CompetencyAgentRoomLightToggle/SurveyAgentRoomLightToggle/
+       ExitAgentRoomLightToggle 專用鍵
+       （第 1296–1300 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換目標代理室燈/技能代理室燈/職能代理室燈/
+       調查代理室燈/離職代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='goalagentroomlighttoggle'||
+      k==='skillagentroomlighttoggle'||
+      k==='competencyagentroomlighttoggle'||
+      k==='surveyagentroomlighttoggle'||
+      k==='exitagentroomlighttoggle'))
+      e.preventDefault();
+    /* InterviewAgentRoomLightToggle/HiringAgentRoomLightToggle/
+       OrientationAgentRoomLightToggle/ProbationAgentRoomLightToggle/
+       TerminationAgentRoomLightToggle 專用鍵
+       （第 1301–1305 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換面試代理室燈/聘用代理室燈/迎新代理室燈/
+       試用代理室燈/解僱代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='interviewagentroomlighttoggle'||
+      k==='hiringagentroomlighttoggle'||
+      k==='orientationagentroomlighttoggle'||
+      k==='probationagentroomlighttoggle'||
+      k==='terminationagentroomlighttoggle'))
+      e.preventDefault();
+    /* ResignationAgentRoomLightToggle/RetirementAgentRoomLightToggle/
+       TransferAgentRoomLightToggle/DemotionAgentRoomLightToggle/
+       LeaveAgentRoomLightToggle 專用鍵
+       （第 1306–1310 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換辭職代理室燈/退休代理室燈/調職代理室燈/
+       降職代理室燈/請假代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='resignationagentroomlighttoggle'||
+      k==='retirementagentroomlighttoggle'||
+      k==='transferagentroomlighttoggle'||
+      k==='demotionagentroomlighttoggle'||
+      k==='leaveagentroomlighttoggle'))
+      e.preventDefault();
+    /* VacationAgentRoomLightToggle/AttendanceAgentRoomLightToggle/
+       OvertimeAgentRoomLightToggle/ScheduleAgentRoomLightToggle/
+       ShiftAgentRoomLightToggle 專用鍵
+       （第 1311–1315 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換休假代理室燈/出勤代理室燈/加班代理室燈/
+       排程代理室燈/輪班代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='vacationagentroomlighttoggle'||
+      k==='attendanceagentroomlighttoggle'||
+      k==='overtimeagentroomlighttoggle'||
+      k==='scheduleagentroomlighttoggle'||
+      k==='shiftagentroomlighttoggle'))
+      e.preventDefault();
+    /* RemoteAgentRoomLightToggle/HybridAgentRoomLightToggle/
+       WorkforceAgentRoomLightToggle/HeadcountAgentRoomLightToggle/
+       TurnoverAgentRoomLightToggle 專用鍵
+       （第 1316–1320 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換遠端代理室燈/混合代理室燈/勞動力代理室燈/
+       編制代理室燈/流動率代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='remoteagentroomlighttoggle'||
+      k==='hybridagentroomlighttoggle'||
+      k==='workforceagentroomlighttoggle'||
+      k==='headcountagentroomlighttoggle'||
+      k==='turnoveragentroomlighttoggle'))
+      e.preventDefault();
+    /* AbsenceAgentRoomLightToggle/SickLeaveAgentRoomLightToggle/
+       PunctualityAgentRoomLightToggle/TimekeepingAgentRoomLightToggle/
+       RosterAgentRoomLightToggle 專用鍵
+       （第 1321–1325 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換缺勤代理室燈/病假代理室燈/準時代理室燈/
+       考勤代理室燈/名冊代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='absenceagentroomlighttoggle'||
+      k==='sickleaveagentroomlighttoggle'||
+      k==='punctualityagentroomlighttoggle'||
+      k==='timekeepingagentroomlighttoggle'||
+      k==='rosteragentroomlighttoggle'))
+      e.preventDefault();
+    /* TimesheetAgentRoomLightToggle/ClockInAgentRoomLightToggle/
+       ClockOutAgentRoomLightToggle/BreakAgentRoomLightToggle/
+       HolidayAgentRoomLightToggle 專用鍵
+       （第 1326–1330 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換工時表代理室燈/上班打卡代理室燈/下班打卡代理室燈/
+       休息代理室燈/假日代理室燈改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='timesheetagentroomlighttoggle'||
+      k==='clockinagentroomlighttoggle'||
+      k==='clockoutagentroomlighttoggle'||
+      k==='breakagentroomlighttoggle'||
+      k==='holidayagentroomlighttoggle'))
       e.preventDefault();
     /* Menu 鍵（ContextMenu，就在右 Ctrl 旁邊）遊玩中誤按會跳出
        右鍵選單蓋住戰場、焦點被搶走，敵機照樣開火（canvas 的
