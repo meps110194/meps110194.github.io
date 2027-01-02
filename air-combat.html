@@ -3,10 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#040a18">
+<!-- 加到手機主畫面後以全螢幕開啟（不要瀏覽器工具列擋戰場）：
+     viewport-fit=cover 與 theme-color 已有，缺的是 standalone 宣告，
+     沒有的話從主畫面點進來還是一般瀏覽器分頁、上下工具列都在 -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="蒼穹雷霆">
+<!-- 分頁圖示內嵌（深藍底金色戰機，跟遊戲配色一致）：沒有的話瀏覽器會去要
+     /favicon.ico 拿不到、分頁只剩預設空白圖示；內嵌不增加外部檔案、離線也有 -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23040a18'/%3E%3Cpath d='M32 8 L40 38 L56 48 L56 56 L38 50 L36 58 L28 58 L26 50 L8 56 L8 48 L24 38 Z' fill='%23c9a45c'/%3E%3C/svg%3E">
 <title>蒼穹雷霆 3D 空戰｜互動實驗 04</title>
-<meta name="description" content="駕駛戰機衝上雲霄，用機炮與追蹤飛彈擊落一波波敵機。鍵盤、滑鼠與觸控都能玩。">
+<meta name="description" content="駕駛戰機衝上雲霄，用機炮與追蹤飛彈擊落一波波敵機。鍵盤、滑鼠、觸控與手把都能玩。">
 <style>
   :root{
+    color-scheme:dark; /* 瀏覽器捲軸/表單控件跟著深色，不要在深藍畫面旁冒出白色捲軸 */
     --ink:#e8e2d4; --muted:#9aa7b8; --gold:#c9a45c; --gold-bright:#e3c47f;
     --cyan:#8fb4c7; --red:#b84a4a;
     --panel:rgba(7,17,34,.92); --panel-2:rgba(13,29,52,.94);
@@ -14,13 +26,19 @@
     --hud-bottom:78px; /* HUD 實際底部，resize 量測後由 JS 更新（提示避讓用） */
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
-  html,body{margin:0;height:100%}
+  /* overscroll-behavior:none——手機往下拉不要觸發瀏覽器重新整理/橡皮筋回彈，
+     打到一半畫面被拉走或整頁重載整局不見；選單卡片捲動也不要連動到頁面 */
+  html,body{margin:0;height:100%;overscroll-behavior:none}
   body{
     font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
     background:#040a18;color:var(--ink);overflow:hidden;
     height:100dvh;
   }
-  #game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+  #game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;-webkit-touch-callout:none}
+  /* 按鈕/連結連點不要觸發雙擊放大（manipulation 仍可捲動選單卡片）；
+     長按也不要跳 iOS 的複製/開啟連結選單蓋住戰場。觸控射擊鈕的
+     touch-action:none 特異性較高，不受這條影響 */
+  button,a{touch-action:manipulation;-webkit-touch-callout:none}
   body.playing #game{cursor:none} /* 遊玩中準星已畫在畫面上，滑鼠原生十字再疊上去會變兩個準星 */
   .hud{
     position:fixed;top:max(12px,env(safe-area-inset-top));left:0;right:0;
@@ -60,7 +78,10 @@
     box-shadow:inset 0 0 0 1px rgba(0,0,0,.55),0 8px 22px rgba(0,0,0,.38);
     color:var(--gold-bright);font-family:Georgia,"Times New Roman",serif;font-size:20px;cursor:pointer;
   }
-  .iconbtn:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
+  /* 觸控射擊/飛彈鈕也要有同樣的焦點外框：它們是 .tbtn 不是 .btn，
+     原本漏掉，鍵盤 Tab 到射擊鈕時只剩瀏覽器預設外框（深底上很淡），
+     看不出焦點在哪一顆、按空白鍵會射擊還是射飛彈全靠猜 */
+  .iconbtn:focus-visible,.btn:focus-visible,.tbtn:focus-visible,a:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
   .card h1[tabindex]:focus{outline:none} /* 標題只接程式移過去的焦點給閱讀器讀，不是可操作元件 */
   .iconbtn:disabled{opacity:.4;cursor:default}
   /* 左下角兩個按鈕：回首頁 / 回實驗室（分開、不連在一起） */
@@ -82,6 +103,10 @@
     box-shadow:inset 0 0 0 1px rgba(0,0,0,.55),inset 0 2px 0 rgba(201,164,92,.18),0 8px 22px rgba(0,0,0,.5);white-space:nowrap;
   }
   .homebtn:hover,.labbtn:hover,.iconbtn:hover{border-color:var(--gold-bright);filter:brightness(1.18)}
+  /* 按住滑鼠射擊拖過 HUD/按鈕時不要把分數文字選起來反白、也不要把左下
+     導覽連結拖出半透明拖影（拖影會黏在游標上擋準星，放開還可能誤觸導航） */
+  .hud,.topbtns,.navbtns{user-select:none;-webkit-user-select:none}
+  .navbtns a{-webkit-user-drag:none}
   /* 觸控操作（右下，與左下導覽分開） */
   .touch{
     position:fixed;right:max(14px,env(safe-area-inset-right));
@@ -107,7 +132,7 @@
     padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right))
       calc(70px + max(14px,env(safe-area-inset-bottom))) max(20px,env(safe-area-inset-left));
     background:radial-gradient(ellipse at 50% 38%,rgba(16,38,66,.28),rgba(2,6,16,.84) 78%);
-    overflow:auto;
+    overflow:auto;overscroll-behavior:contain;
   }
   .overlay[hidden]{display:none}
   .card{
@@ -165,6 +190,10 @@
        但避讓要有上限：字體放得很大、HUD 高到快佔滿矮畫面時，
        中心被推到畫面外，波次/低血警告整則看不到；最多到離底 96px */
     position:fixed;left:50%;
+    /* 先寫 100vh 版再寫 100dvh 版：不認得 dvh 的舊瀏覽器會把整條
+       top 宣告丟掉，提示掉回 top:auto 貼在畫面最上面壓住 HUD；
+       有 fallback 時舊瀏覽器至少停在對的位置，新瀏覽器照用 dvh */
+    top:min(max(22%,calc(var(--hud-bottom) + 34px)),calc(100vh - 96px));
     top:min(max(22%,calc(var(--hud-bottom) + 34px)),calc(100dvh - 96px));
     transform:translate(-50%,-50%);z-index:7;
     font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;
@@ -220,6 +249,42 @@
   @media (prefers-reduced-motion:reduce){
     .bar i,#toast{transition:none}
   }
+  /* 系統開了「提高對比」時，淡金細邊與灰藍小字在深藍底上會更難讀：
+     邊框/小字/說明文字一起提亮加深（配色仍是深藍金、版面不變），
+     一般模式完全不受影響 */
+  @media (prefers-contrast:more){
+    :root{--muted:#c7d2e0;--gold:#e8cd8d;--gold-bright:#f4dfa8;
+      --line:rgba(232,205,141,.92);--line-soft:rgba(232,205,141,.55)}
+    .sub{color:#dde5ef}
+    .how span{color:#f0eadb;border-color:rgba(232,205,141,.6)}
+    .stat small{color:var(--gold-bright)}
+  }
+  /* 系統開了「減少透明度」時，半透明面板疊在亮夕陽雲海上文字會更難讀：
+     面板/卡片/按鈕改不透明深藍、遮罩加深，配色與版面不變；
+     一般模式完全不受影響 */
+  @media (prefers-reduced-transparency:reduce){
+    :root{--panel:#071122;--panel-2:#0d1d34}
+    .card{background:#08172c}
+    .overlay{background:rgba(2,6,16,.94)}
+    .tbtn{background:#071426}
+    .how span{background:#030a18}
+  }
+  /* Windows 高對比（forced-colors）會把漸層與自訂色全換成系統色：
+     面板/按鈕邊框若不指定就跟背景同色、整排按鈕看不出邊界，
+     HP 條填色也會被換掉看不出剩多少。邊框與文字改用系統按鈕色，
+     HP 填色用 Highlight 保留「有填滿」的意思，焦點外框同理；
+     一般模式完全不受影響，深藍金外觀不變 */
+  @media (forced-colors:active){
+    .stat,.card,.iconbtn,.btn,.tbtn,.homebtn,.labbtn,.how span{
+      border:1px solid ButtonText;color:ButtonText;background:Canvas;
+      box-shadow:none;text-shadow:none}
+    .stat small,.stat b,.kicker,.sub,.best,.best b,h1{color:CanvasText;text-shadow:none}
+    .bar{border:1px solid ButtonText}
+    .bar i{background:Highlight;forced-color-adjust:none}
+    .iconbtn:focus-visible,.btn:focus-visible,.tbtn:focus-visible,a:focus-visible{
+      outline:2px solid Highlight;outline-offset:2px}
+    #toast{color:CanvasText;text-shadow:none}
+  }
   @media (max-height:520px){
     .card{padding:16px 20px 14px}
     h1{font-size:32px;margin:4px 0 2px}
@@ -234,7 +299,7 @@
 </style>
 </head>
 <body>
-<canvas id="game" role="img" aria-label="蒼穹雷霆 3D 空戰遊戲畫面：駕駛戰機迎戰敵機，方向鍵或 WASD 移動，空白鍵射擊，Shift 發射追蹤飛彈"></canvas>
+<canvas id="game" role="img" aria-label="蒼穹雷霆 3D 空戰遊戲畫面：駕駛戰機迎戰敵機，方向鍵或 WASD 移動，空白鍵射擊，Shift 發射追蹤飛彈">你的瀏覽器不支援 Canvas，無法顯示《蒼穹雷霆》戰場，請換用較新的瀏覽器再玩。</canvas>
 
 <div class="hud" aria-live="off">
   <div class="stats">
@@ -268,15 +333,21 @@
   <div class="card">
     <div class="kicker">互動實驗 04 · 3D 空戰</div>
     <h1>蒼穹雷霆</h1>
-    <p class="sub">駕駛戰機迎擊來襲敵機，以機炮與追蹤飛彈<br>守住海空防線。</p>
+    <p class="sub" id="menusub">駕駛戰機迎擊來襲敵機，以機炮與追蹤飛彈<br>守住海空防線。</p>
     <div class="how">
       <span>方向鍵／WASD 移動</span>
       <span>空白鍵 機炮</span>
       <span>Shift／F 追蹤飛彈</span>
       <span>滑鼠移動＋左鍵射擊、右鍵飛彈</span>
       <span>觸控拖曳移動＋按鈕開火</span>
-      <span>P 暫停</span>
+      <span>P 暫停・手把也能玩</span>
     </div>
+    <!-- JavaScript 被關掉/被擋時，開始按鈕按了完全沒反應、畫面也不會動，
+         玩家只會以為遊戲壞了；直接講清楚需要開啟 JavaScript，
+         並把按不動的開始按鈕藏起來，不要留一顆假按鈕 -->
+    <noscript><style>#startbtn{display:none}</style>
+      <p class="sub">需要開啟 JavaScript 才能起飛迎戰，請在瀏覽器設定中允許 JavaScript 後重新整理。</p>
+    </noscript>
     <button class="btn" id="startbtn" type="button">起飛迎戰</button>
     <div class="best">最高分 <b id="menubest">0</b></div>
   </div>
@@ -286,7 +357,7 @@
   <div class="card">
     <div class="kicker">PAUSED</div>
     <h1 id="pauseTitle" tabindex="-1">暫停中</h1>
-    <p class="sub">作戰暫停。按空白鍵或 P 繼續戰鬥。</p>
+    <p class="sub" id="pausesub">作戰暫停。按空白鍵或 P 繼續戰鬥。</p>
     <button class="btn" id="resumebtn" type="button">繼續戰鬥</button>
   </div>
 </div>
@@ -310,7 +381,8 @@
 'use strict';
 /* 《蒼穹雷霆》3D 空戰 — Canvas 透視投影，單檔自包含、離線可玩 */
 const canvas = document.getElementById('game');
-const ctx = canvas.getContext('2d');
+let ctx=null;
+try{ ctx=canvas.getContext('2d'); }catch(e){ ctx=null; }
 const $ = id => document.getElementById(id);
 const els = {
   score:$('score'), wave:$('wave'), hpbar:$('hpbar'), hpfill:$('hpfill'), hpnum:$('hpnum'),
@@ -319,6 +391,16 @@ const els = {
   finalkills:$('finalkills'), finalwave:$('finalwave'), finalbest:$('finalbest'),
   newrecord:$('newrecord'), mutebtn:$('mutebtn'), pausebtn:$('pausebtn')
 };
+/* Canvas 2D 拿不到（舊瀏覽器/被系統擋）時不要讓整支程式在 resize 就掛掉、
+   留一顆按不動的開始按鈕像遊戲壞了（同第 331 輪 noscript 的道理）：
+   講清楚換瀏覽器、藏起開始按鈕、停用暫停/靜音，左下導覽照常能點。
+   正常拿到 ctx 時以下全部照常跑，行為不變 */
+if(!ctx){
+  const sub=$('menusub');
+  if(sub) sub.textContent='你的瀏覽器不支援 Canvas，無法顯示戰場，請換用較新的瀏覽器再玩。';
+  const start=$('startbtn'); if(start) start.style.display='none';
+  els.pausebtn.disabled=true; els.mutebtn.disabled=true;
+}else{
 let pausedDrawn=false; /* 暫停畫面是靜止的：畫過一次就不要每幀重畫整張戰場 */
 /* 減少動態要即時跟著系統設定走：玩家玩到一半去系統開了減少動態，
    震屏/速度線/閃爍要馬上停，不要等重新整理頁面才生效 */
@@ -367,6 +449,26 @@ function measureHudBlocks(){
     if(r.width>0){ touchBlockLeft=r.left; touchBlockTop=r.top; }
     else{ touchBlockLeft=Infinity; touchBlockTop=Infinity; } }
 }
+/* 窄畫面 HUD 是四欄 grid，分數欄寬固定：320px 時分數欄內容只剩約 45px，
+   六位數用原本字體就約 46px、七位數約 54px，會溢出格子壓到波次欄。
+   位數多時依欄寬把分數數字縮小到塞得下（最小 9px 仍看得清）；
+   桌面版面板會自己變寬，不縮；位數變少或變寬螢幕就還原原本字體 */
+function fitScoreFont(){
+  const sd=String(els.score.textContent||'').length;
+  const wd=String(els.wave.textContent||'').length;
+  if(window.innerWidth>640){ els.score.style.fontSize=''; els.wave.style.fontSize=''; return; }
+  const statsW=hudBlockRight>0?hudBlockRight-10:window.innerWidth-122;
+  const base=Math.min(17,Math.max(12.5,window.innerWidth*0.04));
+  if(sd<6) els.score.style.fontSize='';
+  else{ const colW=Math.max(30,(statsW-12)*1.15/4-8);
+    els.score.style.fontSize=Math.max(9,Math.min(base,colW/(sd*0.62)))+'px'; }
+  /* 波次欄是四欄最窄的（.55fr）：320px 時欄內只剩約 18px，
+     波次到三位數用原本字體約 24px，一樣會溢出壓到 HP 欄；
+     三位數起同樣依欄寬縮字（最小 9px），回到兩位數還原 */
+  if(wd<3) els.wave.style.fontSize='';
+  else{ const colW=Math.max(16,(statsW-12)*0.55/4-8);
+    els.wave.style.fontSize=Math.max(9,Math.min(base,colW/(wd*0.62)))+'px'; }
+}
 let quality=1; /* 自動畫質：幀率低時減少雲瓣/粒子/速度線，守住流暢（封面感升級） */
 let qualityHold=0; /* 降畫質後先穩住幾秒再准升回：邊界裝置高畫質卡、低畫質順，
                       不穩住的話畫質會每秒來回跳，雲瓣/粒子數量跟著閃爍 */
@@ -384,6 +486,7 @@ function resize(){
   if(nb>0&&document.documentElement&&document.documentElement.style)
     document.documentElement.style.setProperty('--hud-bottom',nb+'px');
   measureHudBlocks(); /* 上方左右面板的水平範圍也跟著量，準星避讓只避真的有面板處 */
+  fitScoreFont(); /* 變窄/變寬後分數數字字體跟著調整，不要等下一次得分才修正 */
   /* 浮字字寬快取要在 resize 時清掉：字體載入完成會呼叫 resize（尺寸沒變也會），
      快取若還是用備用字體量的寬度，換上正式字體後長浮字貼邊還是被切掉；
      清掉後下一幀重量一次就好（浮字最多 14 個） */
@@ -495,6 +598,8 @@ const store={
   set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 };
 let AC=null, masterOut=null, muted=store.get('aircombat-muted')==='1';
+let resumePromise=null; /* 最近一次喚醒 AudioContext 的 promise：取消靜音的確認音要等它完成再響 */
+let unmuteGen=0; /* 取消靜音的代次：快速開關開時只響最後一次的確認音，不要疊兩聲 */
 let soundGen=0; /* 局次標記：延遲音效要認自己那一局，見 delayedSound */
 let pausedDelayedSounds=[]; /* 暫停期間到期的延遲第二聲先排著，繼續戰鬥再補上（見 delayedSound） */
 function audio(){
@@ -504,7 +609,7 @@ function audio(){
   if(muted) return null;
   /* AudioContext 被系統關閉（closed）後不會自己活過來：不重建的話
      之後所有音效都送進一個死掉的 context，整場沒聲音只能重新整理 */
-  if(AC&&AC.state==='closed'){ AC=null; masterOut=null; noiseBuf=null; }
+  if(AC&&AC.state==='closed'){ AC=null; masterOut=null; noiseBuf=null; resumePromise=null; }
   if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){}
     /* 所有音效先過一顆壓縮器再出聲：連環爆炸＋機炮＋受擊同時響時
        直接疊加會爆音破音，壓縮器把音量峰值壓住、聽起來不刺耳 */
@@ -518,7 +623,15 @@ function audio(){
   /* 不只 suspended：手機來電/切到其他 App 後 AudioContext 會變 interrupted，
      只處理 suspended 的話回來就一直沒聲音、要重新整理頁面才好 */
   if(AC&&AC.state!=='running'&&AC.state!=='closed'){
-    try{ const p=AC.resume(); if(p&&p.catch) p.catch(()=>{}); }catch(e){}
+    try{ const p=AC.resume();
+      /* resume 沒回 promise（舊瀏覽器）時要清掉舊的 resumePromise：
+         原本只在有 promise 時更新，舊 promise 早已完成，取消靜音的
+         確認音會立刻試著響、context 還沒 running 就被丟掉，
+         之後 context 醒了也不再補響（第 300 輪的等待等於等錯了對象）；
+         清掉後 toggleMuted 會退回 80ms 等待再響 */
+      resumePromise=(p&&p.then)?p:null;
+      if(resumePromise) resumePromise.catch(()=>{});
+    }catch(e){ resumePromise=null; }
     /* resume 被系統拒絕（來電中/背景限制）會回 rejected promise，
        不接住的話主控台跳未處理錯誤；下次操作再試就好 */
   }
@@ -576,7 +689,14 @@ const sShoot=()=>{tone(rand(880,1040),.07,'square',.05,240);};
    幾聲爆炸完全重疊只會變成一聲更刺耳的爆音、聽不出是幾架。
    40ms 內的重複爆炸聲併成一聲，爆炸畫面照常各自炸 */
 let lastBoomMs=-1e9;
-const sBoom =()=>{ const now=performance.now();
+const sBoom =()=>{
+  /* 靜音中、或 AudioContext 還沒 running（被系統中斷）時這聲根本沒響，
+     不要把去重時間記下去：原本先記時間再呼叫 noise/tone（靜音/中斷時
+     兩者直接丟掉），取消靜音或音效恢復後 40ms 內的下一聲爆炸
+     會被誤判成重複、靜悄悄不響，像爆炸沒聲音 */
+  const ac=audio();
+  if(muted||!ac||ac.state!=='running') return;
+  const now=performance.now();
   if(now-lastBoomMs<40) return; lastBoomMs=now;
   noise(.55,.32,700);tone(120,.5,'sine',.25,38);};
 const sHit  =()=>{noise(.22,.25,1400);tone(220,.2,'sawtooth',.14,70);};
@@ -585,8 +705,8 @@ const sMissile=()=>{noise(.7,.16,2400);tone(420,.6,'sawtooth',.06,1250);};
    第二聲在暫停/結束畫面突然響出來會嚇一跳、也跟畫面對不上 */
 const sLock =()=>{tone(1560,.09,'square',.07);delayedSound(()=>tone(1560,.09,'square',.07),110);};
 const sPickup=()=>{tone(660,.12,'sine',.14);delayedSound(()=>tone(990,.16,'sine',.14),100);};
-function setMuted(m){
-  muted=m; store.set('aircombat-muted',m?'1':'0');
+function setMuted(m,save){
+  muted=m; if(save!==false) store.set('aircombat-muted',m?'1':'0');
   /* 已經在響的聲音也要立刻停：只擋新音效的話，按下靜音後
      爆炸/飛彈的尾音還會繼續響完（最長約 0.7 秒），像靜音沒生效。
      主音量直接歸零，排好的聲音靜靜播完、不會取消靜音時又冒出來 */
@@ -603,9 +723,17 @@ setMuted(muted);
 function toggleMuted(){
   setMuted(!muted);
   if(muted) return;
+  const gen=++unmuteGen;
   audio();
   if(AC&&AC.state==='running') tone(880,.08,'sine',.08,1320);
-  else setTimeout(()=>{ if(!muted) tone(880,.08,'sine',.08,1320); },80);
+  /* 喚醒要等多久不一定：原本固定等 80ms 就試著響，context 還沒
+     running 時 tone 直接丟掉，確認音永遠不響、玩家以為沒開啟。
+     改等 resume 的 promise 完成再響；這段時間又按回靜音、或快速
+     開關開（代次變了）就不要響，避免疊兩聲。舊瀏覽器 resume
+     沒回 promise 時退回原本的 80ms 等待 */
+  else if(resumePromise) resumePromise.then(
+    ()=>{ if(!muted&&gen===unmuteGen) tone(880,.08,'sine',.08,1320); },()=>{});
+  else setTimeout(()=>{ if(!muted&&gen===unmuteGen) tone(880,.08,'sine',.08,1320); },80);
 }
 els.mutebtn.addEventListener('click',toggleMuted);
 
@@ -652,9 +780,16 @@ function playerScreen(){
   const s=Math.min(W,H)*0.30, wing=s*1.05;
   /* 上下同理：飛到最下面時中心到畫面 97% 高，機身大半沉到畫面外、
      還壓住左下導覽與右下觸控鈕；夾到機身（約 0.78s）還看得見的範圍，
-     中央與上方位置不變，移動範圍與玩法不變 */
+     中央與上方位置不變，移動範圍與玩法不變。
+     下方邊距還要看側傾：滿側傾（roll=0.95）時下壓那邊的翼尖
+     旋轉後離中心約 1.09s，只留 0.78s 的話貼底斜飛翼尖會沉出
+     畫面外約 55px（1000x600 實測翼尖到 y=655），整架少一截翅膀；
+     邊距依翼尖旋轉後的實際下緣算，沒側傾時維持原本 0.78s */
+  const rollAbs=Math.abs(player.roll);
+  const bottomMargin=Math.max(0.78,
+    0.98*Math.sin(rollAbs)+0.50*Math.cos(rollAbs))*s;
   return { x:clamp(W/2+player.x*W*0.34,wing,Math.max(wing,W-wing)),
-           y:clamp(H*0.66-player.y*H*0.34,s*0.78,Math.max(s*0.78,H-s*0.78)) };
+           y:clamp(H*0.66-player.y*H*0.34,s*0.78,Math.max(s*0.78,H-bottomMargin)) };
 }
 /* 螢幕點 → z 深度處的世界座標（瞄準用） */
 function unproject(sx,sy,z){
@@ -706,11 +841,17 @@ function toast(msg,pri){
   return true;
 }
 function updateHUD(){
+  /* 分數封頂九位數：最高分讀回來時夾在 999999999（見 storedBest），
+     分數本身卻沒封頂，打破十億分後存進去的最高分重新整理就被夾小、
+     跟結算畫面對不上，窄畫面 HUD 縮字最小 9px 也塞不下十位數。
+     在這裡統一夾住，所有加分路徑（擊落/清波/補給）都經過 updateHUD */
+  if(score>999999999) score=999999999;
   /* 最高分即時存：破紀錄後中途關掉分頁也不會遺失 */
   if(score>best){ best=score; store.set('aircombat-best',String(best));
     els.menubest.textContent=best; }
   els.score.textContent=score;
   els.wave.textContent=wave;
+  fitScoreFont(); /* 窄畫面分數/波次位數變多時字體縮小塞進格子，不要溢出壓字 */
   const hp=clamp(player.hp,0,100);
   els.hpfill.style.width=hp+'%';
   els.hpnum.textContent=Math.round(hp);
@@ -808,7 +949,7 @@ function spawnPickup(x,y,z){
   /* 補給至少在 z=220 出現：近距離擊落敵機時補給在身邊生成，
      以 150 的速度 0.2 秒就飛過去，玩家根本來不及去接、等於沒掉 */
   pickups.push({x:clamp(x,-1.1,1.1),y:clamp(y,-0.8,0.9),z:Math.max(z,220),
-    kind:Math.random()<repairChance?'repair':'missile',phase:rand(0,TAU)});
+    kind:Math.random()<repairChance?'repair':'missile',phase:rand(0,TAU),age:0});
 }
 function explode(x,y,z,big){
   const n=Math.round((big?46:26)*quality);
@@ -855,6 +996,65 @@ let suppressSpace=false; /* 用空白鍵開始/繼續後還按著不放：作業
 const suppressedKeys=new Set(); /* clearInputs 時還按著的鍵：放開前重複 keydown 不要把輸入救回來 */
 let mouse={x:innerWidth/2,y:innerHeight*0.4,down:false,active:false,lastMove:-9};
 let touchMove=null,touchFire=false;
+/* 手把：左搖桿/十字鍵移動、A（button 0）按住機炮、B/X/RB/RT 發射飛彈、
+   Start 開始/暫停/繼續、Back 切換音效。沒接手把時完全不輪詢，
+   鍵盤/滑鼠/觸控行為不變；接過手把才在每一幀讀一次狀態 */
+let padX=0,padY=0,padFire=false,padSeen=false,padPrev=[],padSuppressed=false;
+let padUsed=false; /* 這支手把真的被拿來玩過：斷線時才需要自動暫停（見下） */
+let padActuator=null; /* 手把震動馬達：受擊時震一下（見 hapticHit） */
+function pollGamepad(){
+  if(!padSeen||!navigator.getGamepads) return;
+  let gp=null;
+  try{ for(const g of navigator.getGamepads()) if(g&&g.connected){ gp=g; break; } }catch(e){}
+  if(!gp){ padX=0; padY=0; padFire=false; padPrev=[]; padActuator=null;
+    /* 用手把玩到一半斷線（沒電/藍牙掉線）又沒收到 disconnect 事件時，
+       戰鬥不要自己繼續、戰機被打爆玩家還在找手把；先暫停等他回來。
+       沒被用過的手把消失不打擾鍵盤/滑鼠玩家 */
+    if(padUsed&&state==='playing'){ padUsed=false; clearInputs(); pauseGame(); }
+    return; }
+  padActuator=gp.vibrationActuator||null;
+  const dz=v=>Math.abs(v)<0.18?0:v; /* 搖桿死區：沒碰時的小漂移不要讓戰機自己飛 */
+  const btn0=i=>!!(gp.buttons[i]&&gp.buttons[i].pressed);
+  /* 十字鍵（12 上/13 下/14 左/15 右）也要能移動：很多人習慣用十字鍵
+     閃彈，原本只讀左搖桿，按十字鍵戰機完全不動、像手把壞了。
+     跟搖桿相加後夾在 -1..1，斜向合成速度封頂在移動段本來就有 */
+  /* 右搖桿（axes 2/3）也要能移動：左手要按十字鍵/肩鍵或習慣右手
+     控制方向的玩家推右搖桿原本完全沒反應，像手把壞了。
+     與左搖桿/十字鍵相加後夾在 -1..1，死區與暫停抑制邏輯共用 */
+  padX=clamp(dz(gp.axes[0]||0)+dz(gp.axes[2]||0)+(btn0(15)?1:0)-(btn0(14)?1:0),-1,1);
+  padY=clamp(dz(gp.axes[1]||0)+dz(gp.axes[3]||0)+(btn0(13)?1:0)-(btn0(12)?1:0),-1,1);
+  const btn=i=>!!(gp.buttons[i]&&gp.buttons[i].pressed);
+  const edge=i=>btn(i)&&!padPrev[i]; /* 飛彈/暫停/靜音只認按下去那一刻，不要按住連發 */
+  /* 暫停/失焦/重開 clearInputs 時還按著的 A 鍵與搖桿，先等全部放開
+     再接手（同鍵盤 suppressedKeys 的道理）：不然按住 A 暫停、按 Start
+     繼續，一回戰場機炮就自己開火、戰機自己往搖桿方向飛 */
+  if(padSuppressed){
+    if(!btn(0)&&!padX&&!padY) padSuppressed=false;
+    padFire=false; padX=0; padY=0;
+  }else padFire=btn(0);
+  /* RT 是 button 7、RB 是 button 5：原本只認 5，玩家扣下右扳機（RT）
+     飛彈完全沒反應、還以為飛彈用完了。兩個都認，邊緣觸發不連發 */
+  if((edge(1)||edge(2)||edge(5)||edge(7))&&state==='playing'&&!padSuppressed) fireMissile();
+  if(padX||padY||padFire||edge(1)||edge(2)||edge(5)||edge(7)||edge(8)||edge(9)) padUsed=true;
+  if(edge(9)){
+    if(state==='playing') pauseGame();
+    else if(state==='paused') resumeGame();
+    else startGame();
+  }
+  if(edge(8)) toggleMuted();
+  padPrev=gp.buttons.map(b=>!!b.pressed);
+}
+window.addEventListener('gamepadconnected',()=>{ padSeen=true; });
+window.addEventListener('gamepaddisconnected',()=>{
+  padX=0; padY=0; padFire=false; padPrev=[]; padActuator=null;
+  /* 正在用手把玩、而且沒有其他手把接著時斷線就自動暫停（同失焦的道理）：
+     原本只清輸入，敵機照樣開火，玩家低頭找手把/換電池回來戰機已墜落。
+     沒用過的手把斷線、或還有另一支接著，不打擾正在用鍵盤玩的人 */
+  let anyPad=false;
+  try{ anyPad=!!(navigator.getGamepads&&[...navigator.getGamepads()].some(g=>g&&g.connected)); }catch(e){}
+  if(!anyPad&&padUsed&&state==='playing'){ padUsed=false; clearInputs(); pauseGame(); }
+});
+try{ if(navigator.getGamepads&&[...navigator.getGamepads()].some(g=>g&&g.connected)) padSeen=true; }catch(e){}
 let lastTouchAim=null; /* 最後一次觸控瞄準位置：拖曳手指放開後準星先留在原地，不要跳回正前方 */
 const canvasTouches=new Map(); /* 在畫布上按著的手指：拖曳指放開時切到還按著的另一指，不要突然中斷 */
 /* 操作鍵認實體鍵位（e.code）不要只認字元（e.key）：AZERTY 等非 QWERTY 配置上
@@ -873,13 +1073,26 @@ window.addEventListener('keydown',e=>{
      不要同時觸發暫停/飛彈/靜音；Shift 本身是飛彈鍵、Shift+F 也要能射，所以不擋 shift */
   if(e.ctrlKey||e.metaKey||e.altKey) return;
   const k=keyName(e);
+  const tag=(e.target&&e.target.tagName)||'';
+  const interactive=/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(tag);
+  /* preventDefault 不要無條件擋空白與方向鍵：
+     選單/暫停/結束畫面的卡片在矮畫面要靠方向鍵捲動，擋掉就捲不動、
+     開始按鈕在第一屏外時鍵盤玩家找不到；焦點在按鈕上時空白鍵是
+     瀏覽器的「按下這顆按鈕」（keyup 啟動），keydown 先 preventDefault
+     會把啟動取消掉，Tab 到靜音鈕按空白完全沒反應。只有遊玩中的
+     方向鍵（移動戰機、不要捲頁）與焦點不在互動元件上的空白鍵
+     （開火/開始、不要捲頁）才需要擋 */
+  const preventKeyDefault=()=>{
+    if(k===' '&&!interactive) e.preventDefault();
+    else if(k.startsWith('arrow')&&state==='playing') e.preventDefault();
+  };
   /* 暫停/失焦/重開時 clearInputs 清掉還按著的鍵，但玩家手指沒放開的話，
      作業系統的重複 keydown 馬上又把 keys 設回 true，繼續戰鬥後戰機自己飛/自己射，
      等於清輸入白清（空白鍵有 suppressSpace、其他鍵沒有）。還按著的鍵先記住，
      放開（keyup）或真的重新按下（非 repeat，代表 keyup 漏收）之前，重複事件全部忽略 */
   if(suppressedKeys.has(k)){
     if(e.repeat){ keys[k]=false;
-      if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k)) e.preventDefault();
+      preventKeyDefault();
       return; }
     suppressedKeys.delete(k);
   }
@@ -889,9 +1102,9 @@ window.addEventListener('keydown',e=>{
   /* 只擋重複事件：真的重新按下（非 repeat）代表 keyup 漏收了（例如按住空白
      暫停、切到別的視窗放開再回來），這一按是新的輸入，不要第一次按下去沒反應、
      要放開再按第二次才開始/繼續/射擊 */
-  if(k===' '&&suppressSpace&&e.repeat){ keys[' ']=false; e.preventDefault(); return; }
+  if(k===' '&&suppressSpace&&e.repeat){ keys[' ']=false; preventKeyDefault(); return; }
   if(k===' '&&suppressSpace) suppressSpace=false;
-  if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k)) e.preventDefault();
+  preventKeyDefault();
   keys[k]=true;
   if(e.repeat){ /* 按住不放的重複觸發不算新按鍵，避免飛彈連發、暫停來回切 */
     /* 但空白鍵在選單/暫停/結束畫面重複觸發時要記住還按著：
@@ -904,10 +1117,9 @@ window.addEventListener('keydown',e=>{
   if((k==='shift'||k==='f')&&state==='playing') fireMissile();
   /* 空白鍵/Enter 在選單與結束畫面開始、暫停畫面繼續（按住射擊的重複觸發已在上面擋掉，不會誤開新局） */
   /* 但焦點在按鈕/連結上時（例如 Tab 到靜音鈕或回首頁），Enter 是要按那顆按鈕，不要同時開新局 */
-  const tag=(e.target&&e.target.tagName)||'';
   /* 焦點在按鈕/連結上時空白鍵是「按那顆按鈕」，但 keys[' '] 上面已經先設成 true，
      不清掉的話遊玩中 Tab 到靜音鈕按空白，機炮會跟著一起開火 */
-  if((k==='enter'||k===' ')&&/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(tag)){
+  if((k==='enter'||k===' ')&&interactive){
     if(k===' ') suppressSpace=true; /* 按鈕在 keyup 才啟動，這段期間的重複事件也不要開火 */
     keys[k]=false; return;
   }
@@ -943,6 +1155,9 @@ window.addEventListener('mousedown',e=>{
   /* 中鍵在戰場上不要觸發瀏覽器自動捲動游標：按下去畫面出現捲動圖示、
      移動滑鼠還會捲頁面，跟準星打架；選單畫面不擋 */
   if(e.button===1){ if(state==='playing') e.preventDefault(); return; }
+  /* 滑鼠側鍵（上一頁/下一頁）在戰鬥中誤按會直接離開遊戲頁面，
+     打到一半整局不見；遊玩中擋掉，選單/暫停/結束畫面照常可用 */
+  if(e.button===3||e.button===4){ if(state==='playing') e.preventDefault(); return; }
   audio();
   /* 右鍵直接發射飛彈（右鍵選單已擋掉），不要跟左鍵一樣變成按住機炮；
      滑鼠玩家不用再把手移到 Shift/F 才能射飛彈 */
@@ -952,6 +1167,11 @@ window.addEventListener('mousedown',e=>{
 /* 放開右鍵/中鍵不要結束左鍵按住射擊：按住左鍵開火時點右鍵射飛彈，
    右鍵一放開 mouseup 就把 mouse.down 清掉，左鍵明明還按著機炮卻停火 */
 window.addEventListener('mouseup',e=>{ if(e.button===0) mouse.down=false; });
+/* 側鍵的上一頁/下一頁導航是在 auxclick 才觸發，只擋 mousedown 不夠：
+   遊玩中中鍵/側鍵的 auxclick 一併擋掉（右鍵選單已由 contextmenu 處理） */
+window.addEventListener('auxclick',e=>{
+  if(state==='playing'&&e.button!==2) e.preventDefault();
+});
 /* 按住左鍵把游標拖出視窗外再放開，mouseup 收不到、視窗也沒有失焦，
    mouse.down 會一直停在 true，戰機自己一直開火停不下來（update 還會因為
    按住射擊一直刷新瞄準有效時間，準星也黏在視窗邊緣）。游標離開文件就
@@ -1002,6 +1222,11 @@ canvas.addEventListener('touchcancel',endTouch);
 /* 第一次用手指摸到畫面（包括點開始按鈕）就記住：觸控筆電/iPad 接滑鼠時
    媒體查詢會誤判成純滑鼠裝置、把觸控射擊/飛彈鈕藏掉，手指玩家就沒鈕可按 */
 document.addEventListener('touchstart',()=>{
+  /* 只在第一次摸到畫面時量版面：原本每一次 touchstart（拖曳、按射擊、
+     按飛彈）都呼叫 measureHudBlocks，查五個元素又讀六次版面位置，
+     強迫瀏覽器同步排版，戰鬥中每按一下就卡一小下。觸控鈕顯示出來後
+     範圍只會因 resize/進出戰場改變，那兩處本來就會重量 */
+  if(document.body.classList.contains('touch-used')) return;
   document.body.classList.add('touch-used');
   measureHudBlocks(); /* 觸控鈕剛顯示出來，準星下方避讓的範圍要跟著量 */
 },{passive:true});
@@ -1010,20 +1235,58 @@ function bindHold(id,on,off){
   const el=$(id);
   /* 記住按在這顆按鈕上的每一指：兩指都按著射擊時放開一指，
      另一指還按著就不要停火（同第 50 輪畫布雙指接手的道理） */
-  const touches=new Set(); let mouseHeld=false,lastPointer=0,clickGen=0;
-  const release=()=>{ if(!touches.size&&!mouseHeld&&off) off(); };
+  const touches=new Set(),outsideTouches=new Set();
+  let mouseHeld=false,clickHeld=false,lastPointer=0,clickGen=0,touchRect=null;
+  const release=()=>{ if(!touches.size&&!mouseHeld&&!clickHeld&&off) off(); };
+  /* on() 只認第一個按下的來源：射擊鈕重複 on 沒差，但飛彈鈕第二指
+     跟著按下去會再呼叫一次 fireMissile，冷卻中跳「飛彈裝填中」浮字
+     加拒絕音，像按錯了；滑鼠按住時手指再按、或反過來也一樣。
+     第一指滑出按鈕（outside）後第二指按下去則要重新觸發，不算重複 */
   el.addEventListener('touchstart',e=>{ e.preventDefault(); audio(); lastPointer=Date.now();
+    if(!touches.size&&!outsideTouches.size) touchRect=el.getBoundingClientRect();
+    const wasActive=touches.size>0||mouseHeld||clickHeld;
     for(const t of e.changedTouches) touches.add(t.identifier);
-    on(); },{passive:false});
+    if(!wasActive) on(); },{passive:false});
+  /* 手指按住射擊鈕滑出按鈕範圍就要停火：原本只認 touchend，
+     手指滑到畫面中央、按鈕的 :active 樣式都熄了，機炮卻還一直開火，
+     跟滑鼠按住滑出按鈕就放開（mouseleave）不一致，玩家以為已經放開了。
+     滑出去的那指先記成 outside，滑回來也不要重新觸發（同滑鼠滑回來
+     不會自己再按下去），要放開重按才算；另一指還在按鈕上照常開火。
+     按鈕位置固定，範圍在按下時量一次就好，不要每次 touchmove 都讀版面 */
+  el.addEventListener('touchmove',e=>{ e.preventDefault();
+    if(!touchRect||!(touchRect.width>0)) return;
+    for(const t of e.changedTouches){
+      if(touches.has(t.identifier)&&
+         (t.clientX<touchRect.left||t.clientX>touchRect.right||
+          t.clientY<touchRect.top||t.clientY>touchRect.bottom)){
+        touches.delete(t.identifier); outsideTouches.add(t.identifier);
+      }
+    }
+    release(); },{passive:false});
+  /* 按住時轉向/改尺寸，按鈕位置跟著搬家，touchRect 還是按下時的舊範圍：
+     手指明明還在新按鈕上，卻被舊範圍判成滑出停火（實測 resize 後
+     手指在新按鈕中央 touchFire 變 false）；反過來滑出新按鈕、還在
+     舊範圍內又不會停。resize 時有手指按著就重量一次（不在 touchmove
+     每幀讀版面）；按鈕藏起來 rect 是 0 就保留舊範圍，不要誤判 */
+  window.addEventListener('resize',()=>{
+    if(touchRect&&(touches.size||outsideTouches.size)){
+      const r=el.getBoundingClientRect(); if(r.width>0) touchRect=r;
+    }
+  });
   const endTouch=e=>{ e.preventDefault();
-    for(const t of e.changedTouches) touches.delete(t.identifier);
+    for(const t of e.changedTouches){
+      touches.delete(t.identifier); outsideTouches.delete(t.identifier);
+    }
+    if(!touches.size&&!outsideTouches.size) touchRect=null;
     release(); };
   el.addEventListener('touchend',endTouch,{passive:false});
   el.addEventListener('touchcancel',endTouch,{passive:false});
   /* 只有左鍵算按住這顆鈕：右鍵是射飛彈、中鍵不該有反應，
      原本在觸控射擊鈕上按右鍵會變成機炮一直開火、跟右鍵飛彈打架 */
   el.addEventListener('mousedown',e=>{ if(e.button!==0) return;
-    e.preventDefault(); audio(); lastPointer=Date.now(); mouseHeld=true; on(); });
+    e.preventDefault(); audio(); lastPointer=Date.now();
+    const wasActive=touches.size>0||mouseHeld||clickHeld;
+    mouseHeld=true; if(!wasActive) on(); });
   /* 同上：按住這顆鈕時放開右鍵/中鍵不要結束按住（mouseleave 才無條件放開） */
   const endMouse=e=>{ if(e&&e.type==='mouseup'&&e.button!==0) return;
     if(mouseHeld){ mouseHeld=false; release(); } };
@@ -1034,13 +1297,16 @@ function bindHold(id,on,off){
      用 lastPointer 擋掉避免射擊/飛彈變兩次 */
   el.addEventListener('click',e=>{
     if(e.detail!==0||Date.now()-lastPointer<700) return;
-    audio(); on();
+    if(touches.size||mouseHeld) return; /* 已有手指/滑鼠按著，不要重複觸發（同上） */
+    audio(); clickHeld=true; on();
     /* 連按兩下時第一下的放開計時不要切斷第二下：計時要認自己那一代，
        不然鍵盤連按射擊鈕，第二下才按下去 40ms 就被第一下的計時關掉 */
     const gen=++clickGen;
-    if(off) setTimeout(()=>{ if(gen===clickGen&&!touches.size&&!mouseHeld) off(); },140);
+    setTimeout(()=>{ if(gen!==clickGen) return; clickHeld=false;
+      if(off&&!touches.size&&!mouseHeld) off(); },140);
   });
-  holdResets.push(()=>{ touches.clear(); mouseHeld=false; });
+  holdResets.push(()=>{ touches.clear(); outsideTouches.clear(); touchRect=null;
+    mouseHeld=false; clickHeld=false; clickGen++; });
 }
 bindHold('tfire',()=>{touchFire=true;},()=>{touchFire=false;});
 bindHold('tmissile',()=>{ if(state==='playing')fireMissile(); });
@@ -1048,6 +1314,8 @@ bindHold('tmissile',()=>{ if(state==='playing')fireMissile(); });
 function clearInputs(){
   for(const k in keys){ if(keys[k]) suppressedKeys.add(k); keys[k]=false; }
   mouse.down=false; touchFire=false; touchMove=null; canvasTouches.clear();
+  if(padFire||padX||padY) padSuppressed=true; /* 還按著的手把輸入等放開再接手，見 pollGamepad */
+  padFire=false; padX=0; padY=0;
   /* 瞄準記憶也要清：暫停/失焦前滑鼠與觸控的最後位置若留著，
      遊戲時間在暫停中凍結、6 秒保留期不會過，繼續戰鬥後準星與戰機
      會自己回到暫停前的位置，像被舊輸入搶走控制（同第 139/172 輪） */
@@ -1068,7 +1336,11 @@ window.addEventListener('resize',()=>{
   mouse.x*=sx; mouse.y*=sy;
   if(touchMove){ touchMove.x*=sx; touchMove.y*=sy; }
   for(const rec of canvasTouches.values()){ rec.x*=sx; rec.y*=sy; }
-  if(lastTouchAim){ lastTouchAim.x*=sx; lastTouchAim.y*=sy; }
+  /* lastTouchAim.y 是「手指位置往上 70px」的瞄準點，70px 是固定偏移、
+     不是畫面比例：直接乘 sy 的話，高度變兩倍時偏移也變 140px，
+     準星跳到比手指相對位置高 70px 的地方（實測手指 y=500、瞄準 430，
+     H 600→1200 後變 860、應該是 930）。先還原手指位置縮放再扣回 70 */
+  if(lastTouchAim){ lastTouchAim.x*=sx; lastTouchAim.y=(lastTouchAim.y+70)*sy-70; }
 });
 
 /* ---------- 戰鬥 ---------- */
@@ -1273,6 +1545,21 @@ function fireMissile(){
   sLock(); delayedSound(sMissile,90); /* 同第 117 輪：暫停中不要響飛彈聲；跨局也不要 */
   updateHUD();
 }
+/* 受擊震動回饋：手機震一下、手把震一下，閃彈時不用盯著 HP 條也知道中彈；
+   墜落震得更明顯。減少動態時不震（怕暈/怕震的人已表明不要額外刺激），
+   不支援震動的裝置照常玩。無敵時間本來就擋連續受擊，不會一直震個不停 */
+function hapticHit(dead){
+  if(REDUCED) return;
+  try{ if(navigator.vibrate) navigator.vibrate(dead?[80,40,140]:45); }catch(e){}
+  try{
+    if(padActuator&&padActuator.playEffect){
+      const p=padActuator.playEffect('dual-rumble',{
+        duration:dead?280:120,
+        strongMagnitude:dead?1:0.65,weakMagnitude:dead?0.7:0.4});
+      if(p&&p.catch) p.catch(()=>{});
+    }
+  }catch(e){}
+}
 function damagePlayer(dmg){
   if(player.invuln>0||player.dead||state!=='playing') return;
   const prevHp=player.hp;
@@ -1288,6 +1575,7 @@ function damagePlayer(dmg){
     player.hp=0; player.dead=1.6;
     explode(player.x,player.y,20,true); sBoom(); shake=18;
   }
+  hapticHit(player.hp<=0);
 }
 function killEnemy(e){
   /* 戰機已墜落後，飛行中的子彈/飛彈打掉敵機只炸給你看，
@@ -1299,7 +1587,15 @@ function killEnemy(e){
   score+=e.scoreV+bonus;
   explode(e.x,e.y,e.z,e.type==='ace'||e.type==='armor');
   floater(e.x,e.y+0.18,e.z,'+'+(e.scoreV+bonus));
-  if(combo>=3) floater(e.x,e.y+0.42,e.z,'連擊 x'+combo+'！','#e3c47f');
+  if(combo>=3){
+    /* 連擊浮字與得分浮字的間距要看畫面實際距離：原本固定差 0.24 世界單位，
+       遠處擊落（z=1250）投影後只差約 17px（H=600）、矮畫面（H=320）只差
+       約 9px，兩串 14px 的字疊在一起互相蓋住。間距至少拉到畫面 18px，
+       近距離維持原本的 0.24 不變 */
+    const ps=FOCAL/(FOCAL+Math.max(0,e.z));
+    const comboDy=Math.max(0.24,18/Math.max(1,H*0.4*ps));
+    floater(e.x,e.y+0.18+comboDy,e.z,'連擊 x'+combo+'！','#e3c47f');
+  }
   sBoom();
   /* 擊落震屏只能往上加、不能把受擊的大震屏拉下來：原本上限寫死 10，
      剛受擊 shake=14 時打掉一架反而變 10，震動突然變小像畫面頓一下 */
@@ -1409,6 +1705,11 @@ function updateStep(dt){
     const diag=(ax&&ay)?Math.SQRT1_2:1;
     player.vx=lerp(player.vx,ax*2.1*diag,1-Math.pow(0.0001,dt));
     player.vy=lerp(player.vy,ay*1.7*diag,1-Math.pow(0.0001,dt));
+  }else if(padX||padY){
+    /* 搖桿推多少飛多快（類比），斜向合成速度同鍵盤封頂、不要比直線快 */
+    const mag=Math.hypot(padX,padY),sc=mag>1?1/mag:1;
+    player.vx=lerp(player.vx,padX*sc*2.1,1-Math.pow(0.0001,dt));
+    player.vy=lerp(player.vy,-padY*sc*1.7,1-Math.pow(0.0001,dt));
   }else if(touchMove){
     const tx=clamp((touchMove.x/W-0.5)*2.2,-1.15,1.15);
     const ty=clamp((0.62-(touchMove.y-70)/H)*2.0,-0.85,0.95);
@@ -1466,7 +1767,7 @@ function updateStep(dt){
         floater(player.x,player.y+0.3,30,'飛彈補充 +1','#a9c2cf');
     }
   }
-  if((keys[' ']||mouse.down||touchFire)&&player.fireCd<=0&&!player.dead){
+  if((keys[' ']||mouse.down||touchFire||padFire)&&player.fireCd<=0&&!player.dead){
     fireCannon();
     /* 冷卻要把這一幀多等的時間扣回來（fireCd 已經是負的就加 0.11）：
        直接重設 0.11 的話，20fps 時每發要等 3 幀（0.15 秒），射速慢了近三成，
@@ -1788,7 +2089,16 @@ function updateStep(dt){
       m.vy=lerp(m.vy,clamp((predY-m.y)/tof,-3.4,3.4),1-Math.pow(0.0005,dt));
       m.vz=lerp(m.vz,clamp(dz*2.2,300,900),1-Math.pow(0.01,dt));
     }
-    if(!(t&&!t.dead)) m.vz=Math.min(900,m.vz+dt*700);
+    if(!(t&&!t.dead)){
+      m.vz=Math.min(900,m.vz+dt*700);
+      /* 沒目標可追時彈體要回正往前飛，不要保留追蹤時的橫向速度：
+         目標被打掉又沒有新目標可鎖時，原本 vx/vy 原封不動，
+         飛彈以最高 3.4 的橫向速度斜飛出畫面（實測 0.5 秒橫移 1.5），
+         最後在畫面外自爆，玩家連爆炸都看不到、不知道飛彈去哪了。
+         橫向速度平滑歸零、往前加速，自爆留在戰場裡看得到 */
+      const straighten=1-Math.pow(0.001,dt);
+      m.vx=lerp(m.vx,0,straighten); m.vy=lerp(m.vy,0,straighten);
+    }
     const prevX=m.x,prevY=m.y,prevZ=m.z;
     m.x+=m.vx*dt; m.y+=m.vy*dt; m.z+=m.vz*dt;
     /* 命中要看飛彈與敵機深度相遇的那一刻（同第 235 輪機炮）：
@@ -1862,6 +2172,7 @@ function updateStep(dt){
     /* 補給圖示畫在上下浮動的位置（p.y+sin(phase)*0.05），磁吸與接取
        也要看浮動後的中心：原本判定用沒浮動的 p.y，圖示明明碰到戰機
        （浮動後距離 0.31、在 0.34 半徑內）卻沒接到，像補給穿過去了 */
+    p.age=(p.age||0)+dt; /* 出生淡入計時，見 drawPickup */
     const prevX=p.x,prevY=p.y+Math.sin(p.phase)*0.05,prevZ=p.z;
     /* 遠處掉的補給要飛快一點：固定 150 的話，剛出生就被擊落的敵機
        （z=1250）掉的補給要飛 8.2 秒才到，玩家當下缺血/缺飛彈，
@@ -1924,7 +2235,9 @@ function updateFx(dt){
     p.vx*=damp; p.vy*=damp;
   }
   parts=parts.filter(p=>p.life>0);
-  for(const f of floaters){ f.life-=dt; f.y+=dt*0.22; }
+  /* 減少動態時浮字不要往上飄：震屏/速度線/閃爍都停了，
+     得分字還一直往上移動對怕暈的人一樣是多餘動態；原地淡出就好，資訊不變 */
+  for(const f of floaters){ f.life-=dt; if(!REDUCED) f.y+=dt*0.22; }
   floaters=floaters.filter(f=>f.life>0);
 }
 
@@ -2072,8 +2385,12 @@ function drawMountains(hy,color,amp,off,seed){
 }
 function drawCloud(c){
   const p=project(c.x,c.y,c.z);
-  if(p.x<-W*0.4||p.x>W*1.4||p.y<-H*0.3||p.y>H*1.2) return;
   const w=c.w*W*0.40*p.s, h=w*0.26;
+  /* 畫面外跳過的邊界要看雲瓣實際範圍（左右約 0.63w、上下約 1.0h）：
+     原本寫死畫面比例，超寬螢幕（2560x600）雲瓣上下可達約 250px，
+     中心在 y=-190（超過寫死的 -0.3H=-180）就整朵跳過，
+     明明下半截雲瓣還在畫面內，雲會在上緣突然跳出來/消失 */
+  if(p.x<-w*0.65||p.x>W+w*0.65||p.y<-h||p.y>H+h) return;
   /* 雲飛到很近（z<200）時逐漸淡出：不然一團半個畫面寬、濃度 0.85 的雲
      會把敵機和子彈全蓋住，像穿雲時眼前一片白、什麼都看不到。
      遠處也要淡入：雲重生在 z=1500 時濃度從 0 慢慢浮現（同敵機出生淡入），
@@ -2119,8 +2436,11 @@ function drawEnemy(e){
   const s=Math.min(W,H)*0.30*p.s*(e.r/0.17);
   if(s<2) return;
   /* 整架都在畫面外就不要畫：玩家貼一邊、敵機在另一邊近距離時投影在畫面外，
-     照樣畫十幾個多邊形只是白吃效能（血條同理在下面一起跳過） */
-  if(p.x<-s*1.6||p.x>W+s*1.6||p.y<-s*1.6||p.y>H+s*1.6) return;
+     照樣畫十幾個多邊形只是白吃效能（血條同理在下面一起跳過）。
+     邊界要蓋過翼尖凝結尾流：側傾時尾流末端離中心可達約 1.78s，
+     原本只留 1.6s，機身還在畫面外、尾流已經進畫面時整架被跳過，
+     尾流會在邊緣突然跳出來/消失 */
+  if(p.x<-s*1.85||p.x>W+s*1.85||p.y<-s*1.85||p.y>H+s*1.85) return;
   const pal=ENEMY_PAL[e.type];
   /* 出生淡入：敵機在 z=1050–1250 出生時大小約 50px、透明度直接 0.45，
      每一架都是「啪」一下跳出來，跟夕陽雲海的電影感很不搭；
@@ -2208,11 +2528,14 @@ function drawEnemy(e){
     /* 血條要夾在畫面內：敵機近距離又貼邊時，血條中心跟著機身跑，
        整條會衝出畫面右邊或上方（實測 x 到 1137、y 到 -168），
        玩家看不到裝甲/王牌還剩多少血；夾回畫面內、避開上方 HUD */
-    const bx=clamp(p.x-bw/2,4,Math.max(4,W-bw-4));
+    /* 血條畫在震屏平移過的世界裡，夾取要把震屏量扣回來（同第 280 輪浮字）：
+       原本貼邊夾到離邊 4px，震屏往右推 18px 時血條右端還是衝出畫面
+       14px（實測右緣到 1014），往上推時又壓進 HUD，夾取等於白夾 */
+    const bx=clamp(p.x-bw/2,4-shakeX,Math.max(4-shakeX,W-bw-4-shakeX));
     /* 瀏海機 HUD 底部到 112，寫死 78 血條會壓在面板後面；但避讓要有上限，
        HUD 高到快佔滿矮畫面時血條被夾到畫面最底邊只剩一條線，看不出剩多少血 */
     const barTop=Math.min(Math.max(78,hudBottom+6),Math.max(78,H-12));
-    const by=clamp(p.y-s*0.92,barTop,Math.max(barTop,H-12));
+    const by=clamp(p.y-s*0.92,barTop-shakeY,Math.max(barTop-shakeY,H-12-shakeY));
     ctx.globalAlpha=baseAlpha;
     ctx.fillStyle='rgba(0,0,0,.45)';
     ctx.fillRect(bx,by,bw,5);
@@ -2384,7 +2707,11 @@ function drawPickup(p){
   if(s<3)return;
   if(pr.x<-s||pr.x>W+s||pr.y<-s||pr.y>H+s)return; /* 畫面外的補給不要畫 */
   ctx.save(); ctx.translate(pr.x,pr.y);
-  if(p.z<0) ctx.globalAlpha=clamp(1+p.z/160,0,1); /* 錯過的補給飛過身邊淡出，同敵彈 */
+  /* 出生淡入：近距離擊落時補給被推到 z=220 出現（第 96 輪），
+     圖示不小、全濃度突然跳出來很突兀；用 0.25 秒浮現（同敵機/雲的淡入），
+     接取判定不變（飛到接取平面前早就淡入完成） */
+  const spawnFade=p.age==null?1:clamp(p.age/0.25,0,1);
+  ctx.globalAlpha=spawnFade*(p.z<0?clamp(1+p.z/160,0,1):1); /* 錯過的補給飛過身邊淡出，同敵彈 */
   ctx.shadowColor=p.kind==='missile'?'#c9a45c':'#8f9a72'; ctx.shadowBlur=quality<0.8?0:(10*pr.s);
   ctx.fillStyle='rgba(7,17,34,.92)';
   ctx.strokeStyle=p.kind==='missile'?'#c9a45c':'#8f9a72'; ctx.lineWidth=Math.max(1.5,3*pr.s);
@@ -2438,6 +2765,26 @@ function drawParticle(p){
     }
 }
 let shakeX=0,shakeY=0; /* 這一幀震屏平移量：鎖定框在世界座標系外畫，要自己補上才跟得上敵機 */
+/* 速度線抽出來跟玩家戰機一起照深度畫（見 drawWorld）：速度線原本在
+   世界物件之後、玩家之前畫，玩家改照深度插入合併繪製後，速度線也要
+   跟著在玩家那一層畫，不要蓋到已飛過玩家平面的敵機/敵彈/粒子 */
+function drawSpeedLines(){
+  if(state!=='playing'||REDUCED) return;
+  ctx.strokeStyle='rgba(240,230,220,.20)'; ctx.lineWidth=2;
+  const slines=quality<0.8?8:14;
+  for(let i=0;i<slines;i++){
+    const a=(i/slines)*TAU+Math.sin(i*7.3)*0.2;
+    const rr=((time*1.6+i*0.37)%1);
+    const r0=Math.min(W,H)*(0.34+rr*0.55), r1=r0+26+rr*70;
+    const cx=W/2,cy=H*0.46;
+    ctx.globalAlpha=rr*0.7;
+    ctx.beginPath();
+    ctx.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0*0.72);
+    ctx.lineTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1*0.72);
+    ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+}
 function drawWorld(){
   ctx.save();
   /* 暫停時 update 不跑、shake 不會衰減，若照樣震，暫停卡片後面的畫面會一直抖個不停 */
@@ -2466,6 +2813,15 @@ function drawWorld(){
   bullets.sort((a,b)=>b.z-a.z);
   ebullets.sort((a,b)=>b.z-a.z);
   missiles.sort((a,b)=>b.z-a.z);
+  /* 玩家戰機也要照深度插入：原本所有世界物件畫完才畫玩家，
+     已突破飛過玩家平面（z<0）的敵機、穿身而過的敵彈/補給與
+     爆炸粒子明明已經在玩家前方，卻被畫在玩家後面、被機身蓋住，
+     擦身而過那一刻深度前後關係是錯的（同第 180/188/190/195 輪）。
+     合併繪製輪到第一個 z<0 的物件前先畫速度線與玩家，
+     之後的物件照常蓋在玩家前面；沒有負深度物件時行為不變 */
+  let playerDrawn=false;
+  const drawPlayerLayer=()=>{ if(playerDrawn) return;
+    drawSpeedLines(); drawPlayer(); playerDrawn=true; };
   for(let ci=0,ei=0,pi=0,ti=0,bi=0,di=0,mi=0;
       ci<clouds.length||ei<enemies.length||pi<pickups.length||ti<parts.length
       ||bi<bullets.length||di<ebullets.length||mi<missiles.length;){
@@ -2478,6 +2834,7 @@ function drawWorld(){
     const bz=bi<bullets.length?bullets[bi].z:-Infinity;
     const dz=di<ebullets.length?ebullets[di].z:-Infinity;
     const mz=mi<missiles.length?missiles[mi].z:-Infinity;
+    if(Math.max(cz,ez,pz,tz,bz,dz,mz)<0) drawPlayerLayer();
     if(cz>=ez&&cz>=pz&&cz>=tz&&cz>=bz&&cz>=dz&&cz>=mz) drawCloud(clouds[ci++]);
     else if(ez>=pz&&ez>=tz&&ez>=bz&&ez>=dz&&ez>=mz) drawEnemy(enemies[ei++]);
     else if(pz>=tz&&pz>=bz&&pz>=dz&&pz>=mz) drawPickup(pickups[pi++]);
@@ -2486,24 +2843,7 @@ function drawWorld(){
     else if(bz>=mz) drawTracer(bullets[bi++],'rgba(238,213,154,.92)','rgba(238,213,154,.28)',3.0);
     else drawMissile(missiles[mi++]);
   }
-  /* 速度線 */
-  if(state==='playing'&&!REDUCED){
-    ctx.strokeStyle='rgba(240,230,220,.20)'; ctx.lineWidth=2;
-    const slines=quality<0.8?8:14;
-    for(let i=0;i<slines;i++){
-      const a=(i/slines)*TAU+Math.sin(i*7.3)*0.2;
-      const rr=((time*1.6+i*0.37)%1);
-      const r0=Math.min(W,H)*(0.34+rr*0.55), r1=r0+26+rr*70;
-      const cx=W/2,cy=H*0.46;
-      ctx.globalAlpha=rr*0.7;
-      ctx.beginPath();
-      ctx.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0*0.72);
-      ctx.lineTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1*0.72);
-      ctx.stroke();
-    }
-    ctx.globalAlpha=1;
-  }
-  drawPlayer();
+  drawPlayerLayer(); /* 沒有負深度物件時，玩家照舊在世界物件之後畫 */
   /* 浮動得分字 */
   ctx.textAlign='center'; ctx.textBaseline='middle';
   for(const f of floaters){
@@ -2529,7 +2869,16 @@ function drawWorld(){
        浮字被夾到畫面最底邊、下半截被切掉（實測 H=320、HUD 底 300 時 y=316）；
        最多避到離底 96px，寧可壓一點 HUD 也要看得到字 */
     const floatTop=Math.min(Math.max(92,hudBottom+16),Math.max(92,H-96));
-    p.y=clamp(p.y,floatTop-shakeY,Math.max(floatTop-shakeY,H-96-shakeY)); /* 同上，扣掉震屏平移 */
+    /* 下方避讓要看左右按鈕的實際頂端，不能只用離底 96px：
+       手機直放觸控鈕是上下兩顆（頂端約在 H-156），浮字夾到
+       H-96 時正好落在觸控鈕後面（實測 390x844 浮字在 (350,748)、
+       觸控區 x=304–376／y=688–830），「+600」整串被按鈕蓋住。
+       浮字水平範圍會壓到左下導覽或右下觸控鈕時，上限改到按鈕
+       頂端上方（留字高一半約 15px）；中央下方沒按鈕照常到 H-96 */
+    let floatBottom=H-96;
+    if(p.x+shakeX-half<navBlockRight) floatBottom=Math.min(floatBottom,navBlockTop-15);
+    if(p.x+shakeX+half>touchBlockLeft) floatBottom=Math.min(floatBottom,touchBlockTop-15);
+    p.y=clamp(p.y,floatTop-shakeY,Math.max(floatTop-shakeY,floatBottom-shakeY)); /* 同上，扣掉震屏平移 */
     ctx.globalAlpha=clamp(f.life,0,1);
     ctx.fillStyle=f.color;
     ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=quality<0.8?0:(6);
@@ -2550,10 +2899,25 @@ function drawWorld(){
     if(target){
       const p=project(target.x,target.y,target.z);
       const r=Math.max(20,Math.min(W,H)*0.20*p.s);
-      /* 鎖定框中心夾回畫面內：目標貼邊時投影可以到畫面外 60px（lockTarget
-         邊界），遠處目標的框半徑只有約 41px，整框會落在畫面外完全看不到，
-         玩家不知道飛彈鎖了誰。夾到邊緣當方向指示，目標進畫面後回到正中央 */
-      const fx=clamp(p.x,28,Math.max(28,W-28)), fy=clamp(p.y,28,Math.max(28,H-28));
+      /* 鎖定框要整框夾回畫面內：目標貼邊時投影可以到畫面外 60px（lockTarget
+         邊界），遠處目標的框半徑約 41px，整框會落在畫面外完全看不到，
+         玩家不知道飛彈鎖了誰。原本中心只夾 28px，近距離目標的框半徑
+         可達 111px，中心夾在 28 時左半邊還是有 83px 被畫面切掉，
+         看起來像半個菱形。夾取要看實際半徑（再扣掉震屏平移），
+         框比畫面還大時置中，目標進畫面後回到正中央 */
+      const lockRx=Math.min(r,W/2), lockRy=Math.min(r,H/2);
+      const fx=clamp(p.x,lockRx-shakeX,Math.max(lockRx-shakeX,W-lockRx-shakeX));
+      let fy=clamp(p.y,lockRy-shakeY,Math.max(lockRy-shakeY,H-lockRy-shakeY));
+      /* 整框在畫面內還不夠：上方 HUD 與下方左右按鈕是 DOM 蓋在畫布上，
+         近距離大框貼上時上半截壓在統計面板後面（實測框頂 y=0、面板底 78），
+         貼下時下半截壓在左下導覽鈕後面（實測框底 y=572、按鈕頂 534），
+         鎖了誰還是看不完整。水平範圍會壓到面板/按鈕時，中心改夾到
+         面板下方/按鈕上方（同第 303 輪命中標記）；中央沒面板照常跟著目標 */
+      if(fx+shakeX-r<hudBlockRight||fx+shakeX+r>topBtnLeft)
+        fy=Math.max(fy,Math.min(hudBottom+r-shakeY,Math.max(lockRy-shakeY,H-lockRy-shakeY)));
+      if(fx+shakeX-r<navBlockRight) fy=Math.min(fy,navBlockTop-r-shakeY);
+      if(fx+shakeX+r>touchBlockLeft) fy=Math.min(fy,touchBlockTop-r-shakeY);
+      fy=Math.max(lockRy-shakeY,fy);
       /* 鎖定框要跟著震屏一起平移：敵機畫在震屏平移過的世界裡，鎖定框卻在
          restore 之後用未平移的投影座標畫，受擊/擊落震屏最強的幾幀，
          紅框會跟敵機錯開最多 18px，像鎖錯架。準星是玩家輸入、不跟著震 */
@@ -2586,12 +2950,24 @@ function drawWorld(){
          擋路的敵機時，X 卻跳在準星上，像準星那架被打中、跟爆炸位置
          對不上。改投影實際命中點（跟著震屏、同鎖定框），貼邊夾回畫面內 */
       const hp2=project(hitMarkX,hitMarkY,hitMarkZ);
-      const mx=clamp(hp2.x+shakeX,24,Math.max(24,W-24));
-      const my=clamp(hp2.y+shakeY,24,Math.max(24,H-24));
       /* 未擊落的標記要比擊落小：原本半徑只看 hitMark 剩多少，
          未擊落從 0.7 起跳、(1-hitMark) 反而比較大，X 比擊落還大一號，
          玩家會以為已經打掉、轉頭去打別架（同第 164 輪飛彈標記的本意） */
       const r=(hitMarkKill?10:6)+(1-hitMark)*8;
+      /* 夾取邊距要看標記實際大小（臂端離中心 7+r、最大 25px），
+         原本寫死 24px 貼邊時臂端還是被切掉 1px；更重要的是上方
+         HUD 與下方左右按鈕都是 DOM 蓋在畫布上，命中點在左上時
+         X 整顆壓在統計面板後面（實測中心 (199,24)、面板底部 78px，
+         四條臂全看不到），打中了卻沒有命中回饋。水平位置落在
+         面板/按鈕範圍時，中心改夾到面板下方/按鈕上方（同準星避讓） */
+      const extent=7+r;
+      const mx=clamp(hp2.x+shakeX,extent,Math.max(extent,W-extent));
+      let my=clamp(hp2.y+shakeY,extent,Math.max(extent,H-extent));
+      if(mx<hudBlockRight+extent||mx>topBtnLeft-extent)
+        my=Math.max(my,Math.min(hudBottom+extent,Math.max(extent,H-extent)));
+      if(mx<navBlockRight+extent) my=Math.min(my,navBlockTop-extent);
+      if(mx>touchBlockLeft-extent) my=Math.min(my,touchBlockTop-extent);
+      my=Math.max(extent,my);
       ctx.strokeStyle='rgba(227,196,127,'+hitMark+')'; ctx.lineWidth=3; ctx.lineCap='round';
       ctx.beginPath();
       for(const[dx,dy]of[[1,1],[1,-1],[-1,1],[-1,-1]]){
@@ -2609,11 +2985,21 @@ function drawWorld(){
          上限 H-92=228，原本直接夾到上限會讓連擊字正好疊在準星上；
          下方放不下就改放準星上方，上方也要避開 HUD（92px） */
       let cy=aim.y+48;
-      if(cy>H-92) cy=aim.y-48;
+      /* 下方避讓要看左右按鈕的實際頂端，不能只用離底 92px：
+         手機直放觸控鈕是上下兩顆（頂端約在 H-156），準星避到
+         觸控鈕上方 30px 後，連擊字放在準星下方 48px 正好落在
+         觸控鈕後面（實測 390x844 連擊字在 (338,706)、觸控區
+         x=304–376／y=688–830），倍率與時間條全被按鈕蓋住。
+         連擊字（含時間條）會壓到左下導覽或右下觸控鈕時改放準星上方；
+         中央下方沒按鈕照常放下方，桌面單排觸控鈕行為不變 */
+      let comboBottom=H-92;
+      if(cx<navBlockRight+30) comboBottom=Math.min(comboBottom,navBlockTop-20);
+      if(cx>touchBlockLeft-30) comboBottom=Math.min(comboBottom,touchBlockTop-20);
+      if(cy>comboBottom) cy=aim.y-48;
       /* 同浮字：避開 HUD 但要有上限，HUD 高到快佔滿矮畫面時
          連擊字被夾到畫面外（時間條也跟著不見），最多避到離底 92px */
       const comboTop=Math.min(Math.max(92,hudBottom+16),Math.max(92,H-92));
-      cy=clamp(cy,comboTop,Math.max(comboTop,H-92));
+      cy=clamp(cy,comboTop,Math.max(comboTop,comboBottom));
       ctx.font='700 15px "Noto Sans TC",sans-serif';
       ctx.fillStyle='#e3c47f';
       ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=quality<0.8?0:(6);
@@ -2639,6 +3025,36 @@ function drawWorld(){
 }
 
 /* ---------- 流程 ---------- */
+/* 遊玩中不要讓螢幕自己睡著：用手把/鍵盤玩、或盯著戰場閃彈時
+   手指不一定一直碰螢幕，系統閒置計時到了畫面就暗下來、甚至鎖屏，
+   整局直接中斷。戰鬥中請求 Wake Lock，暫停/結算就釋放；
+   不支援的瀏覽器或請求被拒（分頁不可見等）就照常玩、不跳錯誤 */
+let wakeLock=null,wakeLockPending=false;
+/* 舊瀏覽器的 lock.release() 不回 promise：直接 .catch 會丟 TypeError，
+   暫停流程被打斷（實測 pauseGame 出錯、焦點也沒移到暫停標題）。
+   先接住回傳值、是 promise 才掛 catch，釋放失敗也不要影響遊戲 */
+function safeReleaseWakeLock(lock){
+  if(!lock||!lock.release) return;
+  try{ const p=lock.release(); if(p&&p.catch) p.catch(()=>{}); }catch(e){}
+}
+function requestWakeLock(){
+  if(!navigator.wakeLock||wakeLock||wakeLockPending||state!=='playing') return;
+  wakeLockPending=true;
+  try{
+    navigator.wakeLock.request('screen').then(lock=>{
+      wakeLockPending=false;
+      /* 請求還沒回來玩家就先暫停/結算了：不要把螢幕鎖在暫停畫面 */
+      if(state!=='playing'){ safeReleaseWakeLock(lock); return; }
+      wakeLock=lock;
+      if(lock.addEventListener) lock.addEventListener('release',()=>{
+        if(wakeLock===lock) wakeLock=null; });
+    }).catch(()=>{ wakeLockPending=false; });
+  }catch(e){ wakeLockPending=false; }
+}
+function releaseWakeLock(){
+  const lock=wakeLock; wakeLock=null;
+  safeReleaseWakeLock(lock);
+}
 function showOverlay(which){
   els.menu.hidden=which!=='menu';
   els.pause.hidden=which!=='pause';
@@ -2654,7 +3070,7 @@ function showOverlay(which){
 }
 function startGame(){
   audio(); resetGame();
-  state='playing'; showOverlay(null);
+  state='playing'; showOverlay(null); requestWakeLock();
 }
 function pauseGame(){
   if(state!=='playing')return;
@@ -2665,7 +3081,7 @@ function pauseGame(){
   /* 戰鬥提示先收起來：暫停時 update 不跑、toastTimer 凍結，
      「第 X 波來襲」會一直掛在暫停卡片後面；繼續戰鬥再顯示回來 */
   els.toast.classList.remove('show');
-  state='paused'; showOverlay('pause');
+  state='paused'; showOverlay('pause'); releaseWakeLock();
   /* 焦點移到標題：螢幕閱讀器才會讀出「暫停中」，鍵盤 Tab 也從這裡接續；
      不直接聚焦按鈕，避免按住空白鍵射擊時放開按鍵誤觸繼續/重開 */
   $('pauseTitle').focus({preventScroll:true});
@@ -2677,12 +3093,13 @@ function resumeGame(){
      不清掉的話一回到戰場機炮就自己開火、不是玩家這一刻要射的 */
   clearInputs();
   if(toastTimer>0) els.toast.classList.add('show'); /* 暫停前還沒播完的提示繼續顯示 */
-  audio(); state='playing'; showOverlay(null);
+  audio(); state='playing'; showOverlay(null); requestWakeLock();
   /* 暫停期間到期的延遲第二聲現在補上（同一局才補） */
   const pendingSounds=pausedDelayedSounds; pausedDelayedSounds=[];
   for(const s of pendingSounds) if(s.gen===soundGen) s.fn();
 }
 function gameOver(){
+  releaseWakeLock();
   soundGen++; pausedDelayedSounds=[]; /* 結算後上一局的延遲音效不要再響（馬上重開也一樣） */
   pausedDrawn=false; /* 結束畫面背景跟戰場不同，減少動態靜止繪製也要先畫一次新的 */
   state='over';
@@ -2715,6 +3132,51 @@ $('pausebtn').addEventListener('click',()=>{
 });
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){ clearInputs(); if(state==='playing') pauseGame(); }
+  /* Wake Lock 在分頁隱藏時會被系統自動釋放；回來若還在戰鬥中
+     （例如沒觸發暫停的情況）重新請求，不要螢幕又自己睡著 */
+  else if(state==='playing') requestWakeLock();
+});
+/* pagehide 也要暫停＋清輸入：手機滑返回上一頁、切到別的 App 被系統
+   凍結進 bfcache 時，不一定會先送 blur/visibilitychange；不處理的話
+   從上一頁滑回來遊戲還停在 playing、按住的射擊/方向鍵紀錄也還在，
+   戰機一回來就自己開火往舊方向飛。回來時停在暫停畫面，玩家自己按繼續 */
+window.addEventListener('pagehide',()=>{
+  clearInputs(); if(state==='playing') pauseGame();
+});
+/* 同一個遊戲開兩個分頁時，最高分與靜音要跟著另一個分頁走：
+   原本只在載入時讀一次，另一邊破了紀錄/關了聲音，這邊選單還是舊值，
+   這邊再破紀錄存檔還可能把另一邊更高的分數蓋掉。storage 事件只在
+   其他分頁改動時觸發，套用時不要再寫回去、也不要跳取消靜音確認音 */
+window.addEventListener('storage',e=>{
+  if(e.key==='aircombat-best'){
+    const v=+e.newValue;
+    if(Number.isFinite(v)){
+      const nb=clamp(Math.floor(v),0,999999999);
+      if(nb>best){ best=nb; els.menubest.textContent=best;
+        if(state==='over') els.finalbest.textContent=best;
+        if(state==='playing') bestAtStart=Math.max(bestAtStart,best); }
+    }
+  }else if(e.key==='aircombat-muted'&&(e.newValue==='1'||e.newValue==='0')){
+    const m=e.newValue==='1';
+    if(m!==muted){ unmuteGen++; setMuted(m,false); }
+  }
+});
+/* GPU 重置/驅動當掉時 Canvas context 會遺失：不處理的話戰鬥照常進行、
+   畫面卻凍結或全黑，玩家看不到敵彈就被打爆。遺失時先暫停並講清楚，
+   preventDefault 讓瀏覽器之後送 contextrestored；恢復時強制重建漸層
+   與重畫（context 狀態已被重置，舊 transform/漸層不能假設還在） */
+canvas.addEventListener('contextlost',e=>{
+  e.preventDefault();
+  clearInputs();
+  const sub=$('pausesub');
+  if(sub) sub.textContent='畫面暫時中斷（顯示裝置重置），已自動暫停。等畫面回來後按空白鍵或 P 繼續戰鬥。';
+  if(state==='playing') pauseGame();
+  pausedDrawn=false;
+});
+canvas.addEventListener('contextrestored',()=>{
+  const sub=$('pausesub');
+  if(sub) sub.textContent='作戰暫停。按空白鍵或 P 繼續戰鬥。';
+  skyGrad=null; resize(); pausedDrawn=false;
 });
 els.menubest.textContent=best;
 updateHUD(); showOverlay('menu');
@@ -2724,6 +3186,7 @@ let lastT=performance.now();
 let workEma=0.008;
 function frame(now){
   requestAnimationFrame(frame);
+  pollGamepad(); /* 暫停/選單畫面 update 不跑，手把 Start 要在這裡讀 */
   const rawDt=(now-lastT)/1000; lastT=now;
   /* dt 夾在 0–0.05：上限避免切換分頁後跳躍；下限擋第一幀 rAF 時間戳
      比 script 載入時記的 lastT 還早（或系統時鐘微調）的負值，
@@ -2774,6 +3237,7 @@ function frame(now){
   }
 }
 requestAnimationFrame(frame);
+} /* ctx 存在才跑遊戲本體（見上方 Canvas 後備） */
 </script>
 </body>
 </html>
