@@ -11,6 +11,7 @@
     --cyan:#8fb4c7; --red:#b84a4a;
     --panel:rgba(7,17,34,.92); --panel-2:rgba(13,29,52,.94);
     --line:rgba(201,164,92,.62); --line-soft:rgba(201,164,92,.28);
+    --hud-bottom:78px; /* HUD 實際底部，resize 量測後由 JS 更新（提示避讓用） */
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%}
@@ -152,10 +153,11 @@
   .result div small{display:block;color:var(--gold);font-size:12px;letter-spacing:.24em}
   .result div b{font-family:ui-monospace,Consolas,monospace;font-size:30px;font-weight:600;color:#f0eadb;font-variant-numeric:tabular-nums}
   #toast{
-    /* 矮畫面（H=320）22% 只有 70px，提示中心壓在 HUD 面板（底部約 77px）
-       後面、波次與低血警告看不完整；中心至少在安全區下方 112px，
-       一般高度仍是原本的 22% 位置不變 */
-    position:fixed;left:50%;top:max(22%,calc(env(safe-area-inset-top,0px) + 112px));
+    /* 矮畫面（H=320）22% 只有 70px，提示中心壓在 HUD 面板後面、
+       波次與低血警告看不完整；中心至少在量到的 HUD 底部下方 34px
+       （桌面 HUD 底部約 77px 時跟原本的 112px 相同，瀏海推低或
+       放大字體讓 HUD 換行變高時也跟著避開），一般高度仍是 22% */
+    position:fixed;left:50%;top:max(22%,calc(var(--hud-bottom) + 34px));
     transform:translate(-50%,-50%);z-index:7;
     font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;
     font-size:clamp(20px,5vw,40px);font-weight:700;letter-spacing:.16em;color:#ead9ae;
@@ -316,6 +318,11 @@ function resize(){
   const nb=Math.max(hudEl?hudEl.getBoundingClientRect().bottom:0,
                     topEl?topEl.getBoundingClientRect().bottom:0);
   if(nb>0&&nb!==hudBottom){ hudBottom=nb; pausedDrawn=false; }
+  /* 提示（toast）的避讓位置在 CSS 裡，要把量到的 HUD 底部同步過去：
+     原本 CSS 只用安全區+112px 估，放大字體讓 HUD 換行變高時，
+     波次/低血提示還是壓在 HUD 面板後面（同第 234 輪浮字避讓） */
+  if(nb>0&&document.documentElement&&document.documentElement.style)
+    document.documentElement.style.setProperty('--hud-bottom',nb+'px');
   /* 畫布實際像素也要封頂：1920x1080 配 DPR 2 是 3840x2160、829 萬像素，
      每幀好幾層全屏漸層填色，自動畫質只減裝飾數量、減不了填色面積，
      裝置還是卡。總像素封頂約 420 萬（約 2560x1640），DPR 仍高於 1、
@@ -399,6 +406,22 @@ function resize(){
   flashGrad.addColorStop(1,'rgba(120,58,38,0)');
 }
 window.addEventListener('resize',resize); resize();
+/* 有些變化不會送 window resize，卻會改變 HUD 高度或畫布該用的解析度：
+   字體載入完成後 HUD 可能變高（浮字/提示避讓的量測就過期了）、
+   把視窗拖到不同 DPR 的螢幕上畫布會變糊或白畫太多像素。
+   這兩種情況主動重跑一次 resize 重新量測/重建，尺寸沒變時 resize
+   本來就只更新量測、不重建畫布，不會閃爍 */
+if(document.fonts&&document.fonts.ready&&document.fonts.ready.then)
+  document.fonts.ready.then(()=>resize());
+let dprMq=null;
+function watchDpr(){
+  if(!window.matchMedia) return;
+  dprMq=window.matchMedia('(resolution: '+(window.devicePixelRatio||1)+'dppx)');
+  const onDprChange=()=>{ resize(); watchDpr(); }; /* 換了 DPR 就重新訂閱新的解析度 */
+  if(dprMq.addEventListener) dprMq.addEventListener('change',onDprChange,{once:true});
+  else if(dprMq.addListener) dprMq.addListener(onDprChange); /* 舊 Safari */
+}
+watchDpr();
 
 /* ---------- 音效（Web Audio 合成，無外部音檔） ---------- */
 /* 安全儲存：某些瀏覽器/內嵌環境封鎖 localStorage 時不能讓整個遊戲掛掉 */
@@ -506,6 +529,7 @@ let best=Number.isFinite(storedBest)?clamp(Math.floor(storedBest),0,999999999):0
 let bestAtStart=best; /* 開局時的最高分：判斷這局有沒有破紀錄用 */
 let combo=0,comboTimer=0;      /* 連擊：3 秒內連續擊落有加成分數 */
 let time=0,shake=0,hurtFlash=0,toastTimer=0,hitMark=0;
+let hitMarkX=0,hitMarkY=0,hitMarkZ=0; /* 命中標記的實際命中點（世界座標）：飛彈/擋路敵機的命中不在準星上 */
 let bgTime=0; /* 背景裝飾動畫時鐘：減少動態時選單/結束畫面凍結，戰鬥中照常走 */
 const player={x:0,y:-0.15,vx:0,vy:0,roll:0,hp:100,invuln:0,
               fireCd:0,missileCd:0,missiles:6,regen:0,dead:0,denyCd:0};
@@ -1360,7 +1384,12 @@ function updateStep(dt){
        移動線段內插（同第 226 輪敵彈穿身判定） */
     if(prevZ>=0&&e.z<0){ /* 擦身而過：可能撞上（無敵中不算撞機，敵機直接突破，不要免費清掉一架） */
       const f=prevZ/Math.max(1,prevZ-e.z);
-      const hitDist=Math.hypot(lerp(prevX,e.x,f)-player.x,lerp(prevY,e.y,f)-player.y);
+      /* 玩家位置也要內插到穿過平面那一刻：原本拿這一幀結束時的位置比，
+         玩家正橫向閃躲時，穿過平面那一刻明明還在撞機半徑內，
+         幀結束已閃開就判成突破（反過來也會誤判撞機），跟畫面對不上
+         （同第 239 輪補給接取的道理） */
+      const hitDist=Math.hypot(lerp(prevX,e.x,f)-lerp(playerPrevX,player.x,f),
+                               lerp(prevY,e.y,f)-lerp(playerPrevY,player.y,f));
       /* 撞機半徑要跟機型大小走（同機炮 r+0.09、飛彈 r+0.10 的道理）：
          原本四種敵機全用 0.30，小一號的高速機（r=0.15）距離 0.29
          明明沒碰到也算撞上，大一號的裝甲（r=0.21）距離 0.32
@@ -1416,6 +1445,7 @@ function updateStep(dt){
     if(hitE){
       const e=hitE;
       e.hp--; e.flash=1; hitMark=e.hp<=0?1:0.7;
+      hitMarkX=hitX; hitMarkY=hitY; hitMarkZ=hitZ;
       explode(hitX,hitY,hitZ,false); /* 爆炸要在相遇深度，別在把子彈移走後才炸 */
       b.z=9999;
       if(e.hp<=0) killEnemy(e); else tone(520,.06,'square',.06,300);
@@ -1435,7 +1465,11 @@ function updateStep(dt){
     let dist=Math.hypot(b.x-player.x,b.y-player.y);
     if(prevZ>=0&&b.z<0){
       const f=prevZ/Math.max(1,prevZ-b.z);
-      dist=Math.hypot(lerp(prevX,b.x,f)-player.x,lerp(prevY,b.y,f)-player.y);
+      /* 玩家位置同樣內插到穿過平面那一刻（同第 241 輪撞機判定）：
+         原本拿幀結束位置比，玩家正閃躲時穿過平面那一刻明明在命中
+         半徑內，幀結束已閃開就只判擦彈、甚至白領擦彈分 */
+      dist=Math.hypot(lerp(prevX,b.x,f)-lerp(playerPrevX,player.x,f),
+                      lerp(prevY,b.y,f)-lerp(playerPrevY,player.y,f));
     }
     /* 子彈已經過了玩家平面（上一幀 z<0）就不要再判定命中：
        無敵中穿過去的子彈若在身後還能打人，無敵一結束就會被一顆
@@ -1505,6 +1539,7 @@ function updateStep(dt){
       /* 命中標記大小要分擊落/未擊落（同機炮）：飛彈打王牌剩 3 血時
          標記跟擊落一樣大，玩家會以為已經打掉、轉頭去打別架 */
       hitMark=hitE.hp<=0?1:0.7;
+      hitMarkX=hitX; hitMarkY=hitY; hitMarkZ=hitZ;
       explode(hitX,hitY,hitZ,true); sBoom(); /* 爆炸要在相遇深度，不要懸在敵機前方 */
       if(hitE.hp<=0) killEnemy(hitE);
     }
@@ -2232,13 +2267,19 @@ function drawWorld(){
     ctx.stroke();
     ctx.fillStyle='#f0eadb';
     ctx.beginPath(); ctx.arc(aim.x,aim.y,2.2,0,TAU); ctx.fill();
-    if(hitMark>0){ /* 命中標記：準星旁金色 X，擊落時更大 */
+    if(hitMark>0){ /* 命中標記：金色 X 落在實際命中點，擊落時更大 */
+      /* 原本固定畫在準星旁：飛彈打中畫面另一邊的目標、或機炮打中
+         擋路的敵機時，X 卻跳在準星上，像準星那架被打中、跟爆炸位置
+         對不上。改投影實際命中點（跟著震屏、同鎖定框），貼邊夾回畫面內 */
+      const hp2=project(hitMarkX,hitMarkY,hitMarkZ);
+      const mx=clamp(hp2.x+shakeX,24,Math.max(24,W-24));
+      const my=clamp(hp2.y+shakeY,24,Math.max(24,H-24));
       const r=10+(1-hitMark)*8;
       ctx.strokeStyle='rgba(227,196,127,'+hitMark+')'; ctx.lineWidth=3; ctx.lineCap='round';
       ctx.beginPath();
       for(const[dx,dy]of[[1,1],[1,-1],[-1,1],[-1,-1]]){
-        ctx.moveTo(aim.x+dx*7,aim.y+dy*7);
-        ctx.lineTo(aim.x+dx*(7+r),aim.y+dy*(7+r));
+        ctx.moveTo(mx+dx*7,my+dy*7);
+        ctx.lineTo(mx+dx*(7+r),my+dy*(7+r));
       }
       ctx.stroke();
     }
