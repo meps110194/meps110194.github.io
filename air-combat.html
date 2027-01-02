@@ -112,9 +112,10 @@
   .result div b{font-size:30px;font-variant-numeric:tabular-nums}
   #toast{
     position:fixed;left:50%;top:22%;transform:translate(-50%,-50%);z-index:7;
-    font-size:clamp(26px,5vw,42px);font-weight:900;letter-spacing:.1em;color:#fff;
+    font-size:clamp(20px,5vw,42px);font-weight:900;letter-spacing:.08em;color:#fff;
     text-shadow:0 0 18px var(--cyan),0 3px 0 rgba(0,0,0,.4);opacity:0;pointer-events:none;
-    transition:opacity .18s;text-align:center;white-space:nowrap;
+    transition:opacity .18s;text-align:center;line-height:1.35;
+    width:min(92vw,720px); /* 小螢幕自動換行，不要整行衝出畫面外 */
   }
   #toast.show{opacity:1}
   @media (max-width:640px){
@@ -591,9 +592,12 @@ function update(dt){
     const prevX=e.x;
     e.x=clamp(e.baseX+Math.sin(time*e.weave*2+e.phase)*e.weaveAmp,-1.3,1.3);
     e.y+=Math.sin(time*1.7+e.phase*2)*0.10*dt;
-    e.bank=lerp(e.bank,clamp((e.x-prevX)/Math.max(dt,0.001)*0.35,-0.8,0.8),0.12);
+    e.bank=lerp(e.bank,clamp((e.x-prevX)/Math.max(dt,0.001)*0.35,-0.8,0.8),
+      1-Math.pow(0.88,dt*60)); /* 依 dt 換算，120Hz 螢幕不會傾斜得比較快 */
     e.flash=Math.max(0,e.flash-dt*6);
     e.fireCd-=dt;
+    /* 開火前 0.3 秒蓄力閃光，給玩家閃躲的反應時間 */
+    e.charging=e.fireCd<=0.3&&e.z>120&&e.z<700&&!player.dead;
     if(e.fireCd<=0&&e.z>120&&e.z<700&&!player.dead){
       e.fireCd=rand(2.0,3.6)*Math.max(0.55,1-wave*0.045);
       const t=e.z/460;
@@ -617,8 +621,9 @@ function update(dt){
     for(const e of enemies){
       if(e.dead) continue;
       if(Math.abs(b.z-e.z)<46&&Math.hypot(b.x-e.x,b.y-e.y)<e.r+0.09){
-        b.z=9999; e.hp--; e.flash=1; hitMark=e.hp<=0?1:0.7;
-        explode(b.x,b.y,b.z,false);
+        e.hp--; e.flash=1; hitMark=e.hp<=0?1:0.7;
+        explode(b.x,b.y,e.z,false); /* 爆炸要在敵機深度，別在把子彈移走後才炸 */
+        b.z=9999;
         if(e.hp<=0) killEnemy(e); else tone(520,.06,'square',.06,300);
         break;
       }
@@ -628,9 +633,17 @@ function update(dt){
 
   /* 敵方子彈 */
   for(const b of ebullets){
+    const prevZ=b.z;
     b.x+=b.vx*dt; b.y+=b.vy*dt; b.z+=b.vz*dt;
-    if(b.z<16&&b.z>-30&&Math.hypot(b.x-player.x,b.y-player.y)<0.16){
+    const dist=Math.hypot(b.x-player.x,b.y-player.y);
+    if(b.z<16&&b.z>-30&&dist<0.16){
       b.z=-999; damagePlayer(rand(5,9));
+    }else if(prevZ>=0&&b.z<0&&!b.grazed&&dist<0.30&&!player.dead){
+      /* 擦彈：貼身閃過敵彈 +10，鼓勵大膽走位（每顆只算一次） */
+      b.grazed=true; score+=10;
+      floater(player.x,player.y+0.28,30,'擦彈 +10','#9be8ff');
+      tone(1180,.08,'sine',.06,1560);
+      updateHUD();
     }
   }
   ebullets=ebullets.filter(b=>b.z>-40);
@@ -680,7 +693,8 @@ function killEnemySilent(e){ e.dead=true; explode(e.x,e.y,20,true); sBoom(); }
 function updateFx(dt){
   for(const p of parts){
     p.life-=dt; p.x+=p.vx*dt; p.y+=p.vy*dt-0.25*dt; p.z+=p.vz*dt;
-    p.vx*=0.985; p.vy*=0.985;
+    const damp=Math.pow(0.985,dt*60); /* 依 dt 換算，高更新率螢幕粒子不會散得比較快 */
+    p.vx*=damp; p.vy*=damp;
   }
   parts=parts.filter(p=>p.life>0);
   for(const f of floaters){ f.life-=dt; f.y+=dt*0.22; }
@@ -805,6 +819,15 @@ function drawEnemy(e){
   ctx.fillStyle='#141c2a';
   ctx.beginPath(); ctx.ellipse(-0.30*s,0.30*s,0.09*s,0.13*s,0,0,TAU); ctx.fill();
   ctx.beginPath(); ctx.ellipse( 0.30*s,0.30*s,0.09*s,0.13*s,0,0,TAU); ctx.fill();
+  if(e.charging){ /* 蓄力閃光：機頭兩側亮起紅光並快速脈動 */
+    const pulse=0.55+0.45*Math.sin(time*34);
+    ctx.fillStyle='rgba(255,70,90,'+(0.85*pulse)+')';
+    ctx.shadowColor='#ff465a'; ctx.shadowBlur=16*pulse;
+    for(const dir of[-1,1]){
+      ctx.beginPath(); ctx.ellipse(dir*0.30*s,0.30*s,0.055*s,0.085*s,0,0,TAU); ctx.fill();
+    }
+    ctx.shadowBlur=0;
+  }
   if(e.flash>0){
     ctx.globalAlpha=e.flash*0.75;
     poly([[0,-0.72*s],[0.20*s,-0.28*s],[0.23*s,0.32*s],[0.12*s,0.56*s],
