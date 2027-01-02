@@ -389,12 +389,14 @@ function resetGame(){
   Object.assign(player,{x:0,y:-0.15,vx:0,vy:0,roll:0,hp:100,invuln:0,
     fireCd:0,missileCd:0,missiles:MAXMISSILE,regen:0,dead:0,denyCd:0});
   enemies=[];bullets=[];ebullets=[];missiles=[];parts=[];pickups=[];floaters=[];
+  cannonSide=1;
   startWave(1);
   updateHUD();
 }
 function startWave(n){
   wave=n; waveState='fight';
-  spawnLeft=4+n*2; spawnTimer=0.6;
+  /* 每波數量在 30 架封頂：不然第 30 波要打 64 架，一波拖太久；之後難度靠射速與機型比例 */
+  spawnLeft=Math.min(30,4+n*2); spawnTimer=0.6;
   toast('第 '+n+' 波敵機來襲！');
   updateHUD();
 }
@@ -512,12 +514,15 @@ window.addEventListener('blur',()=>{ clearInputs(); if(state==='playing') pauseG
 
 /* ---------- 戰鬥 ---------- */
 function aimPoint(){
+  /* 觸控拖曳時準星跟著手指（往上偏 70px 不被手指擋住，跟戰機跟隨的偏移一致），手機也能瞄準 */
+  if(touchMove) return {x:touchMove.x,y:touchMove.y-70};
   if(mouse.active&&time-mouse.lastMove<6) return {x:mouse.x,y:mouse.y};
   const p=playerScreen(); return {x:p.x,y:p.y-H*0.16};
 }
+let cannonSide=1; /* 機炮左右交替要用自己的計數：看 bullets.length 的話子彈一被移除就會連續同一邊射 */
 function fireCannon(){
   const aim=aimPoint(), target=unproject(aim.x,aim.y,620);
-  const side=(bullets.length%2?1:-1)*0.14;
+  const side=cannonSide*0.14; cannonSide*=-1;
   const bx=player.x+side, by=player.y-0.02, bz=10;
   const t=620/950;
   bullets.push({x:bx,y:by,z:bz,
@@ -555,8 +560,15 @@ function fireMissile(){
 }
 function damagePlayer(dmg){
   if(player.invuln>0||player.dead||state!=='playing') return;
+  const prevHp=player.hp;
   player.hp-=dmg; player.invuln=0.55; hurtFlash=1; shake=Math.min(14,shake+7);
   sHit(); updateHUD();
+  /* HP 剛跌破 30 時警告一次（只看紅邊容易忽略）；治療回 30 以上後再跌破會再警告 */
+  if(prevHp>30&&player.hp<=30&&player.hp>0){
+    toast('⚠ 機體嚴重受損！');
+    tone(220,.16,'square',.10,165);
+    setTimeout(()=>tone(220,.16,'square',.10,165),180);
+  }
   if(player.hp<=0){
     player.hp=0; player.dead=1.6;
     explode(player.x,player.y,20,true); sBoom(); shake=18;
@@ -1011,11 +1023,11 @@ function drawWorld(){
   ctx.save();
   if(shake>0&&!REDUCED) ctx.translate(rand(-shake,shake),rand(-shake,shake));
   drawSky();
-  /* 遠到近排序繪製，營造深度 */
-  const sortedClouds=[...clouds].sort((a,b)=>b.z-a.z);
-  for(const c of sortedClouds) if(c.z>500) drawCloud(c);
-  const sortedEnemies=[...enemies].sort((a,b)=>b.z-a.z);
-  for(const e of sortedEnemies) drawEnemy(e);
+  /* 遠到近排序繪製，營造深度；原地排序就好，不要每幀複製兩份新陣列增加垃圾回收 */
+  clouds.sort((a,b)=>b.z-a.z);
+  for(const c of clouds) if(c.z>500) drawCloud(c);
+  enemies.sort((a,b)=>b.z-a.z);
+  for(const e of enemies) drawEnemy(e);
   for(const p of pickups) drawPickup(p);
   for(const b of bullets) drawTracer(b,'rgba(255,224,120,.95)',3.2);
   for(const b of ebullets) drawTracer(b,'rgba(255,93,108,.95)',3.6);
@@ -1048,7 +1060,7 @@ function drawWorld(){
       ctx.beginPath(); ctx.arc(pr.x,pr.y,r,0,TAU); ctx.fill();
     }
   }
-  for(const c of sortedClouds) if(c.z<=500) drawCloud(c);
+  for(const c of clouds) if(c.z<=500) drawCloud(c);
   /* 速度線 */
   if(state==='playing'&&!REDUCED){
     ctx.strokeStyle='rgba(220,242,255,.28)'; ctx.lineWidth=2;
