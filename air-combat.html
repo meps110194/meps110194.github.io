@@ -152,7 +152,11 @@
   .result div small{display:block;color:var(--gold);font-size:12px;letter-spacing:.24em}
   .result div b{font-family:ui-monospace,Consolas,monospace;font-size:30px;font-weight:600;color:#f0eadb;font-variant-numeric:tabular-nums}
   #toast{
-    position:fixed;left:50%;top:22%;transform:translate(-50%,-50%);z-index:7;
+    /* 矮畫面（H=320）22% 只有 70px，提示中心壓在 HUD 面板（底部約 77px）
+       後面、波次與低血警告看不完整；中心至少在安全區下方 112px，
+       一般高度仍是原本的 22% 位置不變 */
+    position:fixed;left:50%;top:max(22%,calc(env(safe-area-inset-top,0px) + 112px));
+    transform:translate(-50%,-50%);z-index:7;
     font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;
     font-size:clamp(20px,5vw,40px);font-weight:700;letter-spacing:.16em;color:#ead9ae;
     text-shadow:0 2px 0 rgba(0,0,0,.75),0 0 22px rgba(201,164,92,.28);opacity:0;pointer-events:none;
@@ -299,11 +303,19 @@ const rand=(a,b)=>a+Math.random()*(b-a);
 const TAU=Math.PI*2;
 
 let W=0,H=0,DPR=1,skyGrad=null,seaGrad=null,wingGrad=null,bodyGrad=null,canopyGrad=null,sunGrad=null,reflectGrad=null,vignetteGrad=null,flareGrad=null,flameGrad=null,flameCoreGrad=null,missileFlameGrad=null,hurtGrad=null,flashGrad=null;
+let hudBottom=78; /* HUD 實際底部（resize 時量測）：瀏海機直放時安全區把 HUD 推到 y≈112，
+                     浮字/血條/連擊字寫死避開 78–92px 還是會壓在 HUD 面板後面 */
 let quality=1; /* 自動畫質：幀率低時減少雲瓣/粒子/速度線，守住流暢（封面感升級） */
 let qualityHold=0; /* 降畫質後先穩住幾秒再准升回：邊界裝置高畫質卡、低畫質順，
                       不穩住的話畫質會每秒來回跳，雲瓣/粒子數量跟著閃爍 */
 function resize(){
   const nw=window.innerWidth,nh=window.innerHeight;
+  /* 先量 HUD 底部再判斷要不要重建：尺寸沒變但字體載入/安全區改變時，
+     HUD 高度可能變了，浮字避讓要跟著更新（量測只在 resize 時做，不每幀讀版面） */
+  const hudEl=document.querySelector('.hud'),topEl=document.querySelector('.topbtns');
+  const nb=Math.max(hudEl?hudEl.getBoundingClientRect().bottom:0,
+                    topEl?topEl.getBoundingClientRect().bottom:0);
+  if(nb>0&&nb!==hudBottom){ hudBottom=nb; pausedDrawn=false; }
   /* 畫布實際像素也要封頂：1920x1080 配 DPR 2 是 3840x2160、829 萬像素，
      每幀好幾層全屏漸層填色，自動畫質只減裝飾數量、減不了填色面積，
      裝置還是卡。總像素封頂約 420 萬（約 2560x1640），DPR 仍高於 1、
@@ -487,8 +499,10 @@ els.mutebtn.addEventListener('click',()=>{ setMuted(!muted); if(!muted) audio();
 const FOCAL=520;               /* 透視焦距：z 越大越遠、越小 */
 let state='menu';              /* menu | playing | paused | over */
 let score=0,kills=0,wave=1;
-/* 最高分存檔若損壞（非數字/負數）要歸零，不要讓選單顯示 NaN、破紀錄判斷也失效 */
-let best=Math.max(0,Math.floor(+store.get('aircombat-best'))||0);
+/* 最高分存檔若損壞（非數字/負數）要歸零，不要讓選單顯示 NaN、破紀錄判斷也失效；
+   超大值（1e999 會變 Infinity）也要擋：選單顯示 Infinity、永遠破不了紀錄 */
+const storedBest=+store.get('aircombat-best');
+let best=Number.isFinite(storedBest)?clamp(Math.floor(storedBest),0,999999999):0;
 let bestAtStart=best; /* 開局時的最高分：判斷這局有沒有破紀錄用 */
 let combo=0,comboTimer=0;      /* 連擊：3 秒內連續擊落有加成分數 */
 let time=0,shake=0,hurtFlash=0,toastTimer=0,hitMark=0;
@@ -632,8 +646,9 @@ function spawnEnemy(){
   }
   const phase=rand(0,TAU), weaveAmp=rand(0.20,0.42);
   const weave=rand(0.35,0.8)+wv*0.03; /* 蛇行頻率跟速度一樣第 12 波封頂，不要晃到瞄不準 */
+  const sz=rand(1050,1250);
   enemies.push({
-    x:sx, y:sy, z:rand(1050,1250),
+    x:sx, y:sy, z:sz, prevX:sx, prevY:sy, prevZ:sz, /* 上一幀位置：機炮相遇判定用，見子彈更新 */
     /* 蛇行中心要反推：update 第一幀用 baseX+sin(time*weave*2+phase)*amp 算 x，
        若 baseX 直接等於出生 x，敵機一出生就橫跳最多 0.42，
        剛才挑好的不重疊位置也跟著跑掉 */
@@ -819,7 +834,11 @@ canvas.addEventListener('touchstart',e=>{
   for(const t of e.changedTouches)
     canvasTouches.set(t.identifier,{x:t.clientX,y:t.clientY});
   if(!touchMove){ const t=e.changedTouches[0];
-    touchMove={id:t.identifier,x:t.clientX,y:t.clientY}; }
+    touchMove={id:t.identifier,x:t.clientX,y:t.clientY};
+    /* 瞄準位置要在事件當下就記，不要等下一幀 aimPoint 才記：
+       快速拖曳又放開（同一幀內 touchstart→move→end）時 aimPoint 還沒跑過，
+       lastTouchAim 沒記到，準星直接跳回戰機正前方（同第 148 輪要修的問題） */
+    lastTouchAim={x:t.clientX,y:t.clientY-70,t:time}; }
   audio();
   e.preventDefault();
 },{passive:false});
@@ -827,7 +846,8 @@ canvas.addEventListener('touchmove',e=>{
   for(const t of e.changedTouches){
     const rec=canvasTouches.get(t.identifier);
     if(rec){ rec.x=t.clientX; rec.y=t.clientY; }
-    if(touchMove&&t.identifier===touchMove.id){ touchMove.x=t.clientX; touchMove.y=t.clientY; }
+    if(touchMove&&t.identifier===touchMove.id){ touchMove.x=t.clientX; touchMove.y=t.clientY;
+      lastTouchAim={x:t.clientX,y:t.clientY-70,t:time}; }
   }
   e.preventDefault();
 },{passive:false});
@@ -835,6 +855,9 @@ const endTouch=e=>{
   for(const t of e.changedTouches){
     canvasTouches.delete(t.identifier);
     if(touchMove&&t.identifier===touchMove.id){
+      /* 放開當下把最後位置記下來（同 touchstart）：快速拖放可能整段
+         都在同一幀內發生，aimPoint 還沒機會記，準星就會跳走 */
+      lastTouchAim={x:t.clientX,y:t.clientY-70,t:time};
       /* 拖曳的手指放開了，但畫布上還有另一指按著就接手拖曳，不要突然失去控制 */
       const next=canvasTouches.entries().next();
       touchMove=next.done?null:{id:next.value[0],x:next.value[1].x,y:next.value[1].y};
@@ -1139,6 +1162,7 @@ function updateStep(dt){
   if(mouse.down) mouse.lastMove=time;
 
   /* 玩家移動：鍵盤優先，其次滑鼠跟隨、觸控拖曳 */
+  const playerPrevX=player.x,playerPrevY=player.y; /* 補給穿過接取平面那一刻的位置內插用 */
   let ax=0,ay=0;
   if(keys['arrowleft']||keys['a'])ax-=1;
   if(keys['arrowright']||keys['d'])ax+=1;
@@ -1197,12 +1221,17 @@ function updateStep(dt){
     if((player.x<=-1.2&&player.vx<0)||(player.x>=1.2&&player.vx>0)) player.vx=0;
     if((player.y<=-0.9&&player.vy<0)||(player.y>=1.0&&player.vy>0)) player.vy=0;
   }
-  player.roll=lerp(player.roll,clamp(-player.vx*0.42,-0.95,0.95),1-Math.pow(0.0005,dt));
+  /* 側傾方向要跟移動方向一致：玩家是後方視角，往右飛要向右壓機翼
+     （畫面順時針、roll 為正）；原本取負號，往右飛反而向左傾，
+     像戰機在往反方向轉彎（選單搖晃的 roll 方向本來就是對的） */
+  player.roll=lerp(player.roll,clamp(player.vx*0.42,-0.95,0.95),1-Math.pow(0.0005,dt));
   player.invuln=Math.max(0,player.invuln-dt);
   player.fireCd-=dt; player.missileCd-=dt; player.denyCd-=dt;
   /* 飛彈滿格時補充計時要歸零：不然計時停在 3.9 秒，吃補給補滿後一射出去，
      0.1 秒就又補回一枚，等於白賺一枚、補充節奏也亂掉 */
   if(player.missiles>=MAXMISSILE) player.regen=0;
+  else if(player.dead){ /* 墜落中不要再補充飛彈：機炮/飛彈/移動/接補給全停了，
+     HUD 飛彈格卻在墜落動畫中自己多一枚，跟已經失控墜落的畫面對不上 */ }
   else{
     player.regen+=dt;
     if(player.regen>=4){ player.regen=0;
@@ -1273,8 +1302,10 @@ function updateStep(dt){
     if(e.dead) continue;
     e.age=(e.age||0)+dt;
     const wasFar=e.z>=700; /* 這一幀開始時還在射程外 */
+    const prevY=e.y,prevZ=e.z;
     e.z-=e.speed*dt;
     const prevX=e.x;
+    e.prevX=prevX; e.prevY=prevY; e.prevZ=prevZ; /* 記住這一幀移動線段，機炮相遇判定用 */
     e.x=clamp(e.baseX+Math.sin(time*e.weave*2+e.phase)*e.weaveAmp,-1.3,1.3);
     /* 上下漂移要夾在出生帶（-0.55–0.95）內：原本只累加不夾，
        出生在 y=0.95 的敵機一秒就漂到 1.007、超出玩家能飛的上限 1.0，
@@ -1313,13 +1344,23 @@ function updateStep(dt){
          兩側進氣口一起閃、子彈卻從機身正中央冒出來，王牌兩發也只偏
          ±0.07、跟畫面上進氣口的 ±0.15 對不上。進氣口世界偏移依機型
          大小換算（畫面偏移 0.30s 反推），一般敵機左右交替射、
-         蓄力只亮下一發那一側；王牌兩側同時射、兩側一起亮 */
-      const gunOff=0.13*(e.r/0.17);
+         蓄力只亮下一發那一側；王牌兩側同時射、兩側一起亮。
+         換算要帶畫面比例：進氣口畫面偏移 0.30s（s=min(W,H)*0.30*p.s）
+         除以投影橫向倍率 W*0.42*p.s，世界偏移是 0.214*min(W,H)/W；
+         原本寫死 0.13 只在約 1000x600 對得上，直放手機進氣口在
+         ±0.214、子彈卻從 ±0.13 冒出，閃光在外側、出膛在內側 */
+      const gunOff=0.214*Math.min(W,H)/Math.max(1,W)*(e.r/0.17);
       if(e.type==='ace'){ shoot(e.x-gunOff); shoot(e.x+gunOff); }
       else{ shoot(e.x+(e.gunSide||1)*gunOff); e.gunSide=-(e.gunSide||1); }
     }
-    if(e.z<14){ /* 擦身而過：可能撞上（無敵中不算撞機，敵機直接突破，不要免費清掉一架） */
-      const hitDist=Math.hypot(e.x-player.x,e.y-player.y);
+    /* 撞機/突破要在敵機穿過玩家平面（z=0）那一刻判定，不要 z<14 就先判：
+       原本敵機還在玩家前方 14 的距離就結算，玩家最後一刻閃開也照樣撞上、
+       原本閃過了又移動到敵機正前方卻已經先判突破、穿身而過沒事，
+       跟畫面上真正擦身而過的瞬間對不上。穿過平面時的位置用這一幀
+       移動線段內插（同第 226 輪敵彈穿身判定） */
+    if(prevZ>=0&&e.z<0){ /* 擦身而過：可能撞上（無敵中不算撞機，敵機直接突破，不要免費清掉一架） */
+      const f=prevZ/Math.max(1,prevZ-e.z);
+      const hitDist=Math.hypot(lerp(prevX,e.x,f)-player.x,lerp(prevY,e.y,f)-player.y);
       /* 撞機半徑要跟機型大小走（同機炮 r+0.09、飛彈 r+0.10 的道理）：
          原本四種敵機全用 0.30，小一號的高速機（r=0.15）距離 0.29
          明明沒碰到也算撞上，大一號的裝甲（r=0.21）距離 0.32
@@ -1348,32 +1389,34 @@ function updateStep(dt){
   for(const b of bullets){
     const prevX=b.x,prevY=b.y,prevZ=b.z;
     b.x+=b.vx*dt; b.y+=b.vy*dt; b.z+=b.vz*dt;
-    /* 同一顆子彈同時碰到兩架敵機時要打深度最接近子彈的那架：
+    /* 同一顆子彈同時碰到兩架敵機時要打先遇到的那架：
        繪圖把 enemies 依遠到近排序，照陣列順序找第一架命中的話，
        子彈會穿過前面的敵機、打到後面那架，看起來像前面那架打不中。
-       判定要用這一幀飛過的線段、不能只看終點：貼臉敵機在 z=20、
+       判定要用這一幀雙方移動的線段、不能只看終點：貼臉敵機在 z=20、
        準星正對時，子彈一幀就從 z=10 飛到 25.8，橫向也衝過頭，
-       終點離敵機 0.385、超過命中半徑，明明穿過敵機卻沒打中 */
-    let hitE=null,hitDz=46,hitCrossZ=Infinity,hitX=b.x,hitY=b.y;
+       終點離敵機 0.385、超過命中半徑，明明穿過敵機卻沒打中。
+       也不能用「深度差 46 內就算命中」：子彈還離敵機 44 深、
+       曳光頭根本還沒碰到，敵機就先閃光爆炸，看起來像隔空打中。
+       改看子彈與敵機深度相遇的那一刻（雙方都在動，用相對深度內插），
+       相遇點橫向距離在命中半徑內才算打中 */
+    let hitE=null,hitF=Infinity,hitX=b.x,hitY=b.y,hitZ=b.z;
     for(const e of enemies){
       if(e.dead||e.passed) continue;
-      if(prevZ<=e.z&&b.z>=e.z){
-        const f=(e.z-prevZ)/Math.max(1,b.z-prevZ);
-        const hx=lerp(prevX,b.x,f),hy=lerp(prevY,b.y,f);
-        if(e.z<hitCrossZ&&Math.hypot(hx-e.x,hy-e.y)<e.r+0.09){
-          hitE=e; hitCrossZ=e.z; hitDz=0; hitX=hx; hitY=hy;
-        }
-      }else if(hitCrossZ===Infinity){
-        const dz=Math.abs(b.z-e.z);
-        if(dz<hitDz&&Math.hypot(b.x-e.x,b.y-e.y)<e.r+0.09){
-          hitE=e; hitDz=dz; hitX=b.x; hitY=b.y;
-        }
+      const gapPrev=prevZ-(e.prevZ??e.z), gapNow=b.z-e.z;
+      if(gapPrev>0||gapNow<0) continue; /* 這一幀還沒相遇、或上一幀就已經錯過 */
+      const denom=gapNow-gapPrev;
+      const f=denom>0?-gapPrev/denom:0;
+      if(f>=hitF) continue; /* 只認先遇到的那架 */
+      const hx=lerp(prevX,b.x,f),hy=lerp(prevY,b.y,f);
+      const ex=lerp(e.prevX??e.x,e.x,f),ey=lerp(e.prevY??e.y,e.y,f);
+      if(Math.hypot(hx-ex,hy-ey)<e.r+0.09){
+        hitE=e; hitF=f; hitX=hx; hitY=hy; hitZ=lerp(e.prevZ??e.z,e.z,f);
       }
     }
     if(hitE){
       const e=hitE;
       e.hp--; e.flash=1; hitMark=e.hp<=0?1:0.7;
-      explode(hitX,hitY,e.z,false); /* 爆炸要在敵機深度，別在把子彈移走後才炸 */
+      explode(hitX,hitY,hitZ,false); /* 爆炸要在相遇深度，別在把子彈移走後才炸 */
       b.z=9999;
       if(e.hp<=0) killEnemy(e); else tone(520,.06,'square',.06,300);
     }
@@ -1382,9 +1425,18 @@ function updateStep(dt){
 
   /* 敵方子彈 */
   for(const b of ebullets){
-    const prevZ=b.z;
+    const prevX=b.x,prevY=b.y,prevZ=b.z;
     b.x+=b.vx*dt; b.y+=b.vy*dt; b.z+=b.vz*dt;
-    const dist=Math.hypot(b.x-player.x,b.y-player.y);
+    /* 命中/擦彈要看子彈穿過玩家平面（z=0）那一刻的位置，不能只看這一幀終點：
+       橫向速度大的敵彈一幀從平面左邊跳到右邊，線段明明穿過玩家中心，
+       終點距離卻已超過命中半徑，只判擦彈甚至什麼都不判，像子彈穿身而過沒事；
+       反過來穿過平面時在旁邊、之後才移動到中心正後方的，也不該補打。
+       還沒穿過平面時維持原本 z<16 的近身判定 */
+    let dist=Math.hypot(b.x-player.x,b.y-player.y);
+    if(prevZ>=0&&b.z<0){
+      const f=prevZ/Math.max(1,prevZ-b.z);
+      dist=Math.hypot(lerp(prevX,b.x,f)-player.x,lerp(prevY,b.y,f)-player.y);
+    }
     /* 子彈已經過了玩家平面（上一幀 z<0）就不要再判定命中：
        無敵中穿過去的子彈若在身後還能打人，無敵一結束就會被一顆
        明明已經飛過去的子彈打中，看起來像憑空扣血。grazed 同理：
@@ -1425,26 +1477,40 @@ function updateStep(dt){
       m.vy=lerp(m.vy,dy/dist*2.6,1-Math.pow(0.002,dt));
       m.vz=lerp(m.vz,clamp(dz*2.2,300,900),1-Math.pow(0.01,dt));
     }
-    /* 近炸引信不只認鎖定目標：另一架敵機剛好擋在飛彈路上時，
-       飛彈應該撞上它爆炸，不要穿過去繼續追後面的目標、看起來像穿模 */
-    let hitE=null,hitDz=52;
+    if(!(t&&!t.dead)) m.vz=Math.min(900,m.vz+dt*700);
+    const prevX=m.x,prevY=m.y,prevZ=m.z;
+    m.x+=m.vx*dt; m.y+=m.vy*dt; m.z+=m.vz*dt;
+    /* 命中要看飛彈與敵機深度相遇的那一刻（同第 235 輪機炮）：
+       原本移動前用「深度差 52 內」近炸判定，飛彈還離敵機 50 深、
+       彈體根本還沒碰到就先爆炸，爆炸點懸在敵機前方；
+       敵機在那段距離橫向閃開也照樣被炸到。改用雙方這一幀的
+       移動線段內插相遇點，相遇時橫向在半徑內才算打中。
+       不只認鎖定目標：另一架敵機擋在路上照樣撞上，不要穿過去 */
+    let hitE=null,hitF=Infinity,hitX=m.x,hitY=m.y,hitZ=m.z;
     for(const e of enemies){
       if(e.dead||e.passed) continue;
-      const dz=Math.abs(m.z-e.z);
-      if(dz<hitDz&&Math.hypot(m.x-e.x,m.y-e.y)<e.r+0.10){ hitE=e; hitDz=dz; }
+      const gapPrev=prevZ-(e.prevZ??e.z), gapNow=m.z-e.z;
+      if(gapPrev>0||gapNow<0) continue; /* 這一幀還沒相遇、或上一幀就已錯過 */
+      const denom=gapNow-gapPrev;
+      const f=denom>0?-gapPrev/denom:0;
+      if(f>=hitF) continue; /* 只認先遇到的那架 */
+      const hx=lerp(prevX,m.x,f),hy=lerp(prevY,m.y,f);
+      const ex=lerp(e.prevX??e.x,e.x,f),ey=lerp(e.prevY??e.y,e.y,f);
+      if(Math.hypot(hx-ex,hy-ey)<e.r+0.10){
+        hitE=e; hitF=f; hitX=hx; hitY=hy; hitZ=lerp(e.prevZ??e.z,e.z,f);
+      }
     }
     if(hitE){
       m.life=0; m.hit=true; hitE.hp-=5; hitE.flash=1;
       /* 命中標記大小要分擊落/未擊落（同機炮）：飛彈打王牌剩 3 血時
          標記跟擊落一樣大，玩家會以為已經打掉、轉頭去打別架 */
       hitMark=hitE.hp<=0?1:0.7;
-      explode(m.x,m.y,m.z,true); sBoom();
+      explode(hitX,hitY,hitZ,true); sBoom(); /* 爆炸要在相遇深度，不要懸在敵機前方 */
       if(hitE.hp<=0) killEnemy(hitE);
-    }else if(!(t&&!t.dead)) m.vz=Math.min(900,m.vz+dt*700);
-    /* 已經爆炸的飛彈不要再往前飛、也不要再噴尾煙：原本命中後照樣移動
-       並補噴尾煙，爆炸點後面還拖出一小截煙，像飛彈穿過去還在飛 */
+    }
+    /* 已經爆炸的飛彈不要再噴尾煙：爆炸點後面還拖出一小截煙，
+       像飛彈穿過去還在飛 */
     if(!hitE){
-    m.x+=m.vx*dt; m.y+=m.vy*dt; m.z+=m.vz*dt;
     /* 尾煙計時要把多等的時間扣回來（同第 147 輪機炮射速）：直接重設 0.03 的話，
        20fps 時每幀只噴 1 顆、密度掉四成，尾煙斷斷續續；補噴的顆粒沿飛行路徑
        往回散開，不要全疊在同一個點。積欠太多（卡頓後）最多補 4 顆就歸零，
@@ -1472,7 +1538,7 @@ function updateStep(dt){
 
   /* 補給 */
   for(const p of pickups){
-    const prevZ=p.z;
+    const prevX=p.x,prevY=p.y,prevZ=p.z;
     p.z-=150*dt; p.phase+=dt*3;
     /* 近距離磁吸：補給飛到近處（z<170）又差一點點（距離<0.62）時輕輕往戰機靠，
        不然 0.34 的接取半徑一錯過就直接飛過去、完全沒機會修正；遠處不吸，不會自動送上門 */
@@ -1483,9 +1549,18 @@ function updateStep(dt){
         p.x+=dx*pull; p.y+=dy*pull;
       }
     }
-    /* 已經飛過玩家平面（上一幀 z<0）的補給不要再接：原本 z 到 -30 才移除，
-       玩家在補給飛過去之後才移動到那個位置，也會隔空把身後的補給吃掉 */
-    if(prevZ>=0&&p.z<20&&Math.hypot(p.x-player.x,p.y-player.y)<0.34&&!player.dead){
+    /* 接取要看補給穿過接取平面（z=20）那一刻的距離，不要只看這一幀終點：
+       玩家正橫向移動時，穿過平面那一刻明明在 0.34 半徑內、幀終點已移出
+       半徑外，補給就這樣擦身錯過（同第 226 輪敵彈穿身判定）。
+       已經飛過玩家平面（上一幀 z<0）的補給不要再接：玩家在補給飛過去
+       之後才移動到那個位置，也會隔空把身後的補給吃掉 */
+    let collectDist=Math.hypot(p.x-player.x,p.y-player.y);
+    if(prevZ>=20&&p.z<20){
+      const f=(prevZ-20)/Math.max(1,prevZ-p.z);
+      collectDist=Math.hypot(lerp(prevX,p.x,f)-lerp(playerPrevX,player.x,f),
+                             lerp(prevY,p.y,f)-lerp(playerPrevY,player.y,f));
+    }
+    if(prevZ>=0&&p.z<20&&collectDist<0.34&&!player.dead){
       p.z=-999; sPickup();
       /* 已經滿了就不要白吃：改給 +50 分 */
       if(p.kind==='missile'&&player.missiles>=MAXMISSILE){ score+=50;
@@ -1797,7 +1872,8 @@ function drawEnemy(e){
        整條會衝出畫面右邊或上方（實測 x 到 1137、y 到 -168），
        玩家看不到裝甲/王牌還剩多少血；夾回畫面內、避開上方 HUD */
     const bx=clamp(p.x-bw/2,4,Math.max(4,W-bw-4));
-    const by=clamp(p.y-s*0.92,78,Math.max(78,H-12));
+    const barTop=Math.max(78,hudBottom+6); /* 瀏海機 HUD 底部到 112，寫死 78 血條會壓在面板後面 */
+    const by=clamp(p.y-s*0.92,barTop,Math.max(barTop,H-12));
     ctx.globalAlpha=fade;
     ctx.fillStyle='rgba(0,0,0,.45)';
     ctx.fillRect(bx,by,bw,5);
@@ -1905,6 +1981,13 @@ function drawPlayer(){
 function drawTracer(b,color,glow,width){
   const p1=project(b.x,b.y,b.z);
   const p2=project(b.x-b.vx*0.045,b.y-b.vy*0.045,b.z-b.vz*0.045);
+  /* 曳光尾巴長度要封頂：近距離匯聚到畫面另一邊時子彈橫向速度極大
+     （實測 vx=-187），尾巴往回推 0.045 秒就是 8 個世界單位，
+     投影後整條曳光橫跨好幾個畫面寬、像一道光牆掃過戰場。
+     螢幕長度封頂在短邊的 30%，一般子彈/敵彈的曳光長度不變 */
+  const tdx=p2.x-p1.x,tdy=p2.y-p1.y,tlen=Math.hypot(tdx,tdy);
+  const tmax=Math.min(W,H)*0.30;
+  if(tlen>tmax){ p2.x=p1.x+tdx/tlen*tmax; p2.y=p1.y+tdy/tlen*tmax; }
   /* 彈頭飛出畫面邊緣、尾巴還在畫面內時不要整條消失：原本只看彈頭位置，
      橫向速度大的曳光一出界就「啪」不見，明明尾巴還橫在戰場上。
      彈頭與尾巴都出界（同方向超過邊界）才跳過繪製省效能 */
@@ -2011,10 +2094,15 @@ function drawParticle(p){
       }
     }
 }
+let shakeX=0,shakeY=0; /* 這一幀震屏平移量：鎖定框在世界座標系外畫，要自己補上才跟得上敵機 */
 function drawWorld(){
   ctx.save();
   /* 暫停時 update 不跑、shake 不會衰減，若照樣震，暫停卡片後面的畫面會一直抖個不停 */
-  if(shake>0&&!REDUCED&&state!=='paused') ctx.translate(rand(-shake,shake),rand(-shake,shake));
+  shakeX=shakeY=0;
+  if(shake>0&&!REDUCED&&state!=='paused'){
+    shakeX=rand(-shake,shake); shakeY=rand(-shake,shake);
+    ctx.translate(shakeX,shakeY);
+  }
   drawSky();
   /* 遠到近排序繪製，營造深度；原地排序就好，不要每幀複製兩份新陣列增加垃圾回收。
      雲與敵機要合併依深度畫：原本雲分遠（z>500）近兩批，z=450 的雲
@@ -2088,9 +2176,11 @@ function drawWorld(){
     if(f.halfRaw===undefined) f.halfRaw=ctx.measureText(f.text).width/2+8;
     const half=Math.min(W/2,f.halfRaw);
     p.x=clamp(p.x,half,Math.max(half,W-half));
-    /* 上方要避開整排 HUD（桌面約到 y=77）：原本夾 64px，
-       貼近上方的浮字中心在 64、字高一半約 15px，上半截壓在 HUD 面板後面 */
-    p.y=clamp(p.y,92,Math.max(92,H-96));
+    /* 上方要避開整排 HUD（桌面約到 y=77、瀏海機直放約到 112）：原本夾 64px，
+       貼近上方的浮字中心在 64、字高一半約 15px，上半截壓在 HUD 面板後面；
+       避讓距離跟著量測到的 HUD 底部走，不要寫死 */
+    const floatTop=Math.max(92,hudBottom+16);
+    p.y=clamp(p.y,floatTop,Math.max(floatTop,H-96));
     ctx.globalAlpha=clamp(f.life,0,1);
     ctx.fillStyle=f.color;
     ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=quality<0.8?0:(6);
@@ -2115,8 +2205,11 @@ function drawWorld(){
          邊界），遠處目標的框半徑只有約 41px，整框會落在畫面外完全看不到，
          玩家不知道飛彈鎖了誰。夾到邊緣當方向指示，目標進畫面後回到正中央 */
       const fx=clamp(p.x,28,Math.max(28,W-28)), fy=clamp(p.y,28,Math.max(28,H-28));
+      /* 鎖定框要跟著震屏一起平移：敵機畫在震屏平移過的世界裡，鎖定框卻在
+         restore 之後用未平移的投影座標畫，受擊/擊落震屏最強的幾幀，
+         紅框會跟敵機錯開最多 18px，像鎖錯架。準星是玩家輸入、不跟著震 */
       /* 減少動態時鎖定框不要旋轉：菱形框一直轉對怕暈的人一樣不友善，改穩定顯示 */
-      ctx.save(); ctx.translate(fx,fy); ctx.rotate(REDUCED?0:time*1.6);
+      ctx.save(); ctx.translate(fx+shakeX,fy+shakeY); ctx.rotate(REDUCED?0:time*1.6);
       /* 鎖定框跟著敵機出生淡入（同第 174 輪機身與血條）：敵機還在霧裡
          沒浮現，紅框先完整跳出來，看起來像框住一架不存在的飛機 */
       ctx.globalAlpha=clamp((target.age||0)/0.35,0,1);
@@ -2156,7 +2249,8 @@ function drawWorld(){
          下方放不下就改放準星上方，上方也要避開 HUD（92px） */
       let cy=aim.y+48;
       if(cy>H-92) cy=aim.y-48;
-      cy=clamp(cy,92,Math.max(92,H-92));
+      const comboTop=Math.max(92,hudBottom+16); /* 同浮字：瀏海機 HUD 較低，連擊字不要壓在面板後面 */
+      cy=clamp(cy,comboTop,Math.max(comboTop,H-92));
       ctx.font='700 15px "Noto Sans TC",sans-serif';
       ctx.fillStyle='#e3c47f';
       ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=quality<0.8?0:(6);
@@ -2223,6 +2317,7 @@ function resumeGame(){
 }
 function gameOver(){
   soundGen++; /* 結算後上一局的延遲音效不要再響（馬上重開也一樣） */
+  pausedDrawn=false; /* 結束畫面背景跟戰場不同，減少動態靜止繪製也要先畫一次新的 */
   state='over';
   /* 清掉戰場殘留：不然敵機、子彈會凍結在結束畫面背景（粒子保留，爆炸餘燼慢慢散） */
   enemies=[];bullets=[];ebullets=[];missiles=[];pickups=[];floaters=[];
@@ -2271,7 +2366,13 @@ function frame(now){
      幀間隔天生 33ms，裝置明明很順也會被誤判成卡、畫質永遠降在低檔；
      反過來高更新率螢幕幀間隔短，也不代表繪圖不吃力 */
   const workStart=performance.now();
-  if(state==='paused'){
+  /* 減少動態的選單/結束畫面也是靜止的（背景時鐘凍結、雲不漂、戰機固定），
+     粒子與受擊暈影散完後畫面每一幀都一模一樣，同暫停畫面只畫一次就好，
+     不要開著選單也每秒重畫 60 次整張夕陽雲海白耗電。
+     換尺寸重建畫布、減少動態設定改變、結算進結束畫面時會清掉 pausedDrawn 重畫 */
+  const staticFrame=state==='paused'||(REDUCED&&
+    (state==='menu'||state==='over')&&!parts.length&&!floaters.length&&hurtFlash<=0);
+  if(staticFrame){
     /* 暫停時 update 不跑、time 凍結，畫面每一幀都一模一樣：
        畫過一次就好，不要每秒重畫 60 次整張戰場白耗電與效能
        （換尺寸重建畫布、減少動態設定改變時會把 pausedDrawn 清掉重畫） */
