@@ -1518,6 +1518,12 @@
     display:grid;place-items:center;background:#e33b47;color:#fff;border:4px solid #fff;
     font-size:22px;font-weight:1000;box-shadow:0 4px 0 rgba(23,58,107,.35)}
   .kart-item .kcount[hidden]{display:none}
+  /* 第142輪：道具箱重生倒數圈——吃掉後道具格外圈慢慢填滿，填滿下一排道具箱就來 */
+  .kart-item .krespawn{position:absolute;inset:-9px;border-radius:32px;pointer-events:none;opacity:0;
+    background:conic-gradient(from -90deg,#ffb400 var(--respawn,0deg),rgba(23,58,107,.16) 0deg);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;padding:7px;transition:opacity .2s}
+  .kart-item.respawning .krespawn{opacity:1}
   .kart-item.ready{border-color:#ffb400;animation:kartpulse .55s ease-in-out infinite alternate}
   @keyframes kartpulse{from{transform:scale(1)}to{transform:scale(1.07)}}
   .kart-speed{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 112px);z-index:7;
@@ -1817,6 +1823,44 @@
   @media (prefers-reduced-motion:reduce){
     #tutorialArrow{animation:none!important}
   }
+  /* 第139輪：簡化小地圖——右上只看賽道形狀、自己紅點、對手彩點 */
+  .kart-minimap{position:fixed;right:max(16px,env(safe-area-inset-right));
+    top:calc(max(14px,env(safe-area-inset-top)) + 150px);z-index:7;pointer-events:none;
+    width:118px;padding:7px 8px 6px;text-align:center;color:#173a6b;
+    background:rgba(255,255,255,.92);border:4px solid #173a6b;border-radius:22px;
+    box-shadow:0 6px 0 rgba(23,58,107,.32)}
+  .kart-minimap small{display:block;font-size:14px;font-weight:1000;letter-spacing:.16em;line-height:1.15}
+  .kart-minimap canvas{display:block;width:100%;height:auto;margin-top:3px;border-radius:16px;
+    background:linear-gradient(180deg,#a8e063,#63c74d)}
+  .kart-minimap .you{color:#e33b47}
+  /* 第141輪：愛心快沒了大提示——只剩 1 顆才跳出，並告訴玩家去哪補 */
+  .kart-hearts.low{border-color:#e33b47;background:#fff1f2;animation:kartheartlow .5s ease-in-out infinite alternate}
+  @keyframes kartheartlow{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.14)}}
+  .kart-heart-alert{position:fixed;left:max(16px,env(safe-area-inset-left));
+    top:calc(max(14px,env(safe-area-inset-top)) + 118px);z-index:8;pointer-events:none;
+    display:flex;align-items:center;gap:12px;max-width:min(340px,calc(100vw - 32px));
+    padding:10px 18px 11px 13px;border-radius:26px;background:rgba(255,241,242,.97);
+    border:5px solid #e33b47;color:#173a6b;box-shadow:0 7px 0 rgba(23,58,107,.32);
+    opacity:0;visibility:hidden;transform:translateY(-8px) scale(.94);
+    transition:opacity .16s,transform .16s,visibility .16s}
+  .kart-heart-alert.show{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+  .kart-heart-alert .heart-icon{font-size:58px;line-height:1;color:#e33b47;
+    filter:drop-shadow(0 4px 0 rgba(23,58,107,.25));animation:kartheartbeat .55s ease-in-out infinite alternate}
+  @keyframes kartheartbeat{from{transform:scale(1)}to{transform:scale(1.16)}}
+  .kart-heart-alert b{display:block;font-size:27px;line-height:1.1;font-weight:1000;white-space:nowrap}
+  .kart-heart-alert small{display:block;margin-top:4px;font-size:17px;line-height:1.3;font-weight:1000;color:#b42335}
+  @media (max-width:640px){
+    .kart-minimap{right:max(10px,env(safe-area-inset-right));width:90px;padding:5px 6px 4px;border-width:3px;border-radius:18px;
+      top:calc(max(14px,env(safe-area-inset-top)) + 124px)}
+    .kart-minimap small{font-size:12px}
+    .kart-heart-alert{left:max(10px,env(safe-area-inset-left));top:calc(max(14px,env(safe-area-inset-top)) + 94px);
+      gap:9px;padding:8px 14px 9px 10px;border-width:4px;border-radius:22px}
+    .kart-heart-alert .heart-icon{font-size:44px}
+    .kart-heart-alert b{font-size:22px}.kart-heart-alert small{font-size:15px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .kart-hearts.low,.kart-heart-alert .heart-icon{animation:none!important}
+  }
 </style>
 </head>
 <body class="hud-clean">
@@ -1844,7 +1888,9 @@
   <div class="kart-hearts" id="kartHearts">♥♥♥</div>
   <div class="kart-weather" id="kartWeather" aria-label="目前天氣">☀️ 晴天</div>
   <div class="kart-lap"><b id="kartLap">第 1 圈</b><small id="kartDist">0 m</small></div>
-  <div class="kart-item" id="kartItem"><span class="kcount" id="kartItemCount" hidden>×1</span><div><div class="kicon" id="kartItemIcon">？</div><small id="kartItemName">吃道具箱</small></div></div>
+  <div class="kart-minimap" aria-label="簡化小地圖，紅點是你，彩色點是對手"><small>小地圖 <span class="you">● 你</span></small><canvas id="kartMiniMap" width="132" height="118" aria-hidden="true"></canvas></div>
+  <div class="kart-heart-alert" id="kartHeartAlert" aria-hidden="true"><span class="heart-icon">♥</span><span><b id="kartHeartTitle">愛心快沒了！</b><small id="kartHeartSub">找愛心補充</small></span></div>
+  <div class="kart-item" id="kartItem"><span class="krespawn" aria-hidden="true"></span><span class="kcount" id="kartItemCount" hidden>×1</span><div><div class="kicon" id="kartItemIcon">？</div><small id="kartItemName">吃道具箱</small></div></div>
   <div class="kart-speed"><span id="kartSpeed">0</span> km/h</div>
   <div class="kart-turn-guide" id="kartTurnGuide" aria-hidden="true"><span class="turn-arrow" id="kartTurnArrow">⬅</span><span><b id="kartTurnTitle">左轉</b><small id="kartTurnSub">前方左彎，跟著箭頭轉</small></span></div>
   <div class="kart-catchup" id="kartCatchup" aria-hidden="true">⭐ 追趕加速中</div>
@@ -2682,7 +2728,7 @@ const G = {
   forecastClassicOffset:Math.floor(Math.random()*3), // 第91輪：下一局經典賽段起點
   best:Number(localStorage.getItem("neon-racer-best")||0),
   sound:true,
-  kartItem:null,kartBoxes:[],kartBoxT:1.6,bananas:[],shells:[],starT:0,mushroomT:0,
+  kartItem:null,kartBoxes:[],kartBoxT:1.6,kartBoxRespawnT:0,kartBoxRespawnTotal:0,bananas:[],shells:[],starT:0,mushroomT:0,
   kartDriftCharge:0,kartDriftDir:0,kartDriftBoostT:0,kartItemUses:0,kartBoxesGot:0,kartItemCount:0, // 第132輪道具剩餘次數
   coinRouteSeq:0,coinRoutes:{},coinRoutesDone:0,coinRouteCoins:0, // 第130輪金幣路線
   bananaHazardT:9,playerSpinT:0,bananaSlips:0,bananaDodges:0, // 第131輪香蕉皮警告／打滑
@@ -6839,7 +6885,7 @@ function startRace(){
     trackTemp:G.forecastTrackTemp,trackTempStart:G.forecastTrackTemp,
     trackTempPeak:G.forecastTrackTemp,trackTempWarnLevel:0, // 第110輪：照預告路面溫度開局
     teammate:null,teamPointsRecorded:false,teamPointsResult:null,teamHudCache:"",
-    kartItem:null,kartBoxes:[],kartBoxT:1.6,bananas:[],shells:[],starT:0,mushroomT:0,kartDriftCharge:0,kartDriftDir:0,kartDriftBoostT:0,kartItemUses:0,kartBoxesGot:0,kartItemCount:0,
+    kartItem:null,kartBoxes:[],kartBoxT:1.6,kartBoxRespawnT:0,kartBoxRespawnTotal:0,bananas:[],shells:[],starT:0,mushroomT:0,kartDriftCharge:0,kartDriftDir:0,kartDriftBoostT:0,kartItemUses:0,kartBoxesGot:0,kartItemCount:0,
     coinRouteSeq:0,coinRoutes:{},coinRoutesDone:0,coinRouteCoins:0,
     bananaHazardT:rand(9,14),playerSpinT:0,bananaSlips:0,bananaDodges:0,
     curvePlanned:false,kartItemCardId:null,kartItemCardT:0,
@@ -7127,7 +7173,7 @@ function updateQualifying(){
     sectorLap:1,sectorIndex:0,sectorStartDist:0,sectorStartT:0,nextSectorAt:500,sectorLast:[null,null,null],
     ghostRec:[],ghostRecT:0,ghostIdx:0,replayBuf:[],replayRecT:0,speedSamples:[],speedSampleT:0,
     invincible:Math.max(G.invincible,1.2),qualiHudCache:""});
-  G.lastRankSeen=G.rank; G.rankPopT=0; // 第129輪：排位定名次不跳超車提示
+  G.lastRankSeen=G.rank; G.rankPopT=0; G.kartMiniMapCache=""; // 第129／139輪：排位定名次不跳提示；小地圖重畫
   beginGhostChallenge(); // 第105輪：正賽距離歸零，幽靈挑戰重新對齊
   if(G.qualiGrid===1) startLeadDefense();
   toast("排位完成 "+formatLapTime(G.qualiTime)+
@@ -8634,14 +8680,20 @@ function updateKartItems(dt){
   if(G.starT>0) G.invincible=Math.max(G.invincible,0.25);
   // 道具箱：成排出現，一眼看到就開過去吃
   G.kartBoxT-=dt;
+  // 第142輪：重生倒數——吃掉後開始倒數，圈填滿時下一排道具箱出現
+  if(G.kartBoxRespawnT>0) G.kartBoxRespawnT=Math.max(0,G.kartBoxRespawnT-dt);
   if(G.kartBoxT<=0){
     G.kartBoxT=rand(5.5,8.5);
+    G.kartBoxRespawnT=0; G.kartBoxRespawnTotal=0;
     for(const lane of LANES) G.kartBoxes.push({x:lane,z:1,taken:false});
   }
   for(const box of G.kartBoxes){
     box.z-=(G.speed/3.6)*dt/95;
     if(!box.taken && box.z>0.01 && box.z<0.085 && Math.abs(box.x-G.playerX)<0.34){
       box.taken=true;
+      // 第142輪：記下下一排還要等多久，道具格倒數圈照這個時間填滿
+      G.kartBoxRespawnTotal=Math.max(0.1,G.kartBoxT);
+      G.kartBoxRespawnT=G.kartBoxRespawnTotal;
       if(!G.kartItem) giveKartItem();
       else if(G.kartItem!=="star" && (G.kartItemCount||1)<3){ // 第132輪：同格補次數，最多 3 次
         G.kartItemCount=(G.kartItemCount||1)+1; G.kartBoxesGot++;
@@ -8651,7 +8703,7 @@ function updateKartItems(dt){
       else { award(80); toast("道具箱 +80 分（道具格已滿）",1200); beep(990,.1,"sine",.1,1480); }
     }
   }
-  G.kartBoxes=G.kartBoxes.filter(b=>!b.taken&&b.z>-0.05);
+  G.kartBoxes=G.kartBoxes.filter(b=>b.z>-0.08); // 第142輪：吃掉的箱子留半透明影子＋倒數圈一下
   // 第131輪：偶爾前方出現對手丟的香蕉皮，警告牌會先提醒
   G.bananaHazardT=(G.bananaHazardT??9)-dt;
   if(G.bananaHazardT<=0){
@@ -8688,7 +8740,7 @@ function updateKartItems(dt){
     }else if(!b.hit){
       const victim=G.traffic.find(c=>!c.passed && Math.abs(c.z-b.z)<0.045 && Math.abs(c.x-b.x)<0.34);
       if(victim){
-        b.hit=true; victim.speed=Math.max(30,victim.speed*0.42); victim.spinT=1.4;
+        b.hit=true; victim.speed=Math.max(30,victim.speed*0.42); victim.spinT=1.4; victim.spinTotal=1.4; // 第143輪
         award(120); toast("🍌 香蕉皮滑倒對手！+120",1500); beep(740,.14,"square",.11,420);
       }
     }
@@ -8702,7 +8754,7 @@ function updateKartItems(dt){
     if(target){
       sh.x+=(target.x-sh.x)*Math.min(1,dt*7);
       if(Math.abs(target.z-sh.z)<0.045 && Math.abs(target.x-sh.x)<0.36){
-        sh.dead=true; target.speed=Math.max(28,target.speed*0.38); target.spinT=1.6;
+        sh.dead=true; target.speed=Math.max(28,target.speed*0.38); target.spinT=1.6; target.spinTotal=1.6; // 第143輪
         award(180); toast("🚀 飛彈命中！對手打滑了 +180",1600);
         beep(220,.22,"sawtooth",.13,90);
         if(settings.shake) G.shake=Math.max(G.shake,0.35);
@@ -8710,7 +8762,7 @@ function updateKartItems(dt){
     }
   }
   G.shells=G.shells.filter(sh=>!sh.dead&&sh.z<1.25);
-  for(const c of G.traffic) if(c.spinT>0){ c.spinT-=dt; c.x+=Math.sin(G.t*18+c.z*20)*dt*0.55; }
+  for(const c of G.traffic) if(c.spinT>0){ c.spinT=Math.max(0,c.spinT-dt); c.x+=Math.sin(G.t*18+c.z*20)*dt*0.55; } // 第143輪
 }
 /* 第126輪：落後幫助——持續落後才啟動追趕加速，並出現金色捷徑門，追得上但不會白送名次 */
 function catchupEligible(){
@@ -8810,11 +8862,97 @@ function finishInfo(){
   }
   return null;
 }
+/* 第139輪：簡化小地圖——只畫賽道形狀、自己紅點、對手彩點，不放距離或文字資訊 */
+function kartMiniMapPoint(progress,w,h){
+  const a=(((progress%1)+1)%1)*Math.PI*2-Math.PI/2;
+  const rx=w*(0.34+0.045*Math.sin(a*3+1.1));
+  const ry=h*(0.37+0.035*Math.cos(a*2));
+  return {x:w/2+Math.cos(a)*rx,y:h/2+Math.sin(a)*ry};
+}
+function kartMiniMapDots(){
+  const lap=1500, playerProgress=((G.dist%lap)+lap)%lap/lap;
+  const dots=[];
+  for(let num=1;num<=7;num++){
+    const active=(G.traffic||[]).find(c=>c.rival===num && Number.isFinite(c.z));
+    let rel;
+    if(active && active.z>-0.1 && active.z<1.45 && !active.passed) rel=Math.max(12,active.z*95);
+    else rel=(G.rank-num)*110+((num*37)%50-25);
+    dots.push({num,color:(RIVAL_COLORS[num]||["#1976ff"])[0],
+      progress:playerProgress+rel/lap,you:false});
+  }
+  dots.push({num:0,color:"#e33b47",progress:playerProgress,you:true});
+  return dots;
+}
+function renderKartMiniMap(){
+  const cv=document.getElementById("kartMiniMap");
+  if(!cv || !cv.getContext || G.raceMode==="duo") return null;
+  const dots=kartMiniMapDots();
+  const key=[Math.floor(G.dist/10),G.rank,
+    dots.map(d=>Math.round(d.progress*200)).join(",")].join("|");
+  if(key===G.kartMiniMapCache) return dots;
+  G.kartMiniMapCache=key;
+  const c=cv.getContext("2d"),w=cv.width,h=cv.height;
+  c.clearRect(0,0,w,h);
+  const trace=()=>{
+    c.beginPath();
+    for(let i=0;i<=72;i++){
+      const p=kartMiniMapPoint(i/72,w,h);
+      if(i===0) c.moveTo(p.x,p.y); else c.lineTo(p.x,p.y);
+    }
+    c.closePath();
+  };
+  c.lineCap="round"; c.lineJoin="round";
+  trace(); c.strokeStyle="#173a6b"; c.lineWidth=17; c.stroke();
+  trace(); c.strokeStyle="#ffffff"; c.lineWidth=13; c.stroke();
+  trace(); c.strokeStyle="#5b6675"; c.lineWidth=9; c.stroke();
+  trace(); c.setLineDash([5,6]); c.strokeStyle="rgba(255,255,255,.92)"; c.lineWidth=2; c.stroke(); c.setLineDash([]);
+  const start=kartMiniMapPoint(0,w,h);
+  c.save(); c.translate(start.x,start.y); c.rotate(0.12);
+  for(let i=0;i<4;i++){ c.fillStyle=i%2?"#173a6b":"#fff"; c.fillRect(-8+i*4,-5,4,10); }
+  c.restore();
+  for(const d of dots){
+    const p=kartMiniMapPoint(d.progress,w,h);
+    c.beginPath(); c.arc(p.x,p.y,d.you?8:5.5,0,Math.PI*2);
+    c.fillStyle=d.color; c.fill();
+    c.lineWidth=d.you?4:2.5; c.strokeStyle="#fff"; c.stroke();
+    if(d.you){ c.beginPath(); c.arc(p.x,p.y,10.5,0,Math.PI*2);
+      c.lineWidth=2; c.strokeStyle="#173a6b"; c.stroke(); }
+  }
+  return dots;
+}
+/* 第141輪：只剩 1 顆愛心時，指出最近的補充方式（維修站或里程愛心） */
+function heartRefillInfo(){
+  if(G.mode!=="playing" || G.raceMode==="duo" || isPractice() || G.hearts>1) return null;
+  const heartIn=Math.max(0,(G.nextHeartAt||3000)-G.dist);
+  const pitAt=G.pit?G.pit.at:(G.nextPitAt||4000);
+  const pitIn=Math.max(0,pitAt-G.dist);
+  if(G.pit) return {title:"愛心快沒了！",sub:"靠右進維修站，選全套維修補愛心 ♥"};
+  if(pitIn<heartIn) return {title:"愛心快沒了！",
+    sub:"前方 "+Math.ceil(pitIn).toLocaleString()+"m 維修站，靠右補愛心 ♥"};
+  return {title:"愛心快沒了！",
+    sub:"再跑 "+Math.ceil(heartIn).toLocaleString()+"m，愛心 +1 ♥"};
+}
 function syncKartHud(){
   const r=document.getElementById("kartRank"); if(!r) return;
   r.textContent=G.rank;
-  document.getElementById("kartHearts").textContent=isPractice()?"∞♥":
+  const heartsEl=document.getElementById("kartHearts");
+  heartsEl.textContent=isPractice()?"∞♥":
     "♥".repeat(Math.max(0,G.hearts))+"♡".repeat(3-Math.max(0,G.hearts));
+  const heartInfo=heartRefillInfo(); // 第141輪：低愛心大提示
+  heartsEl.classList.toggle("low",!!heartInfo);
+  const heartAlert=document.getElementById("kartHeartAlert");
+  if(heartAlert){
+    heartAlert.classList.toggle("show",!!heartInfo);
+    heartAlert.setAttribute("aria-hidden",heartInfo?"false":"true");
+    if(heartInfo){
+      const txt=heartInfo.title+"|"+heartInfo.sub;
+      if(heartAlert.dataset.text!==txt){ heartAlert.dataset.text=txt;
+        document.getElementById("kartHeartTitle").textContent=heartInfo.title;
+        document.getElementById("kartHeartSub").textContent=heartInfo.sub;
+      }
+    }else heartAlert.dataset.text="";
+  }
+  renderKartMiniMap(); // 第139輪：右上簡化小地圖
   const lapEl=document.getElementById("kartLap");
   lapEl.textContent=isLaps()?("第 "+Math.min(G.lap,3)+" / 3 圈")
     :isCentennial()?"紀念賽 3000m":isTimeAttack()?(Math.ceil(G.timeLeft)+" 秒")
@@ -8832,7 +8970,15 @@ function syncKartHud(){
   const item=G.kartItem?KART_ITEMS[G.kartItem]:null;
   const itemCount=item?clamp(Math.floor(Number(G.kartItemCount)||1),1,3):0; // 第132輪
   document.getElementById("kartItemIcon").textContent=item?item.icon:"？";
-  document.getElementById("kartItemName").textContent=item?item.name:"吃道具箱";
+  // 第142輪：沒道具時直接寫還剩幾秒，圈＋數字都看得懂
+  const respawnLeft=Math.max(0,G.kartBoxRespawnT||0);
+  document.getElementById("kartItemName").textContent=item?item.name:
+    (respawnLeft>0.05?"道具箱 "+Math.ceil(respawnLeft)+" 秒":"吃道具箱");
+  const itemBoxEl=document.getElementById("kartItem");
+  const respawnFrac=(G.kartBoxRespawnTotal>0&&respawnLeft>0)
+    ?clamp(1-respawnLeft/G.kartBoxRespawnTotal,0,1):0;
+  itemBoxEl.classList.toggle("respawning",respawnLeft>0.05);
+  itemBoxEl.style.setProperty("--respawn",(respawnFrac*360).toFixed(1)+"deg");
   const countEl=document.getElementById("kartItemCount");
   if(countEl){ countEl.hidden=!item; countEl.textContent="×"+itemCount; }
   document.getElementById("kartItem").classList.toggle("ready",!!item);
@@ -10594,27 +10740,42 @@ function draw(){
     }
     ctx.restore();
   }
-  /* 第20輪：加速帶（藍色箭頭貼路面，脈動提示；用過變淡） */
+  /* 第20／140輪：加速帶大箭頭地面標誌——橘黃大箭頭＋「加速」，踩到就衝 */
   for(const pad of G.boostPads){
-    const zFar=Math.min(1,pad.z+0.085);
-    const nl=project(pad.x-0.34,pad.z), nr=project(pad.x+0.34,pad.z);
-    const fl=project(pad.x-0.34,zFar), fr=project(pad.x+0.34,zFar);
-    const pulse=lowQ?0.75:0.62+0.30*Math.sin(G.t*7);
+    const zFar=Math.min(1,pad.z+0.135);
+    const nl=project(pad.x-0.43,pad.z), nr=project(pad.x+0.43,pad.z);
+    const fl=project(pad.x-0.43,zFar), fr=project(pad.x+0.43,zFar);
+    const pulse=lowQ?0.88:0.78+0.20*Math.sin(G.t*8);
     ctx.save();
-    ctx.globalAlpha=(pad.used?0.25:pulse)*clamp(pad.z/0.04+0.35,0,1);
-    ctx.fillStyle="#0b5fd7";
+    ctx.globalAlpha=(pad.used?0.32:pulse)*clamp(pad.z/0.04+0.35,0,1);
+    ctx.fillStyle=pad.used?"#27a83e":"#ff8a00";
     quad(nl.x,nl.y, nr.x,nr.y, fr.x,fr.y, fl.x,fl.y);
-    ctx.strokeStyle="#8fb0cc"; ctx.lineWidth=Math.max(1.5,4*nl.s);
+    ctx.strokeStyle="#ffffff"; ctx.lineWidth=Math.max(2,7*nl.s); ctx.lineJoin="round";
+    ctx.beginPath(); ctx.moveTo(nl.x,nl.y); ctx.lineTo(fl.x,fl.y);
+    ctx.lineTo(fr.x,fr.y); ctx.lineTo(nr.x,nr.y); ctx.stroke();
+    ctx.strokeStyle="#173a6b"; ctx.lineWidth=Math.max(1.5,3*nl.s);
     ctx.beginPath(); ctx.moveTo(nl.x,nl.y); ctx.lineTo(fl.x,fl.y);
     ctx.moveTo(nr.x,nr.y); ctx.lineTo(fr.x,fr.y); ctx.stroke();
-    ctx.fillStyle="#dff6ff";
-    for(let i=0;i<3;i++){
-      const cz=pad.z+0.014+i*0.026, c=project(pad.x,cz);
-      const aw=Math.max(3,(nr.x-nl.x)*0.30*(1-i*0.16)), ah=Math.max(3,(nl.y-fl.y)*0.20);
+    const flow=lowQ?0:(G.t*0.55)%1; // 箭頭往前流動，一眼知道往前衝
+    for(let i=0;i<4;i++){
+      const cz=pad.z+0.018+((i+flow)%4)*0.030, c=project(pad.x,cz);
+      const near=project(pad.x-0.43,cz), far=project(pad.x+0.43,cz);
+      const aw=Math.max(5,(far.x-near.x)*0.36), ah=Math.max(5,(nl.y-fl.y)*0.24);
       ctx.beginPath();
       ctx.moveTo(c.x-aw,c.y); ctx.lineTo(c.x,c.y-ah); ctx.lineTo(c.x+aw,c.y);
-      ctx.lineTo(c.x+aw*0.55,c.y); ctx.lineTo(c.x,c.y-ah*0.45); ctx.lineTo(c.x-aw*0.55,c.y);
-      ctx.closePath(); ctx.fill();
+      ctx.lineTo(c.x+aw*0.52,c.y); ctx.lineTo(c.x,c.y-ah*0.42); ctx.lineTo(c.x-aw*0.52,c.y);
+      ctx.closePath();
+      ctx.fillStyle=i%2?"#fff7cf":"#ffffff"; ctx.fill();
+      ctx.strokeStyle="#173a6b"; ctx.lineWidth=Math.max(1,2.5*c.s); ctx.stroke();
+    }
+    if(nl.s>0.16){
+      const label=pad.used?"衝啊！":"⬆ 加速";
+      const c=project(pad.x,pad.z+0.018);
+      ctx.font="1000 "+Math.max(15,44*c.s)+"px sans-serif";
+      ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.lineJoin="round";
+      ctx.strokeStyle="#173a6b"; ctx.lineWidth=Math.max(3,8*c.s);
+      ctx.strokeText(label,c.x,c.y);
+      ctx.fillStyle="#ffffff"; ctx.fillText(label,c.x,c.y);
     }
     ctx.restore();
   }
@@ -10652,7 +10813,7 @@ function draw(){
     }
     ctx.restore();
   }
-  /* 第84／85輪：圈線／終點線／排位線——黑白格線＋金色牌 */
+  /* 第84／85／144輪：圈線／終點線／排位線——黑白格線＋棋盤格大門＋彩旗 */
   if((isLaps() && !G.lapsFinished) || qualiActive()){
     const boundary=qualiActive()?1500:G.lap*LAP_LENGTH, remain=boundary-G.dist;
     if(remain<=95 && remain>-12){
@@ -10672,17 +10833,58 @@ function draw(){
       }
       ctx.strokeStyle="#c9a227"; ctx.lineWidth=Math.max(1.5,4*nl.s);
       ctx.beginPath(); ctx.moveTo(nl.x,nl.y); ctx.lineTo(nr.x,nr.y); ctx.stroke();
-      if(nl.s>0.06){
-        const label=qualiActive()?"QUALIFYING 排位線":(G.lap>=LAP_TOTAL?"FINISH 終點":"LAP "+(G.lap+1)+" 第"+(G.lap+1)+"圈");
-        ctx.font="900 "+Math.max(12,34*nl.s)+"px sans-serif";
-        const tw=ctx.measureText(label).width+24*nl.s+12, th=Math.max(22,48*nl.s);
-        const cx=(nl.x+nr.x)/2, cy=Math.min(fl.y,fr.y)-th*0.85;
-        ctx.fillStyle="rgba(5,13,28,.94)";
-        roundRect(cx-tw/2,cy-th/2,tw,th,Math.max(3,8*nl.s)); ctx.fill();
-        ctx.strokeStyle="#c9a227"; ctx.lineWidth=Math.max(1,2.4*nl.s);
-        roundRect(cx-tw/2,cy-th/2,tw,th,Math.max(3,8*nl.s)); ctx.stroke();
-        ctx.fillStyle="#e0c476"; ctx.textAlign="center"; ctx.textBaseline="middle";
-        ctx.fillText(label,cx,cy);
+      if(nl.s>0.04){ // 第144輪：棋盤格大門＋彩旗——兩根柱子、黑白格橫樑、三角彩旗，衝線一眼看清
+        const isFinish=!qualiActive()&&G.lap>=LAP_TOTAL;
+        const label=qualiActive()?"🏁 排位線":(isFinish?"🏁 終點 FINISH":"🏁 第"+(G.lap+1)+"圈");
+        const pl=project(-1.14,z), pr=project(1.14,z);
+        const postW=clamp(26*nl.s,3,30);
+        const gateH=clamp(H*0.44*nl.s,26,H*0.52);
+        const beamY=Math.min(pl.y,pr.y)-gateH;
+        const beamH=clamp(44*nl.s,10,52);
+        // 柱子（紅白條紋）
+        for(const post of [pl,pr]){
+          const stripes=lowQ?4:7;
+          for(let i=0;i<stripes;i++){
+            ctx.fillStyle=i%2?"#ffffff":"#e33b47";
+            const y0=post.y-gateH*i/stripes, y1=post.y-gateH*(i+1)/stripes;
+            ctx.fillRect(post.x-postW/2,y1,postW,y0-y1+1);
+          }
+          ctx.strokeStyle="#173a6b"; ctx.lineWidth=Math.max(1,2*nl.s);
+          ctx.strokeRect(post.x-postW/2,post.y-gateH,postW,gateH);
+          ctx.fillStyle="#ffb400"; // 柱頂金球
+          ctx.beginPath(); ctx.arc(post.x,post.y-gateH-postW*0.32,postW*0.42,0,Math.PI*2); ctx.fill();
+          ctx.stroke();
+        }
+        // 黑白棋盤格橫樑（兩排）
+        const beamX0=pl.x-postW/2, beamX1=pr.x+postW/2, beamW=beamX1-beamX0;
+        const bcells=lowQ?10:16;
+        for(let r=0;r<2;r++) for(let i=0;i<bcells;i++){
+          ctx.fillStyle=(i+r)%2?"#173a6b":"#ffffff";
+          ctx.fillRect(beamX0+beamW*i/bcells,beamY+beamH*r/2,beamW/bcells+1,beamH/2+1);
+        }
+        ctx.strokeStyle="#173a6b"; ctx.lineWidth=Math.max(1.5,3*nl.s);
+        ctx.strokeRect(beamX0,beamY,beamW,beamH);
+        // 三角彩旗串在橫樑下方，隨風擺
+        const flagCols=["#e33b47","#ffb400","#35c759","#35a7ff","#ff7ab6"];
+        const flags=lowQ?9:15, flagW=beamW/flags, flagH=clamp(34*nl.s,8,40);
+        for(let i=0;i<flags;i++){
+          const fx=beamX0+flagW*i, sway=lowQ?0:Math.sin(G.t*6+i*1.3)*flagW*0.10;
+          ctx.fillStyle=flagCols[i%flagCols.length];
+          ctx.beginPath();
+          ctx.moveTo(fx,beamY+beamH); ctx.lineTo(fx+flagW,beamY+beamH);
+          ctx.lineTo(fx+flagW/2+sway,beamY+beamH+flagH);
+          ctx.closePath(); ctx.fill();
+        }
+        // 中央大牌：白底紅字
+        const fs=clamp(40*nl.s,13,46);
+        ctx.font="1000 "+fs+"px sans-serif";
+        const tw=ctx.measureText(label).width+fs*1.1, th=fs*1.55;
+        const cx=(pl.x+pr.x)/2, cy=beamY+beamH+flagH+th*0.62;
+        ctx.fillStyle=isFinish?"#fff3b0":"rgba(255,255,255,.97)";
+        roundRect(cx-tw/2,cy-th/2,tw,th,Math.min(20,th/2)); ctx.fill();
+        ctx.strokeStyle="#e33b47"; ctx.lineWidth=Math.max(2,4*nl.s); ctx.stroke();
+        ctx.fillStyle="#c62828"; ctx.textAlign="center"; ctx.textBaseline="middle";
+        ctx.fillText(label,cx,cy+1);
       }
       ctx.restore();
     }
@@ -10993,6 +11195,15 @@ function draw(){
   /* 卡丁道具箱：彩色問號箱，整排出現 */
   for(const box of [...(G.kartBoxes||[])].sort((a,b)=>b.z-a.z)){
     const p=project(box.x,box.z), s=Math.max(8,86*p.s);
+    if(box.taken){ // 第142輪：吃掉後半透明影子＋金色倒數圈，看得出它在重生
+      const frac=(G.kartBoxRespawnTotal>0)?clamp(1-(G.kartBoxRespawnT||0)/G.kartBoxRespawnTotal,0,1):1;
+      ctx.save(); ctx.translate(p.x,p.y-s*0.62); ctx.globalAlpha=0.55;
+      ctx.strokeStyle="#ffffff"; ctx.lineWidth=Math.max(2,s*0.06); ctx.setLineDash([s*0.14,s*0.10]);
+      roundRect(-s/2,-s/2,s,s,s*0.18); ctx.stroke(); ctx.setLineDash([]);
+      ctx.globalAlpha=1; ctx.strokeStyle="#ffb400"; ctx.lineWidth=Math.max(3,s*0.10); ctx.lineCap="round";
+      ctx.beginPath(); ctx.arc(0,0,s*0.72,-Math.PI/2,-Math.PI/2+frac*Math.PI*2); ctx.stroke();
+      ctx.restore(); continue;
+    }
     const bob=lowQ?0:Math.sin(G.t*5+box.z*8)*s*0.07;
     ctx.save(); ctx.translate(p.x,p.y-s*0.62+bob); ctx.rotate(Math.sin(G.t*3+box.z*6)*0.08);
     const cols=["#ffcf00","#ff5f6d","#35c759","#35a7ff"];
@@ -11164,6 +11375,29 @@ function draw(){
     const p=project(c.x,c.z);
     const w=Math.max(4,Math.min(W*0.36,340)*p.s);
     drawCar(p.x,p.y,w,c.color,false,c.spinT>0?Math.sin(G.t*16)*0.45:0);
+    if(c.spinT>0 && w>18){ // 第143輪：被打中頭上大星星繞圈＋「暈了！」牌，一看就知道他慢了
+      const fade=clamp(c.spinT/0.35,0,1), cx=p.x, cy=p.y-w*0.62;
+      const orbitR=Math.max(14,w*0.34), starS=clamp(w*0.30,16,54);
+      ctx.save(); ctx.globalAlpha=fade; ctx.textAlign="center"; ctx.textBaseline="middle";
+      for(let i=0;i<3;i++){
+        const a=G.t*7+i*Math.PI*2/3;
+        const sx=cx+Math.cos(a)*orbitR, sy=cy+Math.sin(a)*orbitR*0.34;
+        ctx.font=starS+"px sans-serif";
+        ctx.lineWidth=Math.max(2,starS*0.10); ctx.strokeStyle="#173a6b";
+        ctx.strokeText("⭐",sx,sy); ctx.fillText("⭐",sx,sy);
+      }
+      if(w>64){ // 近一點才加字牌，遠車只看星星不塞畫面
+        const label="💫 暈了！慢下來";
+        const fs=clamp(w*0.13,15,26);
+        ctx.font="1000 "+fs+"px sans-serif";
+        const tw=ctx.measureText(label).width+fs*1.2, th=fs*1.65;
+        const lx=clamp(cx-tw/2,4,Math.max(4,W-tw-4)), ly=Math.max(4,cy-orbitR*0.34-starS*0.72-th);
+        ctx.fillStyle="#fff3b0"; roundRect(lx,ly,tw,th,th/2); ctx.fill();
+        ctx.strokeStyle="#e33b47"; ctx.lineWidth=Math.max(2.5,fs*0.16); ctx.stroke();
+        ctx.fillStyle="#173a6b"; ctx.fillText(label,lx+tw/2,ly+th/2+1);
+      }
+      ctx.restore();
+    }
     if(c.rival){ // 第13輪：對手頭上小旗＋號碼（指定顏色，一眼認出）
       const fx=p.x+w*0.30, fy=p.y-w*0.52, fh=Math.max(10,w*0.42);
       ctx.strokeStyle="rgba(238,244,255,.9)"; ctx.lineWidth=Math.max(1,w*0.016);
@@ -11747,6 +11981,9 @@ function sanitizeRaceState(){
   G.kartBoxesGot=clamp(Math.floor(Number(G.kartBoxesGot)||0),0,99999);
   G.kartItemUses=clamp(Math.floor(Number(G.kartItemUses)||0),0,99999);
   G.kartItemCount=G.kartItem?clamp(Math.floor(Number(G.kartItemCount)||1),1,3):0; // 第132輪
+  G.kartBoxRespawnTotal=num(G.kartBoxRespawnTotal,0,0,12); // 第142輪
+  G.kartBoxRespawnT=num(G.kartBoxRespawnT,0,0,12);
+  if(G.kartBoxRespawnT>G.kartBoxRespawnTotal) G.kartBoxRespawnTotal=G.kartBoxRespawnT;
   G.coinRouteSeq=clamp(Math.floor(Number(G.coinRouteSeq)||0),0,999999); // 第130輪
   G.coinRoutesDone=clamp(Math.floor(Number(G.coinRoutesDone)||0),0,9999);
   G.coinRouteCoins=clamp(Math.floor(Number(G.coinRouteCoins)||0),0,999999);
@@ -11780,7 +12017,8 @@ function sanitizeRaceState(){
   G.shortcutGates=G.shortcutGates.filter(g=>g&&Number.isFinite(g.x)&&Number.isFinite(g.z))
     .map(g=>({x:clamp(g.x,-0.9,0.9),z:clamp(g.z,-0.1,1.1),taken:!!g.taken})).slice(0,2);
   if(!Array.isArray(G.kartBoxes)) G.kartBoxes=[];
-  G.kartBoxes=G.kartBoxes.filter(b=>b&&Number.isFinite(b.x)&&Number.isFinite(b.z)).slice(0,12);
+  G.kartBoxes=G.kartBoxes.filter(b=>b&&Number.isFinite(b.x)&&Number.isFinite(b.z)).slice(0,12)
+    .map(b=>({x:clamp(b.x,-0.9,0.9),z:clamp(b.z,-0.1,1.1),taken:!!b.taken})); // 第142輪
   if(!Array.isArray(G.bananas)) G.bananas=[];
   G.bananas=G.bananas.filter(b=>b&&Number.isFinite(b.x)&&Number.isFinite(b.z)).slice(0,8)
     .map(b=>({x:clamp(b.x,-0.9,0.9),z:clamp(b.z,-0.4,1.2),hit:!!b.hit,
