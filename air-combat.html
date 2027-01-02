@@ -1722,7 +1722,103 @@ const KEY_CODES={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyP:'p',KeyM:'m',
   StickyKeysToggle:'stickykeystoggle',
   FilterKeysToggle:'filterkeystoggle',
   MouseKeysToggle:'mousekeystoggle',
-  VoiceAccessToggle:'voiceaccesstoggle'};
+  VoiceAccessToggle:'voiceaccesstoggle',
+  /* 即時字幕/眼球控制/專注模式/遊戲模式/效能模式專用鍵
+     （第 651–655 輪）：LiveCaptionsToggle/EyeControlToggle/
+     FocusModeToggle/GameModeToggle/PerformanceModeToggle
+     實體鍵遊玩中誤按會跳無障礙或系統設定面板蓋住戰場、
+     甚至切換專注/遊戲/效能模式改變系統行為，焦點被搶走，
+     敵機照樣開火，同 VoiceAccessToggle。
+     對到 livecaptionstoggle/eyecontroltoggle/
+     focusmodetoggle/gamemodetoggle/performancemodetoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  LiveCaptionsToggle:'livecaptionstoggle',
+  EyeControlToggle:'eyecontroltoggle',
+  FocusModeToggle:'focusmodetoggle',
+  GameModeToggle:'gamemodetoggle',
+  PerformanceModeToggle:'performancemodetoggle',
+  /* 安靜模式/靜音模式/渦輪模式/風扇模式/散熱模式專用鍵
+     （第 656–660 輪）：QuietModeToggle/SilentModeToggle/
+     TurboModeToggle/FanModeToggle/ThermalModeToggle
+     實體鍵遊玩中誤按會跳系統設定面板蓋住戰場、
+     甚至切換安靜/靜音/渦輪/風扇/散熱模式改變系統行為，
+     焦點被搶走，敵機照樣開火，同 PerformanceModeToggle。
+     對到 quietmodetoggle/silentmodetoggle/
+     turbomodetoggle/fanmodetoggle/thermalmodetoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  QuietModeToggle:'quietmodetoggle',
+  SilentModeToggle:'silentmodetoggle',
+  TurboModeToggle:'turbomodetoggle',
+  FanModeToggle:'fanmodetoggle',
+  ThermalModeToggle:'thermalmodetoggle',
+  /* 平衡模式/節能模式/電源模式/冷卻模式/超頻專用鍵
+     （第 661–665 輪）：BalanceModeToggle/EcoModeToggle/
+     PowerModeToggle/CoolingModeToggle/OverclockToggle
+     實體鍵遊玩中誤按會跳系統設定面板蓋住戰場、
+     甚至切換平衡/節能/電源/冷卻/超頻模式改變系統行為，
+     焦點被搶走，敵機照樣開火，同 ThermalModeToggle。
+     對到 balancemodetoggle/ecomodetoggle/
+     powermodetoggle/coolingmodetoggle/overclocktoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  BalanceModeToggle:'balancemodetoggle',
+  EcoModeToggle:'ecomodetoggle',
+  PowerModeToggle:'powermodetoggle',
+  CoolingModeToggle:'coolingmodetoggle',
+  OverclockToggle:'overclocktoggle',
+  /* 降壓/顯卡模式/處理器模式/顯示模式/鍵盤模式專用鍵
+     （第 666–670 輪）：UndervoltToggle/GpuModeToggle/
+     CpuModeToggle/DisplayModeToggle/KeyboardModeToggle
+     實體鍵遊玩中誤按會跳系統設定面板蓋住戰場、
+     甚至切換降壓/顯卡/處理器/顯示/鍵盤模式改變系統行為，
+     焦點被搶走，敵機照樣開火，同 OverclockToggle。
+     對到 undervolttoggle/gpumodetoggle/
+     cpumodetoggle/displaymodetoggle/keyboardmodetoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  UndervoltToggle:'undervolttoggle',
+  GpuModeToggle:'gpumodetoggle',
+  CpuModeToggle:'cpumodetoggle',
+  DisplayModeToggle:'displaymodetoggle',
+  KeyboardModeToggle:'keyboardmodetoggle',
+  /* 滑鼠模式/音效模式/網路模式/儲存模式/相機模式專用鍵
+     （第 671–675 輪）：MouseModeToggle/AudioModeToggle/
+     NetworkModeToggle/StorageModeToggle/CameraModeToggle
+     實體鍵遊玩中誤按會跳系統設定面板蓋住戰場、
+     甚至切換滑鼠/音效/網路/儲存/相機模式改變系統行為，
+     焦點被搶走，敵機照樣開火，同 KeyboardModeToggle。
+     對到 mousemodetoggle/audiomodetoggle/
+     networkmodetoggle/storagemodetoggle/cameramodetoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  MouseModeToggle:'mousemodetoggle',
+  AudioModeToggle:'audiomodetoggle',
+  NetworkModeToggle:'networkmodetoggle',
+  StorageModeToggle:'storagemodetoggle',
+  CameraModeToggle:'cameramodetoggle',
+  /* 喇叭模式/耳機模式/手把模式/觸控模式/觸控筆模式專用鍵
+     （第 676–680 輪）：SpeakerModeToggle/HeadphoneModeToggle/
+     ControllerModeToggle/TouchModeToggle/StylusModeToggle
+     實體鍵遊玩中誤按會跳系統設定面板蓋住戰場、
+     甚至切換喇叭/耳機/手把/觸控/觸控筆模式改變系統行為，
+     焦點被搶走，敵機照樣開火，同 CameraModeToggle。
+     對到 speakermodetoggle/headphonemodetoggle/
+     controllermodetoggle/touchmodetoggle/stylusmodetoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SpeakerModeToggle:'speakermodetoggle',
+  HeadphoneModeToggle:'headphonemodetoggle',
+  ControllerModeToggle:'controllermodetoggle',
+  TouchModeToggle:'touchmodetoggle',
+  StylusModeToggle:'stylusmodetoggle'};
 const keyName=e=>KEY_CODES[e.code]||(e.key||'').toLowerCase();
 window.addEventListener('keydown',e=>{
   /* 輸入法組字中（注音/拼音選字）的按鍵是給輸入法的：按空白選字不要開火/開新局、
@@ -2159,6 +2255,66 @@ window.addEventListener('keydown',e=>{
     else if(state==='playing'&&(k==='colorfiltertoggle'||
       k==='stickykeystoggle'||k==='filterkeystoggle'||
       k==='mousekeystoggle'||k==='voiceaccesstoggle'))
+      e.preventDefault();
+    /* LiveCaptionsToggle/EyeControlToggle/FocusModeToggle/
+       GameModeToggle/PerformanceModeToggle 專用鍵
+       （第 651–655 輪）：遊玩中誤按跳無障礙或系統設定
+       面板蓋住戰場、或切換專注/遊戲/效能模式改變系統
+       行為、焦點被搶走。遊玩中擋下；選單/暫停/結束
+       畫面照常可用 */
+    else if(state==='playing'&&(k==='livecaptionstoggle'||
+      k==='eyecontroltoggle'||k==='focusmodetoggle'||
+      k==='gamemodetoggle'||k==='performancemodetoggle'))
+      e.preventDefault();
+    /* QuietModeToggle/SilentModeToggle/TurboModeToggle/
+       FanModeToggle/ThermalModeToggle 專用鍵
+       （第 656–660 輪）：遊玩中誤按跳系統設定
+       面板蓋住戰場、或切換安靜/靜音/渦輪/風扇/散熱
+       模式改變系統行為、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='quietmodetoggle'||
+      k==='silentmodetoggle'||k==='turbomodetoggle'||
+      k==='fanmodetoggle'||k==='thermalmodetoggle'))
+      e.preventDefault();
+    /* BalanceModeToggle/EcoModeToggle/PowerModeToggle/
+       CoolingModeToggle/OverclockToggle 專用鍵
+       （第 661–665 輪）：遊玩中誤按跳系統設定
+       面板蓋住戰場、或切換平衡/節能/電源/冷卻/超頻
+       模式改變系統行為、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='balancemodetoggle'||
+      k==='ecomodetoggle'||k==='powermodetoggle'||
+      k==='coolingmodetoggle'||k==='overclocktoggle'))
+      e.preventDefault();
+    /* UndervoltToggle/GpuModeToggle/CpuModeToggle/
+       DisplayModeToggle/KeyboardModeToggle 專用鍵
+       （第 666–670 輪）：遊玩中誤按跳系統設定
+       面板蓋住戰場、或切換降壓/顯卡/處理器/顯示/鍵盤
+       模式改變系統行為、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='undervolttoggle'||
+      k==='gpumodetoggle'||k==='cpumodetoggle'||
+      k==='displaymodetoggle'||k==='keyboardmodetoggle'))
+      e.preventDefault();
+    /* MouseModeToggle/AudioModeToggle/NetworkModeToggle/
+       StorageModeToggle/CameraModeToggle 專用鍵
+       （第 671–675 輪）：遊玩中誤按跳系統設定
+       面板蓋住戰場、或切換滑鼠/音效/網路/儲存/相機
+       模式改變系統行為、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='mousemodetoggle'||
+      k==='audiomodetoggle'||k==='networkmodetoggle'||
+      k==='storagemodetoggle'||k==='cameramodetoggle'))
+      e.preventDefault();
+    /* SpeakerModeToggle/HeadphoneModeToggle/ControllerModeToggle/
+       TouchModeToggle/StylusModeToggle 專用鍵
+       （第 676–680 輪）：遊玩中誤按跳系統設定
+       面板蓋住戰場、或切換喇叭/耳機/手把/觸控/觸控筆
+       模式改變系統行為、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='speakermodetoggle'||
+      k==='headphonemodetoggle'||k==='controllermodetoggle'||
+      k==='touchmodetoggle'||k==='stylusmodetoggle'))
       e.preventDefault();
     /* Menu 鍵（ContextMenu，就在右 Ctrl 旁邊）遊玩中誤按會跳出
        右鍵選單蓋住戰場、焦點被搶走，敵機照樣開火（canvas 的
