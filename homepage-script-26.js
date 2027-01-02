@@ -1,21 +1,23 @@
-/* homepage-round423：課堂一百五十三分位距比
-   接續分位距系列，這一輪換一百五十三
-   分位距：每組殘差排好，一百五十三
-   分之一百五十二位置 P99.35 減一百五十三分之
-   一位置 P0.65，
-   只看中間一百五十三分之一百五十二有多寬，
-   兩端各一百五十三分之一不算，介於一百五十二分位距（中間一百五十二分之一百五十）與全
-   距（中間全部）之間，比一百五十二分位距寬一點但穩健性低一點、比全距穩健一點。
+/* homepage-round405：課堂一百三十五分位距比
+   接續分位距系列，這一輪換一百三十五
+   分位距：每組殘差排好，一百三十五
+   分之一百三十五位置 P99.26 減一百三十五分之
+   一位置 P0.74，
+   只看中間一百三十五分之一百三十三有多寬，
+   兩端各一百三十五分之一不算，介於一百三十四
+   分位距（中間一百三十五分之一百三十）與全
+   距（中間全部）之間，比一百三十四
+   分位距寬一點但穩健性低一點、比全距穩健一點。
    比值 R＝高半／低半，R＝1
    散布一樣寬，大於 1 高半較散。
    p 用所有重新分組組合精確數出
    來，p 小於 0.05 才說散布明顯
-   不同。用 Ctrl+Alt+F216（也可從
-   指令面板搜「一百五十三分位距」開啟；
-   只按 Alt+F216 不觸發），可改數
+   不同。用 Ctrl+Alt+F198（也可從
+   指令面板搜「一百三十五分位距」開啟；
+   只按 Alt+F198 不觸發），可改數
    字、隨機出題練習，
-   Shift+Ctrl+Alt+F216 清除成績，
-   Esc 或再按 Ctrl+Alt+F216 關閉。
+   Shift+Ctrl+Alt+F198 清除成績，
+   Esc 或再按 Ctrl+Alt+F198 關閉。
 */
 (function () {
   "use strict";
@@ -23,9 +25,9 @@
   var overlay = null, panel = null, bigEl = null, stageEl = null;
   var gridEl = null, infoEl = null, quizEl = null, scoreEl = null;
   var liveEl = null, clearBtn = null, lastFocus = null;
-  var STORE_KEY = "homepage423-triquinquaginticentvdc";
+  var STORE_KEY = "homepage405-quinquetriginticentvdc";
   var clearArmUntil = 0;
-  var KINDS = ["triquinquaginticentvdcr", "triquinquaginticentvdcdev", "triquinquaginticentvdcp", "triquinquaginticentvdclow"];
+  var KINDS = ["quinquetriginticentvdcr", "quinquetriginticentvdcdev", "quinquetriginticentvdcp", "quinquetriginticentvdclow"];
   function dnt() {
     try {
       return navigator.globalPrivacyControl === true ||
@@ -37,7 +39,7 @@
     if (!isFinite(v)) return def;
     return Math.max(lo, Math.min(hi, v));
   }
-  function cleanKind(k) { return KINDS.indexOf(k) >= 0 ? k : "triquinquaginticentvdcr"; }
+  function cleanKind(k) { return KINDS.indexOf(k) >= 0 ? k : "quinquetriginticentvdcr"; }
   function cleanList(raw, def) {
     if (!raw || typeof raw.length !== "number" ||
         raw.length < 5 || raw.length > 7) return def.slice();
@@ -151,7 +153,7 @@
   }
   function lgamma(x) {
     var cof = [76.18009172947146, -86.50532032941677,
-      24.01409824093091, -1.231739672450155, 0.001208650973866179,
+      24.01409824083091, -1.231739672450155, 0.001208650973866179,
       -0.000005396239384953];
     var y = x, tmp = x + 5.5, ser = 1.000000000190015, j;
     tmp -= (x + 0.5) * Math.log(tmp);
@@ -1112,7 +1114,7 @@
       -2.400758277161838e+00, -2.549732539343734e+00,
       4.374664141464968e+00, 2.938163982698783e+00];
     var d = [7.784695709041462e-03, 3.224671290700398e-01,
-      2.445134137142996e+00, 3.754409661907416e+00];
+      2.445134137142996e+00, 3.754408661907416e+00];
     var plow = 0.02425, phigh = 1 - plow, q, r;
     if (p < plow) {
       q = Math.sqrt(-2 * Math.log(p));
@@ -1139,23 +1141,23 @@
     var lo = Math.floor(pos), hi = Math.ceil(pos);
     return s[lo] + (s[hi] - s[lo]) * (pos - lo);
   }
-  function triquinquaginticentvdcScaleOf(vals) {
-    /* 一百五十三分位距：這組殘差排好後，
-       一百五十三分之一百五十三位置 P99.35 減一百五十三分之一位置 P0.65（線性內插），
-       只看中間一百五十三分之一百五十二有多寬。只看組
+  function quinquetriginticentvdcScaleOf(vals) {
+    /* 一百三十五分位距：這組殘差排好後，
+       一百三十五分之一百三十四位置 P99.26 減一百三十五分之一位置 P0.74（線性內插），
+       只看中間一百三十五分之一百三十三有多寬。只看組
        內散布，不受兩組位置差影響，
-       同組一起平移一百五十三分位距不變；兩
-       端各一百五十三分之一不算，比四分位距
+       同組一起平移一百三十五分位距不變；兩
+       端各一百三十五分之一不算，比四分位距
        寬一點，個數很少時
-       P0.65、P99.35 只由少數殘差
+       P0.74、P99.26 只由少數殘差
        內插決定、位置靠近兩端。 */
     if (vals.length < 2) return { g: 0, pairs: vals.length };
-    return { g: quantileOf(vals, 152 / 153) - quantileOf(vals, 1 / 153),
+    return { g: quantileOf(vals, 134 / 135) - quantileOf(vals, 1 / 135),
       pairs: vals.length };
   }
-  function triquinquaginticentvdcStatOf(all, labels) {
-    /* 組內 一百五十三分位距比 R：高半的
-       一百五十三分位距 除以低半的 一百五十三分位距。R＝1
+  function quinquetriginticentvdcStatOf(all, labels) {
+    /* 組內 一百三十五分位距比 R：高半的
+       一百三十五分位距 除以低半的 一百三十五分位距。R＝1
        兩組散布一樣寬，大於 1 高半
        較散，小於 1 低半較散。偏離
        用 |ln R|，這樣 R 和 1/R
@@ -1164,17 +1166,17 @@
     for (i = 0; i < all.length; i++) {
       if (labels[i]) high.push(all[i]); else low.push(all[i]);
     }
-    var gl = triquinquaginticentvdcScaleOf(low), gh = triquinquaginticentvdcScaleOf(high);
+    var gl = quinquetriginticentvdcScaleOf(low), gh = quinquetriginticentvdcScaleOf(high);
     var ratio = gl.g > 0 ? gh.g / gl.g : 0;
     return { e: ratio,
       cross: ratio > 0 ? Math.abs(Math.log(ratio)) : 0,
       withinLow: gl.g, withinHigh: gh.g,
       avgDist: gl.pairs + gh.pairs };
   }
-  function triquinquaginticentvdcGroupsOf(list) {
+  function quinquetriginticentvdcGroupsOf(list) {
     /* 依 x 分低半與高半（奇數個時
        中間那個算低半），各算組內
-       一百五十三分位距（P99.35 減 P0.65），
+       一百三十五分位距（P99.26 減 P0.74），
        比值 R＝高半／低半。p 不用
        近似：把殘差重新分到低半／
        高半的所有組合都數一遍（個數
@@ -1190,7 +1192,7 @@
     var high = pairs.slice(k).map(function (p) { return p.r; });
     var all = pairs.map(function (p) { return p.r; });
     var labels = all.map(function (_, i) { return i < k ? 0 : 1; });
-    var cur = triquinquaginticentvdcStatOf(all, labels);
+    var cur = quinquetriginticentvdcStatOf(all, labels);
     var n = list.length, m = high.length;
     var total = 0, le = 0, sumE = 0, mask, j, cnt, lab, bad = 0;
     for (mask = 0; mask < (1 << n); mask++) {
@@ -1200,7 +1202,7 @@
         else lab.push(0);
       }
       if (cnt !== m || m === 0) continue;
-      var st = triquinquaginticentvdcStatOf(all, lab);
+      var st = quinquetriginticentvdcStatOf(all, lab);
       if (!(st.e > 0) || !isFinite(st.e)) { bad++; continue; }
       total++; sumE += st.e;
       if (st.cross >= cur.cross - 1e-12) le++;
@@ -1219,43 +1221,43 @@
       seqText: seqText, w: cur.e, d: cur.e, zLoc: cur.e,
       zScale: 0, rho: 0 };
   }
-  function triquinquaginticentvdcEOf(list) {
-    /* R：高半一百五十三分位距 除以
+  function quinquetriginticentvdcEOf(list) {
+    /* R：高半一百三十五分位距 除以
        低半的，1 是散布一樣寬，
        大於 1 高半較散、小於 1
        低半較散。 */
-    return triquinquaginticentvdcGroupsOf(list).e;
+    return quinquetriginticentvdcGroupsOf(list).e;
   }
-  function triquinquaginticentvdcValidOf(list) {
-    var g = triquinquaginticentvdcGroupsOf(list);
+  function quinquetriginticentvdcValidOf(list) {
+    var g = quinquetriginticentvdcGroupsOf(list);
     return list.length >= 5 && icDistinctOf(list) >= 3 &&
       sseOf(list) > 1e-10 && g.bad === 0 &&
       g.withinLow > 1e-12 && g.withinHigh > 1e-12 &&
       (Math.max.apply(null, g.dLow.concat(g.dHigh)) -
         Math.min.apply(null, g.dLow.concat(g.dHigh)) > 1e-12);
   }
-  function triquinquaginticentvdcWithinOf(list) {
-    /* 低半一百五十三分位距：
+  function quinquetriginticentvdcWithinOf(list) {
+    /* 低半一百三十五分位距：
        低半殘差散布有多寬。 */
-    return triquinquaginticentvdcGroupsOf(list).withinLow;
+    return quinquetriginticentvdcGroupsOf(list).withinLow;
   }
-  function triquinquaginticentvdcCrossOf(list) {
+  function quinquetriginticentvdcCrossOf(list) {
     /* 偏離 |ln R|：不管哪邊較散，
        散布比離 1 有多遠（對數尺度，
        R 和 1/R 偏離一樣大）。 */
-    return triquinquaginticentvdcGroupsOf(list).cross;
+    return quinquetriginticentvdcGroupsOf(list).cross;
   }
-  function triquinquaginticentvdcPOf(list) {
+  function quinquetriginticentvdcPOf(list) {
     /* p 是精確比例：所有重新分組
        組合裡，|ln R| 大到這種程度
        或更大的比例。 */
-    return Math.max(0.001, Math.min(1, triquinquaginticentvdcGroupsOf(list).p));
+    return Math.max(0.001, Math.min(1, quinquetriginticentvdcGroupsOf(list).p));
   }
-  function triquinquaginticentvdcSigOf(list) {
-    return triquinquaginticentvdcPOf(list) < 0.05;
+  function quinquetriginticentvdcSigOf(list) {
+    return quinquetriginticentvdcPOf(list) < 0.05;
   }
-  function triquinquaginticentvdcPickOf(list) {
-    return triquinquaginticentvdcSigOf(list) ? "散布明顯不同" : "散布差不多";
+  function quinquetriginticentvdcPickOf(list) {
+    return quinquetriginticentvdcSigOf(list) ? "散布明顯不同" : "散布差不多";
   }
   function covrOf(list, i) {
     var n = list.length, h = levOf(list, i), mse = mseOf(list);
@@ -1324,33 +1326,33 @@
   }
   function directionOf(list) {
     if (stdOf(list) <= 0) {
-      return "上面的數字全部一樣、沒有變化，迴歸線和一百五十三分位距比都算不出來，先把數字改得不一樣";
+      return "上面的數字全部一樣、沒有變化，迴歸線和一百三十五分位距比都算不出來，先把數字改得不一樣";
     }
-    if (!triquinquaginticentvdcValidOf(list)) {
-      return "不同的 x 少於 3 種、殘差全部一樣、或某種分組下中間一百五十三分之一百五十二殘差擠成一點到一百五十三分位距為 0，一百五十三分位距比算不出來，先把數字改成至少 3 種不同的 x、讓殘差有變化";
+    if (!quinquetriginticentvdcValidOf(list)) {
+      return "不同的 x 少於 3 種、殘差全部一樣、或某種分組下中間一百三十五分之一百三十三殘差擠成一點到一百三十五分位距為 0，一百三十五分位距比算不出來，先把數字改成至少 3 種不同的 x、讓殘差有變化";
     }
-    var g = triquinquaginticentvdcGroupsOf(list);
-    if (!triquinquaginticentvdcSigOf(list)) {
-      return "一百五十三分位距比選散布差不多：比值 R 約 " + fmt2(g.e) + "（偏離 |ln R| 約 " + fmt2(g.cross) + "、低半一百五十三分位距約 " + fmt2(g.withinLow) + "、高半一百五十三分位距約 " + fmt2(g.withinHigh) + "、組內殘差總數約 " + fmt2(g.avgDist) + "、混排順序 " + g.seqText + "、隨機分組期望 R 約 " + fmt2(g.mu) + "），p 約 " + fmt2(triquinquaginticentvdcPOf(list)) + " 大於 0.05，低半與高半殘差的散布寬窄沒有明顯差別";
+    var g = quinquetriginticentvdcGroupsOf(list);
+    if (!quinquetriginticentvdcSigOf(list)) {
+      return "一百三十五分位距比選散布差不多：比值 R 約 " + fmt2(g.e) + "（偏離 |ln R| 約 " + fmt2(g.cross) + "、低半一百三十五分位距約 " + fmt2(g.withinLow) + "、高半一百三十五分位距約 " + fmt2(g.withinHigh) + "、組內殘差總數約 " + fmt2(g.avgDist) + "、混排順序 " + g.seqText + "、隨機分組期望 R 約 " + fmt2(g.mu) + "），p 約 " + fmt2(quinquetriginticentvdcPOf(list)) + " 大於 0.05，低半與高半殘差的散布寬窄沒有明顯差別";
     }
-    return "一百五十三分位距比選散布明顯不同：比值 R 約 " + fmt2(g.e) + "（偏離 |ln R| 約 " + fmt2(g.cross) + "、低半一百五十三分位距約 " + fmt2(g.withinLow) + "、高半一百五十三分位距約 " + fmt2(g.withinHigh) + "、組內殘差總數約 " + fmt2(g.avgDist) + "、混排順序 " + g.seqText + "、隨機分組期望 R 約 " + fmt2(g.mu) + "），p 約 " + fmt2(triquinquaginticentvdcPOf(list)) + " 小於 0.05，這麼大的散布比不尋常，兩組殘差寬窄明顯不同";
+    return "一百三十五分位距比選散布明顯不同：比值 R 約 " + fmt2(g.e) + "（偏離 |ln R| 約 " + fmt2(g.cross) + "、低半一百三十五分位距約 " + fmt2(g.withinLow) + "、高半一百三十五分位距約 " + fmt2(g.withinHigh) + "、組內殘差總數約 " + fmt2(g.avgDist) + "、混排順序 " + g.seqText + "、隨機分組期望 R 約 " + fmt2(g.mu) + "），p 約 " + fmt2(quinquetriginticentvdcPOf(list)) + " 小於 0.05，這麼大的散布比不尋常，兩組殘差寬窄明顯不同";
   }
   function rangeOf(list) { return maxOf(list) - minOf(list); }
   function fmt2(v) { return String(Math.round(v * 100) / 100); }
   function listText(list) { return list.join("、"); }
   function mainText(list) {
-    if (!triquinquaginticentvdcValidOf(list)) {
-      return "一百五十三分位距比算不出來（" + directionOf(list) + "）";
+    if (!quinquetriginticentvdcValidOf(list)) {
+      return "一百三十五分位距比算不出來（" + directionOf(list) + "）";
     }
-    var g = triquinquaginticentvdcGroupsOf(list);
-    return "比值 R 約 " + fmt2(triquinquaginticentvdcEOf(list)) + "" +
-      "、偏離 |ln R| 約 " + fmt2(triquinquaginticentvdcCrossOf(list)) +
-      "、p 約 " + fmt2(triquinquaginticentvdcPOf(list)) +
-      "（低半一百五十三分位距約 " + fmt2(g.withinLow) + "" +
-      "、高半一百五十三分位距約 " + fmt2(g.withinHigh) + "" +
+    var g = quinquetriginticentvdcGroupsOf(list);
+    return "比值 R 約 " + fmt2(quinquetriginticentvdcEOf(list)) + "" +
+      "、偏離 |ln R| 約 " + fmt2(quinquetriginticentvdcCrossOf(list)) +
+      "、p 約 " + fmt2(quinquetriginticentvdcPOf(list)) +
+      "（低半一百三十五分位距約 " + fmt2(g.withinLow) + "" +
+      "、高半一百三十五分位距約 " + fmt2(g.withinHigh) + "" +
       "、隨機分組期望 R 約 " + fmt2(g.mu) + "" +
       "，p 小於 0.05 才說兩組散布明顯不同" +
-      "，選" + triquinquaginticentvdcPickOf(list) + "）";
+      "，選" + quinquetriginticentvdcPickOf(list) + "）";
   }
   function fullText(list) {
     return "資料 " + listText(list) + "，最小 " +
@@ -1549,29 +1551,29 @@
       "，t 臨界值約 " + fmt2(bgCritOf(list)) +
       "，Breusch-Godfrey p 約 " + fmt2(bgPOf(list)) +
       "，Breusch-Godfrey 選" + bgPickOf(list) +
-      "，一百五十三分位距比 R 約 " + fmt2(triquinquaginticentvdcEOf(list)) +
-      "，低半一百五十三分位距約 " + fmt2(triquinquaginticentvdcWithinOf(list)) +
-      "，高半一百五十三分位距約 " + fmt2(triquinquaginticentvdcGroupsOf(list).withinHigh) +
-      "，隨機分組期望 R 約 " + fmt2(triquinquaginticentvdcGroupsOf(list).mu) +
-      "，偏離 |ln R| 約 " + fmt2(triquinquaginticentvdcCrossOf(list)) +
-      "，一百五十三分位距比 p 約 " + fmt2(triquinquaginticentvdcPOf(list)) +
-      "，一百五十三分位距比選" + triquinquaginticentvdcPickOf(list) +
+      "，一百三十五分位距比 R 約 " + fmt2(quinquetriginticentvdcEOf(list)) +
+      "，低半一百三十五分位距約 " + fmt2(quinquetriginticentvdcWithinOf(list)) +
+      "，高半一百三十五分位距約 " + fmt2(quinquetriginticentvdcGroupsOf(list).withinHigh) +
+      "，隨機分組期望 R 約 " + fmt2(quinquetriginticentvdcGroupsOf(list).mu) +
+      "，偏離 |ln R| 約 " + fmt2(quinquetriginticentvdcCrossOf(list)) +
+      "，一百三十五分位距比 p 約 " + fmt2(quinquetriginticentvdcPOf(list)) +
+      "，一百三十五分位距比選" + quinquetriginticentvdcPickOf(list) +
       "，直線 EBIC 約 " + fmt2(ebicLinOf(list)) +
       "，曲線 EBIC 約 " + fmt2(ebicQuadOf(list)) +
       "，不同的 x 有 " + icDistinctOf(list) + " 種" +
       "（" + directionOf(list) + "）";
   }
   function kindAnswer(kind, list) {
-    if (kind === "triquinquaginticentvdcdev") return fmt2(triquinquaginticentvdcCrossOf(list));
-    if (kind === "triquinquaginticentvdcp") return fmt2(triquinquaginticentvdcPOf(list));
-    if (kind === "triquinquaginticentvdclow") return fmt2(triquinquaginticentvdcWithinOf(list));
-    return fmt2(triquinquaginticentvdcEOf(list));
+    if (kind === "quinquetriginticentvdcdev") return fmt2(quinquetriginticentvdcCrossOf(list));
+    if (kind === "quinquetriginticentvdcp") return fmt2(quinquetriginticentvdcPOf(list));
+    if (kind === "quinquetriginticentvdclow") return fmt2(quinquetriginticentvdcWithinOf(list));
+    return fmt2(quinquetriginticentvdcEOf(list));
   }
   function validQuiz(kind, list) {
-    return triquinquaginticentvdcValidOf(list) && stdOf(list) > 0.5 &&
-      Math.abs(triquinquaginticentvdcPOf(list) - 0.05) > 0.01 &&
-      triquinquaginticentvdcEOf(list) > 0.05 && triquinquaginticentvdcWithinOf(list) > 0.01 &&
-      triquinquaginticentvdcCrossOf(list) > 0.01 && sseOf(list) > 0.01;
+    return quinquetriginticentvdcValidOf(list) && stdOf(list) > 0.5 &&
+      Math.abs(quinquetriginticentvdcPOf(list) - 0.05) > 0.01 &&
+      quinquetriginticentvdcEOf(list) > 0.05 && quinquetriginticentvdcWithinOf(list) > 0.01 &&
+      quinquetriginticentvdcCrossOf(list) > 0.01 && sseOf(list) > 0.01;
   }
   function validOption(str) {
     return /^-?\d+(\.\d+)?$/.test(str);
@@ -1628,7 +1630,7 @@
   function show(msg) {
     if (!notice) {
       notice = document.createElement("div");
-      notice.className = "homepage48-notice homepage423-notice";
+      notice.className = "homepage48-notice homepage405-notice";
       notice.setAttribute("role", "status");
       notice.setAttribute("aria-live", "polite");
       document.body.appendChild(notice);
@@ -1650,32 +1652,32 @@
   }
   function detailText() {
     var list = shownList();
-    if (!triquinquaginticentvdcValidOf(list)) {
+    if (!quinquetriginticentvdcValidOf(list)) {
       return fullText(list) + "。" + scoreText() + "。";
     }
-    var g = triquinquaginticentvdcGroupsOf(list);
-    return fullText(list) + "。一百五十三分位距比問的是：依 x 分低半與高半，各算一百五十三分位距散布（組內殘差排好後 P99.35 減 P0.65，只看中間一百五十三分之一百五十二），高半除以低半的比值 R 是不是離 1 很遠；R＝1 是散布一樣寬，大於 1 高半較散、小於 1 低半較散，p 小於 0.05 才說散布明顯不同。" +
-      "比值 R 約 " + fmt2(g.e) + "（偏離 |ln R| 約 " + fmt2(g.cross) + "、低半一百五十三分位距約 " + fmt2(g.withinLow) + "、高半一百五十三分位距約 " + fmt2(g.withinHigh) + "、組內殘差總數約 " + fmt2(g.avgDist) + "、混排順序 " + g.seqText + "、隨機分組期望 R 約 " + fmt2(g.mu) + "），p 約 " + fmt2(triquinquaginticentvdcPOf(list)) + "，" + directionOf(list) + "。" +
-      "和四分位距比的差別是：那個只看中間一半（第三四分位數減第一四分位數）；這個只看中間一百五十三分之一百五十二、比四分位距寬一點，資訊多一點但穩健性低一點。和五分位距／六分位距／七分位距比的差別是：那幾個只看中間六成到七分之五（P80 減 P20、P83.3 減 P16.7、P85.7 減 P14.3）；這個看中間一百五十三分之一百五十二、寬一點，資訊多一點但穩健性低一點。和八分位距／九分位距比的差別是：那兩個看中間七成五到九分之七（P87.5 減 P12.5、P88.9 減 P11.1）；這個看中間一百五十三分之一百五十二、寬一點但穩健性低一點。和十分位距／十一分位距／十二分位距／十三分位距／十四分位距／十五分位距／十六分位距／十七分位距／十八分位距／十九分位距／二十分位距／二十一分位距／二十二分位距／二十三分位距／二十四分位距／二十五分位距／二十六分位距／二十七分位距／二十八分位距／二十九分位距／三十分位距／三十一分位距／三十二分位距／三十三分位距／三十四分位距／三十五分位距／三十六分位距／三十七分位距／三十八分位距／三十九分位距／四十分位距／四十二分位距／四十四分位距／四十六分位距／四十八分位距／四十九分位距／五十分位距／五十二分位距／五十三分位距／五十四分位距／五十五分位距／五十六分位距／五十七分位距／五十九分位距／六十三分位距／六十四分位距／六十五分位距／六十六分位距／六十七分位距／六十八分位距／六十九分位距／七十分位距／七十一分位距／七十二分位距／七十五分位距／七十八分位距／七十九分位距／八十分位距／八十一分位距／八十二分位距／八十三分位距／八十六分位距／八十七分位距／八十八分位距比的差別是：那六十五個看中間八成到九十分之八十八（P90 減 P10、P90.9 減 P9.1、P91.7 減 P8.3、P92.3 減 P7.7、P92.9 減 P7.1、P93.3 減 P6.7、P93.75 減 P6.25、P94.1 減 P5.9、P94.4 減 P5.6、P94.7 減 P5.3、P95 減 P5、P95.2 減 P4.8、P95.5 減 P4.5、P95.7 減 P4.3、P95.8 減 P4.2、P96 減 P4、P96.2 減 P3.8、P96.3 減 P3.7、P96.4 減 P3.6、P96.6 減 P3.4、P96.7 減 P3.3、P96.8 減 P3.2、P96.9 減 P3.1、P97.0 減 P3.0、P97.1 減 P2.9、P97.2 減 P2.8、P97.3 減 P2.7、P97.4 減 P2.6、P97.5 減 P2.5、P97.6 減 P2.4、P97.6 減 P2.4、P97.8 減 P2.2、P97.83 減 P2.17、P97.87 減 P2.13、P97.92 減 P2.08、P98 減 P2、P98.04 減 P1.96、P98.08 減 P1.92、P98.11 減 P1.89、P98.15 減 P1.85、P98.18 減 P1.82、P98.25 減 P1.75、P98.28 減 P1.72、P98.33 減 P1.67、P98.41 減 P1.59、P98.44 減 P1.56、P98.46 減 P1.54、P98.48 減 P1.52、P98.51 減 P1.49、P98.53 減 P1.47、P98.55 減 P1.45、P98.57 減 P1.43、P98.59 減 P1.41、P98.61 減 P1.39、P98.63 減 P1.37、P98.65 減 P1.35、P98.68 減 P1.32、P98.70 減 P1.30、P98.73 減 P1.27、P98.75 減 P1.25、P98.77 減 P1.23、P98.78 減 P1.22、P98.80 減 P1.20、P98.81 減 P1.19、P98.85 減 P1.15）、稍穩健；這個兩端各一百五十三分之一不算、比那六十三個更靠近兩端、穩健性低一點。和一百五十二分位距比的差別是：那個看中間一百五十二分之一百五十（P99.34 減 P0.66）；這個看中間一百五十三分之一百五十二、寬一點但穩健性低一點。和百分位距／九成五百分位距／九成八百分位距比的差別是：那幾個看中間九成到九成八、幾乎看完整段、最容易被兩端拉動；這個兩端各一百五十三分之一不算、穩健得多。和標準差比的差別是：那個每個殘差離平均的偏差平方平均再開根號、超大殘差權重最大；這個只看中間一百五十三分之一百五十二的寬度，兩端各一百五十三分之一不算、比標準差穩健得多。和平均絕對偏差比（AAD 估計）的差別是：那個把離中心的絕對偏差全部平均、每個都算；這個只用 P0.65、P99.35 兩個位置。和極差比的差別是：那個只看最大減最小、完全被兩端決定；這個把兩端各一百五十三分之一切掉、不被單一極端完全決定。和配對距離中位數比（Shamos 估計）的差別是：那個把組內兩兩距離排好取中位數；這個只看排序後一百五十三分之一與一百五十三分之一百五十三兩個位置。和中位數絕對偏差比（MAD 估計）的差別是：那個取離中位數中心偏差的中位數；這個取中間一百五十三分之一百五十二的兩端相減，比四分位距寬一點、穩健性低一點，但資訊多一點。和雙中位數散布比（Sn 估計）的差別是：那個每個殘差先算它到同組距離的中位數、再取中位數；這個直接看排序位置。和穩健散布比（Qn 估計）的差別是：那個只取組內距離排好後第 k 小的一對；這個看中間一百五十三分之一百五十二寬度。和組內配對距離比（Gini 平均差）的差別是：那個把組內每一對距離全部平均；這個兩端各一百五十三分之一不算。和位移估計（Hodges-Lehmann）的差別是：那個取跨組配對差的中位數問典型位置，這個算組內一百五十三分位距問散布寬窄；兩組一起平移時一百五十三分位距完全不變，所以位置差不會冒充散布差。" +
-      "和相對效應（Brunner-Munzel）／Rosenbaum 的差別是：那兩個看誰大誰小或跑出範圍的個數；這個算組內一百五十三分位距。" +
-      "和最小生成樹／最近鄰的差別是：那兩個只看相鄰或最近的那一個；這個只看組內一百五十三分之一與一百五十三分之一百五十三兩個位置，不用選鄰居。" +
-      "和 MMD／能量距離的差別是：那幾個把跨組距離也算進去、位置和形狀混在一起；這個只用組內兩個一百五十三分位位置，專問寬窄，但也因此看不到位置和形狀的其他差別。" +
+    var g = quinquetriginticentvdcGroupsOf(list);
+    return fullText(list) + "。一百三十五分位距比問的是：依 x 分低半與高半，各算一百三十五分位距散布（組內殘差排好後 P99.26 減 P0.74，只看中間一百三十五分之一百三十三），高半除以低半的比值 R 是不是離 1 很遠；R＝1 是散布一樣寬，大於 1 高半較散、小於 1 低半較散，p 小於 0.05 才說散布明顯不同。" +
+      "比值 R 約 " + fmt2(g.e) + "（偏離 |ln R| 約 " + fmt2(g.cross) + "、低半一百三十五分位距約 " + fmt2(g.withinLow) + "、高半一百三十五分位距約 " + fmt2(g.withinHigh) + "、組內殘差總數約 " + fmt2(g.avgDist) + "、混排順序 " + g.seqText + "、隨機分組期望 R 約 " + fmt2(g.mu) + "），p 約 " + fmt2(quinquetriginticentvdcPOf(list)) + "，" + directionOf(list) + "。" +
+      "和四分位距比的差別是：那個只看中間一半（第三四分位數減第一四分位數）；這個只看中間一百三十五分之一百三十三、比四分位距寬一點，資訊多一點但穩健性低一點。和五分位距／六分位距／七分位距比的差別是：那幾個只看中間六成到七分之五（P80 減 P20、P83.3 減 P16.7、P85.7 減 P14.3）；這個看中間一百三十五分之一百三十三、寬一點，資訊多一點但穩健性低一點。和八分位距／九分位距比的差別是：那兩個看中間七成五到九分之七（P87.5 減 P12.5、P88.9 減 P11.1）；這個看中間一百三十五分之一百三十三、寬一點但穩健性低一點。和十分位距／十一分位距／十二分位距／十三分位距／十四分位距／十五分位距／十六分位距／十七分位距／十八分位距／十九分位距／二十分位距／二十一分位距／二十二分位距／二十三分位距／二十四分位距／二十五分位距／二十六分位距／二十七分位距／二十八分位距／二十九分位距／三十分位距／三十一分位距／三十二分位距／三十三分位距／三十四分位距／三十五分位距／三十六分位距／三十七分位距／三十八分位距／三十九分位距／四十分位距／四十二分位距／四十四分位距／四十六分位距／四十八分位距／四十九分位距／五十分位距／五十二分位距／五十三分位距／五十四分位距／五十五分位距／五十六分位距／五十七分位距／五十九分位距／六十三分位距／六十四分位距／六十五分位距／六十六分位距／六十七分位距／六十八分位距／六十九分位距／七十分位距／七十一分位距／七十二分位距／七十五分位距／七十八分位距／七十九分位距／八十分位距／八十一分位距／八十二分位距／八十三分位距／八十六分位距／八十七分位距／八十八分位距比的差別是：那六十五個看中間八成到九十分之八十八（P90 減 P10、P90.9 減 P9.1、P91.7 減 P8.3、P92.3 減 P7.7、P92.9 減 P7.1、P93.3 減 P6.7、P93.75 減 P6.25、P94.1 減 P5.9、P94.4 減 P5.6、P94.7 減 P5.3、P95 減 P5、P95.2 減 P4.8、P95.5 減 P4.5、P95.7 減 P4.3、P95.8 減 P4.2、P96 減 P4、P96.2 減 P3.8、P96.3 減 P3.7、P96.4 減 P3.6、P96.6 減 P3.4、P96.7 減 P3.3、P96.8 減 P3.2、P96.9 減 P3.1、P97.0 減 P3.0、P97.1 減 P2.9、P97.2 減 P2.8、P97.3 減 P2.7、P97.4 減 P2.6、P97.5 減 P2.5、P97.6 減 P2.4、P97.6 減 P2.4、P97.8 減 P2.2、P97.83 減 P2.17、P97.87 減 P2.13、P97.92 減 P2.08、P98 減 P2、P98.04 減 P1.96、P98.08 減 P1.92、P98.11 減 P1.89、P98.15 減 P1.85、P98.18 減 P1.82、P98.25 減 P1.75、P98.28 減 P1.72、P98.33 減 P1.67、P98.41 減 P1.59、P98.44 減 P1.56、P98.46 減 P1.54、P98.48 減 P1.52、P98.51 減 P1.49、P98.53 減 P1.47、P98.55 減 P1.45、P98.57 減 P1.43、P98.59 減 P1.41、P98.61 減 P1.39、P98.63 減 P1.37、P98.65 減 P1.35、P98.68 減 P1.32、P98.70 減 P1.30、P98.73 減 P1.27、P98.75 減 P1.25、P98.77 減 P1.23、P98.78 減 P1.22、P98.80 減 P1.20、P98.81 減 P1.19、P98.85 減 P1.15）、稍穩健；這個兩端各一百三十五分之一不算、比那六十三個更靠近兩端、穩健性低一點。和一百三十四分位距比的差別是：那個看中間一百三十五分之一百三十（P99.26 減 P0.74）；這個看中間一百三十五分之一百三十三、寬一點但穩健性低一點。和百分位距／九成五百分位距／九成八百分位距比的差別是：那幾個看中間九成到九成八、幾乎看完整段、最容易被兩端拉動；這個兩端各一百三十五分之一不算、穩健得多。和標準差比的差別是：那個每個殘差離平均的偏差平方平均再開根號、超大殘差權重最大；這個只看中間一百三十五分之一百三十三的寬度，兩端各一百三十五分之一不算、比標準差穩健得多。和平均絕對偏差比（AAD 估計）的差別是：那個把離中心的絕對偏差全部平均、每個都算；這個只用 P0.74、P99.26 兩個位置。和極差比的差別是：那個只看最大減最小、完全被兩端決定；這個把兩端各一百三十五分之一切掉、不被單一極端完全決定。和配對距離中位數比（Shamos 估計）的差別是：那個把組內兩兩距離排好取中位數；這個只看排序後一百三十五分之一與一百三十五分之一百三十五兩個位置。和中位數絕對偏差比（MAD 估計）的差別是：那個取離中位數中心偏差的中位數；這個取中間一百三十五分之一百三十三的兩端相減，比四分位距寬一點、穩健性低一點，但資訊多一點。和雙中位數散布比（Sn 估計）的差別是：那個每個殘差先算它到同組距離的中位數、再取中位數；這個直接看排序位置。和穩健散布比（Qn 估計）的差別是：那個只取組內距離排好後第 k 小的一對；這個看中間一百三十五分之一百三十三寬度。和組內配對距離比（Gini 平均差）的差別是：那個把組內每一對距離全部平均；這個兩端各一百三十五分之一不算。和位移估計（Hodges-Lehmann）的差別是：那個取跨組配對差的中位數問典型位置，這個算組內一百三十五分位距問散布寬窄；兩組一起平移時一百三十五分位距完全不變，所以位置差不會冒充散布差。" +
+      "和相對效應（Brunner-Munzel）／Rosenbaum 的差別是：那兩個看誰大誰小或跑出範圍的個數；這個算組內一百三十五分位距。" +
+      "和最小生成樹／最近鄰的差別是：那兩個只看相鄰或最近的那一個；這個只看組內一百三十五分之一與一百三十五分之一百三十五兩個位置，不用選鄰居。" +
+      "和 MMD／能量距離的差別是：那幾個把跨組距離也算進去、位置和形狀混在一起；這個只用組內兩個一百三十五分位位置，專問寬窄，但也因此看不到位置和形狀的其他差別。" +
       "和 BWS／Anderson-Darling／Watson U²／Cramér-von Mises／Kuiper／Kolmogorov-Smirnov 的差別是：那些看名次或累積比例階梯的整體差距；這個只問散布比，形狀不同但寬窄一樣時 R 仍可能是 1。" +
-      "和 Terry-Hoeffding／van der Waerden／Wilcoxon／Savage／中位數檢定的差別是：那幾個用名次分數問位置，這個直接算組內一百五十三分位距。" +
-      "和 Lepage／Cucconi／Neuhäuser／Klotz／Mood／Conover／Fligner-Killeen／Ansari-Bradley／Siegel-Tukey 的差別是：那些用名次或名次分數問散布，這個只用實際一百五十三分位位置，超大殘差影響很小。" +
-      "和 Bartlett／Levene／Goldfeld-Quandt 的差別是：Bartlett 比變異數、Goldfeld-Quandt 比兩組殘差平方和，都用平方、超大殘差拉得最兇；Levene 算離中心絕對偏差再做變異數分析的 F 檢定，每個殘差都算；這個把兩組一百五十三分位距相除成比值 R、再用所有重新分組組合精確算 p，不假設常態。" +
-      "和 Wald-Wolfowitz 連串／Moses 極端反應的差別是：連串數低高交錯段數，Moses 只看高半名次跨度，這個算組內一百五十三分位距。" +
+      "和 Terry-Hoeffding／van der Waerden／Wilcoxon／Savage／中位數檢定的差別是：那幾個用名次分數問位置，這個直接算組內一百三十五分位距。" +
+      "和 Lepage／Cucconi／Neuhäuser／Klotz／Mood／Conover／Fligner-Killeen／Ansari-Bradley／Siegel-Tukey 的差別是：那些用名次或名次分數問散布，這個只用實際一百三十五分位位置，超大殘差影響很小。" +
+      "和 Bartlett／Levene／Goldfeld-Quandt 的差別是：Bartlett 比變異數、Goldfeld-Quandt 比兩組殘差平方和，都用平方、超大殘差拉得最兇；Levene 算離中心絕對偏差再做變異數分析的 F 檢定，每個殘差都算；這個把兩組一百三十五分位距相除成比值 R、再用所有重新分組組合精確算 p，不假設常態。" +
+      "和 Wald-Wolfowitz 連串／Moses 極端反應的差別是：連串數低高交錯段數，Moses 只看高半名次跨度，這個算組內一百三十五分位距。" +
       "和 Breusch-Pagan／White／Glejser／Park 的差別是：那幾個用輔助迴歸看殘差隨 x 連續改變，這個只分低高兩組，組內 x 的差別就用不到了。" +
-      "個數很少時每組只有 2 到 4 個殘差，P0.65、P99.35 只由少數殘差內插決定、位置靠近兩端、結果一格一格跳，p 常常到不了 0.05，p 在 0.05 附近不要太認真；不同的 x 少於 3 種、殘差全部一樣、或某種分組下中間一百五十三分之一百五十二擠成一點到一百五十三分位距為 0 就算不出來。" +
+      "個數很少時每組只有 2 到 4 個殘差，P0.74、P99.26 只由少數殘差內插決定、位置靠近兩端、結果一格一格跳，p 常常到不了 0.05，p 在 0.05 附近不要太認真；不同的 x 少於 3 種、殘差全部一樣、或某種分組下中間一百三十五分之一百三十三擠成一點到一百三十五分位距為 0 就算不出來。" +
       scoreText() + "。";
   }
   function quizText() {
     if (state.quizKind == null) return "";
     var q = {
-      triquinquaginticentvdcr: "比值 R 約是多少？（高半一百五十三分位距除以低半一百五十三分位距，1 代表散布一樣寬，大於 1 代表高半較散）",
-      triquinquaginticentvdcdev: "偏離 |ln R| 約是多少？（不管哪邊較散，散布比離 1 有多遠）",
-      triquinquaginticentvdcp: "p 值約是多少？（所有重新分組組合裡 |ln R| 大到這種程度或更大的比例，小於 0.05 代表散布比大得不尋常）",
-      triquinquaginticentvdclow: "低半一百五十三分位距約是多少？（低半殘差排好後 P99.35 減 P0.65）"
+      quinquetriginticentvdcr: "比值 R 約是多少？（高半一百三十五分位距除以低半一百三十五分位距，1 代表散布一樣寬，大於 1 代表高半較散）",
+      quinquetriginticentvdcdev: "偏離 |ln R| 約是多少？（不管哪邊較散，散布比離 1 有多遠）",
+      quinquetriginticentvdcp: "p 值約是多少？（所有重新分組組合裡 |ln R| 大到這種程度或更大的比例，小於 0.05 代表散布比大得不尋常）",
+      quinquetriginticentvdclow: "低半一百三十五分位距約是多少？（低半殘差排好後 P99.26 減 P0.74）"
     }[state.quizKind];
     if (state.quizDone) {
       q += state.quizRight ? " 答對了！" :
@@ -1700,75 +1702,75 @@
     function lab(kind, value) {
       return hide && state.quizKind === kind ? "?" : fmt2(value);
     }
-    var svg = svgEl("svg", { "class": "homepage423-svg",
+    var svg = svgEl("svg", { "class": "homepage405-svg",
       viewBox: "0 0 520 190", role: "img",
       "aria-label": hide ? "資料 x " + listText(list) + "，配對 y " + listText(y) + "，答案先藏起來" :
-        "一百五十三分位距比散布圖：" + fullText(list) });
+        "一百三十五分位距比散布圖：" + fullText(list) });
     svg.appendChild(svgEl("line", { x1: X(0), y1: Y(0), x2: X(20), y2: Y(0),
-      "class": "homepage423-axis" }));
+      "class": "homepage405-axis" }));
     svg.appendChild(svgEl("line", { x1: X(0), y1: Y(0), x2: X(0), y2: Y(10),
-      "class": "homepage423-axis" }));
+      "class": "homepage405-axis" }));
     [0, 5, 10, 15, 20].forEach(function (v) {
       svg.appendChild(svgEl("line", { x1: X(v), y1: Y(0) - 5, x2: X(v), y2: Y(0) + 5,
-        "class": "homepage423-axis" }));
+        "class": "homepage405-axis" }));
       svg.appendChild(svgEl("text", { x: X(v), y: Y(0) + 22,
-        "class": "homepage423-term-index" }, String(v)));
+        "class": "homepage405-term-index" }, String(v)));
     });
     [0, 5, 10].forEach(function (v) {
       svg.appendChild(svgEl("text", { x: X(0) - 12, y: Y(v) + 4,
-        "class": "homepage423-term-index" }, String(v)));
+        "class": "homepage405-term-index" }, String(v)));
     });
     svg.appendChild(svgEl("text", { x: X(20), y: Y(0) + 38,
-      "class": "homepage423-unit-label" }, "x"));
+      "class": "homepage405-unit-label" }, "x"));
     svg.appendChild(svgEl("text", { x: X(0) - 24, y: Y(10) - 6,
-      "class": "homepage423-unit-label" }, "y"));
+      "class": "homepage405-unit-label" }, "y"));
     /* 迴歸線（超出圖面截斷）、平均虛線與斜率為 0 的水平線 */
     var b = slopeOf(list), a0 = interceptOf(list);
     svg.appendChild(svgEl("line", { x1: X(0), y1: Y(a0), x2: X(20),
-      y2: Y(a0 + b * 20), "class": "homepage423-fence" }));
+      y2: Y(a0 + b * 20), "class": "homepage405-fence" }));
     svg.appendChild(svgEl("line", { x1: X(meanOf(list)), y1: Y(0),
-      x2: X(meanOf(list)), y2: Y(10), "class": "homepage423-whisker" }));
+      x2: X(meanOf(list)), y2: Y(10), "class": "homepage405-whisker" }));
     svg.appendChild(svgEl("line", { x1: X(0), y1: Y(meanYOf(list)),
-      x2: X(20), y2: Y(meanYOf(list)), "class": "homepage423-whisker" }));
+      x2: X(20), y2: Y(meanYOf(list)), "class": "homepage405-whisker" }));
     svg.appendChild(svgEl("line", { x1: X(0), y1: Y(meanYOf(list)),
       x2: X(20), y2: Y(meanYOf(list)),
-      "class": "homepage423-median-line" }));
+      "class": "homepage405-median-line" }));
     svg.appendChild(svgEl("text", { x: X(17), y: Y(meanYOf(list)) - 8,
-      "class": "homepage423-out-label" }, "平均 y 水平線（斜率 0）"));
+      "class": "homepage405-out-label" }, "平均 y 水平線（斜率 0）"));
     svg.appendChild(svgEl("text", { x: X(3), y: Y(fittedOf(list, 3)) - 10,
-      "class": "homepage423-out-label" },
-      "迴歸線 R " + (hide ? "?" : fmt2(triquinquaginticentvdcEOf(list)))));
-    /* 一百五十三分位距示意：|ln R| 越大
+      "class": "homepage405-out-label" },
+      "迴歸線 R " + (hide ? "?" : fmt2(quinquetriginticentvdcEOf(list)))));
+    /* 一百三十五分位距示意：|ln R| 越大
        代表兩組散布寬窄差越多，
        結論用文字呈現 */
     svg.appendChild(svgEl("text", { x: X(14), y: Y(1) - 8,
-      "class": "homepage423-out-label" },
+      "class": "homepage405-out-label" },
       hide ? "散布明顯不同嗎？" :
-        "一百五十三分位距比選" + triquinquaginticentvdcPickOf(list)));
+        "一百三十五分位距比選" + quinquetriginticentvdcPickOf(list)));
     /* 配對資料點與殘差線 */
     list.forEach(function (v, i) {
       svg.appendChild(svgEl("line", { x1: X(v), y1: Y(y[i]),
         x2: X(v), y2: Y(fittedOf(list, v)),
-        "class": "homepage423-whisker" }));
+        "class": "homepage405-whisker" }));
       svg.appendChild(svgEl("circle", { cx: X(v), cy: Y(y[i]), r: 9,
         "class": v === maxOf(list) || v === minOf(list) ?
-          "homepage423-point-out" : "homepage423-point" }));
+          "homepage405-point-out" : "homepage405-point" }));
       svg.appendChild(svgEl("text", { x: X(v), y: Y(y[i]) + 4,
-        "class": "homepage423-point-num" }, String(v)));
+        "class": "homepage405-point-num" }, String(v)));
       svg.appendChild(svgEl("text", { x: X(v), y: Y(y[i]) - 14,
-        "class": "homepage423-out-label" }, "y=" + y[i]));
+        "class": "homepage405-out-label" }, "y=" + y[i]));
     });
     var marks = [
-      ["R", lab("triquinquaginticentvdcr", triquinquaginticentvdcEOf(list)), 4],
-      ["偏離 |ln R|", lab("triquinquaginticentvdcdev", triquinquaginticentvdcCrossOf(list)), 10],
-      ["p 值", lab("triquinquaginticentvdcp", triquinquaginticentvdcPOf(list)), 16]
+      ["R", lab("quinquetriginticentvdcr", quinquetriginticentvdcEOf(list)), 4],
+      ["偏離 |ln R|", lab("quinquetriginticentvdcdev", quinquetriginticentvdcCrossOf(list)), 10],
+      ["p 值", lab("quinquetriginticentvdcp", quinquetriginticentvdcPOf(list)), 16]
     ];
     marks.forEach(function (m) {
       svg.appendChild(svgEl("text", { x: X(m[2]), y: 14,
-        "class": "homepage423-unit-label" }, m[0]));
+        "class": "homepage405-unit-label" }, m[0]));
       svg.appendChild(svgEl("text", { x: X(m[2]), y: 32,
-        "class": m[1] === "?" ? "homepage423-unknown-label" :
-          "homepage423-term-value" }, m[1]));
+        "class": m[1] === "?" ? "homepage405-unknown-label" :
+          "homepage405-term-value" }, m[1]));
     });
     stageEl.appendChild(svg);
   }
@@ -1783,10 +1785,10 @@
       state.quizOptions.forEach(function (opt) {
         var b = document.createElement("button");
         b.type = "button";
-        b.className = "homepage423-cell" +
+        b.className = "homepage405-cell" +
           (state.quizDone &&
            opt === kindAnswer(state.quizKind, state.quizList) ?
-           " homepage423-cell-answer" : "");
+           " homepage405-cell-answer" : "");
         b.textContent = opt;
         b.setAttribute("aria-label", "選答案 " + opt);
         b.addEventListener("click", function () { pick(opt); });
@@ -1796,7 +1798,7 @@
       list.forEach(function (v, i) {
         var b = document.createElement("button");
         b.type = "button";
-        b.className = "homepage423-cell";
+        b.className = "homepage405-cell";
         b.textContent = String(v);
         b.setAttribute("aria-label",
           "第 " + (i + 1) + " 個數字 " + v + "，點一下加一，超過 20 回到 0");
@@ -1805,14 +1807,14 @@
       });
     }
     infoEl.textContent = hide ?
-      "一百五十三分位距比問的是：依 x 分低半與高半，各算一百五十三分位距散布（組內殘差排好後 P99.35 減 P0.65，只看中間一百五十三分之一百五十二），比值 R＝高半／低半是不是離 1 很遠，p 小於 0.05 才說散布明顯不同。" :
-      "比值 R 約 " + fmt2(triquinquaginticentvdcEOf(list)) +
-      "（低半一百五十三分位距約 " + fmt2(triquinquaginticentvdcGroupsOf(list).withinLow) + "、高半一百五十三分位距約 " + fmt2(triquinquaginticentvdcGroupsOf(list).withinHigh) + "、組內殘差總數約 " + fmt2(triquinquaginticentvdcGroupsOf(list).avgDist) + "、混排順序 " + triquinquaginticentvdcGroupsOf(list).seqText + "、隨機分組期望 R 約 " + fmt2(triquinquaginticentvdcGroupsOf(list).mu) + "）" +
-      "；偏離 |ln R| 約 " + fmt2(triquinquaginticentvdcCrossOf(list)) +
-      "（p 約 " + fmt2(triquinquaginticentvdcPOf(list)) + "），" + directionOf(list) + "。" +
-      "公式：先算整條迴歸線的殘差，依 x 分低半與高半（奇數個時中間那個算低半）；每組把殘差排好，算一百五十三分之一百五十三位置 P99.35 減一百五十三分之一位置 P0.65（線性內插）得到一百五十三分位距，R＝高半一百五十三分位距／低半一百五十三分位距，偏離用 |ln R|，讓 R 和 1/R 一樣大。p 不用近似，把殘差重新分到低半／高半的所有組合都數一遍，p 是 |ln R| 大到這種程度或更大的組合比例，期望值是這些組合 R 的平均。" +
-      "R 接近 1 代表兩組殘差散布一樣寬；R 大於 1 代表高半殘差跨得較開、散布較寬，小於 1 代表低半較寬。代價是只問寬窄、看不到位置和形狀差別，而且只看中間一百五十三分之一百五十二、資訊比四分位距多一點，個數很少時由少數殘差內插決定、結果一格一格跳；好處是兩端各一百五十三分之一不算、比全距穩健一點，超大殘差影響很小，不用算中心、兩組一起平移完全不影響，不會把位置差誤認成散布差。" +
-      "和六分位距／七分位距比的差別是那兩個只看中間三分之二到七分之五、這個看中間一百五十三分之一百五十二、寬一點但穩健性低一點；和八分位距／九分位距比的差別是那兩個看中間七成五到九分之七、這個看中間一百五十三分之一百五十二、寬一點但穩健性低一點；和十分位距／十一分位距／十二分位距／十三分位距／十四分位距／十五分位距／十六分位距／十七分位距／十八分位距／十九分位距／二十分位距／二十一分位距／二十二分位距／二十三分位距／二十四分位距／二十五分位距／二十六分位距／二十七分位距／二十八分位距／二十九分位距／三十分位距／三十一分位距／三十二分位距／三十三分位距／三十四分位距／三十五分位距／三十六分位距／三十七分位距／三十八分位距／三十九分位距／四十分位距／四十二分位距／四十四分位距／四十六分位距／四十八分位距／四十九分位距／五十分位距／五十二分位距／五十三分位距／五十四分位距／五十五分位距／五十六分位距／五十七分位距／五十九分位距／六十三分位距／六十四分位距／六十五分位距／六十六分位距／六十七分位距／六十八分位距／六十九分位距比的差別是那五十一個看中間八成到六十九分之六十七、稍穩健，這個看中間一百五十三分之一百五十二、更靠近兩端、穩健性低一點；和一百五十二分位距比的差別是：那個看中間一百五十二分之一百五十（P99.34 減 P0.66）；這個看中間一百五十三分之一百五十二、寬一點但穩健性低一點。和百分位距／九成五百分位距／九成八百分位距比的差別是那幾個幾乎看完整段、這個兩端各一百五十三分之一不算；和標準差比的差別是那個平方平均開根號、超大殘差權重最大，這個只看中間一百五十三分之一百五十二；和四分位距比的差別是那個只看中間一半（P75 減 P25），這個只看中間一百五十三分之一百五十二、比四分位距寬一點但穩健性低一點；和平均絕對偏差比（AAD 估計）的差別是那個把離中心的絕對偏差全部平均、每個都算，這個只用 P0.65、P99.35；和配對距離中位數比（Shamos 估計）的差別是那個把兩兩距離排好取中位數、這個看排序位置；和中位數絕對偏差比（MAD 估計）的差別是那個取偏差中位數、這個取中間一百五十三分之一百五十二兩端相減、比四分位距寬一點；和雙中位數散布比（Sn 估計）的差別是那個先算每個殘差的距離中位數再取中位數、這個直接看 P99.35 減 P0.65；和穩健散布比（Qn 估計）的差別是那個只取第 k 小的一對、這個看中間一百五十三分之一百五十二寬度；和組內配對距離比（Gini 平均差）的差別是那個把組內每一對距離全部平均、這個兩端各一百五十三分之一不算；和位移估計（Hodges-Lehmann）的差別是那個問典型位置、這個問散布；和相對效應（Brunner-Munzel）／Rosenbaum 的差別是那兩個數誰大誰小或極端個數；和最小生成樹／最近鄰的差別是那兩個只看相鄰或最近的；和 MMD／能量距離的差別是那幾個跨組距離也算、位置形狀混在一起；和 BWS／Anderson-Darling／Watson U²／Cramér-von Mises／Kuiper／Kolmogorov-Smirnov 的差別是那些看名次或累積比例階梯差距；和 Terry-Hoeffding／van der Waerden／Wilcoxon／Savage／中位數檢定的差別是那幾個用名次問位置；和 Lepage／Cucconi／Neuhäuser／Klotz／Mood／Conover／Fligner-Killeen／Ansari-Bradley／Siegel-Tukey 的差別是那幾個用名次問散布、這個用實際 P99.35 減 P0.65；和 Bartlett／Levene／Goldfeld-Quandt 的差別是 Bartlett 與 Goldfeld-Quandt 用平方、Levene 把偏差拿去做 F 檢定、這個直接比一百五十三分位距比值；和 Wald-Wolfowitz 連串／Moses 極端反應的差別是連串數交錯段數、Moses 只看高半名次跨度；" +
+      "一百三十五分位距比問的是：依 x 分低半與高半，各算一百三十五分位距散布（組內殘差排好後 P99.26 減 P0.74，只看中間一百三十五分之一百三十三），比值 R＝高半／低半是不是離 1 很遠，p 小於 0.05 才說散布明顯不同。" :
+      "比值 R 約 " + fmt2(quinquetriginticentvdcEOf(list)) +
+      "（低半一百三十五分位距約 " + fmt2(quinquetriginticentvdcGroupsOf(list).withinLow) + "、高半一百三十五分位距約 " + fmt2(quinquetriginticentvdcGroupsOf(list).withinHigh) + "、組內殘差總數約 " + fmt2(quinquetriginticentvdcGroupsOf(list).avgDist) + "、混排順序 " + quinquetriginticentvdcGroupsOf(list).seqText + "、隨機分組期望 R 約 " + fmt2(quinquetriginticentvdcGroupsOf(list).mu) + "）" +
+      "；偏離 |ln R| 約 " + fmt2(quinquetriginticentvdcCrossOf(list)) +
+      "（p 約 " + fmt2(quinquetriginticentvdcPOf(list)) + "），" + directionOf(list) + "。" +
+      "公式：先算整條迴歸線的殘差，依 x 分低半與高半（奇數個時中間那個算低半）；每組把殘差排好，算一百三十五分之一百三十四位置 P99.26 減一百三十五分之一位置 P0.74（線性內插）得到一百三十五分位距，R＝高半一百三十五分位距／低半一百三十五分位距，偏離用 |ln R|，讓 R 和 1/R 一樣大。p 不用近似，把殘差重新分到低半／高半的所有組合都數一遍，p 是 |ln R| 大到這種程度或更大的組合比例，期望值是這些組合 R 的平均。" +
+      "R 接近 1 代表兩組殘差散布一樣寬；R 大於 1 代表高半殘差跨得較開、散布較寬，小於 1 代表低半較寬。代價是只問寬窄、看不到位置和形狀差別，而且只看中間一百三十五分之一百三十三、資訊比四分位距多一點，個數很少時由少數殘差內插決定、結果一格一格跳；好處是兩端各一百三十五分之一不算、比全距穩健一點，超大殘差影響很小，不用算中心、兩組一起平移完全不影響，不會把位置差誤認成散布差。" +
+      "和六分位距／七分位距比的差別是那兩個只看中間三分之二到七分之五、這個看中間一百三十五分之一百三十三、寬一點但穩健性低一點；和八分位距／九分位距比的差別是那兩個看中間七成五到九分之七、這個看中間一百三十五分之一百三十三、寬一點但穩健性低一點；和十分位距／十一分位距／十二分位距／十三分位距／十四分位距／十五分位距／十六分位距／十七分位距／十八分位距／十九分位距／二十分位距／二十一分位距／二十二分位距／二十三分位距／二十四分位距／二十五分位距／二十六分位距／二十七分位距／二十八分位距／二十九分位距／三十分位距／三十一分位距／三十二分位距／三十三分位距／三十四分位距／三十五分位距／三十六分位距／三十七分位距／三十八分位距／三十九分位距／四十分位距／四十二分位距／四十四分位距／四十六分位距／四十八分位距／四十九分位距／五十分位距／五十二分位距／五十三分位距／五十四分位距／五十五分位距／五十六分位距／五十七分位距／五十九分位距／六十三分位距／六十四分位距／六十五分位距／六十六分位距／六十七分位距／六十八分位距／六十九分位距比的差別是那五十一個看中間八成到六十九分之六十七、稍穩健，這個看中間一百三十五分之一百三十三、更靠近兩端、穩健性低一點；和一百三十四分位距比的差別是：那個看中間一百三十五分之一百三十（P99.26 減 P0.74）；這個看中間一百三十五分之一百三十三、寬一點但穩健性低一點。和百分位距／九成五百分位距／九成八百分位距比的差別是那幾個幾乎看完整段、這個兩端各一百三十五分之一不算；和標準差比的差別是那個平方平均開根號、超大殘差權重最大，這個只看中間一百三十五分之一百三十三；和四分位距比的差別是那個只看中間一半（P75 減 P25），這個只看中間一百三十五分之一百三十三、比四分位距寬一點但穩健性低一點；和平均絕對偏差比（AAD 估計）的差別是那個把離中心的絕對偏差全部平均、每個都算，這個只用 P0.74、P99.26；和配對距離中位數比（Shamos 估計）的差別是那個把兩兩距離排好取中位數、這個看排序位置；和中位數絕對偏差比（MAD 估計）的差別是那個取偏差中位數、這個取中間一百三十五分之一百三十三兩端相減、比四分位距寬一點；和雙中位數散布比（Sn 估計）的差別是那個先算每個殘差的距離中位數再取中位數、這個直接看 P99.26 減 P0.74；和穩健散布比（Qn 估計）的差別是那個只取第 k 小的一對、這個看中間一百三十五分之一百三十三寬度；和組內配對距離比（Gini 平均差）的差別是那個把組內每一對距離全部平均、這個兩端各一百三十五分之一不算；和位移估計（Hodges-Lehmann）的差別是那個問典型位置、這個問散布；和相對效應（Brunner-Munzel）／Rosenbaum 的差別是那兩個數誰大誰小或極端個數；和最小生成樹／最近鄰的差別是那兩個只看相鄰或最近的；和 MMD／能量距離的差別是那幾個跨組距離也算、位置形狀混在一起；和 BWS／Anderson-Darling／Watson U²／Cramér-von Mises／Kuiper／Kolmogorov-Smirnov 的差別是那些看名次或累積比例階梯差距；和 Terry-Hoeffding／van der Waerden／Wilcoxon／Savage／中位數檢定的差別是那幾個用名次問位置；和 Lepage／Cucconi／Neuhäuser／Klotz／Mood／Conover／Fligner-Killeen／Ansari-Bradley／Siegel-Tukey 的差別是那幾個用名次問散布、這個用實際 P99.26 減 P0.74；和 Bartlett／Levene／Goldfeld-Quandt 的差別是 Bartlett 與 Goldfeld-Quandt 用平方、Levene 把偏差拿去做 F 檢定、這個直接比一百三十五分位距比值；和 Wald-Wolfowitz 連串／Moses 極端反應的差別是連串數交錯段數、Moses 只看高半名次跨度；" +
 "個數很少時每組只有 2 到 4 個殘差，p 是精確比例但一格一格跳，常常到不了 0.05，p 在 0.05 附近不要太認真；不同的 x 少於 3 種、或殘差全部一樣就先改數字。";
     quizEl.textContent = quizText();
     scoreEl.textContent = scoreText() + "。";
@@ -1869,7 +1871,7 @@
   }
   function makeOptions(kind, list) {
     var ans = kindAnswer(kind, list);
-    var pool = [fmt2(triquinquaginticentvdcEOf(list)), fmt2(triquinquaginticentvdcCrossOf(list)), fmt2(triquinquaginticentvdcPOf(list)), fmt2(triquinquaginticentvdcWithinOf(list)), fmt2(triquinquaginticentvdcGroupsOf(list).withinHigh), fmt2(triquinquaginticentvdcGroupsOf(list).mu), fmt2(triquinquaginticentvdcCrossOf(list)), fmt2(triquinquaginticentvdcPOf(list)), fmt2(triquinquaginticentvdcWithinOf(list)), fmt2(triquinquaginticentvdcGroupsOf(list).withinHigh), fmt2(triquinquaginticentvdcGroupsOf(list).mu), fmt2(bgLmOf(list)), fmt2(bgCritOf(list)), fmt2(bgPOf(list)), fmt2(bgAuxRsqOf(list)), fmt2(bgLagCoefOf(list)), fmt2(whiteLmOf(list)), fmt2(whiteCritOf(list)), fmt2(whitePOf(list)), fmt2(whiteAuxRsqOf(list)), fmt2(chowFOf(list)), fmt2(chowCritOf(list)), fmt2(chowPOf(list)), fmt2(chowDropOf(list)), fmt2(waldWOf(list)), fmt2(waldCritOf(list)), fmt2(waldPOf(list)), fmt2(waldCoefOf(list)), fmt2(waldSeOf(list)), fmt2(lrtLamOf(list)), fmt2(lrtCritOf(list)), fmt2(lrtPOf(list)), fmt2(lrtLamOf(list)), fmt2(ebicLinOf(list)), fmt2(ebicQuadOf(list)), fmt2(ebicPenOf(list)), fmt2(ebicDiffOf(list)), fmt2(icBicLinOf(list)), fmt2(icBicQuadOf(list)), fmt2(icDbicOf(list)), fmt2(fpeLinOf(list)), fmt2(fpeQuadOf(list)), fmt2(cpLinOf(list)), fmt2(cpQuadOf(list)), fmt2(cpGapLinOf(list)), fmt2(cpMseFullOf(list)), fmt2(cpDiffOf(list)), fmt2(icDaicOf(list)), fmt2(icDbicOf(list)), fmt2(icAicLinOf(list)), fmt2(icAicQuadOf(list)), fmt2(icBicLinOf(list)), fmt2(icBicQuadOf(list)), fmt2(icSseQuadOf(list)), fmt2(icDropOf(list)), fmt2(icRsqQuadOf(list)), fmt2(icDaicOf(list)), fmt2(icDbicOf(list)), fmt2(icSseQuadOf(list)), fmt2(icDropOf(list)), fmt2(icAicLinOf(list)), fmt2(icRsqQuadOf(list)), fmt2(icDropPctOf(list)), fmt2(jbOf(list)), fmt2(jbSkewOf(list)), fmt2(jbKurtOf(list)), fmt2(jbExcessOf(list)), fmt2(jbCritOf(list)), fmt2(jbPOf(list)), fmt2(jbMaxAbsOf(list)), fmt2(bpOf(list)), fmt2(auxRsqOf(list)), fmt2(bpPOf(list)), fmt2(bpMaxSqOf(list)), fmt2(bpCritOf(list)), fmt2(bpFOf(list)), fmt2(auxSlopeOf(list)), fmt2(dwOf(list)), fmt2(dwR1Of(list)), fmt2(dwNumOf(list)), fmt2(dwDev2Of(list)), fmt2(dwMaxJumpOf(list)), fmt2(2), fmt2(4), fmt2(-dwR1Of(list)), fmt2(covrMaxOf(list)), fmt2(covrMaxDevOf(list)), fmt2(pressOf(list)), fmt2(predRsqOf(list)), fmt2(pressRatioOf(list)), fmt2(pressRmseOf(list)), fmt2(pressMaxDelAbsOf(list)), fmt2(dfbMaxAbsOf(list)), fmt2(dfbThrOf(list)), fmt2(dfbHOf(list)), fmt2(dfbStudAbsOf(list)), fmt2(dfbSlopeWithoutOf(list)), fmt2(dfbSlopeDiffOf(list)), fmt2(dfbSignedOf(list)), fmt2(dfbResidAbsOf(list)), fmt2(studMaxAbsOf(list)), fmt2(studCritOf(list)), fmt2(studResidAbsOf(list)), fmt2(studPOf(list)), fmt2(studStdAbsOf2(list)), fmt2(2), fmt2(studMaxOf(list)), fmt2(studThrOf(list)), fmt2(studHOf(list)), fmt2(studStdAbsOf(list)), fmt2(levMaxOf(list)), fmt2(levMinOf(list)), fmt2(levAvgOf(list)), fmt2(levThrOf(list)), fmt2(levSumOf(list)), fmt2(1 / list.length), fmt2(rseOf(list)), fmt2(meanAbsResidOf(list)), fmt2(rsqOf(list)), fmt2(adjRsqOf(list)), fmt2(explainedPctOf(list)), fmt2(unexplainedOf(list)), fmt2(unexplainedPctOf(list)), fmt2(fStatOf(list)), fmt2(ssrOf(list)), fmt2(sstOf(list)), fmt2(fPOf(list)), fmt2(msrOf(list)), fmt2(mseOf(list)), fmt2(fCritOf(list)), fmt2(slopeTOf(list) * slopeTOf(list)), fmt2(slopeSeOf(list)), fmt2(slopeTOf(list)), fmt2(slopePOf(list)), fmt2(slopeHalfOf(list)), fmt2(slopeLowOf(list)), fmt2(slopeHighOf(list)), fmt2(-slopeTOf(list)), fmt2(piLowOf(list)), fmt2(piHighOf(list)), fmt2(piHalfOf(list)), fmt2(ciHalfOf(list)), fmt2(ciLowOf(list)), fmt2(ciHighOf(list)), fmt2(piWidthOf(list)), fmt2(piRatioOf(list)), fmt2(residSdOf(list)), fmt2(regTcritOf(list)), fmt2(pred10Of(list)), fmt2(maxResidOf(list)), fmt2(sseOf(list)), fmt2(rmseOf(list)), fmt2(fittedOf(list, 0)), fmt2(fittedOf(list, 20)), fmt2(corrOf(list)), fmt2(rsqOf(list)), fmt2(covOf(list)), fmt2(slopeOf(list)), fmt2(interceptOf(list)), fmt2(meanYOf(list)), fmt2(-corrOf(list)), fmt2(1), fmt2(-1), fmt2(0), fmt2(oneCritHighOf(list)), fmt2(onePOf(list)), fmt2(savingOf(list)), fmt2(oneTcritOf(list)), fmt2(oneMarginOf(list)), fmt2(oneGapOf(list)), fmt2(critHighOf(list)), fmt2(critLowOf(list)), fmt2(gapOf(list)), fmt2(zCritHighOf(list)), fmt2(zCritLowOf(list)), fmt2(betaOf(list)), fmt2(tPowerOf(list)), fmt2(miss20Of(list)), fmt2(miss100Of(list)), fmt2(deltaOf(list)), fmt2(alphaOf(list)), fmt2(confOf(list)), fmt2(false20Of(list)), fmt2(false100Of(list)), fmt2(pMinusAlphaOf(list)), fmt2(0.01), fmt2(0.1), fmt2(tpOf(list)), fmt2(corrFnOf(list)), fmt2(pOf(list)), fmt2(1 - tpOf(list)), fmt2(tOf(list)), fmt2(absTOf(list)), fmt2(gapToCritOf(list)), fmt2(zOf(list)), fmt2(marginOf(list)), fmt2(zMarginOf(list)), fmt2(sampSeOf(list)), fmt2(tcritOf(list)), fmt2(extraOf(list)), fmt2(1.96), fmt2(dfOf(list)), fmt2(list.length), fmt2(sampSdOf(list)), fmt2(sampVarOf(list)), fmt2(widthOf(list)), fmt2(ciWidthOf(list)), fmt2(widthOf(list) / 2), fmt2(zLowerOf(list)), fmt2(zUpperOf(list)), fmt2(zWidthOf(list)), fmt2(nearestGapOf(list)),
+    var pool = [fmt2(quinquetriginticentvdcEOf(list)), fmt2(quinquetriginticentvdcCrossOf(list)), fmt2(quinquetriginticentvdcPOf(list)), fmt2(quinquetriginticentvdcWithinOf(list)), fmt2(quinquetriginticentvdcGroupsOf(list).withinHigh), fmt2(quinquetriginticentvdcGroupsOf(list).mu), fmt2(quinquetriginticentvdcCrossOf(list)), fmt2(quinquetriginticentvdcPOf(list)), fmt2(quinquetriginticentvdcWithinOf(list)), fmt2(quinquetriginticentvdcGroupsOf(list).withinHigh), fmt2(quinquetriginticentvdcGroupsOf(list).mu), fmt2(bgLmOf(list)), fmt2(bgCritOf(list)), fmt2(bgPOf(list)), fmt2(bgAuxRsqOf(list)), fmt2(bgLagCoefOf(list)), fmt2(whiteLmOf(list)), fmt2(whiteCritOf(list)), fmt2(whitePOf(list)), fmt2(whiteAuxRsqOf(list)), fmt2(chowFOf(list)), fmt2(chowCritOf(list)), fmt2(chowPOf(list)), fmt2(chowDropOf(list)), fmt2(waldWOf(list)), fmt2(waldCritOf(list)), fmt2(waldPOf(list)), fmt2(waldCoefOf(list)), fmt2(waldSeOf(list)), fmt2(lrtLamOf(list)), fmt2(lrtCritOf(list)), fmt2(lrtPOf(list)), fmt2(lrtLamOf(list)), fmt2(ebicLinOf(list)), fmt2(ebicQuadOf(list)), fmt2(ebicPenOf(list)), fmt2(ebicDiffOf(list)), fmt2(icBicLinOf(list)), fmt2(icBicQuadOf(list)), fmt2(icDbicOf(list)), fmt2(fpeLinOf(list)), fmt2(fpeQuadOf(list)), fmt2(cpLinOf(list)), fmt2(cpQuadOf(list)), fmt2(cpGapLinOf(list)), fmt2(cpMseFullOf(list)), fmt2(cpDiffOf(list)), fmt2(icDaicOf(list)), fmt2(icDbicOf(list)), fmt2(icAicLinOf(list)), fmt2(icAicQuadOf(list)), fmt2(icBicLinOf(list)), fmt2(icBicQuadOf(list)), fmt2(icSseQuadOf(list)), fmt2(icDropOf(list)), fmt2(icRsqQuadOf(list)), fmt2(icDaicOf(list)), fmt2(icDbicOf(list)), fmt2(icSseQuadOf(list)), fmt2(icDropOf(list)), fmt2(icAicLinOf(list)), fmt2(icRsqQuadOf(list)), fmt2(icDropPctOf(list)), fmt2(jbOf(list)), fmt2(jbSkewOf(list)), fmt2(jbKurtOf(list)), fmt2(jbExcessOf(list)), fmt2(jbCritOf(list)), fmt2(jbPOf(list)), fmt2(jbMaxAbsOf(list)), fmt2(bpOf(list)), fmt2(auxRsqOf(list)), fmt2(bpPOf(list)), fmt2(bpMaxSqOf(list)), fmt2(bpCritOf(list)), fmt2(bpFOf(list)), fmt2(auxSlopeOf(list)), fmt2(dwOf(list)), fmt2(dwR1Of(list)), fmt2(dwNumOf(list)), fmt2(dwDev2Of(list)), fmt2(dwMaxJumpOf(list)), fmt2(2), fmt2(4), fmt2(-dwR1Of(list)), fmt2(covrMaxOf(list)), fmt2(covrMaxDevOf(list)), fmt2(pressOf(list)), fmt2(predRsqOf(list)), fmt2(pressRatioOf(list)), fmt2(pressRmseOf(list)), fmt2(pressMaxDelAbsOf(list)), fmt2(dfbMaxAbsOf(list)), fmt2(dfbThrOf(list)), fmt2(dfbHOf(list)), fmt2(dfbStudAbsOf(list)), fmt2(dfbSlopeWithoutOf(list)), fmt2(dfbSlopeDiffOf(list)), fmt2(dfbSignedOf(list)), fmt2(dfbResidAbsOf(list)), fmt2(studMaxAbsOf(list)), fmt2(studCritOf(list)), fmt2(studResidAbsOf(list)), fmt2(studPOf(list)), fmt2(studStdAbsOf2(list)), fmt2(2), fmt2(studMaxOf(list)), fmt2(studThrOf(list)), fmt2(studHOf(list)), fmt2(studStdAbsOf(list)), fmt2(levMaxOf(list)), fmt2(levMinOf(list)), fmt2(levAvgOf(list)), fmt2(levThrOf(list)), fmt2(levSumOf(list)), fmt2(1 / list.length), fmt2(rseOf(list)), fmt2(meanAbsResidOf(list)), fmt2(rsqOf(list)), fmt2(adjRsqOf(list)), fmt2(explainedPctOf(list)), fmt2(unexplainedOf(list)), fmt2(unexplainedPctOf(list)), fmt2(fStatOf(list)), fmt2(ssrOf(list)), fmt2(sstOf(list)), fmt2(fPOf(list)), fmt2(msrOf(list)), fmt2(mseOf(list)), fmt2(fCritOf(list)), fmt2(slopeTOf(list) * slopeTOf(list)), fmt2(slopeSeOf(list)), fmt2(slopeTOf(list)), fmt2(slopePOf(list)), fmt2(slopeHalfOf(list)), fmt2(slopeLowOf(list)), fmt2(slopeHighOf(list)), fmt2(-slopeTOf(list)), fmt2(piLowOf(list)), fmt2(piHighOf(list)), fmt2(piHalfOf(list)), fmt2(ciHalfOf(list)), fmt2(ciLowOf(list)), fmt2(ciHighOf(list)), fmt2(piWidthOf(list)), fmt2(piRatioOf(list)), fmt2(residSdOf(list)), fmt2(regTcritOf(list)), fmt2(pred10Of(list)), fmt2(maxResidOf(list)), fmt2(sseOf(list)), fmt2(rmseOf(list)), fmt2(fittedOf(list, 0)), fmt2(fittedOf(list, 20)), fmt2(corrOf(list)), fmt2(rsqOf(list)), fmt2(covOf(list)), fmt2(slopeOf(list)), fmt2(interceptOf(list)), fmt2(meanYOf(list)), fmt2(-corrOf(list)), fmt2(1), fmt2(-1), fmt2(0), fmt2(oneCritHighOf(list)), fmt2(onePOf(list)), fmt2(savingOf(list)), fmt2(oneTcritOf(list)), fmt2(oneMarginOf(list)), fmt2(oneGapOf(list)), fmt2(critHighOf(list)), fmt2(critLowOf(list)), fmt2(gapOf(list)), fmt2(zCritHighOf(list)), fmt2(zCritLowOf(list)), fmt2(betaOf(list)), fmt2(tPowerOf(list)), fmt2(miss20Of(list)), fmt2(miss100Of(list)), fmt2(deltaOf(list)), fmt2(alphaOf(list)), fmt2(confOf(list)), fmt2(false20Of(list)), fmt2(false100Of(list)), fmt2(pMinusAlphaOf(list)), fmt2(0.01), fmt2(0.1), fmt2(tpOf(list)), fmt2(corrFnOf(list)), fmt2(pOf(list)), fmt2(1 - tpOf(list)), fmt2(tOf(list)), fmt2(absTOf(list)), fmt2(gapToCritOf(list)), fmt2(zOf(list)), fmt2(marginOf(list)), fmt2(zMarginOf(list)), fmt2(sampSeOf(list)), fmt2(tcritOf(list)), fmt2(extraOf(list)), fmt2(1.96), fmt2(dfOf(list)), fmt2(list.length), fmt2(sampSdOf(list)), fmt2(sampVarOf(list)), fmt2(widthOf(list)), fmt2(ciWidthOf(list)), fmt2(widthOf(list) / 2), fmt2(zLowerOf(list)), fmt2(zUpperOf(list)), fmt2(zWidthOf(list)), fmt2(nearestGapOf(list)),
       fmt2(marginOf(list)), fmt2(lowerOf(list)), fmt2(upperOf(list)),
       fmt2(meanOf(list) - stdOf(list)), fmt2(meanOf(list) + stdOf(list)),
       fmt2(dOf(list)), fmt2(zOf(list)), fmt2(pOf(list)),
@@ -1915,7 +1917,7 @@
     state.quizOptions = []; state.quizDone = false;
     state.quizRight = false;
     save(); render();
-    show("自由看 一百五十三分位距比：" + fullText(state.list) + "。");
+    show("自由看 一百三十五分位距比：" + fullText(state.list) + "。");
   }
   function pick(opt) {
     if (!quizActive()) {
@@ -1944,7 +1946,7 @@
       "答錯了，正確答案是 " + ans + "。" + fullText(state.quizList) + "。");
   }
   function copyResult() {
-    var text = "課堂一百五十三分位距比：" + fullText(shownList()) + "。" +
+    var text = "課堂一百三十五分位距比：" + fullText(shownList()) + "。" +
       scoreText() + "。";
     function done(ok) {
       show(ok ? "已複製結果：" + text :
@@ -1963,7 +1965,7 @@
     if (Date.now() >= clearArmUntil) {
       clearArmUntil = Date.now() + 8000;
       render();
-      show("確定要清除一百五十三分位距比練習成績嗎？8 秒內再按一次「清除成績」" +
+      show("確定要清除一百三十五分位距比練習成績嗎？8 秒內再按一次「清除成績」" +
         "才會清除，不按就自動取消。");
       setTimeout(function () {
         if (Date.now() >= clearArmUntil) render();
@@ -1974,62 +1976,62 @@
     state.total = 0; state.correct = 0;
     state.streak = 0; state.best = 0;
     save(); render();
-    show("已清除一百五十三分位距比練習成績。");
+    show("已清除一百三十五分位距比練習成績。");
   }
   function build() {
     overlay = document.createElement("div");
-    overlay.className = "homepage423-overlay";
+    overlay.className = "homepage405-overlay";
     overlay.hidden = true;
     panel = document.createElement("div");
-    panel.className = "homepage423-panel";
+    panel.className = "homepage405-panel";
     panel.setAttribute("role", "dialog");
     panel.setAttribute("aria-modal", "true");
     panel.setAttribute("aria-label",
-      "課堂一百五十三分位距比：低 x 半與高 x 半殘差的散布誰比較寬，可改數字與出題練習");
+      "課堂一百三十五分位距比：低 x 半與高 x 半殘差的散布誰比較寬，可改數字與出題練習");
     panel.tabIndex = -1;
     var head = document.createElement("p");
-    head.className = "homepage423-head";
-    head.textContent = "課堂一百五十三分位距比（Ctrl+Alt+F216 開關，Esc 關閉）";
+    head.className = "homepage405-head";
+    head.textContent = "課堂一百三十五分位距比（Ctrl+Alt+F198 開關，Esc 關閉）";
     bigEl = document.createElement("p");
-    bigEl.className = "homepage423-big";
+    bigEl.className = "homepage405-big";
     stageEl = document.createElement("div");
-    stageEl.className = "homepage423-stage";
+    stageEl.className = "homepage405-stage";
     var unit = document.createElement("p");
-    unit.className = "homepage423-unit";
-    unit.textContent = "上面的數字是 x、配好一組 y：粉紅點是 x 最小與最大兩端，線段是殘差；各算一百五十三分位距散布（組內殘差排好後 P99.35 減 P0.65，只看中間一百五十三分之一百五十二），比值 R＝高半／低半，|ln R| 大到 p 小於 0.05 才說兩組散布明顯不同。";
+    unit.className = "homepage405-unit";
+    unit.textContent = "上面的數字是 x、配好一組 y：粉紅點是 x 最小與最大兩端，線段是殘差；各算一百三十五分位距散布（組內殘差排好後 P99.26 減 P0.74，只看中間一百三十五分之一百三十三），比值 R＝高半／低半，|ln R| 大到 p 小於 0.05 才說兩組散布明顯不同。";
     gridEl = document.createElement("div");
-    gridEl.className = "homepage423-grid";
+    gridEl.className = "homepage405-grid";
     var tools = document.createElement("div");
-    tools.className = "homepage423-tools";
+    tools.className = "homepage405-tools";
     function tool(text, fn) {
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "homepage423-tool";
+      b.className = "homepage405-tool";
       b.textContent = text;
       b.addEventListener("click", fn);
       tools.appendChild(b);
       return b;
     }
     tool("隨機出題", function () { newQuiz(); });
-    tool("自由看 一百五十三分位距比", function () { freeView(); });
+    tool("自由看 一百三十五分位距比", function () { freeView(); });
     tool("加一個數字", function () { addOne(); });
     tool("減一個數字", function () { removeOne(); });
     infoEl = document.createElement("p");
-    infoEl.className = "homepage423-info";
+    infoEl.className = "homepage405-info";
     quizEl = document.createElement("p");
-    quizEl.className = "homepage423-quiz";
+    quizEl.className = "homepage405-quiz";
     quizEl.setAttribute("aria-hidden", "true");
     scoreEl = document.createElement("p");
-    scoreEl.className = "homepage423-score";
+    scoreEl.className = "homepage405-score";
     liveEl = document.createElement("p");
-    liveEl.className = "homepage423-live";
+    liveEl.className = "homepage405-live";
     liveEl.setAttribute("aria-live", "polite");
     var foot = document.createElement("div");
-    foot.className = "homepage423-foot";
+    foot.className = "homepage405-foot";
     function btn(text, fn) {
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "homepage423-btn";
+      b.className = "homepage405-btn";
       b.textContent = text;
       b.addEventListener("click", fn);
       foot.appendChild(b);
@@ -2060,24 +2062,24 @@
     if (isOpen()) return true;
     lastFocus = document.activeElement;
     overlay.hidden = false;
-    document.documentElement.classList.add("homepage423-open");
+    document.documentElement.classList.add("homepage405-open");
     render();
     if (panel.focus) {
       try { panel.focus({ preventScroll: true }); }
       catch (e) { panel.focus(); }
     }
-    show("課堂一百五十三分位距比：" + detailText() + "Esc 關閉。");
+    show("課堂一百三十五分位距比：" + detailText() + "Esc 關閉。");
     return true;
   }
   function close() {
     if (!isOpen()) return;
     overlay.hidden = true;
-    document.documentElement.classList.remove("homepage423-open");
+    document.documentElement.classList.remove("homepage405-open");
     if (lastFocus && lastFocus.focus) {
       try { lastFocus.focus({ preventScroll: true }); }
       catch (e) { lastFocus.focus(); }
     }
-    show("已關閉一百五十三分位距比；Ctrl+Alt+F216 可再打開。");
+    show("已關閉一百三十五分位距比；Ctrl+Alt+F198 可再打開。");
   }
   function toggle(clearFirst) {
     if (clearFirst) {
@@ -2089,10 +2091,10 @@
     if (isOpen()) { close(); return false; }
     return open();
   }
-  window.__homepage423Qtriquinquaginticentvdc = function (clearFirst) {
+  window.__homepage405Qquinquetriginticentvdc = function (clearFirst) {
     return toggle(!!clearFirst);
   };
-  window.__homepage423QtriquinquaginticentvdcState = function () {
+  window.__homepage405QquinquetriginticentvdcState = function () {
     var list = shownList();
     return {
       open: isOpen(), list: state.list.slice(),
@@ -2105,7 +2107,7 @@
       meanText: fmt2(meanOf(list)), stdText: fmt2(stdOf(list)),
       sampSdText: fmt2(sampSdOf(list)), sampVarText: fmt2(sampVarOf(list)),
       dfText: String(dfOf(list)), tcritText: fmt2(tcritOf(list)), extraText: fmt2(extraOf(list)), sampSeText: fmt2(sampSeOf(list)), zMarginText: fmt2(zMarginOf(list)), countText: String(list.length),
-      directionText: directionOf(list), corrText: fmt2(corrOf(list)), rsqText: fmt2(rsqOf(list)), covText: fmt2(covOf(list)), slopeText: fmt2(slopeOf(list)), interceptText: fmt2(interceptOf(list)), predText: fmt2(pred10Of(list)), maxResidText: fmt2(maxResidOf(list)), sseText: fmt2(sseOf(list)), rmseText: fmt2(rmseOf(list)), piLowText: fmt2(piLowOf(list)), piHighText: fmt2(piHighOf(list)), piHalfText: fmt2(piHalfOf(list)), ciHalfText: fmt2(ciHalfOf(list)), ciLowText: fmt2(ciLowOf(list)), ciHighText: fmt2(ciHighOf(list)), piWidthText: fmt2(piWidthOf(list)), piRatioText: fmt2(piRatioOf(list)), slopeSeText: fmt2(slopeSeOf(list)), slopeTText: fmt2(slopeTOf(list)), slopePText: fmt2(slopePOf(list)), slopeHalfText: fmt2(slopeHalfOf(list)), slopeLowText: fmt2(slopeLowOf(list)), slopeHighText: fmt2(slopeHighOf(list)), slopeSignificant: slopeSignificantOf(list), fStatText: fmt2(fStatOf(list)), ssrText: fmt2(ssrOf(list)), sstText: fmt2(sstOf(list)), msrText: fmt2(msrOf(list)), mseText: fmt2(mseOf(list)), fPText: fmt2(fPOf(list)), fCritText: fmt2(fCritOf(list)), fSignificant: fSignificantOf(list), adjRsqText: fmt2(adjRsqOf(list)), explainedPctText: fmt2(explainedPctOf(list)), unexplainedText: fmt2(unexplainedOf(list)), unexplainedPctText: fmt2(unexplainedPctOf(list)), residSdText: fmt2(residSdOf(list)), rseText: fmt2(rseOf(list)), meanAbsResidText: fmt2(meanAbsResidOf(list)), levMaxText: fmt2(levMaxOf(list)), levMinText: fmt2(levMinOf(list)), levSumText: fmt2(levSumOf(list)), levAvgText: fmt2(levAvgOf(list)), levThrText: fmt2(levThrOf(list)), levMaxXText: String(levMaxXOf(list)), studMaxText: fmt2(studMaxOf(list)), studThrText: fmt2(studThrOf(list)), studHText: fmt2(studHOf(list)), studResidAbsText: fmt2(studResidAbsOf(list)), studStdAbsText: fmt2(studStdAbsOf(list)), studMaxXText: String(studMaxXOf(list)), studMaxAbsText: fmt2(studMaxAbsOf(list)), studCritText: fmt2(studCritOf(list)), studResidAbsText: fmt2(studResidAbsOf(list)), studStdAbsText: fmt2(studStdAbsOf2(list)), studPText: fmt2(studPOf(list)), studMaxX2Text: String(studMaxXOf(list)), dfbMaxAbsText: fmt2(dfbMaxAbsOf(list)), dfbSignedText: fmt2(dfbSignedOf(list)), dfbThrText: fmt2(dfbThrOf(list)), dfbHText: fmt2(dfbHOf(list)), dfbResidAbsText: fmt2(dfbResidAbsOf(list)), dfbStudAbsText: fmt2(dfbStudAbsOf(list)), dfbSlopeWithoutText: fmt2(dfbSlopeWithoutOf(list)), dfbSlopeDiffText: fmt2(dfbSlopeDiffOf(list)), dfbMaxXText: String(dfbMaxXOf(list)), pressText: fmt2(pressOf(list)), predRsqText: fmt2(predRsqOf(list)), pressRatioText: fmt2(pressRatioOf(list)), pressRmseText: fmt2(pressRmseOf(list)), pressMaxDelAbsText: fmt2(pressMaxDelAbsOf(list)), pressMaxDelXText: String(pressMaxDelXOf(list)), covrMaxText: fmt2(covrMaxOf(list)), covrMinText: fmt2(covrMinOf(list)), covrMaxDevText: fmt2(covrMaxDevOf(list)), covrAtMaxDevText: fmt2(covrAtMaxDevOf(list)), covrThrDevText: fmt2(covrThrDevOf(list)), covrUpperText: fmt2(covrUpperOf(list)), covrLowerText: fmt2(covrLowerOf(list)), covrHText: fmt2(covrHOf(list)), covrResidAbsText: fmt2(covrResidAbsOf(list)), covrStudAbsText: fmt2(covrStudAbsOf(list)), covrMaxDevXText: String(covrMaxDevXOf(list)), dwText: fmt2(dwOf(list)), dwR1Text: fmt2(dwR1Of(list)), dwNumText: fmt2(dwNumOf(list)), dwDev2Text: fmt2(dwDev2Of(list)), dwMaxJumpText: fmt2(dwMaxJumpOf(list)), dwMaxJumpXText: String(dwMaxJumpXOf(list)), bpText: fmt2(bpOf(list)), auxRsqText: fmt2(auxRsqOf(list)), auxSlopeText: fmt2(auxSlopeOf(list)), bpCritText: fmt2(bpCritOf(list)), bpPText: fmt2(bpPOf(list)), bpFText: fmt2(bpFOf(list)), bpMaxSqText: fmt2(bpMaxSqOf(list)), bpMaxSqXText: String(bpMaxSqXOf(list)), bpSignificant: bpSignificantOf(list), jbText: fmt2(jbOf(list)), jbSkewText: fmt2(jbSkewOf(list)), jbKurtText: fmt2(jbKurtOf(list)), jbExcessText: fmt2(jbExcessOf(list)), jbCritText: fmt2(jbCritOf(list)), jbPText: fmt2(jbPOf(list)), jbMaxAbsText: fmt2(jbMaxAbsOf(list)), jbMaxAbsXText: String(jbMaxAbsXOf(list)), jbSignificant: jbSignificantOf(list), icDaicText: fmt2(icDaicOf(list)), icDbicText: fmt2(icDbicOf(list)), icSseQuadText: fmt2(icSseQuadOf(list)), icDropText: fmt2(icDropOf(list)), icDropPctText: fmt2(icDropPctOf(list)), icRsqQuadText: fmt2(icRsqQuadOf(list)), icAicLinText: fmt2(icAicLinOf(list)), icAicQuadText: fmt2(icAicQuadOf(list)), icBicLinText: fmt2(icBicLinOf(list)), icBicQuadText: fmt2(icBicQuadOf(list)), icPickAicText: icPickAicOf(list), icPickBicText: icPickBicOf(list), icAgree: icAgreeOf(list), cpLinText: fmt2(cpLinOf(list)), cpQuadText: fmt2(cpQuadOf(list)), cpGapLinText: fmt2(cpGapLinOf(list)), cpGapQuadText: fmt2(cpGapQuadOf(list)), cpMseFullText: fmt2(cpMseFullOf(list)), cpDiffText: fmt2(cpDiffOf(list)), cpPickText: cpPickOf(list), fpeLinText: fmt2(fpeLinOf(list)), fpeQuadText: fmt2(fpeQuadOf(list)), fpeGapLinText: fmt2(fpeGapLinOf(list)), fpeGapQuadText: fmt2(fpeGapQuadOf(list)), fpeDiffText: fmt2(fpeDiffOf(list)), fpePickText: fpePickOf(list), ebicLinText: fmt2(ebicLinOf(list)), ebicQuadText: fmt2(ebicQuadOf(list)), ebicPenText: fmt2(ebicPenOf(list)), ebicDiffText: fmt2(ebicDiffOf(list)), ebicPickText: ebicPickOf(list), lrtLamText: fmt2(lrtLamOf(list)), lrtCritText: fmt2(lrtCritOf(list)), lrtPText: fmt2(lrtPOf(list)), lrtSigText: lrtSigOf(list), lrtPickText: lrtPickOf(list), waldWText: fmt2(waldWOf(list)), waldCritText: fmt2(waldCritOf(list)), waldPText: fmt2(waldPOf(list)), waldCoefText: fmt2(waldCoefOf(list)), waldSeText: fmt2(waldSeOf(list)), waldSigText: waldSigOf(list), waldPickText: waldPickOf(list), chowFText: fmt2(chowFOf(list)), chowCritText: fmt2(chowCritOf(list)), chowPText: fmt2(chowPOf(list)), chowDropText: fmt2(chowDropOf(list)), chowSigText: chowSigOf(list), chowPickText: chowPickOf(list), whiteLmText: fmt2(whiteLmOf(list)), whiteCritText: fmt2(whiteCritOf(list)), whitePText: fmt2(whitePOf(list)), whiteRsqText: fmt2(whiteAuxRsqOf(list)), whiteSigText: whiteSigOf(list), whitePickText: whitePickOf(list), bgLmText: fmt2(bgLmOf(list)), bgCritText: fmt2(bgCritOf(list)), bgPText: fmt2(bgPOf(list)), bgRsqText: fmt2(bgAuxRsqOf(list)), bgLagCoefText: fmt2(bgLagCoefOf(list)), bgSigText: bgSigOf(list), bgPickText: bgPickOf(list), triquinquaginticentvdcEText: fmt2(triquinquaginticentvdcEOf(list)), triquinquaginticentvdcCrossText: fmt2(triquinquaginticentvdcCrossOf(list)), triquinquaginticentvdcPText: fmt2(triquinquaginticentvdcPOf(list)), triquinquaginticentvdcWithinText: fmt2(triquinquaginticentvdcWithinOf(list)), triquinquaginticentvdcWithinHighText: fmt2(triquinquaginticentvdcGroupsOf(list).withinHigh), triquinquaginticentvdcMuText: fmt2(triquinquaginticentvdcGroupsOf(list).mu), triquinquaginticentvdcSigText: triquinquaginticentvdcSigOf(list), triquinquaginticentvdcPickText: triquinquaginticentvdcPickOf(list), icDistinctText: String(icDistinctOf(list)), icValid: icValidOf(list), sxxText: fmt2(sxxOf(list)), regDfText: String(regDfOf(list)), regTcritText: fmt2(regTcritOf(list)), meanYText: fmt2(meanYOf(list)), yList: yOf(list), oneTcritText: fmt2(oneTcritOf(list)), oneMarginText: fmt2(oneMarginOf(list)), oneCritHighText: fmt2(oneCritHighOf(list)), savingText: fmt2(savingOf(list)), onePText: fmt2(onePOf(list)), oneGapText: fmt2(oneGapOf(list)), oneSignificant: oneSignificantOf(list), critLowText: fmt2(critLowOf(list)), critHighText: fmt2(critHighOf(list)), gapText: fmt2(gapOf(list)), zCritLowText: fmt2(zCritLowOf(list)), zCritHighText: fmt2(zCritHighOf(list)), insideCrit: insideCritOf(list), betaText: fmt2(betaOf(list)), tPowerText: fmt2(tPowerOf(list)), miss20Text: fmt2(miss20Of(list)), miss100Text: fmt2(miss100Of(list)), deltaText: fmt2(deltaOf(list)), alphaText: fmt2(alphaOf(list)), confText: fmt2(confOf(list)), false20Text: fmt2(false20Of(list)), false100Text: fmt2(false100Of(list)), pMinusAlphaText: fmt2(pMinusAlphaOf(list)), tpText: fmt2(tpOf(list)), corrFnText: fmt2(corrFnOf(list)), tText: fmt2(tOf(list)), absTText: fmt2(absTOf(list)), gapToCritText: fmt2(gapToCritOf(list)), significant: significantOf(list),
+      directionText: directionOf(list), corrText: fmt2(corrOf(list)), rsqText: fmt2(rsqOf(list)), covText: fmt2(covOf(list)), slopeText: fmt2(slopeOf(list)), interceptText: fmt2(interceptOf(list)), predText: fmt2(pred10Of(list)), maxResidText: fmt2(maxResidOf(list)), sseText: fmt2(sseOf(list)), rmseText: fmt2(rmseOf(list)), piLowText: fmt2(piLowOf(list)), piHighText: fmt2(piHighOf(list)), piHalfText: fmt2(piHalfOf(list)), ciHalfText: fmt2(ciHalfOf(list)), ciLowText: fmt2(ciLowOf(list)), ciHighText: fmt2(ciHighOf(list)), piWidthText: fmt2(piWidthOf(list)), piRatioText: fmt2(piRatioOf(list)), slopeSeText: fmt2(slopeSeOf(list)), slopeTText: fmt2(slopeTOf(list)), slopePText: fmt2(slopePOf(list)), slopeHalfText: fmt2(slopeHalfOf(list)), slopeLowText: fmt2(slopeLowOf(list)), slopeHighText: fmt2(slopeHighOf(list)), slopeSignificant: slopeSignificantOf(list), fStatText: fmt2(fStatOf(list)), ssrText: fmt2(ssrOf(list)), sstText: fmt2(sstOf(list)), msrText: fmt2(msrOf(list)), mseText: fmt2(mseOf(list)), fPText: fmt2(fPOf(list)), fCritText: fmt2(fCritOf(list)), fSignificant: fSignificantOf(list), adjRsqText: fmt2(adjRsqOf(list)), explainedPctText: fmt2(explainedPctOf(list)), unexplainedText: fmt2(unexplainedOf(list)), unexplainedPctText: fmt2(unexplainedPctOf(list)), residSdText: fmt2(residSdOf(list)), rseText: fmt2(rseOf(list)), meanAbsResidText: fmt2(meanAbsResidOf(list)), levMaxText: fmt2(levMaxOf(list)), levMinText: fmt2(levMinOf(list)), levSumText: fmt2(levSumOf(list)), levAvgText: fmt2(levAvgOf(list)), levThrText: fmt2(levThrOf(list)), levMaxXText: String(levMaxXOf(list)), studMaxText: fmt2(studMaxOf(list)), studThrText: fmt2(studThrOf(list)), studHText: fmt2(studHOf(list)), studResidAbsText: fmt2(studResidAbsOf(list)), studStdAbsText: fmt2(studStdAbsOf(list)), studMaxXText: String(studMaxXOf(list)), studMaxAbsText: fmt2(studMaxAbsOf(list)), studCritText: fmt2(studCritOf(list)), studResidAbsText: fmt2(studResidAbsOf(list)), studStdAbsText: fmt2(studStdAbsOf2(list)), studPText: fmt2(studPOf(list)), studMaxX2Text: String(studMaxXOf(list)), dfbMaxAbsText: fmt2(dfbMaxAbsOf(list)), dfbSignedText: fmt2(dfbSignedOf(list)), dfbThrText: fmt2(dfbThrOf(list)), dfbHText: fmt2(dfbHOf(list)), dfbResidAbsText: fmt2(dfbResidAbsOf(list)), dfbStudAbsText: fmt2(dfbStudAbsOf(list)), dfbSlopeWithoutText: fmt2(dfbSlopeWithoutOf(list)), dfbSlopeDiffText: fmt2(dfbSlopeDiffOf(list)), dfbMaxXText: String(dfbMaxXOf(list)), pressText: fmt2(pressOf(list)), predRsqText: fmt2(predRsqOf(list)), pressRatioText: fmt2(pressRatioOf(list)), pressRmseText: fmt2(pressRmseOf(list)), pressMaxDelAbsText: fmt2(pressMaxDelAbsOf(list)), pressMaxDelXText: String(pressMaxDelXOf(list)), covrMaxText: fmt2(covrMaxOf(list)), covrMinText: fmt2(covrMinOf(list)), covrMaxDevText: fmt2(covrMaxDevOf(list)), covrAtMaxDevText: fmt2(covrAtMaxDevOf(list)), covrThrDevText: fmt2(covrThrDevOf(list)), covrUpperText: fmt2(covrUpperOf(list)), covrLowerText: fmt2(covrLowerOf(list)), covrHText: fmt2(covrHOf(list)), covrResidAbsText: fmt2(covrResidAbsOf(list)), covrStudAbsText: fmt2(covrStudAbsOf(list)), covrMaxDevXText: String(covrMaxDevXOf(list)), dwText: fmt2(dwOf(list)), dwR1Text: fmt2(dwR1Of(list)), dwNumText: fmt2(dwNumOf(list)), dwDev2Text: fmt2(dwDev2Of(list)), dwMaxJumpText: fmt2(dwMaxJumpOf(list)), dwMaxJumpXText: String(dwMaxJumpXOf(list)), bpText: fmt2(bpOf(list)), auxRsqText: fmt2(auxRsqOf(list)), auxSlopeText: fmt2(auxSlopeOf(list)), bpCritText: fmt2(bpCritOf(list)), bpPText: fmt2(bpPOf(list)), bpFText: fmt2(bpFOf(list)), bpMaxSqText: fmt2(bpMaxSqOf(list)), bpMaxSqXText: String(bpMaxSqXOf(list)), bpSignificant: bpSignificantOf(list), jbText: fmt2(jbOf(list)), jbSkewText: fmt2(jbSkewOf(list)), jbKurtText: fmt2(jbKurtOf(list)), jbExcessText: fmt2(jbExcessOf(list)), jbCritText: fmt2(jbCritOf(list)), jbPText: fmt2(jbPOf(list)), jbMaxAbsText: fmt2(jbMaxAbsOf(list)), jbMaxAbsXText: String(jbMaxAbsXOf(list)), jbSignificant: jbSignificantOf(list), icDaicText: fmt2(icDaicOf(list)), icDbicText: fmt2(icDbicOf(list)), icSseQuadText: fmt2(icSseQuadOf(list)), icDropText: fmt2(icDropOf(list)), icDropPctText: fmt2(icDropPctOf(list)), icRsqQuadText: fmt2(icRsqQuadOf(list)), icAicLinText: fmt2(icAicLinOf(list)), icAicQuadText: fmt2(icAicQuadOf(list)), icBicLinText: fmt2(icBicLinOf(list)), icBicQuadText: fmt2(icBicQuadOf(list)), icPickAicText: icPickAicOf(list), icPickBicText: icPickBicOf(list), icAgree: icAgreeOf(list), cpLinText: fmt2(cpLinOf(list)), cpQuadText: fmt2(cpQuadOf(list)), cpGapLinText: fmt2(cpGapLinOf(list)), cpGapQuadText: fmt2(cpGapQuadOf(list)), cpMseFullText: fmt2(cpMseFullOf(list)), cpDiffText: fmt2(cpDiffOf(list)), cpPickText: cpPickOf(list), fpeLinText: fmt2(fpeLinOf(list)), fpeQuadText: fmt2(fpeQuadOf(list)), fpeGapLinText: fmt2(fpeGapLinOf(list)), fpeGapQuadText: fmt2(fpeGapQuadOf(list)), fpeDiffText: fmt2(fpeDiffOf(list)), fpePickText: fpePickOf(list), ebicLinText: fmt2(ebicLinOf(list)), ebicQuadText: fmt2(ebicQuadOf(list)), ebicPenText: fmt2(ebicPenOf(list)), ebicDiffText: fmt2(ebicDiffOf(list)), ebicPickText: ebicPickOf(list), lrtLamText: fmt2(lrtLamOf(list)), lrtCritText: fmt2(lrtCritOf(list)), lrtPText: fmt2(lrtPOf(list)), lrtSigText: lrtSigOf(list), lrtPickText: lrtPickOf(list), waldWText: fmt2(waldWOf(list)), waldCritText: fmt2(waldCritOf(list)), waldPText: fmt2(waldPOf(list)), waldCoefText: fmt2(waldCoefOf(list)), waldSeText: fmt2(waldSeOf(list)), waldSigText: waldSigOf(list), waldPickText: waldPickOf(list), chowFText: fmt2(chowFOf(list)), chowCritText: fmt2(chowCritOf(list)), chowPText: fmt2(chowPOf(list)), chowDropText: fmt2(chowDropOf(list)), chowSigText: chowSigOf(list), chowPickText: chowPickOf(list), whiteLmText: fmt2(whiteLmOf(list)), whiteCritText: fmt2(whiteCritOf(list)), whitePText: fmt2(whitePOf(list)), whiteRsqText: fmt2(whiteAuxRsqOf(list)), whiteSigText: whiteSigOf(list), whitePickText: whitePickOf(list), bgLmText: fmt2(bgLmOf(list)), bgCritText: fmt2(bgCritOf(list)), bgPText: fmt2(bgPOf(list)), bgRsqText: fmt2(bgAuxRsqOf(list)), bgLagCoefText: fmt2(bgLagCoefOf(list)), bgSigText: bgSigOf(list), bgPickText: bgPickOf(list), quinquetriginticentvdcEText: fmt2(quinquetriginticentvdcEOf(list)), quinquetriginticentvdcCrossText: fmt2(quinquetriginticentvdcCrossOf(list)), quinquetriginticentvdcPText: fmt2(quinquetriginticentvdcPOf(list)), quinquetriginticentvdcWithinText: fmt2(quinquetriginticentvdcWithinOf(list)), quinquetriginticentvdcWithinHighText: fmt2(quinquetriginticentvdcGroupsOf(list).withinHigh), quinquetriginticentvdcMuText: fmt2(quinquetriginticentvdcGroupsOf(list).mu), quinquetriginticentvdcSigText: quinquetriginticentvdcSigOf(list), quinquetriginticentvdcPickText: quinquetriginticentvdcPickOf(list), icDistinctText: String(icDistinctOf(list)), icValid: icValidOf(list), sxxText: fmt2(sxxOf(list)), regDfText: String(regDfOf(list)), regTcritText: fmt2(regTcritOf(list)), meanYText: fmt2(meanYOf(list)), yList: yOf(list), oneTcritText: fmt2(oneTcritOf(list)), oneMarginText: fmt2(oneMarginOf(list)), oneCritHighText: fmt2(oneCritHighOf(list)), savingText: fmt2(savingOf(list)), onePText: fmt2(onePOf(list)), oneGapText: fmt2(oneGapOf(list)), oneSignificant: oneSignificantOf(list), critLowText: fmt2(critLowOf(list)), critHighText: fmt2(critHighOf(list)), gapText: fmt2(gapOf(list)), zCritLowText: fmt2(zCritLowOf(list)), zCritHighText: fmt2(zCritHighOf(list)), insideCrit: insideCritOf(list), betaText: fmt2(betaOf(list)), tPowerText: fmt2(tPowerOf(list)), miss20Text: fmt2(miss20Of(list)), miss100Text: fmt2(miss100Of(list)), deltaText: fmt2(deltaOf(list)), alphaText: fmt2(alphaOf(list)), confText: fmt2(confOf(list)), false20Text: fmt2(false20Of(list)), false100Text: fmt2(false100Of(list)), pMinusAlphaText: fmt2(pMinusAlphaOf(list)), tpText: fmt2(tpOf(list)), corrFnText: fmt2(corrFnOf(list)), tText: fmt2(tOf(list)), absTText: fmt2(absTOf(list)), gapToCritText: fmt2(gapToCritOf(list)), significant: significantOf(list),
       containsFive: containsFive(list),
       nearestGapText: fmt2(nearestGapOf(list)),
       zLowerText: fmt2(zLowerOf(list)), zUpperText: fmt2(zUpperOf(list)),
@@ -2124,7 +2126,7 @@
       streak: state.streak, best: state.best
     };
   };
-  window.__homepage423QtriquinquaginticentvdcControl = function (action, value) {
+  window.__homepage405QquinquetriginticentvdcControl = function (action, value) {
     if (!overlay) build();
     if (action === "set" && value) {
       freeViewSilent();
@@ -2151,7 +2153,7 @@
     else if (action === "pick") pick(value);
     else if (action === "clearScore") clearScore();
     else if (action === "copy") copyResult();
-    return window.__homepage423QtriquinquaginticentvdcState();
+    return window.__homepage405QquinquetriginticentvdcState();
   };
   function freeViewSilent() {
     state.quizKind = null; state.quizList = null;
@@ -2167,7 +2169,7 @@
     var dlg = document.querySelector("dialog.cklk");
     if (dlg && dlg.open) return true;
     var sel = ".homepage58-overlay,.homepage60-overlay,.homepage61-panel";
-    for (var n = 76; n <= 422; n++) {
+    for (var n = 76; n <= 404; n++) {
       sel += ",.homepage" + n + "-overlay";
     }
     var els = document.querySelectorAll(sel);
@@ -2184,7 +2186,7 @@
   });
   window.addEventListener("keydown", function (e) {
     if (e.isComposing) return;
-    var isKey = e.code === "F216";
+    var isKey = e.code === "F198";
     if (isOpen()) {
       if (e.key === "Escape") {
         e.preventDefault(); e.stopPropagation(); close(); return;
@@ -2226,10 +2228,10 @@
   }, true);
   function patchFoot() {
     var foot = document.querySelector(".cklk .cklk-foot");
-    if (!foot || foot.querySelector("[data-homepage423]")) return;
+    if (!foot || foot.querySelector("[data-homepage405]")) return;
     var hint = document.createElement("span");
-    hint.setAttribute("data-homepage423", "1");
-    hint.textContent = "Ctrl+Alt+F216 看一百五十三分位距比";
+    hint.setAttribute("data-homepage405", "1");
+    hint.textContent = "Ctrl+Alt+F198 看一百三十五分位距比";
     foot.appendChild(hint);
   }
   if (window.MutationObserver) {
