@@ -157,6 +157,26 @@
     margin:14px auto 0;width:120px;height:56px;border-radius:16px;display:grid;place-items:center;
     font-size:38px;line-height:1;border:1px solid rgba(255,255,255,.25);
   }
+  /* 第37輪：賽車造型選擇（三種車型分開不連） */
+  .carpick{margin-top:20px}
+  .carpick>small{display:block;color:var(--muted);font-size:14px;letter-spacing:.22em;margin-bottom:10px}
+  .cartypes{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+  .cartypebtn{
+    border:1.5px solid rgba(140,170,230,.55);border-radius:16px;cursor:pointer;
+    background:rgba(255,255,255,.05);color:var(--ink);font-family:inherit;
+    padding:12px 16px;min-width:118px;display:flex;flex-direction:column;gap:3px;align-items:center;
+  }
+  .cartypebtn .cticon{font-size:30px;line-height:1.15}
+  .cartypebtn .ctname{font-size:16px;font-weight:800}
+  .cartypebtn .ctdesc{font-size:12.5px;color:var(--muted);line-height:1.45}
+  .cartypebtn[aria-pressed="true"]{border-color:var(--gold);background:rgba(242,193,78,.12);box-shadow:0 0 0 2px rgba(242,193,78,.35)}
+  .cartypebtn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+  /* 第38輪：連段任務鏈（HUD 任務面板下方一列） */
+  #missions .chainrow{
+    margin-top:7px;padding-top:7px;border-top:1px dashed rgba(255,209,102,.45);
+    font-size:14.5px;line-height:1.5;color:#ffd97a;display:flex;justify-content:space-between;gap:8px;
+  }
+  #missions .chainrow .mprog{color:#ffd97a}
   /* 第5輪：前方警告 + 喇叭圖示 */
   #warn{
     position:fixed;left:50%;top:17%;transform:translateX(-50%);z-index:7;
@@ -345,6 +365,89 @@
     border:1.5px solid var(--gold);background:rgba(242,193,78,.13);color:#ffd97a;
     font-size:17px;font-weight:900;letter-spacing:.06em}
   .racertitle small{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.14em}
+  /* 第40輪：雙人同鍵盤（上下分屏；單人 HUD 在雙人時隱藏，不擋兩條賽道） */
+  .modepick{margin-top:20px}
+  .modepick>small{display:block;color:var(--muted);font-size:14px;letter-spacing:.22em;margin-bottom:10px}
+  .moderow{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+  .modebtn{border:1.5px solid rgba(140,170,230,.55);border-radius:16px;cursor:pointer;
+    background:rgba(255,255,255,.05);color:var(--ink);font-family:inherit;padding:12px 18px;min-width:150px}
+  .modebtn b{display:block;font-size:17px}
+  .modebtn span{display:block;color:var(--muted);font-size:13px;line-height:1.5;margin-top:3px}
+  .modebtn[aria-pressed="true"]{border-color:var(--gold);background:rgba(242,193,78,.12);box-shadow:0 0 0 2px rgba(242,193,78,.35)}
+  .modebtn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+  body.duo .stats,body.duo #missions,body.duo #gripHud,body.duo #leadHud,
+  body.duo .nitrobar,body.duo .touch{display:none!important}
+  .duostats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 6px}
+  .duostat{border-radius:18px;padding:18px 12px;background:rgba(255,255,255,.05);border:1.5px solid rgba(169,188,224,.35)}
+  .duostat.winner{border-color:var(--gold);background:rgba(242,193,78,.13)}
+  .duostat small{display:block;color:var(--muted);letter-spacing:.16em;font-size:13px}
+  .duostat b{display:block;font-size:34px;line-height:1.2}
+  .duostat span{color:var(--muted);font-size:14.5px;line-height:1.6}
+  /* 第41輪：車庫外觀小卡（尾翼／貼紙／輪框分開不連） */
+  .appearance{margin-top:20px}
+  .appearance>small{display:block;color:var(--muted);font-size:14px;letter-spacing:.22em;margin-bottom:10px}
+  .approw{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .appgroup{border:1px solid rgba(169,188,224,.30);border-radius:16px;padding:12px 9px;background:rgba(255,255,255,.03)}
+  .appgroup>small{display:block;font-weight:900;font-size:15px;margin-bottom:9px}
+  .appbtn{display:block;width:100%;margin-top:8px;border:1.5px solid rgba(140,170,230,.5);border-radius:12px;
+    background:rgba(255,255,255,.05);color:var(--ink);font-family:inherit;cursor:pointer;padding:9px 6px;font-size:14.5px;font-weight:800;line-height:1.45}
+  .appbtn span{display:block;color:var(--muted);font-size:12.5px;font-weight:700}
+  .appbtn[aria-pressed="true"]{border-color:var(--gold);color:#ffd97a;background:rgba(242,193,78,.13)}
+  .appbtn:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.7)}
+  .appbtn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+  /* 第43輪：錦標賽小結算／總冠軍 */
+  .tournamentinfo{margin-top:16px;border:1.5px solid rgba(242,193,78,.75);border-radius:18px;
+    padding:14px 18px;background:linear-gradient(160deg,rgba(242,193,78,.16),rgba(255,79,216,.08));
+    font-size:16px;line-height:1.7;color:var(--ink)}
+  .tournamentinfo[hidden]{display:none}
+  .tournamentinfo b{color:#ffd97a}
+  .tournamentstatus{margin-top:10px;color:var(--muted);font-size:14.5px;line-height:1.6}
+  .tournamentstatus b{color:#ffd97a}
+  /* 第45輪：自訂按鍵（三顆分開不連，小螢幕自動換行） */
+  .keybindrow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+  .keybindbtn{border:1.5px solid rgba(56,225,255,.6);border-radius:14px;cursor:pointer;
+    background:rgba(56,225,255,.07);color:var(--ink);font-family:inherit;
+    font-size:15px;font-weight:800;padding:10px 16px;min-width:132px}
+  .keybindbtn b{color:#bffbff}
+  .keybindbtn.listening{border-color:var(--gold);color:#ffd97a;background:rgba(242,193,78,.16);
+    animation:warnblink .45s ease-in-out infinite alternate}
+  .keybindbtn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+  #keybindMsg{min-height:22px;margin-top:8px;color:var(--cyan);font-size:14.5px;font-weight:700}
+  /* 第47輪：練習模式結束按鈕（右上圖示列，與左下導覽／右下觸控分開） */
+  #practiceEndBtn{width:auto;border-radius:999px;padding:0 18px;font-size:15px;font-weight:900;white-space:nowrap}
+  #practiceEndBtn[hidden]{display:none}
+  .practiceinfo{margin-top:16px;border:1.5px solid rgba(125,255,138,.75);border-radius:18px;
+    padding:14px 18px;background:linear-gradient(160deg,rgba(125,255,138,.14),rgba(56,225,255,.06));
+    font-size:16px;line-height:1.75;color:var(--ink)}
+  .practiceinfo[hidden]{display:none}
+  .practiceinfo b{color:#7dff8a}
+  /* 第48輪：分享挑戰碼（輸入框與按鈕分開，小螢幕自動換行） */
+  .challenge{margin-top:18px;border:1.5px solid rgba(183,139,255,.75);border-radius:18px;
+    padding:15px 18px;background:linear-gradient(160deg,rgba(183,139,255,.14),rgba(255,79,216,.05));
+    font-size:16px;line-height:1.7;color:var(--ink)}
+  .challenge small{display:block;color:#d8c2ff;font-weight:900;letter-spacing:.18em;font-size:13px;margin-bottom:8px}
+  .challenge b{color:#e6d7ff}
+  .challengerow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+  .challenge input{min-width:min(250px,100%);border:1.5px solid rgba(183,139,255,.8);border-radius:999px;
+    background:rgba(3,7,20,.72);color:#fff;font-family:inherit;font-size:16px;font-weight:800;
+    letter-spacing:.08em;text-align:center;padding:11px 16px;text-transform:uppercase}
+  .challenge input:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+  .challengebtn{border:1.5px solid #b78bff;border-radius:999px;cursor:pointer;
+    background:rgba(183,139,255,.16);color:#eadfff;font-family:inherit;font-size:15.5px;
+    font-weight:900;padding:11px 20px}
+  .challengebtn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+  #challengeMsg{min-height:24px;margin-top:9px;color:#d8c2ff;font-size:14.5px;font-weight:700}
+  .challengeinfo{margin-top:16px;border:1.5px solid rgba(183,139,255,.8);border-radius:18px;
+    padding:14px 18px;background:rgba(183,139,255,.12);font-size:16px;line-height:1.75}
+  .challengeinfo b{color:#e6d7ff}
+  .challengeinfo .challengerow{margin-top:10px}
+  .challengeinfo input{min-width:min(280px,100%);border:1.5px solid rgba(183,139,255,.8);border-radius:999px;
+    background:rgba(3,7,20,.72);color:#fff;font-family:inherit;font-size:16px;font-weight:900;
+    letter-spacing:.08em;text-align:center;padding:11px 16px}
+  /* 第42輪：賽後教練建議 */
+  .coach{margin-top:18px;border:1.5px solid rgba(125,255,138,.65);border-radius:18px;padding:15px 18px;
+    background:linear-gradient(160deg,rgba(125,255,138,.12),rgba(255,255,255,.03));text-align:left;line-height:1.7;font-size:16.5px}
+  .coach b{color:#7dff8a}
   @media (max-width:980px){
     #gripHud{top:154px}
     #leadHud{top:196px}
@@ -384,10 +487,27 @@
     .forecast{font-size:14.5px;padding:12px 14px}
     .setrow{gap:10px}
     .setbtn{font-size:14.5px;padding:10px 15px}
+    .cartypes{gap:10px}
+    .cartypebtn{min-width:96px;padding:10px 10px}
+    .cartypebtn .cticon{font-size:26px}
+    .cartypebtn .ctdesc{font-size:11.5px}
+    #missions .chainrow{font-size:13.5px}
     body.help-large .how span{font-size:17px}
     #replayBar{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 72px);
       width:min(420px,calc(100vw - 28px));min-width:0;padding:10px 13px}
     #replayBar .rtitle{font-size:14.5px}
+    .modebtn{min-width:132px;padding:10px 12px}
+    .approw{gap:9px}
+    .appgroup{padding:10px 6px}
+    .appbtn{font-size:13.5px;padding:8px 4px}
+    .coach{font-size:15px;padding:13px 15px}
+    .tournamentinfo{font-size:14.5px;padding:12px 14px}
+    .keybindbtn{min-width:112px;font-size:14px;padding:9px 12px}
+    .duostat b{font-size:28px}
+    .practiceinfo,.challenge,.challengeinfo{font-size:14.5px;padding:12px 14px}
+    .challenge input,.challengeinfo input{font-size:15px;padding:10px 13px}
+    .challengebtn{font-size:14.5px;padding:10px 16px}
+    #practiceEndBtn{padding:0 13px;font-size:14px}
     .endbtns{gap:12px}
     .endbtns .btn{padding:14px 30px;font-size:19px}
     .btn.secondary{font-size:16.5px;padding:13px 24px}
@@ -412,6 +532,7 @@
   </div>
   <div class="topbtns">
     <button class="iconbtn" id="soundBtn" type="button" aria-label="開關音效">🔊</button>
+    <button class="iconbtn" id="practiceEndBtn" type="button" hidden>🏁 結束練習</button>
     <button class="iconbtn" id="pauseBtn" type="button" aria-label="暫停或繼續">⏸</button>
   </div>
 </div>
@@ -421,7 +542,7 @@
 <div id="warn" aria-hidden="true" hidden>⚠ 往左閃 ◀</div>
 <div id="horn" aria-hidden="true">📣</div>
 <div id="drift" aria-hidden="true">漂移 +0</div>
-<div id="missions" aria-label="本局小任務"><small>🎯 本局任務</small><div id="missionRows"></div></div>
+<div id="missions" aria-label="本局小任務"><small>🎯 本局任務</small><div id="missionRows"></div><div class="chainrow" id="chainRow"></div></div>
 <div id="gripHud" aria-label="目前輪胎抓地狀態"><span id="gripText">🛞 抓地：穩</span><span class="griptrack"><span id="gripFill" style="display:block"></span></span></div>
 <div id="leadHud" aria-label="守住第一名壓力">
   <div class="leadtop"><span>👑 守住第 1 名</span><span class="leadstate" id="leadState">後車還有一段距離</span></div>
@@ -480,6 +601,36 @@
       <span>🌦 比賽中天氣會轉變，會提前預告，抓地跟著變</span>
       <span>🏁 對手有個性：🛡穩健／🔀愛切車道／🚀加速狂，看標籤想超車方法</span>
       <span>⏪ 結算可以看最後 10 秒回放</span>
+      <span>🚗 三種車型可選：跑車均衡／方程式極速／皮卡耐撞</span>
+      <span>⛓️ 連段任務鏈：一關接一關，獎勵越來越大</span>
+      <span>🎵 背景音樂三種曲風，設定列可切換</span>
+      <span>👥 雙人同鍵盤：P1 方向鍵、P2 WASD，上下分屏比誰先跑滿 2500m</span>
+      <span>🎨 車庫外觀：尾翼／貼紙／輪框用金幣解鎖</span>
+      <span>🧑‍🏫 結算有教練建議，告訴你下一局先練什麼</span>
+      <span>🏆 錦標賽模式：連跑 3 場累積分數，場間小結算，跑完有總冠軍獎勵</span>
+      <span>🚧 施工路障會佔一條車道，看提前警示牌換道，撞到扣愛心</span>
+      <span>⌨️ 設定列可自訂左／右／氮氣按鍵，會存檔並防衝突</span>
+      <span>🎆 季節活動：路邊裝飾依月份變（新年煙火／萬聖南瓜／聖誕雪人）</span>
+      <span>🧪 練習模式：無限愛心、不扣分，專練漂移與彎道，右上可結束看統計</span>
+      <span>🔐 分享挑戰碼：結算複製短碼給朋友，朋友輸入同一碼比分數</span>
+    </div>
+    <div class="modepick">
+      <small>選比賽模式</small>
+      <div class="moderow" role="group" aria-label="選比賽模式">
+        <button class="modebtn" type="button" data-mode="single" aria-pressed="true">
+          <b>🏁 單人比賽</b><span>方向鍵或 WASD 都能開<br>原本玩法完整保留</span>
+        </button>
+        <button class="modebtn" type="button" data-mode="duo" aria-pressed="false">
+          <b>👥 雙人同鍵盤</b><span>P1 方向鍵＋Enter 氮氣<br>P2 WASD＋空白鍵氮氣</span>
+        </button>
+        <button class="modebtn" type="button" data-mode="tournament" aria-pressed="false">
+          <b>🏆 錦標賽</b><span>連跑 3 場累積分數<br>場間小結算＋總冠軍獎勵</span>
+        </button>
+        <button class="modebtn" type="button" data-mode="practice" aria-pressed="false">
+          <b>🧪 練習模式</b><span>無限愛心＋無限油量<br>不進排行榜，專練漂移／彎道</span>
+        </button>
+      </div>
+      <div class="tournamentstatus" id="tournamentStatus" aria-live="polite"></div>
     </div>
     <div class="colorpick">
       <small>選車子顏色</small>
@@ -492,14 +643,50 @@
       </div>
       <div class="carpreview" id="carPreview" aria-hidden="true">🏎️</div>
     </div>
+    <div class="carpick">
+      <small>選賽車造型</small>
+      <div class="cartypes" role="group" aria-label="選賽車造型">
+        <button class="cartypebtn" type="button" data-cartype="sport" aria-pressed="true">
+          <span class="cticon">🏎️</span><span class="ctname">跑車</span>
+          <span class="ctdesc">均衡好開<br>速度・轉向都平均</span>
+        </button>
+        <button class="cartypebtn" type="button" data-cartype="f1" aria-pressed="false">
+          <span class="cticon">🏁</span><span class="ctname">方程式</span>
+          <span class="ctdesc">極速 +12、轉向靈活<br>但撞車掉速較多</span>
+        </button>
+        <button class="cartypebtn" type="button" data-cartype="pickup" aria-pressed="false">
+          <span class="cticon">🛻</span><span class="ctname">皮卡</span>
+          <span class="ctdesc">極速 -8、轉向較穩<br>撞車保留較多速度</span>
+        </button>
+      </div>
+    </div>
     <div class="forecast" id="forecast" aria-label="本局預告"></div>
+    <div class="challenge" aria-label="分享挑戰碼">
+      <small>🔐 分享挑戰碼 CHALLENGE CODE</small>
+      <div id="challengeStatus">朋友給你挑戰碼？貼在下面，下一場單人比賽就以他的分數為目標。</div>
+      <div class="challengerow">
+        <input id="challengeInput" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+               maxlength="24" placeholder="例如 NR-2K9F-1A4-3-X" aria-label="輸入朋友的挑戰碼">
+        <button class="challengebtn" id="challengeAcceptBtn" type="button">接受挑戰</button>
+        <button class="challengebtn" id="challengeClearBtn" type="button">清除目標</button>
+      </div>
+      <div id="challengeMsg" aria-live="polite"></div>
+    </div>
     <div class="settings" aria-label="操作設定">
       <small>⚙️ 操作設定 SETTINGS</small>
       <div class="setrow">
         <button class="setbtn" id="setSound" type="button" aria-pressed="true">🔊 音效：開</button>
         <button class="setbtn" id="setShake" type="button" aria-pressed="true">📳 畫面震動：開</button>
         <button class="setbtn" id="setHelp" type="button" aria-pressed="false">🔤 說明字體：標準</button>
+        <button class="setbtn" id="setMusic" type="button" aria-label="切換背景音樂曲風">🎵 音樂：電子</button>
       </div>
+      <div class="keybindrow" aria-label="自訂按鍵">
+        <button class="keybindbtn" id="keyLeft" type="button">⬅ 左移：<b>←</b></button>
+        <button class="keybindbtn" id="keyRight" type="button">➡ 右移：<b>→</b></button>
+        <button class="keybindbtn" id="keyNitro" type="button">🔥 氮氣：<b>空白鍵</b></button>
+        <button class="keybindbtn" id="keyReset" type="button">↩️ 恢復預設按鍵</button>
+      </div>
+      <div id="keybindMsg" aria-live="polite">點一顆按鍵按鈕，再按鍵盤上想用的鍵（Esc 取消）</div>
     </div>
     <button class="btn" id="startBtn" type="button">開始比賽</button>
     <div class="best">最高分 <b id="bestStart">0</b></div>
@@ -527,6 +714,10 @@
           <span class="upips" id="pips-nitro">○○○</span>
           <span class="uprice" id="price-nitro"></span>
         </button>
+      </div>
+      <div class="appearance" aria-label="車庫外觀">
+        <small>🎨 車庫外觀（用金幣解鎖，點已解鎖可換上）</small>
+        <div class="approw" id="appearanceRow"></div>
       </div>
       <div id="garageMsg" aria-live="polite"></div>
     </div>
@@ -558,6 +749,10 @@
       <div class="endstat"><small>檢查點 CHECK</small><b id="endCheck">0</b></div>
       <div class="endstat hero"><small>小任務 MISSIONS</small><b><span id="endMissions">0</span> <em>/ 3 完成</em></b></div>
     </div>
+    <div class="tournamentinfo" id="tournamentInfo" aria-live="polite" hidden></div>
+    <div class="practiceinfo" id="practiceInfo" aria-live="polite" hidden></div>
+    <div class="challengeinfo" id="challengeInfo" aria-live="polite"></div>
+    <div class="coach" id="endCoach" aria-live="polite"></div>
     <div class="leaderboard">
       <small>🏆 本機排行榜 TOP 5</small>
       <div id="leaderRowsEnd" aria-label="本機排行榜"></div>
@@ -568,8 +763,22 @@
       <button class="btn" id="againBtn" type="button">再來一場</button>
       <button class="btn secondary" id="replayBtn" type="button">⏪ 看回放</button>
       <button class="btn secondary" id="downloadBtn" type="button">📸 下載成績圖</button>
+      <button class="btn secondary" id="endMenuBtn" type="button">回開始畫面</button>
     </div>
     <div class="best">最高分 <b id="bestEnd">0</b></div>
+  </div>
+</div>
+
+<div class="overlay" id="duoEndScreen" hidden>
+  <div class="card">
+    <div class="kicker">2 PLAYER RESULT</div>
+    <h1 id="duoEndTitle">雙人比賽結束</h1>
+    <p class="sub" id="duoEndReason"></p>
+    <div class="duostats" id="duoStats"></div>
+    <div class="endbtns">
+      <button class="btn" id="duoAgainBtn" type="button">雙人再來一場</button>
+      <button class="btn secondary" id="duoMenuBtn" type="button">回開始畫面</button>
+    </div>
   </div>
 </div>
 
@@ -618,6 +827,7 @@ const G = {
   signs:[], boards:[], signT:3, signSide:1, signCount:0, nextBoardAt:500, weather:"clear",
   rank:8, nextRivalNum:7, rivalT:5, checkpoints:[], nextCheckpointAt:1500, checkpointCount:0,
   missions:[], missionsUsed:false, missionText:"", raceT:0, ghostRec:[], ghostRecT:0, ghostIdx:0,
+  carType:"sport", chainStage:0, chainBase:null, chainDone:0, // 第37輪車型；第38輪任務鏈
   theme:"neon", boostPads:[], boostPadT:8, padBoostT:0,
   nextPitAt:4000, pit:null, pitT:0, pitCount:0,          // 第25輪：維修站
   curvePhase:"straight", curveDir:0, curveStrength:0, nextCurveAt:650, curveEndAt:0,
@@ -629,12 +839,113 @@ const G = {
   weatherTimer:40, weatherPending:null, weatherWarned:false, weatherChanges:0, // 第34輪：天氣中途轉變
   weatherFrom:null, weatherBlendT:0, fogAlpha:0, rainAlpha:0,
   replayBuf:[], replayRecT:0, replayData:[], replayT:0, replaySaved:null,      // 第36輪：最後10秒回放
+  raceMode:"single", duo:null, duoWins:{p1:0,p2:0}, // 第40輪：單人／雙人模式
+  crashCount:0, boostTime:0, lowFuelTime:0, offroadTime:0, brakeTime:0, topSpeed:0, // 第42輪：教練統計
+  tournament:{active:false,leg:0,scores:[],total:0,rewarded:false,bestTotal:0}, // 第43輪：錦標賽
+  roadworks:[],roadworkT:13,roadworkHits:0,roadworkAvoided:0, // 第44輪：施工路障
+  seasonProps:[{side:-1,z:0.42},{side:1,z:0.78}],seasonPropT:2.8,seasonSide:1, // 第46輪：季節路邊裝飾
+  practiceCrashes:0, // 第47輪：練習撞車次數（只統計、不懲罰）
+  challengeTarget:null,lastChallengeResult:null, // 第48輪：朋友挑戰碼目標／本場比對結果
   forecastTheme:["neon","sunset","snow"][Math.floor(Math.random()*3)],   // 第26輪：下一局預告
   forecastWeather:["clear","rain","fog"][Math.floor(Math.random()*3)],
   best:Number(localStorage.getItem("neon-racer-best")||0),
   sound:true,
 };
 $("bestStart").textContent = G.best.toLocaleString();
+
+/* 第46輪：季節活動——依月份換路邊裝飾（輕量 emoji＋小旗；煙火只在新年／夏祭月份） */
+const SEASON_INFO=[
+  {name:"新年煙火祭",icon:"🎆",props:["🎆","🧧","🏮"],fireworks:true,color:"#ffd97a"},
+  {name:"春節花燈",icon:"🏮",props:["🏮","🧧","🌸"],fireworks:false,color:"#ffb3c2"},
+  {name:"櫻花季",icon:"🌸",props:["🌸","🌷","🦋"],fireworks:false,color:"#ffc7dd"},
+  {name:"春雨花季",icon:"🌷",props:["🌷","☂️","🌈"],fireworks:false,color:"#bffbff"},
+  {name:"初夏花園",icon:"🌻",props:["🌻","🦋","🌿"],fireworks:false,color:"#ffe28a"},
+  {name:"夏日海岸",icon:"🏖️",props:["🏖️","🐚","🍉"],fireworks:false,color:"#7fdcff"},
+  {name:"夏祭煙火",icon:"🎇",props:["🎇","🏮","🍧"],fireworks:true,color:"#ffb3ec"},
+  {name:"向日葵季",icon:"🌻",props:["🌻","🍦","☀️"],fireworks:false,color:"#ffd21f"},
+  {name:"中秋月夜",icon:"🌕",props:["🌕","🥮","🏮"],fireworks:false,color:"#ffe9a8"},
+  {name:"萬聖南瓜夜",icon:"🎃",props:["🎃","👻","🦇"],fireworks:false,color:"#ffb84f"},
+  {name:"楓葉季",icon:"🍁",props:["🍁","🍂","🌰"],fireworks:false,color:"#ff9a56"},
+  {name:"聖誕雪人季",icon:"⛄",props:["⛄","🎄","🎁"],fireworks:false,color:"#dff6ff"},
+];
+function seasonInfo(date){
+  const d=date && typeof date.getMonth==="function" && !isNaN(date.getMonth()) ? date : new Date();
+  return {...SEASON_INFO[d.getMonth()],month:d.getMonth()+1};
+}
+const isPractice=()=>G.raceMode==="practice"; // 第47輪
+
+/* 第48輪：分享挑戰碼——分數／距離／名次編成短碼＋檢查碼，純本機、不上傳 */
+function challengeChecksum(score,dist,rank){
+  const raw=(score*31+dist*17+rank*101+7919)%1296; // 36^2，兩位 base36
+  return raw.toString(36).toUpperCase().padStart(2,"0");
+}
+function makeChallengeCode(score,dist,rank){
+  const sc=Math.max(0,Math.floor(Number(score)||0));
+  const di=Math.max(0,Math.floor(Number(dist)||0));
+  const rk=clamp(Math.floor(Number(rank)||8),1,8);
+  return "NR-"+sc.toString(36).toUpperCase()+"-"+di.toString(36).toUpperCase()+"-"+rk+"-"+challengeChecksum(sc,di,rk);
+}
+function parseChallengeCode(text){
+  const code=String(text||"").trim().toUpperCase().replace(/\s+/g,"");
+  const m=code.match(/^NR-([0-9A-Z]{1,7})-([0-9A-Z]{1,6})-([1-8])-([0-9A-Z]{2})$/);
+  if(!m) return null;
+  const score=parseInt(m[1],36), dist=parseInt(m[2],36), rank=Number(m[3]);
+  if(!isFinite(score)||!isFinite(dist)||score<0||dist<0||score>99999999||dist>9999999) return null;
+  if(challengeChecksum(score,dist,rank)!==m[4]) return null;
+  return {code:makeChallengeCode(score,dist,rank),score,dist,rank,done:false};
+}
+function saveChallengeTarget(){
+  try{
+    if(G.challengeTarget) localStorage.setItem("neon-racer-challenge",JSON.stringify(G.challengeTarget));
+    else localStorage.removeItem("neon-racer-challenge");
+  }catch(e){}
+}
+function renderChallenge(){
+  const status=$("challengeStatus"), msg=$("challengeMsg"), input=$("challengeInput");
+  if(!status) return;
+  const t=G.challengeTarget;
+  if(t){
+    status.innerHTML="🎯 目前挑戰目標：<b>"+t.score.toLocaleString()+" 分</b>（朋友跑了 "+
+      t.dist.toLocaleString()+"m · 第 "+t.rank+" 名）<br>挑戰碼 <b>"+t.code+"</b>"+
+      (t.done?"　✅ 已挑戰成功":"　下一場單人比賽分數達到目標就贏！");
+    if(input && document.activeElement!==input) input.value=t.code;
+  }else{
+    status.textContent="朋友給你挑戰碼？貼在下面，下一場單人比賽就以他的分數為目標。";
+  }
+  if(msg && !msg.dataset.keep) msg.textContent="";
+}
+try{
+  const savedChallenge=JSON.parse(localStorage.getItem("neon-racer-challenge")||"null");
+  if(savedChallenge){
+    const parsed=parseChallengeCode(savedChallenge.code);
+    if(parsed){ parsed.done=!!savedChallenge.done; G.challengeTarget=parsed; }
+  }
+}catch(e){}
+function setChallengeMessage(text){
+  const msg=$("challengeMsg");
+  if(msg){ msg.dataset.keep="1"; msg.textContent=text; }
+}
+function acceptChallengeFromInput(){
+  const parsed=parseChallengeCode($("challengeInput").value);
+  if(!parsed){
+    setChallengeMessage("⚠ 挑戰碼格式不對或檢查碼錯誤，請確認朋友給的完整短碼（例如 NR-2K9F-1A4-3-X）。");
+    beep(392,.16,"square",.09);
+    return null;
+  }
+  G.challengeTarget=parsed; saveChallengeTarget(); renderChallenge();
+  setChallengeMessage("✅ 已接受挑戰：下一場單人比賽目標 "+parsed.score.toLocaleString()+" 分！");
+  initAudio(); beep(880,.12,"triangle",.11); setTimeout(()=>beep(1318,.18,"triangle",.11),120);
+  return parsed;
+}
+$("challengeAcceptBtn").addEventListener("click",acceptChallengeFromInput);
+$("challengeInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter"){ e.preventDefault(); e.stopPropagation(); acceptChallengeFromInput(); }
+});
+$("challengeClearBtn").addEventListener("click",()=>{
+  G.challengeTarget=null; saveChallengeTarget(); $("challengeInput").value=""; renderChallenge();
+  setChallengeMessage("已清除挑戰目標，下一場自由跑。");
+});
+renderChallenge();
 
 /* 第4輪：車子顏色（記住選擇，下次打開還是那個顏色） */
 const CAR_COLORS=["#f2c14e","#ff5470","#38e1ff","#b78bff","#7dff8a"];
@@ -649,6 +960,25 @@ function setCarColor(color,save){
 setCarColor(localStorage.getItem("neon-racer-color")||CAR_COLORS[0], false);
 document.querySelectorAll(".swatch").forEach(b=>{
   b.addEventListener("click",()=>{ initAudio(); setCarColor(b.dataset.color,true); beep(880,.08,"sine",.08,1320); });
+});
+
+/* 第37輪：賽車造型（跑車均衡／方程式極速靈活／皮卡耐撞，記住選擇） */
+const CAR_TYPES={
+  sport: {name:"跑車",   icon:"🏎️", top:0,   steer:1,    accel:1,    crashKeep:0.38},
+  f1:    {name:"方程式", icon:"🏁", top:12,  steer:1.18, accel:1.12, crashKeep:0.30},
+  pickup:{name:"皮卡",   icon:"🛻", top:-8,  steer:0.90, accel:0.94, crashKeep:0.55},
+};
+function carType(){ return CAR_TYPES[G.carType]||CAR_TYPES.sport; }
+function setCarType(type,save){
+  G.carType = CAR_TYPES[type] ? type : "sport";
+  document.querySelectorAll(".cartypebtn").forEach(b=>
+    b.setAttribute("aria-pressed", String(b.dataset.cartype===G.carType)));
+  els.carPreview.textContent = carType().icon;
+  if(save) try{ localStorage.setItem("neon-racer-cartype", G.carType); }catch(e){}
+}
+setCarType(localStorage.getItem("neon-racer-cartype")||"sport", false);
+document.querySelectorAll(".cartypebtn").forEach(b=>{
+  b.addEventListener("click",()=>{ initAudio(); setCarType(b.dataset.cartype,true); beep(740,.08,"sine",.08,1180); });
 });
 
 /* ---------- 音效（Web Audio 即時合成） ---------- */
@@ -678,10 +1008,10 @@ function beep(freq,dur,type,vol,slideTo){
   o.connect(g).connect(AC.destination); o.start(now); o.stop(now+dur);
 }
 /* 第15輪：背景音樂節奏（鼓點＋貝斯，速度隨車速略變；音量小，跟音效開關一起開關） */
-function musicNote(freq,at,dur,type,vol){
+function musicNote(freq,at,dur,type,vol,cutoff){
   const o=AC.createOscillator(), g=AC.createGain(), f=AC.createBiquadFilter();
   o.type=type; o.frequency.setValueAtTime(freq,at);
-  f.type="lowpass"; f.frequency.value=520;
+  f.type="lowpass"; f.frequency.value=cutoff||520; // 第39輪：搖滾貝斯較亮
   g.gain.setValueAtTime(vol,at);
   g.gain.exponentialRampToValueAtTime(0.0001,at+dur);
   o.connect(f).connect(g).connect(AC.destination);
@@ -708,18 +1038,38 @@ function musicHat(at,vol){
 }
 const BASS_LINE=[55,0,55,0,65.41,0,55,0,49,0,49,0,58.27,0,73.42,0,
                  55,0,55,0,65.41,0,55,0,82.41,0,73.42,0,65.41,0,49,0];
+/* 第39輪：音樂曲風（電子＝原節奏／搖滾＝重鼓＋鋸齒貝斯／輕鬆＝慢速柔和） */
+const MUSIC_STYLES={electro:{name:"電子",icon:"🎵"},rock:{name:"搖滾",icon:"🎸"},chill:{name:"輕鬆",icon:"🌙"}};
+function musicStyle(){ return MUSIC_STYLES[settings.musicStyle]?settings.musicStyle:"electro"; }
 function playMusicStep(step,at){
-  if(step%8===0||step===22) musicKick(at);                 // 大鼓
-  if(step%4===2) musicHat(at,0.030);                       // 小鼓位（噪聲）
-  else if(step%2===1) musicHat(at,0.014);                  // 踩鈸
-  const bass=BASS_LINE[step];
-  if(bass) musicNote(bass,at,0.20,"triangle",0.045);       // 貝斯
+  const style=musicStyle(), bass=BASS_LINE[step];
+  if(style==="rock"){
+    if(step%4===0||step===14||step===30) musicKick(at);
+    if(step%8===4) musicHat(at,0.045);
+    else musicHat(at,step%2?0.020:0.010);
+    if(bass){ musicNote(bass,at,0.22,"sawtooth",0.040,950);
+      if(step%8===0) musicNote(bass*1.5,at,0.22,"sawtooth",0.022,950); }
+    return;
+  }
+  if(style==="chill"){
+    if(step%16===0) musicKick(at);
+    if(step%8===6) musicHat(at,0.010);
+    if(bass && step%2===0) musicNote(bass*2,at,0.55,"sine",0.035,700);
+    if(step===0) [220,261.63,329.63].forEach(fr=>musicNote(fr,at,1.6,"sine",0.016,800));
+    if(step===16) [174.61,220,261.63].forEach(fr=>musicNote(fr,at,1.6,"sine",0.016,800));
+    return;
+  }
+  if(step%8===0||step===22) musicKick(at);
+  if(step%4===2) musicHat(at,0.030);
+  else if(step%2===1) musicHat(at,0.014);
+  if(bass) musicNote(bass,at,0.20,"triangle",0.045);
 }
 function scheduleMusic(){
   if(!AC || !G.sound || G.mode!=="playing") return;
   while(nextStepAt < AC.currentTime+0.14){
     playMusicStep(musicStep,nextStepAt);
-    const bpm=112+clamp(G.speed,0,260)/260*36;             // 車越快節奏越快（112–148 BPM）
+    const base=musicStyle()==="rock"?126:musicStyle()==="chill"?82:112; // 第39輪：曲風定基礎速度
+    const bpm=base+clamp(G.speed,0,260)/260*(musicStyle()==="chill"?18:36); // 車越快節奏越快
     nextStepAt += 60/bpm/2;                                // 八分音符
     musicStep=(musicStep+1)%32;
   }
@@ -734,23 +1084,27 @@ function stopMusic(){
 }
 function crashSound(){
   if(!AC || !G.sound) return;
-  const len=AC.sampleRate*0.35, buf=AC.createBuffer(1,len,AC.sampleRate), d=buf.getChannelData(0);
-  for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
-  const src=AC.createBufferSource(); src.buffer=buf;
-  const g=AC.createGain(); g.gain.value=0.35;
-  const f=AC.createBiquadFilter(); f.type="lowpass"; f.frequency.value=900;
-  src.connect(f).connect(g).connect(AC.destination); src.start();
+  try{ // 碰撞修復：音效失敗絕不能中斷遊戲迴圈
+    const len=Math.max(1,Math.floor(AC.sampleRate*0.35));
+    const buf=AC.createBuffer(1,len,AC.sampleRate), d=buf.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
+    const src=AC.createBufferSource(); src.buffer=buf;
+    const g=AC.createGain(); g.gain.value=0.35;
+    const f=AC.createBiquadFilter(); f.type="lowpass"; f.frequency.value=900;
+    src.connect(f).connect(g).connect(AC.destination); src.start();
+  }catch(e){}
 }
 
 /* ---------- 輸入 ---------- */
 const keys={};
 window.addEventListener("keydown",e=>{
+  if(keybindListening){ captureKeybind(e); return; } // 第45輪：設定按鍵時先攔截，不開局/不暫停
   if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].includes(e.key)) e.preventDefault();
   keys[e.key.toLowerCase()]=true;
-  if(e.key===" " && G.mode==="menu") startRace();
+  if(e.key===" " && G.mode==="menu"){ if(G.raceMode==="duo") startDuoRace(); else if(G.raceMode==="tournament") startTournament(); else startRace(); }
   if(e.key.toLowerCase()==="h" && !e.repeat) horn();   // 第5輪：H 按喇叭
   if(e.key==="Escape" && G.mode==="replay") endReplay(); // 第36輪：Esc 跳過回放
-  if((e.key==="Escape"||e.key.toLowerCase()==="p") && (G.mode==="playing"||G.mode==="countdown"||G.mode==="paused")) togglePause();
+  if((e.key==="Escape"||e.key.toLowerCase()==="p") && (G.mode==="playing"||G.mode==="countdown"||G.mode==="duo"||G.mode==="duo-countdown"||G.mode==="paused")) togglePause();
 });
 window.addEventListener("keyup",e=>{ keys[e.key.toLowerCase()]=false; });
 window.addEventListener("blur",()=>{ for(const k in keys) keys[k]=false; });
@@ -763,7 +1117,7 @@ function bindHold(id,key){
   el.addEventListener("pointerleave",off);
   el.addEventListener("pointercancel",off);
 }
-bindHold("btnLeft","arrowleft"); bindHold("btnRight","arrowright"); bindHold("btnNitro"," ");
+bindHold("btnLeft","__touchleft"); bindHold("btnRight","__touchright"); bindHold("btnNitro","__touchnitro"); // 第45輪：觸控獨立，不受自訂按鍵影響
 
 /* 第22輪：觸控拖曳轉向（手指在畫面左右拖，車子跟著移動；與觸控按鈕並存，放開停止） */
 const dragState={id:null,startX:0,steer:0};
@@ -789,11 +1143,33 @@ canvas.addEventListener("pointercancel",dragEnd);
 window.addEventListener("blur",()=>{ dragState.id=null; dragState.steer=0; });
 
 /* 第27輪：無障礙與操作設定（音效／畫面震動／說明字體，存 localStorage） */
-const settings={sound:true,shake:true,helpLarge:false};
+const settings={sound:true,shake:true,helpLarge:false,musicStyle:"electro",
+  keybinds:{left:"arrowleft",right:"arrowright",nitro:" "}}; // 第39輪音樂；第45輪自訂按鍵
+const KEYBIND_DEFAULTS={left:"arrowleft",right:"arrowright",nitro:" "};
+const KEYBIND_RESERVED=new Set(["a","d","w","s","h","p","escape","enter","arrowup","arrowdown","tab","shift","control","alt","meta"]);
+let keybindListening=null; // 第45輪：目前正在等哪一個動作按鍵
+function normalizeKeyName(key){ return String(key||"").toLowerCase(); }
+function validKeybinds(kb){
+  if(!kb || typeof kb!=="object") return null;
+  const out={};
+  for(const act of ["left","right","nitro"]){
+    const k=normalizeKeyName(kb[act]);
+    if(!k || k.length>20 || KEYBIND_RESERVED.has(k)) return null;
+    out[act]=k;
+  }
+  if(new Set(Object.values(out)).size!==3) return null; // 防衝突：三個動作不能同鍵
+  return out;
+}
+function keyLabel(k){
+  return {"arrowleft":"←","arrowright":"→","arrowup":"↑","arrowdown":"↓"," ":"空白鍵"}[k] ||
+    (k.length===1 ? k.toUpperCase() : k.replace(/^./,c=>c.toUpperCase()));
+}
 try{ const st=JSON.parse(localStorage.getItem("neon-racer-settings")||"{}");
   if(typeof st.sound==="boolean") settings.sound=st.sound;
   if(typeof st.shake==="boolean") settings.shake=st.shake;
   if(typeof st.helpLarge==="boolean") settings.helpLarge=st.helpLarge;
+  if(["electro","rock","chill"].includes(st.musicStyle)) settings.musicStyle=st.musicStyle; // 第39輪
+  const savedKeys=validKeybinds(st.keybinds); if(savedKeys) settings.keybinds=savedKeys; // 第45輪：壞掉/衝突的存檔不採用
 }catch(e){}
 function saveSettings(){ try{ localStorage.setItem("neon-racer-settings",JSON.stringify(settings)); }catch(e){} }
 function renderSettings(){
@@ -804,8 +1180,55 @@ function renderSettings(){
   $("setHelp").textContent=settings.helpLarge?"🔤 說明字體：大":"🔤 說明字體：標準";
   $("setHelp").setAttribute("aria-pressed",String(settings.helpLarge));
   document.body.classList.toggle("help-large",settings.helpLarge);
+  const ms=MUSIC_STYLES[musicStyle()];
+  $("setMusic").textContent=ms.icon+" 音樂："+ms.name; // 第39輪：設定列顯示目前曲風
   $("soundBtn").textContent=settings.sound?"🔊":"🔇";
+  renderKeybinds(); // 第45輪
 }
+function renderKeybinds(){
+  const labels={left:"⬅ 左移：",right:"➡ 右移：",nitro:"🔥 氮氣："};
+  for(const act of ["left","right","nitro"]){
+    const btn=$("key"+act[0].toUpperCase()+act.slice(1));
+    btn.innerHTML=labels[act]+"<b>"+(keybindListening===act?"請按一個鍵…":keyLabel(settings.keybinds[act]))+"</b>";
+    btn.classList.toggle("listening",keybindListening===act);
+    btn.setAttribute("aria-pressed",String(keybindListening===act));
+  }
+}
+function setKeybindMessage(text){ $("keybindMsg").textContent=text; }
+function captureKeybind(e){
+  e.preventDefault(); e.stopPropagation();
+  const act=keybindListening, k=normalizeKeyName(e.key);
+  keybindListening=null;
+  if(k==="escape"){ renderKeybinds(); setKeybindMessage("已取消改按鍵，原本的按鍵不變。"); return; }
+  if(KEYBIND_RESERVED.has(k)){
+    renderKeybinds();
+    setKeybindMessage("⚠ 「"+keyLabel(k)+"」已經有其他用途（WASD／喇叭／暫停等），換一個鍵試試。");
+    return;
+  }
+  const other=Object.keys(settings.keybinds).find(a=>a!==act && settings.keybinds[a]===k);
+  if(other){
+    renderKeybinds();
+    setKeybindMessage("⚠ 「"+keyLabel(k)+"」已經是"+({left:"左移",right:"右移",nitro:"氮氣"})[other]+"的按鍵，不能重複。");
+    return;
+  }
+  settings.keybinds[act]=k;
+  for(const key in keys) keys[key]=false;
+  saveSettings(); renderKeybinds();
+  setKeybindMessage("✅ "+({left:"左移",right:"右移",nitro:"氮氣"})[act]+"改成「"+keyLabel(k)+"」並存檔了（A/D 備用轉向還在）。");
+  initAudio(); beep(880,.09,"sine",.09,1320);
+}
+for(const act of ["left","right","nitro"]){
+  $("key"+act[0].toUpperCase()+act.slice(1)).addEventListener("click",()=>{
+    keybindListening=keybindListening===act?null:act;
+    renderKeybinds();
+    setKeybindMessage(keybindListening?"現在按鍵盤上想用的鍵（Esc 取消）…":"已取消改按鍵。");
+  });
+}
+$("keyReset").addEventListener("click",()=>{
+  settings.keybinds={...KEYBIND_DEFAULTS}; keybindListening=null;
+  saveSettings(); renderKeybinds();
+  setKeybindMessage("↩️ 已恢復預設：左 ←、右 →、氮氣 空白鍵。");
+});
 function setSound(on){
   settings.sound=on; G.sound=on; saveSettings(); renderSettings();
   if(engineGain) engineGain.gain.value=0;
@@ -817,11 +1240,37 @@ renderSettings();
 $("setSound").addEventListener("click",()=>{ initAudio(); setSound(!settings.sound); if(settings.sound) beep(880,.09,"sine",.09,1320); });
 $("setShake").addEventListener("click",()=>{ settings.shake=!settings.shake; saveSettings(); renderSettings(); initAudio(); beep(660,.09,"sine",.09,990); });
 $("setHelp").addEventListener("click",()=>{ settings.helpLarge=!settings.helpLarge; saveSettings(); renderSettings(); initAudio(); beep(660,.09,"sine",.09,990); });
+$("setMusic").addEventListener("click",()=>{ // 第39輪：電子→搖滾→輕鬆輪流切換，存檔；比賽中立刻換節奏
+  const order=["electro","rock","chill"];
+  settings.musicStyle=order[(order.indexOf(musicStyle())+1)%order.length];
+  saveSettings(); renderSettings(); initAudio();
+  if(settings.sound) beep(musicStyle()==="rock"?330:musicStyle()==="chill"?523:880,.12,"triangle",.10);
+  if(G.mode==="playing" && settings.sound) startMusic();
+});
 
-$("startBtn").addEventListener("click",startRace);
-$("againBtn").addEventListener("click",startRace);
+$("startBtn").addEventListener("click",()=>{
+  if(G.raceMode==="duo") startDuoRace();
+  else if(G.raceMode==="tournament") startTournament(); // 第43輪
+  else startRace();
+});
+$("againBtn").addEventListener("click",()=>{
+  if(isPractice()) startRace(); // 第47輪：練習再練一場
+  else if(G.tournament.active && G.tournament.leg<3){ G.tournament.leg++; startRace(); } // 第43輪：下一場
+  else if(G.tournament.active && G.tournament.leg>=3) startTournament();           // 第43輪：再跑一次錦標賽
+  else startRace();
+});
+$("practiceEndBtn").addEventListener("click",()=>{ // 第47輪：練習隨時結束看統計
+  if(isPractice() && (G.mode==="playing"||G.mode==="countdown"||G.mode==="paused")) gameOver();
+});
 $("downloadBtn").addEventListener("click",downloadScoreCard); // 第24輪：下載成績圖
-$("pauseBtn").addEventListener("click",()=>{ if(G.mode==="playing"||G.mode==="countdown"||G.mode==="paused") togglePause(); });
+$("endMenuBtn").addEventListener("click",()=>{ // 第43輪：離開結算回選單；未跑完錦標賽視為放棄並重置
+  if(G.tournament.active){ G.tournament.active=false; G.tournament.leg=0; G.tournament.scores=[]; G.tournament.total=0; G.tournament.rewarded=false; }
+  $("againBtn").textContent="再來一場"; $("tournamentInfo").hidden=true;
+  els.end.hidden=true; els.start.hidden=false; G.mode="menu";
+  $("practiceEndBtn").hidden=true; // 第47輪
+  document.body.classList.remove("playing","duo"); renderTournamentStatus(); renderGarage(); renderChallenge();
+});
+$("pauseBtn").addEventListener("click",()=>{ if(G.mode==="playing"||G.mode==="countdown"||G.mode==="duo"||G.mode==="duo-countdown"||G.mode==="paused") togglePause(); });
 $("soundBtn").addEventListener("click",()=>setSound(!settings.sound)); // 第27輪：與設定列同步
 
 /* 第2輪：連擊倍率（每連擊 +0.2 倍，上限 x5；撞車歸零） */
@@ -967,6 +1416,7 @@ function updateTunnel(dt){
 
 /* 第32輪：油量（依距離慢慢減少；噴氮氣耗更快；低油警告、沒油減速） */
 function updateFuel(dt,distMoved){
+  if(isPractice()){ G.fuel=100; G.fuelWarnLevel=0; return; } // 第47輪：練習無限油量
   if(G.pitT>0) return; // 進站維修不耗油
   const drain=distMoved*0.021*(G.boosting?1.45:1);
   G.fuel=clamp(G.fuel-drain,0,100);
@@ -1030,7 +1480,7 @@ function updateLead(dt){
   if(G.leadPressure>=100){
     G.rank=2; G.nextRivalNum=1; G.rivalT=2.4;
     G.leadActive=false; G.leadPressure=0; G.leadWarnLevel=0;
-    G.combo=0;
+    if(!isPractice()) G.combo=0; // 第47輪：練習被追過不扣連擊
     toast("被後車追過了！現在第 2 名，再超越金色對手！",2200);
     beep(392,.2,"sawtooth",.10,262);
   }
@@ -1141,6 +1591,7 @@ function renderGarage(){
     card.setAttribute("aria-label",UP_NAMES[key]+"升級，目前"+lv+"級"+
       (lv>=3?"，已滿級":"，需要"+UP_PRICES[lv]+"枚金幣"));
   });
+  try{ renderAppearance(); }catch(e){} // 第41輪：金幣變動時外觀卡同步（初始化前略過）
 }
 document.querySelectorAll(".upcard").forEach(card=>{
   card.addEventListener("click",()=>{
@@ -1157,6 +1608,301 @@ document.querySelectorAll(".upcard").forEach(card=>{
   });
 });
 renderGarage();
+
+
+/* 第41輪：車庫外觀——尾翼／貼紙／輪框用金幣解鎖，存檔並畫在玩家車上 */
+const APPEARANCE={
+  spoiler:{name:"尾翼",options:[
+    {id:"stock",icon:"🏎️",label:"原廠尾翼",price:0},
+    {id:"gt",icon:"🪽",label:"GT 大尾翼",price:45},
+    {id:"duck",icon:"🦆",label:"鴨尾小翼",price:25}]},
+  sticker:{name:"貼紙",options:[
+    {id:"none",icon:"▫️",label:"無貼紙",price:0},
+    {id:"bolt",icon:"⚡",label:"閃電貼紙",price:35},
+    {id:"flame",icon:"🔥",label:"火焰貼紙",price:55}]},
+  rims:{name:"輪框",options:[
+    {id:"stock",icon:"⚫",label:"原廠輪框",price:0},
+    {id:"gold",icon:"🟡",label:"金色輪框",price:40},
+    {id:"neon",icon:"🔵",label:"霓虹輪框",price:65}]},
+};
+let appearance={owned:["spoiler:stock","sticker:none","rims:stock"],
+  selected:{spoiler:"stock",sticker:"none",rims:"stock"}};
+try{ const savedApp=JSON.parse(localStorage.getItem("neon-racer-appearance")||"null");
+  if(savedApp){
+    if(Array.isArray(savedApp.owned)) appearance.owned=[...new Set([...appearance.owned,...savedApp.owned])];
+    for(const cat of Object.keys(APPEARANCE)){
+      const sel=savedApp.selected&&savedApp.selected[cat];
+      if(APPEARANCE[cat].options.some(o=>o.id===sel) && appearance.owned.includes(cat+":"+sel))
+        appearance.selected[cat]=sel;
+    }
+  }
+}catch(e){}
+function saveAppearance(){ try{ localStorage.setItem("neon-racer-appearance",JSON.stringify(appearance)); }catch(e){} }
+function appearanceLabel(){
+  return Object.keys(APPEARANCE).map(cat=>{
+    const opt=APPEARANCE[cat].options.find(o=>o.id===appearance.selected[cat]);
+    return opt?opt.icon+" "+opt.label:"";
+  }).filter(Boolean).join(" · ");
+}
+function renderAppearance(){
+  const row=$("appearanceRow"); if(!row) return;
+  row.innerHTML=Object.keys(APPEARANCE).map(cat=>{
+    const group=APPEARANCE[cat];
+    return '<div class="appgroup"><small>'+group.name+'</small>'+group.options.map(opt=>{
+      const owned=appearance.owned.includes(cat+":"+opt.id);
+      const selected=appearance.selected[cat]===opt.id;
+      const afford=owned||bank>=opt.price;
+      return '<button class="appbtn" type="button" data-appcat="'+cat+'" data-appid="'+opt.id+'" '+
+        'aria-pressed="'+selected+'" '+(afford?"":"disabled")+' aria-label="'+group.name+" "+opt.label+
+        (owned?(selected?"，已裝上":"，已解鎖，點選換上"):"，需要"+opt.price+"枚金幣解鎖")+'">'+
+        opt.icon+" "+opt.label+'<span>'+(selected?"✅ 已裝上":owned?"已解鎖 · 點選換上":"🪙 "+opt.price+" 枚解鎖")+'</span></button>';
+    }).join("")+'</div>';
+  }).join("");
+  row.querySelectorAll(".appbtn").forEach(btn=>btn.addEventListener("click",()=>{
+    const cat=btn.dataset.appcat, id=btn.dataset.appid;
+    const opt=APPEARANCE[cat].options.find(o=>o.id===id);
+    if(!opt) return;
+    const key=cat+":"+id, owned=appearance.owned.includes(key);
+    if(!owned){
+      if(bank<opt.price){ $("garageMsg").textContent="🪙 金幣不夠："+opt.label+" 需要 "+opt.price+" 枚，再跑幾場收集吧！"; return; }
+      bank-=opt.price; appearance.owned.push(key); saveBank();
+      $("garageMsg").textContent="🎉 解鎖並裝上「"+opt.label+"」！下一局就看得到。";
+    }else{
+      $("garageMsg").textContent="✅ 已換上「"+opt.label+"」。";
+    }
+    appearance.selected[cat]=id; saveAppearance(); initAudio();
+    beep(784,.14,"triangle",.14); setTimeout(()=>beep(1174,.2,"triangle",.14),130);
+    renderGarage();
+  }));
+}
+renderAppearance();
+
+/* 第42輪：賽後教練建議——依本局統計給一句具體、下一局能照做的建議 */
+function coachAdvice(st){
+  const s=Object.assign({crashes:0,dist:0,drift:0,coins:0,maxCombo:0,boostTime:0,raceT:0,
+    fuel:100,lowFuelTime:0,offroadTime:0,brakeTime:0,rank:8,nitro:0,overtakes:0,missions:0},st||{});
+  if(s.crashes>=3) return "🧑‍🏫 教練建議：這局撞車 "+s.crashes+" 次。看到紅色警告先放開加速、往沒車的車道切，寧可慢一點也不要硬擠；連擊保住，分數會更高。";
+  if(s.fuel<=0 || s.lowFuelTime>=8) return "🧑‍🏫 教練建議：油量曾經太低（低油約 "+Math.round(s.lowFuelTime)+" 秒）。油剩 25% 前就瞄準紅色油桶，或每 4000m 靠右進維修站補滿，沒油時不要浪費氮氣。";
+  if(s.offroadTime>=3) return "🧑‍🏫 教練建議：車子跑到路邊約 "+Math.round(s.offroadTime)+" 秒。彎道提示牌出現時提早往彎道方向修正，雨天／雪地轉向放輕一點，車身會穩很多。";
+  if(s.dist>=1500 && s.drift<100) return "🧑‍🏫 教練建議：漂移分只有 "+Math.floor(s.drift)+"。速度超過約 130 km/h、旁邊沒車時用力轉向一下就能漂移加分，還能補一點氮氣。";
+  if(s.dist>=1200 && s.coins<6) return "🧑‍🏫 教練建議：這局只吃到 "+s.coins+" 枚金幣。看到金幣串先對準那條車道，連續吃幣能拉高連擊倍率，也能存錢買車庫外觀。";
+  if(s.raceT>=25 && s.boostTime<s.raceT*0.05 && s.nitro>45) return "🧑‍🏫 教練建議：氮氣留太多沒用。直路沒車時就按空白鍵噴氮氣，距離分會變快累積；快撞車前再放開就好。";
+  if(s.maxCombo<5 && s.dist>=1000) return "🧑‍🏫 教練建議：最高連擊只有 "+s.maxCombo+"。連續吃金幣、近距離超車都能加連擊，先求不撞車把連擊養大，分數倍率自然上去。";
+  if(s.rank>5 && s.dist>=1500) return "🧑‍🏫 教練建議：最後第 "+s.rank+" 名。頭上有旗和號碼的是指定對手，貼近後從空的那一邊超過去，名次和分數會一起上升。";
+  if(s.crashes===0 && s.dist>=2000) return "🧑‍🏫 教練建議：這局零撞車，很穩！下一局可以更早用氮氣、挑戰近距離超車，把連擊和名次再往前推。";
+  return "🧑‍🏫 教練建議：先以不撞車跑滿 1500m 為目標，沿路吃金幣串養連擊；看到檢查點和維修站就把握補氮氣與愛心。";
+}
+
+/* 第40輪：雙人同鍵盤——P1 方向鍵、P2 WASD，上下分屏各自賽道比分數 */
+try{ const dw=JSON.parse(localStorage.getItem("neon-racer-duo-wins")||"null");
+  if(dw) G.duoWins={p1:Math.max(0,Math.floor(dw.p1)||0),p2:Math.max(0,Math.floor(dw.p2)||0)};
+}catch(e){}
+/* 第43輪：錦標賽模式——連跑 3 場累積分數，場間小結算，總冠軍獎勵 */
+try{ G.tournament.bestTotal=Math.max(0,Math.floor(Number(localStorage.getItem("neon-racer-tournament-best")||0))||0); }catch(e){}
+function tournamentGrade(total){
+  if(total>=36000) return "S 級總冠軍";
+  if(total>=24000) return "A 級總冠軍";
+  if(total>=14000) return "B 級總冠軍";
+  return "完賽總冠軍";
+}
+function renderTournamentStatus(){
+  const t=G.tournament, el=$("tournamentStatus");
+  if(!el) return;
+  if(t.active && t.leg>=1 && t.leg<=3)
+    el.innerHTML="🏆 錦標賽進行中：第 <b>"+t.leg+" / 3 場</b>，已累積 <b>"+t.total.toLocaleString()+" 分</b>"+
+      (t.scores.length?"（"+t.scores.map((v,i)=>"第"+(i+1)+"場 "+v.toLocaleString()).join(" · ")+"）":"");
+  else
+    el.innerHTML="🏆 錦標賽：連跑 3 場分數相加，跑完 +1000 分冠軍獎勵與金幣 60 枚"+
+      (t.bestTotal?"；最佳總分 <b>"+t.bestTotal.toLocaleString()+" 分</b>":"");
+}
+function startTournament(){
+  G.tournament={active:true,leg:1,scores:[],total:0,rewarded:false,bestTotal:G.tournament.bestTotal||0};
+  renderTournamentStatus();
+  startRace();
+}
+function recordTournamentLeg(finalScore){
+  const t=G.tournament;
+  if(!t.active) return null;
+  // 同一場只記一次（gameOver 可能被補查流程重入時不重複加分）
+  if(t.scores.length>=t.leg) return {leg:t.leg,total:t.total,finished:t.leg>=3,reward:0,grade:tournamentGrade(t.total)};
+  t.scores.push(finalScore);
+  t.total+=finalScore;
+  let reward=0;
+  if(t.leg>=3 && !t.rewarded){
+    t.rewarded=true; reward=1000; t.total+=reward;
+    bank+=60; saveBank(); renderGarage();
+    if(t.total>t.bestTotal){
+      t.bestTotal=t.total;
+      try{ localStorage.setItem("neon-racer-tournament-best",String(t.bestTotal)); }catch(e){}
+    }
+  }
+  renderTournamentStatus();
+  return {leg:t.leg,scores:[...t.scores],total:t.total,finished:t.leg>=3,reward,grade:tournamentGrade(t.total)};
+}
+function setRaceMode(mode){
+  G.raceMode=["duo","tournament","practice"].includes(mode)?mode:"single"; // 第43輪／第47輪
+  document.querySelectorAll(".modebtn").forEach(b=>
+    b.setAttribute("aria-pressed",String(b.dataset.mode===G.raceMode)));
+  $("startBtn").textContent=G.raceMode==="duo"?"開始雙人比賽":
+    G.raceMode==="tournament"?"開始錦標賽（連跑3場）":
+    G.raceMode==="practice"?"開始練習（無限愛心）":"開始比賽";
+  renderTournamentStatus();
+}
+document.querySelectorAll(".modebtn").forEach(b=>b.addEventListener("click",()=>{
+  initAudio(); setRaceMode(b.dataset.mode); beep(700,.08,"sine",.08,1050);
+}));
+setRaceMode("single");
+function newDuoPlayer(name,color,keysDef){
+  return {name,color,keys:keysDef,x:0,steer:0,speed:0,dist:0,score:0,coins:0,hearts:3,
+    nitro:55,boosting:false,invincible:0,traffic:[],coinsArr:[],spawnT:rand(.7,1.3),coinT:rand(.8,1.6),
+    combo:0,maxCombo:0,passes:0,crashes:0,finished:false,finishT:0,roadOffset:0};
+}
+function startDuoRace(){
+  initAudio(); stopMusic();
+  for(const k in keys) keys[k]=false;
+  dragState.id=null; dragState.steer=0;
+  G.duo={t:0,countdown:3.2,goTimer:0,limit:90,target:2500,over:false,
+    p1:newDuoPlayer("P1","#f2c14e",{left:"arrowleft",right:"arrowright",up:"arrowup",down:"arrowdown",boost:"enter"}),
+    p2:newDuoPlayer("P2","#38e1ff",{left:"a",right:"d",up:"w",down:"s",boost:" "})};
+  if(G.carColor==="#38e1ff") G.duo.p2.color="#ff4fd8";
+  else G.duo.p1.color=G.carColor;
+  G.mode="duo-countdown"; G.theme=G.forecastTheme; G.weather=G.forecastWeather;
+  G.fogAlpha=G.weather==="fog"?1:0; G.rainAlpha=G.weather==="rain"?1:0;
+  rollForecast();
+  els.warn.hidden=true; els.drift.classList.remove("show"); els.horn.classList.remove("show");
+  els.start.hidden=true; els.end.hidden=true; $("duoEndScreen").hidden=true; $("replayBar").hidden=true;
+  document.body.classList.add("playing","duo");
+  $("pauseBtn").textContent="⏸";
+  els.countdown.hidden=false; els.countdown.classList.remove("go"); els.countdown.textContent="3";
+  toast("👥 雙人比賽：先跑滿 2500m 獲勝！P1 方向鍵 · P2 WASD",2300);
+  beep(440,.16,"square",.10);
+}
+function updateDuoCountdown(dt){
+  G.t+=dt;
+  const before=Math.ceil(G.duo.countdown);
+  G.duo.countdown-=dt;
+  if(G.duo.countdown<=0){
+    G.mode="duo"; G.duo.goTimer=.75;
+    G.duo.p1.speed=42; G.duo.p2.speed=42;
+    startMusic();
+    els.countdown.textContent="GO!"; els.countdown.classList.add("go");
+    beep(880,.34,"square",.13,1320);
+    return;
+  }
+  const now=Math.ceil(G.duo.countdown);
+  if(now!==before){ els.countdown.textContent=String(now); beep(440,.16,"square",.10); }
+}
+function updateDuoPlayer(pl,dt){
+  if(pl.finished || pl.hearts<=0){ pl.speed=Math.max(0,pl.speed-90*dt); pl.boosting=false; return; }
+  const left=!!keys[pl.keys.left], right=!!keys[pl.keys.right];
+  const up=!!keys[pl.keys.up], down=!!keys[pl.keys.down];
+  pl.boosting=!!keys[pl.keys.boost] && pl.nitro>0 && pl.speed>40;
+  if(pl.boosting) pl.nitro=Math.max(0,pl.nitro-32*dt);
+  else pl.nitro=Math.min(100,pl.nitro+5*dt);
+  const maxSpeed=pl.boosting?255:190;
+  if(up) pl.speed+=85*dt;
+  else if(down) pl.speed-=130*dt;
+  else pl.speed+=44*dt;
+  if(!up && !pl.boosting) pl.speed-=5*dt;
+  if(pl.boosting) pl.speed+=95*dt;
+  pl.speed=clamp(pl.speed,0,maxSpeed);
+  const steerInput=(right?1:0)-(left?1:0);
+  pl.steer+=(steerInput-pl.steer)*Math.min(1,dt*10);
+  pl.x=clamp(pl.x+pl.steer*1.55*(.45+pl.speed/220)*dt,-1.12,1.12);
+  const v=pl.speed/3.6;
+  pl.dist+=v*dt;
+  pl.score+=v*dt*(pl.boosting?2.2:1)*.9*(1+Math.min(4,pl.combo*.2));
+  pl.roadOffset=(pl.roadOffset+v*dt*.055)%1;
+  if(pl.invincible>0) pl.invincible-=dt;
+  pl.spawnT-=dt*(.55+pl.speed/170);
+  if(pl.spawnT<=0){
+    pl.spawnT=rand(.95,1.8)*clamp(150/(pl.speed+60),.65,1.25);
+    const lane=LANES[Math.floor(Math.random()*3)];
+    if(!pl.traffic.some(c=>c.z>.86&&Math.abs(c.x-lane)<.4))
+      pl.traffic.push({x:lane,z:1,speed:rand(52,96),
+        color:["#ff5470","#38e1ff","#b78bff","#7dff8a","#ffb84f","#f2f5ff"][Math.floor(Math.random()*6)],passed:false});
+  }
+  pl.coinT-=dt;
+  if(pl.coinT<=0){
+    pl.coinT=rand(1.8,3.4);
+    const lane=LANES[Math.floor(Math.random()*3)];
+    for(let i=0;i<5;i++) pl.coinsArr.push({x:lane,z:1+i*.045,taken:false});
+  }
+  for(const c of pl.traffic){
+    c.z-=(pl.speed-c.speed)/3.6*dt/95;
+    if(!c.passed && c.z<.055){
+      c.passed=true;
+      const gap=Math.abs(c.x-pl.x);
+      if(gap>.34 && gap<.78 && pl.speed>110){
+        pl.combo++; pl.maxCombo=Math.max(pl.maxCombo,pl.combo); pl.passes++;
+        pl.score+=150*(1+Math.min(4,pl.combo*.2)); pl.nitro=Math.min(100,pl.nitro+14);
+      }else if(gap>=.34) pl.score+=40;
+    }
+    if(pl.invincible<=0 && c.z>.015 && c.z<.085 && Math.abs(c.x-pl.x)<.34){
+      pl.hearts--; pl.crashes++; pl.combo=0; pl.invincible=1.6; pl.speed*=.38; c.z=-1;
+      crashSound();
+      if(settings.shake && navigator.vibrate) navigator.vibrate(80);
+    }
+  }
+  pl.traffic=pl.traffic.filter(c=>c.z>-.08&&c.z<1.6);
+  for(const coin of pl.coinsArr){
+    coin.z-=v*dt/95;
+    if(!coin.taken && coin.z>.01 && coin.z<.075 && Math.abs(coin.x-pl.x)<.3){
+      coin.taken=true; pl.coins++; pl.combo++; pl.maxCombo=Math.max(pl.maxCombo,pl.combo);
+      pl.score+=60*(1+Math.min(4,pl.combo*.2)); pl.nitro=Math.min(100,pl.nitro+7);
+      beep(1320,.09,"sine",.06,1980);
+    }
+  }
+  pl.coinsArr=pl.coinsArr.filter(c=>!c.taken&&c.z>-.05);
+  if(pl.dist>=G.duo.target && !pl.finished){ pl.finished=true; pl.finishT=G.duo.t; }
+}
+function finishDuo(reason){
+  if(!G.duo || G.duo.over) return;
+  G.duo.over=true; G.mode="duo-over";
+  stopMusic(); document.body.classList.remove("playing","duo");
+  if(engineGain) engineGain.gain.value=0;
+  els.countdown.hidden=true;
+  const a=G.duo.p1,b=G.duo.p2;
+  let winner=null;
+  if(a.finished && !b.finished) winner=a;
+  else if(b.finished && !a.finished) winner=b;
+  else if(a.hearts<=0 && b.hearts>0) winner=b;
+  else if(b.hearts<=0 && a.hearts>0) winner=a;
+  else if(Math.floor(a.score)!==Math.floor(b.score)) winner=a.score>b.score?a:b;
+  else if(Math.floor(a.dist)!==Math.floor(b.dist)) winner=a.dist>b.dist?a:b;
+  if(winner===a) G.duoWins.p1++;
+  else if(winner===b) G.duoWins.p2++;
+  try{ localStorage.setItem("neon-racer-duo-wins",JSON.stringify(G.duoWins)); }catch(e){}
+  $("duoEndTitle").textContent=winner?("🏆 "+winner.name+" 獲勝！"):"🤝 平手！";
+  $("duoEndReason").textContent=reason+"　累積勝場 P1 "+G.duoWins.p1+" 勝 · P2 "+G.duoWins.p2+" 勝";
+  $("duoStats").innerHTML=[a,b].map(pl=>
+    '<div class="duostat'+(winner===pl?" winner":"")+'"><small>'+pl.name+
+    (pl===a?" · 方向鍵":" · WASD")+'</small><b>'+Math.floor(pl.score).toLocaleString()+' 分</b>'+
+    '<span>'+Math.floor(pl.dist).toLocaleString()+'m · 金幣 '+pl.coins+' 枚<br>漂亮超車 '+pl.passes+
+    ' 次 · 最高連擊 '+pl.maxCombo+'<br>愛心 '+"♥".repeat(Math.max(0,pl.hearts))+"♡".repeat(3-Math.max(0,pl.hearts))+
+    (pl.finished?" · 已跑滿 2500m":"")+'</span></div>').join("");
+  $("duoEndScreen").hidden=false;
+  beep(660,.18,"triangle",.14); setTimeout(()=>beep(880,.22,"triangle",.14),160);
+  setTimeout(()=>beep(1320,.3,"triangle",.14),340);
+}
+function updateDuo(dt){
+  G.t+=dt; G.duo.t+=dt;
+  updateDuoPlayer(G.duo.p1,dt);
+  updateDuoPlayer(G.duo.p2,dt);
+  if(engineOsc && G.sound){
+    engineOsc.frequency.value=52+Math.max(G.duo.p1.speed,G.duo.p2.speed)*.62;
+    engineGain.gain.value=.03;
+  }
+  const a=G.duo.p1,b=G.duo.p2;
+  if(a.finished||b.finished) finishDuo((a.finished?"P1":"P2")+" 先跑滿 2500m！");
+  else if(a.hearts<=0||b.hearts<=0) finishDuo((a.hearts<=0?"P1":"P2")+" 車子壞了，另一位獲勝。");
+  else if(G.duo.t>=G.duo.limit) finishDuo("90 秒到，依分數判定勝負。");
+}
+$("duoAgainBtn").addEventListener("click",startDuoRace);
+$("duoMenuBtn").addEventListener("click",()=>{
+  $("duoEndScreen").hidden=true; els.start.hidden=false; G.mode="menu";
+  document.body.classList.remove("playing","duo");
+});
 
 /* 第17輪：每局三個小任務（隨機抽三個，達成打勾給分數與金幣） */
 const MISSION_POOL=[
@@ -1175,7 +1921,46 @@ function pickMissions(){
   }
   G.missions=picked.map(m=>({...m,done:false}));
   G.missionText="";
+  G.chainStage=0; G.chainBase=null; G.chainDone=0; // 第38輪：每局任務鏈從第1段開始
   renderMissions();
+}
+/* 第38輪：連段任務鏈（完成一段立刻接下一段更難的，獎勵逐段變大；每3段額外大獎） */
+const CHAIN_POOL=[
+  {id:"coins", label:n=>"再吃 "+n+" 枚金幣",   need:s=>4+s*2,        cur:()=>G.coins},
+  {id:"pass",  label:n=>"再漂亮超車 "+n+" 次", need:s=>2+s,          cur:()=>G.overtakeCount},
+  {id:"drift", label:n=>"再漂移 "+n+" 分",     need:s=>200+s*150,    cur:()=>Math.floor(G.driftScoreTotal)},
+  {id:"dist",  label:n=>"再跑 "+n+"m",         need:s=>800+s*400,    cur:()=>Math.floor(G.dist)},
+  {id:"check", label:n=>"再通過 "+n+" 個檢查點",need:s=>1+Math.floor(s/2), cur:()=>G.checkpointCount},
+];
+function chainNow(){
+  const t=CHAIN_POOL[G.chainStage%CHAIN_POOL.length];
+  const need=t.need(G.chainStage);
+  return {t,need,label:t.label(need),
+    score:250+G.chainStage*150, coins:5+G.chainStage*3};
+}
+function chainProg(){
+  const c=chainNow();
+  if(G.chainBase===null) return 0;
+  return Math.max(0,Math.min(c.need, c.t.cur()-G.chainBase));
+}
+function renderChain(){
+  const c=chainNow();
+  $("chainRow").innerHTML="<span>⛓️ 任務鏈 第"+(G.chainStage+1)+"段："+c.label+
+    "</span><span class=\"mprog\">"+chainProg()+"/"+c.need+"</span>";
+}
+function checkChain(){
+  const c=chainNow();
+  if(G.chainBase===null){ G.chainBase=c.t.cur(); renderChain(); return; }
+  if(c.t.cur()-G.chainBase < c.need){ renderChain(); return; }
+  G.score+=c.score; bank+=c.coins; G.chainDone++;
+  let extra="";
+  if(G.chainDone%3===0){ G.score+=500; bank+=10; extra="　🎁 連段大獎 +500分 · 金幣+10"; }
+  saveBank(); renderGarage();
+  toast("⛓️ 任務鏈第"+(G.chainStage+1)+"段完成！+"+c.score+"分 · 金幣+"+c.coins+extra,2400);
+  beep(988,.14,"triangle",.14); setTimeout(()=>beep(1480,.22,"triangle",.14),130);
+  G.chainStage++;
+  G.chainBase=chainNow().t.cur();
+  G.missionText=""; renderMissions();
 }
 function missionProgText(m){
   if(m.done) return "✔ 完成";
@@ -1187,7 +1972,9 @@ function renderMissions(){
     '</span><span class="mprog">'+missionProgText(m)+'</span></div>').join("");
   if(html!==G.missionText){ G.missionText=html; $("missionRows").innerHTML=html; }
   $("startMissions").innerHTML="<b>🎯 本局小任務：</b>"+
-    G.missions.map(m=>m.label).join("　·　")+"<br>達成每個任務獎勵分數＋金幣存進銀行。";
+    G.missions.map(m=>m.label).join("　·　")+"<br>達成每個任務獎勵分數＋金幣存進銀行。"+
+    "<br><b>⛓️ 連段任務鏈：</b>第1段「"+chainNow().label+"」，完成接下一段更難的，獎勵越來越大！"; // 第38輪
+  renderChain(); // 第38輪：HUD 鏈進度
 }
 function checkMissions(){
   for(const m of G.missions){
@@ -1198,6 +1985,7 @@ function checkMissions(){
       beep(880,.14,"triangle",.14); setTimeout(()=>beep(1318,.2,"triangle",.14),130);
     }
   }
+  checkChain(); // 第38輪：任務鏈進度與接段
   renderMissions();
 }
 pickMissions();
@@ -1259,8 +2047,11 @@ try{ const g=JSON.parse(localStorage.getItem("neon-racer-ghost")||"null");
   if(g && Array.isArray(g.samples) && g.samples.length>4) ghost=g;
 }catch(e){ ghost=null; }
 function ghostAt(t){
-  if(!ghost) return null;
+  if(!ghost || !Array.isArray(ghost.samples) || ghost.samples.length<2) return null;
   const sm=ghost.samples;
+  if(!sm.every(row=>Array.isArray(row)&&row.length>=4&&row.slice(0,4).every(Number.isFinite))){
+    ghost=null; return null; // 碰撞修復：壞掉的幽靈紀錄不能讓繪圖 NaN 凍結
+  }
   if(t>sm[sm.length-1][0]+0.4) return null;                        // 幽靈跑完了就消失
   while(G.ghostIdx<sm.length-2 && sm[G.ghostIdx+1][0]<=t) G.ghostIdx++;
   const a=sm[G.ghostIdx], b=sm[Math.min(sm.length-1,G.ghostIdx+1)];
@@ -1307,6 +2098,9 @@ function renderForecast(){
     "賽道主題：<b>"+TH.icon+" "+TH.name+"</b>　·　天氣：<b>"+Wx.icon+" "+Wx.name+"</b>（"+Wx.note+"）<br>"+
     grip.icon+" <b>"+grip.label+"</b>（輪胎升級可以改善）<br>"+
     "🌦 比賽中天氣可能轉變，會提前預告，抓地跟著變<br>"+
+    seasonInfo().icon+" 季節活動：<b>"+seasonInfo().month+"月 · "+seasonInfo().name+"</b>（路邊有"+
+      seasonInfo().props.join(" ")+" 裝飾）<br>"+
+    (G.challengeTarget?"🔐 挑戰目標：<b>"+G.challengeTarget.score.toLocaleString()+" 分</b>（"+G.challengeTarget.code+"）<br>":"")+
     "📅 每日挑戰："+(done?"✅ 今天已完成（"+chal.label+"）":
       chal.label+"　<span class=\"freward\">獎勵 +"+chal.score+"分 · 金幣+"+chal.coins+"</span>");
 }
@@ -1339,15 +2133,21 @@ function startRace(){
     weatherFrom:null,weatherBlendT:0,
     fogAlpha:G.forecastWeather==="fog"?1:0,rainAlpha:G.forecastWeather==="rain"?1:0,
     replayBuf:[],replayRecT:0,replayData:[],replayT:0,replaySaved:null,        // 第36輪
+    crashCount:0,boostTime:0,lowFuelTime:0,offroadTime:0,brakeTime:0,topSpeed:0, // 第42輪
+    roadworks:[],roadworkT:rand(11,16),roadworkHits:0,roadworkAvoided:0, // 第44輪：施工路障重置
+    seasonProps:[{side:-1,z:0.42,icon:seasonInfo().props[0]},{side:1,z:0.78,icon:seasonInfo().props[1]}],
+    seasonPropT:2.8,seasonSide:-1,practiceCrashes:0,lastChallengeResult:null, // 第46–48輪
     theme:G.forecastTheme,                                // 第26輪：照預告卡的主題開局
     weather:G.forecastWeather});                          // 第26輪：照預告卡的天氣開局
   $("replayBar").hidden=true;
+  if(isPractice()){ G.tournament.active=false; G.hearts=3; G.fuel=100; } // 第47輪：練習不混錦標賽
+  $("practiceEndBtn").hidden=!isPractice();
   rollForecast();                                         // 第26輪：先抽好下一局預告
   if(G.missionsUsed) pickMissions();                              // 第17輪：新的一局抽新任務
   G.missionsUsed=true; renderMissions();
   els.warn.hidden=true; els.drift.classList.remove("show"); els.horn.classList.remove("show");
-  els.start.hidden=true; els.end.hidden=true;
-  document.body.classList.add("playing");
+  els.start.hidden=true; els.end.hidden=true; $("tournamentInfo").hidden=true; $("practiceInfo").hidden=true; // 第43／47輪
+  document.body.classList.add("playing"); document.body.classList.remove("duo");
   $("pauseBtn").textContent="⏸";
   els.countdown.hidden=false; els.countdown.classList.remove("go");
   els.countdown.textContent="3";
@@ -1355,7 +2155,10 @@ function startRace(){
   // 第19輪：開始時提示本局主題（連同第11輪天氣）
   const TH=themeOf();
   const grip0=gripInfo();
-  toast(TH.icon+" 本局賽道："+TH.name+"！"+
+  toast((isPractice()?"🧪 練習模式：無限愛心，專練漂移／彎道 · ":
+        G.challengeTarget&&G.raceMode==="single"?"🔐 挑戰目標 "+G.challengeTarget.score.toLocaleString()+" 分 · ":"")+
+        (G.tournament.active?"🏆 錦標賽第 "+G.tournament.leg+"/3 場（已累積 "+G.tournament.total.toLocaleString()+" 分）· ":"")+
+        TH.icon+" 本局賽道："+TH.name+"！"+
         (G.weather==="rain" ? "🌧 小雨" :
          G.weather==="fog"  ? "🌫 薄霧，遠方看不清" : "天氣晴朗")+
         " · "+grip0.icon+" "+grip0.label,2300);
@@ -1377,22 +2180,22 @@ function updateCountdown(dt){
   if(now!==before){ els.countdown.textContent=String(now); beep(440,.16,"square",.10); }
 }
 function togglePause(){
-  if(G.mode==="playing"||G.mode==="countdown"){
+  if(G.mode==="playing"||G.mode==="countdown"||G.mode==="duo"||G.mode==="duo-countdown"){
     G.pausedFrom=G.mode; G.mode="paused"; els.warn.hidden=true; G.warnText="";
     stopMusic();                                    // 第15輪：暫停停音樂
     $("pauseBtn").textContent="▶"; toast("暫停");
   }
   else if(G.mode==="paused"){ G.mode=G.pausedFrom; $("pauseBtn").textContent="⏸";
-    if(G.mode==="playing") startMusic(); }          // 第15輪：繼續比賽音樂回來
+    if(G.mode==="playing"||G.mode==="duo") startMusic(); } // 第15輪／第40輪：繼續比賽音樂回來
   if(engineGain) engineGain.gain.value=0;
 }
 /* 第1輪：切換分頁／視窗隱藏／失去焦點時自動暫停，回來不會已經撞車 */
 document.addEventListener("visibilitychange",()=>{
   if(document.hidden && G.mode==="replay") endReplay(); // 第36輪：切走就回結算
-  if(document.hidden && (G.mode==="playing"||G.mode==="countdown")) togglePause();
+  if(document.hidden && (G.mode==="playing"||G.mode==="countdown"||G.mode==="duo"||G.mode==="duo-countdown")) togglePause();
 });
 window.addEventListener("blur",()=>{
-  if(G.mode==="playing"||G.mode==="countdown") togglePause();
+  if(G.mode==="playing"||G.mode==="countdown"||G.mode==="duo"||G.mode==="duo-countdown") togglePause();
 });
 /* 第21輪：本機排行榜前 5 名（分數／距離／名次／日期存 localStorage，新進榜標 NEW） */
 let leaderboard=[];
@@ -1486,7 +2289,9 @@ function downloadScoreCard(){
   x.fillText((r.dailyDone?"📅 每日挑戰完成 ✅　":"")+
     (unlocked.length?("🏅 "+unlocked.map(a=>a.icon).join(" ")+" 成就 "+unlocked.length+"/"+ACHIEVEMENTS.length):"🏅 還沒有徽章，繼續加油！"),540,1184);
   x.fillStyle="#a9bce0"; x.font=F(400,30);
-  x.fillText(r.date.replace(/-/g,"/")+"　·　meps110194.github.io/racing.html",540,1252);
+  x.fillText(r.date.replace(/-/g,"/")+"　·　meps110194.github.io/racing.html",540,1242);
+  if(r.challengeCode){ x.fillStyle="#d8c2ff"; x.font=F(800,28);
+    x.fillText("🔐 挑戰碼 "+r.challengeCode,540,1284); } // 第48輪：成績圖也能分享挑戰碼
   const done=blob=>{
     if(!blob) return;
     const url=URL.createObjectURL(blob);
@@ -1564,9 +2369,12 @@ $("replayBtn").addEventListener("click",startReplay);
 $("skipReplayBtn").addEventListener("click",endReplay);
 
 function gameOver(){
-  checkMissions();   // 第17輪：結束前補查小任務
-  const dailyJustDone=checkDaily(); // 第23輪：結束前補查每日挑戰（獎勵算進總分）
-  checkAchievements(); // 第12輪：結束前補查成就
+  const practice=isPractice(); // 第47輪：練習不領任務／每日／成就獎勵，也不污染紀錄
+  if(!practice){
+    checkMissions();   // 第17輪：結束前補查小任務
+    checkDaily();      // 第23輪：結束前補查每日挑戰（獎勵算進總分）
+    checkAchievements(); // 第12輪：結束前補查成就
+  }
   G.mode="over"; els.countdown.hidden=true; els.warn.hidden=true; G.warnText="";
   /* 第36輪：把最後 10 秒記錄凍結給結算回放用 */
   G.replayData=G.replayBuf.filter(f=>f.t>=G.raceT-10.05);
@@ -1576,18 +2384,86 @@ function gameOver(){
   rb.textContent=G.replayData.length>=5 ? "⏪ 看回放" : "⏪ 回放太短";
   rb.style.opacity=rb.disabled?"0.45":"1";
   stopMusic();                                      // 第15輪：結束停音樂
+  $("practiceEndBtn").hidden=true;                  // 第47輪
   document.body.classList.remove("playing");
   if(engineGain) engineGain.gain.value=0;
   const finalScore=Math.floor(G.score);
-  // 第18輪：這一局比幽靈紀錄好，就把時間軸存成新的幽靈車
-  if(G.ghostRec.length>4 && (!ghost || finalScore>ghost.score)){
+  const tourney=practice?null:recordTournamentLeg(finalScore); // 第43輪：場間小結算／總冠軍獎勵
+  /* 第48輪：朋友挑戰碼比對（單人正式比賽才算；練習只顯示自己的碼，不判定勝負） */
+  let challengeResult=null;
+  if(G.challengeTarget && G.raceMode==="single"){
+    const diff=finalScore-G.challengeTarget.score;
+    challengeResult={target:{...G.challengeTarget},diff,won:diff>=0};
+    if(challengeResult.won && !G.challengeTarget.done){
+      G.challengeTarget.done=true; saveChallengeTarget();
+    }
+  }
+  G.lastChallengeResult=challengeResult;
+  // 第18輪：這一局比幽靈紀錄好，就把時間軸存成新的幽靈車（練習不存）
+  if(!practice && G.ghostRec.length>4 && (!ghost || finalScore>ghost.score)){
     ghost={score:finalScore,samples:G.ghostRec.slice(0,1500)};
     try{ localStorage.setItem("neon-racer-ghost",JSON.stringify(ghost)); }catch(e){}
   }
-  const isBest = finalScore>G.best;
+  const isBest = !practice && finalScore>G.best;
   if(isBest){ G.best=finalScore; localStorage.setItem("neon-racer-best",String(G.best)); }
-  const lbEntry=saveLeaderboard(finalScore);          // 第21輪：結算存進本機排行榜
-  $("endTitle").textContent = isBest ? "新紀錄！" : (lbEntry ? "進排行榜了！" : "比賽結束");
+  const lbEntry=practice?null:saveLeaderboard(finalScore); // 第21輪：正式比賽才進排行榜
+  if(practice) renderLeaderboard("");
+  $("endTitle").textContent = practice ? "🧪 練習完成" : tourney
+    ? (tourney.finished ? "🏆 錦標賽總冠軍！" : "🏆 錦標賽第 "+tourney.leg+" 場小結算")
+    : (isBest ? "新紀錄！" : (lbEntry ? "進排行榜了！" : "比賽結束"));
+  const tInfo=$("tournamentInfo");
+  if(tourney){
+    tInfo.hidden=false;
+    tInfo.innerHTML=tourney.finished
+      ? "<b>🏆 "+tourney.grade+"</b><br>三場分數："+tourney.scores.map((v,i)=>"第"+(i+1)+"場 "+v.toLocaleString()).join(" · ")+
+        "<br>總冠軍獎勵 <b>+"+tourney.reward.toLocaleString()+" 分 · 金幣 +60 枚</b>，錦標賽總分 <b>"+tourney.total.toLocaleString()+" 分</b>"+
+        (G.tournament.bestTotal?"（最佳總分 "+G.tournament.bestTotal.toLocaleString()+" 分）":"")
+      : "<b>🏆 錦標賽第 "+tourney.leg+" / 3 場完成</b><br>本場 "+finalScore.toLocaleString()+" 分，目前累積 <b>"+
+        tourney.total.toLocaleString()+" 分</b>（"+tourney.scores.map((v,i)=>"第"+(i+1)+"場 "+v.toLocaleString()).join(" · ")+
+        "）<br>下一場繼續累積，跑滿 3 場有總冠軍獎勵！";
+    $("againBtn").textContent=tourney.finished?"再跑一次錦標賽":"下一場（第 "+(tourney.leg+1)+" / 3 場）";
+  }else{
+    tInfo.hidden=true;
+    $("againBtn").textContent="再來一場";
+  }
+  /* 第47輪：練習統計（漂移／彎道／撞車只統計，不懲罰） */
+  const pInfo=$("practiceInfo");
+  if(practice){
+    pInfo.hidden=false;
+    pInfo.innerHTML="<b>🧪 練習統計</b><br>練習時間 <b>"+Math.round(G.raceT)+" 秒</b> · 距離 <b>"+
+      Math.floor(G.dist).toLocaleString()+"m</b> · 最高速 <b>"+Math.round(G.topSpeed)+" km/h</b><br>"+
+      "漂移總分 <b>"+Math.floor(G.driftScoreTotal).toLocaleString()+"</b> · 漂亮過彎 <b>"+
+      G.cleanCurveCount+" / "+G.curveCount+" 次</b> · 漂亮超車 <b>"+G.overtakeCount+" 次</b><br>"+
+      "練習撞車 <b>"+G.practiceCrashes+" 次</b>（不扣愛心）· 最高連擊 <b>"+G.maxCombo+"</b> · 金幣 <b>"+G.coins+" 枚</b><br>"+
+      "小提醒：高速旁邊沒車時用力轉向練漂移；彎道提示牌出現就提早往彎道方向修正。";
+    $("againBtn").textContent="再練一場";
+  }else pInfo.hidden=true;
+  /* 第48輪：結算顯示自己的挑戰碼＋朋友挑戰結果 */
+  const ownCode=makeChallengeCode(finalScore,G.dist,G.rank);
+  const cInfo=$("challengeInfo");
+  cInfo.innerHTML=(challengeResult
+      ? (challengeResult.won
+          ? "<b>🏆 挑戰成功！</b>你 "+finalScore.toLocaleString()+" 分，贏過朋友目標 "+
+            challengeResult.target.score.toLocaleString()+" 分（+"+challengeResult.diff.toLocaleString()+" 分）"
+          : "<b>🔐 挑戰還差一點</b>：你 "+finalScore.toLocaleString()+" 分，朋友目標 "+
+            challengeResult.target.score.toLocaleString()+" 分，還差 "+Math.abs(challengeResult.diff).toLocaleString()+" 分")
+      : "<b>🔐 分享挑戰碼</b>：把下面短碼給朋友，他在開始畫面輸入同一碼，就能以你的分數為目標。")+
+    '<div class="challengerow"><input id="ownChallengeCode" type="text" readonly value="'+ownCode+
+    '" aria-label="你的挑戰碼"><button class="challengebtn" id="copyChallengeBtn" type="button">複製挑戰碼</button></div>'+
+    '<div id="copyChallengeMsg" aria-live="polite">你的成績：'+finalScore.toLocaleString()+" 分 · "+
+    Math.floor(G.dist).toLocaleString()+"m · 第 "+G.rank+" 名</div>";
+  $("copyChallengeBtn").addEventListener("click",async()=>{
+    const input=$("ownChallengeCode"), msg=$("copyChallengeMsg");
+    input.focus(); input.select();
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(ownCode);
+      else document.execCommand("copy");
+      msg.textContent="✅ 挑戰碼已複製："+ownCode+"，貼給朋友就可以了！";
+    }catch(e){
+      msg.textContent="挑戰碼已選取，請按 Ctrl+C 複製："+ownCode;
+    }
+    beep(988,.12,"sine",.10,1318);
+  });
   // 第9輪：完整結算（分數／距離／金幣／最高連擊／漂亮超車／漂移總分）
   $("endScore").textContent = finalScore.toLocaleString();
   $("endDist").textContent = Math.floor(G.dist).toLocaleString();
@@ -1605,10 +2481,16 @@ function gameOver(){
   $("endLead").textContent=G.leadRewardCount>0
     ? "👑 守住第1名獎勵 "+G.leadRewardCount+" 次（守位約 "+Math.floor(G.leadHoldDist).toLocaleString()+"m）"
     : (G.rank===1 ? "👑 最後守住第 1 名！" : "👑 衝到第 1 名後，守滿 500m 就有獎勵");
-  G.lastResult={score:finalScore,dist:Math.floor(G.dist),rank:G.rank,combo:G.maxCombo,
+  const coach=coachAdvice({crashes:G.crashCount,dist:G.dist,drift:G.driftScoreTotal,coins:G.coins,
+    maxCombo:G.maxCombo,boostTime:G.boostTime,raceT:G.raceT,fuel:G.fuel,lowFuelTime:G.lowFuelTime,
+    offroadTime:G.offroadTime,brakeTime:G.brakeTime,rank:G.rank,nitro:G.nitro,
+    overtakes:G.overtakeCount,missions:G.missions.filter(m=>m.done).length});
+  $("endCoach").innerHTML="<b>賽後教練</b><br>"+coach.replace(/^🧑‍🏫 教練建議：/,"");
+  G.lastResult={coach,score:finalScore,dist:Math.floor(G.dist),rank:G.rank,combo:G.maxCombo,
     pass:G.overtakeCount,drift:Math.floor(G.driftScoreTotal),coins:G.coins,level:G.level,
-    missions:G.missions.filter(m=>m.done).length,dailyDone:td.done,date:dailyDateStr(),title:racerTitle()};
-  pickMissions(); G.missionsUsed=false; renderGarage(); // 下一局的新任務先抽好，開始畫面看得到
+    missions:G.missions.filter(m=>m.done).length,dailyDone:td.done,date:dailyDateStr(),title:racerTitle(),
+    practice,challengeCode:ownCode,challengeResult}; // 第47–48輪
+  pickMissions(); G.missionsUsed=false; renderGarage(); renderChallenge(); renderForecast(); // 下一局的新任務／挑戰狀態先更新
   renderTitle(); // 第33輪：結算稱號（結束前補查成就後）
   $("bestEnd").textContent = G.best.toLocaleString();
   $("bestStart").textContent = G.best.toLocaleString();
@@ -1638,7 +2520,8 @@ function update(dt){
         personality:c.personality||null,targetX:(c.targetX!==undefined?c.targetX:c.x)}))});
     while(G.replayBuf.length && G.replayBuf[0].t<G.raceT-12) G.replayBuf.shift();
   }
-  const left = keys["arrowleft"]||keys["a"], right = keys["arrowright"]||keys["d"];
+  const left = keys[settings.keybinds.left]||keys["a"]||keys["__touchleft"];   // 第45輪：自訂左鍵＋A備用＋觸控
+  const right = keys[settings.keybinds.right]||keys["d"]||keys["__touchright"]; // 第45輪：自訂右鍵＋D備用＋觸控
   const up = keys["arrowup"]||keys["w"], down = keys["arrowdown"]||keys["s"];
   if(G.autoBoostT>0) G.autoBoostT=Math.max(0,G.autoBoostT-dt); // 第8輪：氮氣罐自動噴射計時
   const inPit=G.pitT>0;                                       // 第25輪：維修站進站中
@@ -1649,17 +2532,23 @@ function update(dt){
     G.invincible=Math.max(G.invincible,0.3);                  // 進站期間不會撞車
     if(G.pitT<=0){ G.speed=Math.max(G.speed,95); toast("🔧 維修完成，出站！愛心、氮氣、油量補滿"); }
   }
-  const wantBoost = !inPit && G.fuel>0 && (keys[" "]||G.autoBoostT>0) && G.nitro>0 && G.speed>40; // 第32輪：沒油不能噴氮氣
+  const wantBoost = !inPit && G.fuel>0 && (keys[settings.keybinds.nitro]||keys["__touchnitro"]||G.autoBoostT>0) && G.nitro>0 && G.speed>40; // 第32輪沒油不能噴；第45輪自訂氮氣鍵
   G.boosting = !!wantBoost;
+  if(G.boosting) G.boostTime+=dt;                         // 第42輪
+  if(down) G.brakeTime+=dt;
+  if(G.fuel<=25) G.lowFuelTime+=dt;
+  if(Math.abs(G.playerX)>1.02) G.offroadTime+=dt;
+  G.topSpeed=Math.max(G.topSpeed,G.speed);
   if(G.boosting) G.nitro=Math.max(0,G.nitro-32*dt);
   else G.nitro=Math.min(nitroMax(),G.nitro+(3.2+upgrades.nitro*1.2)*dt); // 第16輪：氮氣升級回復更快
 
-  const levelTop = 185 + Math.min(42,(G.level-1)*6) + upgrades.engine*8; // 第3輪升級最高速＋第16輪引擎升級
+  const ct=carType(); // 第37輪：車型性能微差
+  const levelTop = 185 + Math.min(42,(G.level-1)*6) + upgrades.engine*8 + ct.top; // 第3輪升級最高速＋第16輪引擎升級＋第37輪車型
   const maxSpeed = (G.boosting ? levelTop+80 : levelTop) + (G.padBoostT>0 ? 58 : 0); // 第20輪衝刺上限
   if(inPit) G.speed += (55-G.speed)*Math.min(1,dt*1.8); // 第25輪：進站減速，掉一點時間
-  else if(up) G.speed += 85*dt;
+  else if(up) G.speed += 85*ct.accel*dt; // 第37輪：車型加速微差
   else if(down) G.speed -= 130*(0.72+0.28*gripNow.grip)*dt;
-  else G.speed += (G.boosting?80:44)*dt;           // 自動前進，不按也跑
+  else G.speed += (G.boosting?80:44*ct.accel)*dt;  // 自動前進，不按也跑（第37輪車型加速）
   if(!up && !G.boosting) G.speed -= 5*dt;           // 自然阻力
   G.speed = clamp(G.speed, 0, maxSpeed);
   if(G.boosting) G.speed = Math.min(maxSpeed, G.speed + 95*dt);
@@ -1669,7 +2558,7 @@ function update(dt){
   }
 
   const steerInput = inPit ? 0 : clamp(((right?1:0)-(left?1:0)) + dragState.steer,-1,1); // 第22輪：按鍵＋拖曳並存；第25輪進站自動駕駛
-  G.steer += (steerInput-G.steer)*Math.min(1,dt*(10*gripNow.grip+upgrades.tires*1.6));
+  G.steer += (steerInput-G.steer)*Math.min(1,dt*(10*gripNow.grip+upgrades.tires*1.6)*ct.steer); // 第37輪：車型轉向反應
   const latSpeed = 1.55*(0.45+G.speed/220)*(0.86+0.14*gripNow.grip)*(1+upgrades.tires*0.07);
   const slideTarget=G.steer*(1-gripNow.grip)*0.62*(0.45+G.speed/240);
   G.slide += (slideTarget-G.slide)*Math.min(1,dt*(2.2+3.2*gripNow.grip));
@@ -1699,7 +2588,11 @@ function update(dt){
   // 第7輪：每跑滿 3000 公尺獎勵一顆愛心（最多 3 顆；滿了改給氮氣全滿）
   while(G.dist>=G.nextHeartAt){
     const milestone=G.nextHeartAt; G.nextHeartAt+=3000;
-    if(G.hearts<3){
+    if(isPractice()){
+      G.nitro=nitroMax();
+      toast("🧪 練習跑滿 "+milestone.toLocaleString()+"m！氮氣全滿，繼續練！");
+      beep(1046,.16,"triangle",.14); setTimeout(()=>beep(1568,.24,"triangle",.14),140);
+    }else if(G.hearts<3){
       G.hearts++;
       toast("跑滿 "+milestone.toLocaleString()+"m！愛心 +1 ♥");
       beep(880,.16,"triangle",.14); setTimeout(()=>beep(1174,.22,"triangle",.14),140);
@@ -1718,6 +2611,19 @@ function update(dt){
   G.boards=G.boards.filter(bd=>bd.z>-0.05);
   for(const cs of G.curveSigns) cs.z-=dz;
   G.curveSigns=G.curveSigns.filter(cs=>cs.z>-0.05);
+  /* 第46輪：季節裝飾沿路邊出現（數量上限，lowQ 更少） */
+  for(const sp of G.seasonProps) sp.z-=dz;
+  G.seasonProps=G.seasonProps.filter(sp=>sp.z>-0.05);
+  G.seasonPropT-=dt*(0.35+G.speed/130);
+  if(G.seasonPropT<=0){
+    G.seasonPropT=rand(2.8,4.6)*(lowQ?1.8:1);
+    if(G.seasonProps.length<(lowQ?2:4)){
+      const season=seasonInfo();
+      G.seasonSide=-G.seasonSide;
+      G.seasonProps.push({side:G.seasonSide,z:1,
+        icon:season.props[Math.floor(Math.random()*season.props.length)]});
+    }
+  }
   G.signT-=dt*(0.35+G.speed/130);
   if(G.signT<=0){
     G.signT=rand(3.6,6.4)*(lowQ?1.9:1);
@@ -1736,12 +2642,58 @@ function update(dt){
   if(G.invincible>0) G.invincible-=dt;
   if(G.shake>0) G.shake=Math.max(0,G.shake-dt*2.2);
 
+  /* 第44輪：施工路障——偶爾佔一條車道，提前警示牌＋警告，撞到扣愛心，閃過有分 */
+  G.roadworkT-=dt;
+  if(G.roadworkT<=0){
+    G.roadworkT=rand(15,23);
+    if(G.dist>450 && G.roadworks.length<1 && !G.pit){
+      const lane=LANES[Math.floor(Math.random()*3)];
+      if(!G.traffic.some(c=>c.z>0.80 && Math.abs(c.x-lane)<0.4))
+        G.roadworks.push({x:lane,z:1,warned:false,hit:false,passed:false});
+    }
+  }
+  for(const rw of G.roadworks){
+    rw.z-=(G.speed/3.6)*dt/95;
+    if(!rw.warned && rw.z<0.64){
+      rw.warned=true;
+      const laneName=rw.x<-0.3?"左車道":rw.x>0.3?"右車道":"中間車道";
+      const dodge=rw.x>0.3?"往左換道":rw.x<-0.3?"往右換道":"往左或往右換道";
+      toast("🚧 前方施工！"+laneName+"封閉，"+dodge+"！",1900);
+      beep(523,.14,"square",.10); setTimeout(()=>beep(523,.14,"square",.10),170);
+    }
+    if(!rw.passed && rw.z<0.055){
+      rw.passed=true;
+      if(!rw.hit && Math.abs(rw.x-G.playerX)>=0.34){
+        G.roadworkAvoided++;
+        const pts=award(100);
+        toast("🚧 成功閃過施工區 +"+pts);
+        beep(988,.12,"sine",.10,1318);
+      }
+    }
+    if(!rw.hit && G.invincible<=0 && rw.z>0.015 && rw.z<0.085 && Math.abs(rw.x-G.playerX)<0.34){
+      rw.hit=true; rw.passed=true; rw.z=-1;
+      G.crashCount++; G.roadworkHits++; G.invincible=1.6; G.curveClean=false;
+      if(isPractice()){ // 第47輪：練習撞路障不扣愛心／連擊
+        G.practiceCrashes++; G.shake=0.45; G.speed*=0.82;
+        crashSound(); toast("🧪 練習撞到施工路障，不扣愛心，換道再試！");
+      }else{
+        G.hearts--; G.combo=0; G.shake=1; G.speed*=0.35;
+        if(G.rank===1) G.leadPressure=clamp(G.leadPressure+24,0,100);
+        crashSound(); toast(G.hearts>0?"🚧 撞到施工路障！愛心 -1":"🚧 撞到施工路障，車子壞了！");
+      }
+      if(settings.shake && navigator.vibrate) navigator.vibrate(120);
+      if(!isPractice() && G.hearts<=0){ gameOver(); return; }
+    }
+  }
+  G.roadworks=G.roadworks.filter(rw=>rw.z>-0.08);
+
   // 生成車流
   G.spawnT-=dt*(0.55+G.speed/170);
   if(G.spawnT<=0){
     G.spawnT = rand(0.85,1.7) * clamp(150/(G.speed+60),0.62,1.25) / (1+Math.min(0.45,(G.level-1)*0.07)); // 第3輪：升級車流略變密
     const lane = LANES[Math.floor(Math.random()*3)];
-    if(!G.traffic.some(c=>c.z>0.86 && Math.abs(c.x-lane)<0.4)){
+    if(!G.traffic.some(c=>c.z>0.86 && Math.abs(c.x-lane)<0.4) &&
+       !G.roadworks.some(rw=>rw.z>0.45 && Math.abs(rw.x-lane)<0.4)){ // 第44輪：施工車道後方不塞車流
       G.traffic.push({x:lane, z:1, speed:rand(52,96)+Math.min(18,(G.level-1)*3),
         color:["#ff5470","#38e1ff","#b78bff","#7dff8a","#ffb84f","#f2f5ff"][Math.floor(Math.random()*6)],
         passed:false});
@@ -1771,7 +2723,8 @@ function update(dt){
       const RIVALS={7:["#ff5470","紅色"],6:["#38e1ff","藍色"],5:["#7dff8a","綠色"],
                     4:["#b78bff","紫色"],3:["#ffb84f","橘色"],2:["#f2f5ff","白色"],1:["#f2c14e","金色"]};
       const lane=LANES[Math.floor(Math.random()*3)];
-      if(G.traffic.some(c=>c.z>0.82 && Math.abs(c.x-lane)<0.4)){
+      if(G.traffic.some(c=>c.z>0.82 && Math.abs(c.x-lane)<0.4) ||
+         G.roadworks.some(rw=>rw.z>0.45 && Math.abs(rw.x-lane)<0.4)){ // 第44輪：對手不躲在施工後
         G.rivalT=0.7; // 車道被擋，稍等再出
       }else{
         const num=G.nextRivalNum;
@@ -1839,13 +2792,18 @@ function update(dt){
     }
     // 碰撞
     if(G.invincible<=0 && c.z>0.015 && c.z<0.085 && Math.abs(c.x-G.playerX)<0.34){
-      G.hearts--; G.combo=0; G.invincible=1.6; G.shake=1; G.speed*=0.38; // 第2輪：撞車連擊歸零
-      G.curveClean=false;
-      if(G.rank===1) G.leadPressure=clamp(G.leadPressure+24,0,100);
+      G.crashCount++; G.invincible=1.6; G.curveClean=false;
+      if(isPractice()){ // 第47輪：練習無限愛心，撞車只統計、不扣連擊
+        G.practiceCrashes++; G.shake=0.45; G.speed*=0.82;
+        crashSound(); toast("🧪 練習撞到了，不扣愛心，調整路線再試！");
+      }else{
+        G.hearts--; G.combo=0; G.shake=1; G.speed*=carType().crashKeep; // 第42輪撞車統計；第2輪連擊歸零；第37輪車型耐撞差
+        if(G.rank===1) G.leadPressure=clamp(G.leadPressure+24,0,100);
+        crashSound(); toast(G.hearts>0 ? "撞到了！" : "車子壞了！");
+      }
       if(c.rival){ c.z=0.42; c.passed=false; } else c.z=-1; // 第13輪：撞到對手他被推到前面，還能再超
-      crashSound(); toast(G.hearts>0 ? "撞到了！" : "車子壞了！");
       if(settings.shake && navigator.vibrate) navigator.vibrate(120); // 第27輪：震動可關
-      if(G.hearts<=0){ gameOver(); return; }
+      if(!isPractice() && G.hearts<=0){ gameOver(); return; }
     }
   }
   G.traffic = G.traffic.filter(c=>c.z>-0.08 && c.z<1.6);
@@ -1853,7 +2811,8 @@ function update(dt){
   for(const coin of G.coinsArr){
     coin.z -= (G.speed/3.6)*dt/95;
     if(!coin.taken && coin.z>0.01 && coin.z<0.075 && Math.abs(coin.x-G.playerX)<0.3){
-      coin.taken=true; G.coins++; bank++; saveBank(); bumpCombo(); // 第16輪：金幣存進銀行
+      coin.taken=true; G.coins++; bumpCombo();
+      if(!isPractice()){ bank++; saveBank(); } // 第16輪金幣存銀行；第47輪練習不刷金幣
       if(G.rank===1) G.leadPressure=clamp(G.leadPressure-1.2,0,100);
       award(60);
       G.nitro=Math.min(nitroMax(),G.nitro+7);
@@ -1965,7 +2924,12 @@ function update(dt){
 
   /* 第5輪：前方同車道有車接近 → 警告箭頭提醒閃避方向 */
   let warnText="";
-  if(G.speed>70){
+  const rwWarn=G.roadworks.find(rw=>!rw.hit && rw.z>0.09 && rw.z<0.50 && Math.abs(rw.x-G.playerX)<0.36); // 第44輪
+  if(rwWarn && G.speed>55){
+    warnText=G.playerX>0.78 ? "🚧 施工！往左閃 ◀◀" :
+             G.playerX<-0.78 ? "▶▶ 施工！往右閃 🚧" :
+             rwWarn.x>=G.playerX ? "🚧 施工！往左閃 ◀◀" : "▶▶ 施工！往右閃 🚧";
+  }else if(G.speed>70){
     let nearest=null;
     for(const c of G.traffic){
       if(c.z>0.09 && c.z<0.44 && Math.abs(c.x-G.playerX)<0.36 && G.speed>c.speed+12){
@@ -2023,9 +2987,11 @@ function update(dt){
   G.skids=G.skids.filter(m=>m.life>0 && m.y<H+30);
 
   updateLead(dt);      // 第30輪：守住第1名壓力與獎勵
-  checkMissions();     // 第17輪：小任務達成當下打勾給獎勵
-  checkDaily();        // 第23輪：每日挑戰達成當下給獎勵
-  checkAchievements(); // 第12輪：達成條件當下解鎖徽章
+  if(!isPractice()){   // 第47輪：練習不領任務／每日／成就獎勵
+    checkMissions();     // 第17輪：小任務達成當下打勾給獎勵
+    checkDaily();        // 第23輪：每日挑戰達成當下給獎勵
+    checkAchievements(); // 第12輪：達成條件當下解鎖徽章
+  }
   if(engineOsc && G.sound){
     engineOsc.frequency.value = 52 + G.speed*0.62 + (G.boosting?26:0);
     engineGain.gain.value = G.mode==="playing" ? 0.028+G.speed/9000 : 0;
@@ -2041,7 +3007,8 @@ function syncHUD(){
   els.level.textContent = G.level;
   els.rank.textContent = G.rank;                     // 第13輪：HUD 名次
   els.rank.parentElement.style.color = G.rank===1 ? "var(--gold)" : "";
-  els.hearts.textContent = "♥".repeat(Math.max(0,G.hearts)) + "♡".repeat(3-Math.max(0,G.hearts));
+  els.hearts.textContent = isPractice() ? "∞♥" :
+    "♥".repeat(Math.max(0,G.hearts)) + "♡".repeat(3-Math.max(0,G.hearts)); // 第47輪練習無限愛心
   els.nitro.style.width = (G.nitro/nitroMax()*100)+"%"; // 第16輪：氮氣條依容量比例
   els.fuelFill.style.width = G.fuel.toFixed(1)+"%";      // 第32輪：油量條
   els.fuelText.textContent = Math.round(G.fuel)+"%";
@@ -2069,6 +3036,7 @@ function syncHUD(){
 
 /* ---------- 繪圖 ---------- */
 function project(x,z){
+  x=Number.isFinite(x)?x:0; z=clamp(Number.isFinite(z)?z:1,-0.08,1.05); // 碰撞修復：z=-1 的已撞車輛不產生極端座標
   // z: 0=玩家處, 1=遠方；回傳螢幕座標與縮放
   const horizon = H*0.40;
   const p = 1-Math.pow(1-z,2.6);            // 透視
@@ -2078,30 +3046,60 @@ function project(x,z){
   const cx = W/2 + curveShift - G.playerX*roadHalf*0.92*(1-z*0.55);
   return { x: cx + x*roadHalf, y, s:p, roadHalf, cx };
 }
-function drawCar(x,y,w,color,isPlayer,tilt){
+function drawCar(x,y,w,color,isPlayer,tilt,type,boostOn){
+  if(![x,y,w].every(Number.isFinite) || w<=0) return; // 碰撞修復：NaN 座標不進 canvas gradient
+  color=typeof color==="string"&&color?color:"#f2c14e";
   const h=w*0.52;
+  const ct2=isPlayer?(type||G.carType):"sport"; // 第37輪：只有玩家車換造型，車流維持原樣
   ctx.save(); ctx.translate(x,y); ctx.rotate(tilt||0);
   // 影子
   ctx.fillStyle="rgba(0,0,0,.45)";
   ctx.beginPath(); ctx.ellipse(0,h*0.34,w*0.52,h*0.20,0,0,Math.PI*2); ctx.fill();
-  // 車身
+  // 車身（第37輪：三種造型外觀不同）
   const grad=ctx.createLinearGradient(0,-h,0,h*0.4);
   grad.addColorStop(0,color); grad.addColorStop(1,"#101b33");
   ctx.fillStyle=grad;
-  roundRect(-w/2,-h*0.42,w,h*0.78,w*0.16); ctx.fill();
-  // 車頂
-  ctx.fillStyle="rgba(10,18,38,.92)";
-  roundRect(-w*0.34,-h*0.86,w*0.68,h*0.52,w*0.14); ctx.fill();
-  ctx.fillStyle="rgba(120,220,255,.75)";
-  roundRect(-w*0.28,-h*0.80,w*0.56,h*0.30,w*0.10); ctx.fill();
-  // 尾翼
-  ctx.fillStyle="#0b152c";
-  roundRect(-w*0.54,-h*0.30,w*1.08,h*0.13,w*0.05); ctx.fill();
-  ctx.fillStyle=color; ctx.fillRect(-w*0.54,-h*0.30,w*1.08,h*0.045);
-  // 輪胎
-  ctx.fillStyle="#05070d";
-  for(const sx of [-1,1]){
-    roundRect(sx*w*0.50-w*0.07,-h*0.05,w*0.14,h*0.42,w*0.05); ctx.fill();
+  if(ct2==="f1"){ // 方程式：窄車身＋大尾翼＋小座艙＋外露大輪
+    roundRect(-w*0.30,-h*0.40,w*0.60,h*0.76,w*0.14); ctx.fill();
+    ctx.fillStyle="#0b152c";
+    roundRect(-w*0.58,-h*0.62,w*1.16,h*0.15,w*0.05); ctx.fill();
+    ctx.fillStyle=color; ctx.fillRect(-w*0.58,-h*0.62,w*1.16,h*0.05);
+    ctx.fillRect(-w*0.035,-h*0.50,w*0.07,h*0.14);
+    ctx.fillStyle="rgba(10,18,38,.95)";
+    roundRect(-w*0.17,-h*0.78,w*0.34,h*0.42,w*0.12); ctx.fill();
+    ctx.fillStyle="rgba(120,220,255,.85)";
+    roundRect(-w*0.12,-h*0.74,w*0.24,h*0.20,w*0.08); ctx.fill();
+    ctx.strokeStyle=color; ctx.lineWidth=Math.max(2,w*0.035);
+    ctx.beginPath(); ctx.ellipse(0,-h*0.66,w*0.20,h*0.17,0,Math.PI,Math.PI*2); ctx.stroke();
+    ctx.fillStyle="#05070d";
+    for(const sx of [-1,1]){ roundRect(sx*w*0.52-w*0.10,-h*0.02,w*0.20,h*0.46,w*0.06); ctx.fill(); }
+  }else if(ct2==="pickup"){ // 皮卡：高車廂＋後貨斗＋車頂燈、沒有尾翼
+    roundRect(-w/2,-h*0.34,w,h*0.70,w*0.10); ctx.fill();
+    ctx.fillStyle="rgba(10,18,38,.92)";
+    roundRect(-w*0.40,-h*0.96,w*0.80,h*0.66,w*0.08); ctx.fill();
+    ctx.fillStyle="rgba(120,220,255,.75)";
+    roundRect(-w*0.34,-h*0.90,w*0.68,h*0.34,w*0.06); ctx.fill();
+    ctx.fillStyle="rgba(6,12,26,.9)";
+    roundRect(-w*0.44,-h*0.30,w*0.88,h*0.30,w*0.05); ctx.fill();
+    ctx.strokeStyle=color; ctx.lineWidth=Math.max(2,w*0.03);
+    roundRect(-w*0.44,-h*0.30,w*0.88,h*0.30,w*0.05); ctx.stroke();
+    ctx.fillStyle="#ffe9a8";
+    for(const lx of [-0.24,0,0.24]){ ctx.beginPath(); ctx.arc(lx*w,-h*0.99,Math.max(2.5,w*0.035),0,Math.PI*2); ctx.fill(); }
+    ctx.fillStyle="#05070d";
+    for(const sx of [-1,1]){ roundRect(sx*w*0.50-w*0.08,-h*0.02,w*0.16,h*0.44,w*0.05); ctx.fill(); }
+  }else{ // 跑車：原造型
+    roundRect(-w/2,-h*0.42,w,h*0.78,w*0.16); ctx.fill();
+    ctx.fillStyle="rgba(10,18,38,.92)";
+    roundRect(-w*0.34,-h*0.86,w*0.68,h*0.52,w*0.14); ctx.fill();
+    ctx.fillStyle="rgba(120,220,255,.75)";
+    roundRect(-w*0.28,-h*0.80,w*0.56,h*0.30,w*0.10); ctx.fill();
+    ctx.fillStyle="#0b152c";
+    roundRect(-w*0.54,-h*0.30,w*1.08,h*0.13,w*0.05); ctx.fill();
+    ctx.fillStyle=color; ctx.fillRect(-w*0.54,-h*0.30,w*1.08,h*0.045);
+    ctx.fillStyle="#05070d";
+    for(const sx of [-1,1]){
+      roundRect(sx*w*0.50-w*0.07,-h*0.05,w*0.14,h*0.42,w*0.05); ctx.fill();
+    }
   }
   // 尾燈
   ctx.save();
@@ -2112,7 +3110,7 @@ function drawCar(x,y,w,color,isPlayer,tilt){
   ctx.restore();
   if(isPlayer){
     // 排氣火焰
-    if(G.boosting || G.padBoostT>0){ // 第20輪：加速帶衝刺也有火焰
+    if((boostOn!==undefined?boostOn:G.boosting) || (boostOn===undefined&&G.padBoostT>0)){ // 第20輪火焰；第40輪雙人各自氮氣火焰
       for(const sx of [-0.22,0.22]){
         const fl=h*(0.55+Math.random()*0.5);
         const fg=ctx.createLinearGradient(0,h*0.36,0,h*0.36+fl);
@@ -2125,8 +3123,38 @@ function drawCar(x,y,w,color,isPlayer,tilt){
         ctx.lineTo(sx*w,h*0.36+fl); ctx.closePath(); ctx.fill();
       }
     }
-    ctx.fillStyle="rgba(255,255,255,.92)";
-    ctx.fillRect(-w*0.05,-h*0.42,w*0.10,h*0.78);
+    /* 第41輪：車庫外觀畫在玩家車上（尾翼／貼紙／輪框） */
+    if(appearance?.selected?.spoiler==="gt"){
+      ctx.fillStyle="#0b152c"; roundRect(-w*0.62,-h*0.72,w*1.24,h*0.14,w*0.05); ctx.fill();
+      ctx.fillStyle="#ff4fd8"; ctx.fillRect(-w*0.62,-h*0.72,w*1.24,h*0.045);
+      ctx.fillStyle="#0b152c";
+      ctx.fillRect(-w*0.34,-h*0.60,w*0.07,h*0.24); ctx.fillRect(w*0.27,-h*0.60,w*0.07,h*0.24);
+    }else if(appearance?.selected?.spoiler==="duck"){
+      ctx.fillStyle=color; roundRect(-w*0.46,-h*0.50,w*0.92,h*0.13,w*0.06); ctx.fill();
+      ctx.fillStyle="rgba(255,255,255,.9)"; ctx.fillRect(-w*0.46,-h*0.50,w*0.92,h*0.04);
+    }
+    if(appearance?.selected?.sticker!=="none"){
+      ctx.save(); ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.font="900 "+Math.max(12,w*0.20)+"px sans-serif";
+      ctx.fillText(appearance?.selected?.sticker==="bolt"?"⚡":"🔥",w*0.27,-h*0.02);
+      ctx.fillText(appearance?.selected?.sticker==="bolt"?"⚡":"🔥",-w*0.27,-h*0.02);
+      ctx.restore();
+    }
+    if(appearance?.selected?.rims!=="stock"){
+      ctx.save();
+      ctx.strokeStyle=appearance?.selected?.rims==="gold"?"#ffd21f":"#38e1ff";
+      ctx.lineWidth=Math.max(2,w*0.028);
+      if(!lowQ){ ctx.shadowColor=ctx.strokeStyle; ctx.shadowBlur=Math.min(8,w*0.05); }
+      for(const sx of [-1,1]){
+        ctx.beginPath(); ctx.ellipse(sx*w*0.50,h*0.20,w*0.075,h*0.17,0,0,Math.PI*2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(sx*w*0.50-w*0.055,h*0.20); ctx.lineTo(sx*w*0.50+w*0.055,h*0.20); ctx.stroke();
+      }
+      ctx.restore();
+    }
+    if(ct2!=="pickup"){ // 第37輪：跑車／方程式有中央賽車條紋，皮卡貨斗不畫
+      ctx.fillStyle="rgba(255,255,255,.92)";
+      ctx.fillRect(-w*0.05,-h*0.42,w*0.10,h*0.78);
+    }
   }
   ctx.restore();
 }
@@ -2161,6 +3189,28 @@ function draw(){
     ctx.save(); ctx.shadowColor="#ffe9a8"; ctx.shadowBlur=lowQ?0:24;
     ctx.fillStyle=TH.orbColor; ctx.beginPath(); ctx.arc(W*0.82,H*0.13,Math.min(34,W*0.045),0,Math.PI*2); ctx.fill();
     ctx.restore();
+  }
+  /* 第46輪：新年／夏祭煙火（固定少量火花，lowQ 只留一朵且無光暈） */
+  if(seasonInfo().fireworks && G.mode!=="menu"){
+    const bursts=lowQ?1:3;
+    for(let b=0;b<bursts;b++){
+      const phase=((G.t*0.22)+(b/bursts))%1;
+      const fx=W*(0.22+b*0.28), fy=H*(0.13+(b%2)*0.07);
+      const radius=phase*Math.min(74,W*0.10);
+      ctx.save();
+      ctx.globalAlpha=Math.max(0,1-phase)*0.9;
+      ctx.strokeStyle=["#ffd97a","#ff4fd8","#38e1ff"][b%3];
+      ctx.lineWidth=lowQ?1.4:2;
+      if(!lowQ){ ctx.shadowColor=ctx.strokeStyle; ctx.shadowBlur=8; }
+      ctx.beginPath();
+      const sparks=lowQ?8:14;
+      for(let i=0;i<sparks;i++){
+        const a=i/sparks*Math.PI*2;
+        ctx.moveTo(fx+Math.cos(a)*radius*0.55,fy+Math.sin(a)*radius*0.55);
+        ctx.lineTo(fx+Math.cos(a)*radius,fy+Math.sin(a)*radius);
+      }
+      ctx.stroke(); ctx.restore();
+    }
   }
   // 遠山與城市剪影
   ctx.fillStyle=TH.hill;
@@ -2352,6 +3402,26 @@ function draw(){
       ctx.fillText(sg.text,p.x,p.y-poleH-bh/2);
     }
   }
+  /* 第46輪：季節路邊裝飾（南瓜／雪人／煙火等依月份；小旗＋emoji，lowQ 無光暈） */
+  for(const sp of [...G.seasonProps].sort((a,b)=>b.z-a.z)){
+    const season=seasonInfo();
+    const p=project(sp.side*1.42,sp.z), s=p.s;
+    const bw=Math.max(12,118*s), bh=bw*0.72, poleH=H*0.12*s+2;
+    ctx.strokeStyle="rgba(180,200,235,.8)"; ctx.lineWidth=Math.max(1,3*s);
+    ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p.x,p.y-poleH); ctx.stroke();
+    ctx.save();
+    if(!lowQ){ ctx.shadowColor=season.color; ctx.shadowBlur=Math.min(10,13*s); }
+    ctx.fillStyle="rgba(6,12,30,.88)";
+    roundRect(p.x-bw/2,p.y-poleH-bh,bw,bh,Math.max(2,bw*0.12)); ctx.fill();
+    ctx.strokeStyle=season.color; ctx.lineWidth=Math.max(1,2.6*s);
+    roundRect(p.x-bw/2,p.y-poleH-bh,bw,bh,Math.max(2,bw*0.12)); ctx.stroke();
+    ctx.restore();
+    if(s>0.045){
+      ctx.font=Math.max(15,bh*0.62)+"px sans-serif";
+      ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText(sp.icon||season.icon,p.x,p.y-poleH-bh/2);
+    }
+  }
   /* 第28輪：彎道提示牌（黃色菱形＋箭頭，左彎／右彎一眼看懂） */
   for(const cs of [...G.curveSigns].sort((a,b)=>b.z-a.z)){
     const p=project(cs.side*1.34,cs.z), s=p.s;
@@ -2464,6 +3534,66 @@ function draw(){
   for(const m of G.skids){
     ctx.fillStyle="rgba(5,6,10,"+(0.5*m.life)+")";
     ctx.beginPath(); ctx.ellipse(m.x,m.y,7,15,0,0,Math.PI*2); ctx.fill();
+  }
+  /* 第44輪：施工警示牌（在路障前方先出現）＋橘白路障＋三角錐＋閃燈 */
+  for(const rw of [...G.roadworks].sort((a,b)=>b.z-a.z)){
+    const signZ=rw.z-0.30; // 警示牌在行進方向上比路障早遇到
+    if(signZ>0.02 && signZ<1){
+      const sp=project(rw.x+(rw.x>0?-0.52:0.52),signZ), ss=sp.s;
+      const bw=Math.max(14,150*ss), bh=bw*0.62, poleH=H*0.13*ss+2;
+      ctx.strokeStyle="rgba(180,200,235,.9)"; ctx.lineWidth=Math.max(1,3.4*ss);
+      ctx.beginPath(); ctx.moveTo(sp.x,sp.y); ctx.lineTo(sp.x,sp.y-poleH); ctx.stroke();
+      ctx.fillStyle="#ff8a1e"; roundRect(sp.x-bw/2,sp.y-poleH-bh,bw,bh,Math.max(2,bw*0.08)); ctx.fill();
+      ctx.strokeStyle="#fff"; ctx.lineWidth=Math.max(1.2,bw*0.035);
+      roundRect(sp.x-bw/2,sp.y-poleH-bh,bw,bh,Math.max(2,bw*0.08)); ctx.stroke();
+      if(ss>0.045){
+        ctx.fillStyle="#201000"; ctx.textAlign="center"; ctx.textBaseline="middle";
+        ctx.font="900 "+Math.max(12,bh*0.42)+"px sans-serif";
+        ctx.fillText("🚧 施工",sp.x,sp.y-poleH-bh*0.68);
+        ctx.font="900 "+Math.max(10,bh*0.30)+"px sans-serif";
+        ctx.fillText(rw.x>0.3?"◀◀ 換道":rw.x<-0.3?"換道 ▶▶":"◀ 換道 ▶",sp.x,sp.y-poleH-bh*0.30);
+      }
+    }
+    const p=project(rw.x,rw.z), s=p.s;
+    const bw=Math.max(8,Math.min(W*0.30,300)*s*1.08), bh=Math.max(5,bw*0.34);
+    ctx.save(); ctx.translate(p.x,p.y);
+    ctx.fillStyle="rgba(0,0,0,.45)";
+    ctx.beginPath(); ctx.ellipse(0,bh*0.18,bw*0.54,bh*0.20,0,0,Math.PI*2); ctx.fill();
+    // 路障板：橘白斜紋
+    ctx.save(); roundRect(-bw/2,-bh,bw,bh,Math.max(2,bw*0.05)); ctx.clip();
+    ctx.fillStyle="#f4f6fb"; ctx.fillRect(-bw/2,-bh,bw,bh);
+    ctx.fillStyle="#ff6a00";
+    const stripe=Math.max(5,bw*0.14);
+    for(let x=-bw/2-bh;x<bw/2+bh;x+=stripe*2){
+      ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x+stripe,0);
+      ctx.lineTo(x+stripe+bh,-bh); ctx.lineTo(x+bh,-bh); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+    ctx.strokeStyle="#7a2d00"; ctx.lineWidth=Math.max(1,bw*0.018);
+    roundRect(-bw/2,-bh,bw,bh,Math.max(2,bw*0.05)); ctx.stroke();
+    // 支架與三角錐
+    ctx.strokeStyle="#2b3448"; ctx.lineWidth=Math.max(1.5,bw*0.025);
+    for(const sx of [-0.38,0.38]){
+      ctx.beginPath(); ctx.moveTo(sx*bw,-bh*0.12); ctx.lineTo(sx*bw*1.18,bh*0.22); ctx.stroke();
+      const cx=sx*bw*0.72, cw=bw*0.13, ch=bh*0.72;
+      ctx.fillStyle="#ff6a00";
+      ctx.beginPath(); ctx.moveTo(cx-cw/2,bh*0.20); ctx.lineTo(cx,bh*0.20-ch);
+      ctx.lineTo(cx+cw/2,bh*0.20); ctx.closePath(); ctx.fill();
+      ctx.fillStyle="#fff"; ctx.fillRect(cx-cw*0.30,bh*0.20-ch*0.48,cw*0.60,ch*0.16);
+    }
+    // 閃燈（lowQ 固定亮，不閃爍省效能）
+    const lampOn=lowQ || Math.floor(G.t*3.2)%2===0;
+    ctx.save();
+    if(lampOn && !lowQ){ ctx.shadowColor="#ffb020"; ctx.shadowBlur=Math.min(12,bw*0.08); }
+    ctx.fillStyle=lampOn?"#ffd21f":"#8a5a00";
+    ctx.beginPath(); ctx.arc(0,-bh-Math.max(3,bw*0.045),Math.max(2.5,bw*0.045),0,Math.PI*2); ctx.fill();
+    ctx.restore();
+    if(bw>64){
+      ctx.fillStyle="rgba(32,16,0,.92)"; ctx.font="900 "+Math.max(12,bw*0.105)+"px sans-serif";
+      ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText("🚧 施工中",0,-bh*0.52);
+    }
+    ctx.restore();
   }
   // 車流（遠到近）
   for(const c of [...G.traffic].sort((a,b)=>b.z-a.z)){
@@ -2621,11 +3751,14 @@ function draw(){
     ctx.restore();
   }
   // 玩家車
-  const blink = G.invincible>0 && Math.floor(G.t*12)%2===0;
-  if(!blink){
+  /* 碰撞修復：無敵閃爍改半透明、永遠看得到玩家車；暫停時完整顯示，不會凍在隱藏相位 */
+  const blinkOff = G.mode!=="paused" && G.invincible>0 && Math.floor(G.t*12)%2===0;
+  {
     const pw=Math.min(W*0.34,320);
     const px=W/2 + G.steer*pw*0.05, py=H*0.905;
-    drawCar(px,py,pw,G.carColor,true,G.steer*0.055);
+    ctx.save(); ctx.globalAlpha=blinkOff?0.35:1;
+    drawCar(px,py,pw,G.carColor,true,G.steer*0.055,G.carType); // 第37輪：玩家車造型
+    ctx.restore();
   }
   // 氮氣／加速帶速度線
   if((G.boosting || G.padBoostT>0) && G.mode==="playing"){
@@ -2666,25 +3799,165 @@ function draw(){
   ctx.fillStyle=vg; ctx.fillRect(0,0,W,H);
 }
 
-let last=performance.now(), frameEMA=16, slowTime=0;
+
+/* 第40輪：雙人分屏繪圖（上下兩半各自賽道；底部留左下導覽空間） */
+function drawDuoLane(pl,y0,y1,label,controls,panelOffset){
+  const TH=themeOf(), vh=y1-y0, horizon=y0+vh*.38;
+  ctx.save(); ctx.beginPath(); ctx.rect(0,y0,W,vh); ctx.clip();
+  const sky=ctx.createLinearGradient(0,y0,0,horizon);
+  sky.addColorStop(0,TH.sky[0]); sky.addColorStop(1,TH.sky[2]);
+  ctx.fillStyle=sky; ctx.fillRect(0,y0,W,horizon-y0);
+  const gnd=ctx.createLinearGradient(0,horizon,0,y1);
+  gnd.addColorStop(0,TH.ground[0]); gnd.addColorStop(1,TH.ground[1]);
+  ctx.fillStyle=gnd; ctx.fillRect(0,horizon,W,y1-horizon);
+  const proj=(x,z)=>{
+    const p=1-Math.pow(1-z,2.6);
+    const y=horizon+(y1-horizon)*p;
+    const roadHalf=W*.035+(Math.min(W*.42,500)-W*.035)*p;
+    const cx=W/2-pl.x*roadHalf*.92*(1-z*.55);
+    return {x:cx+x*roadHalf,y,s:p,roadHalf,cx};
+  };
+  const quad2=(x1,y1a,x2,y2a,x3,y3a,x4,y4a)=>{
+    ctx.beginPath(); ctx.moveTo(x1,y1a); ctx.lineTo(x2,y2a); ctx.lineTo(x3,y3a); ctx.lineTo(x4,y4a);
+    ctx.closePath(); ctx.fill();
+  };
+  const SEG=lowQ?14:20;
+  for(let i=SEG-1;i>=0;i--){
+    const z1=i/SEG,z2=(i+1)/SEG,a=proj(0,z1),b=proj(0,z2);
+    const band=Math.floor(z1*14+pl.roadOffset*14)%2===0;
+    ctx.fillStyle=band?TH.shoulder[0]:TH.shoulder[1];
+    quad2(a.cx-a.roadHalf*1.10,a.y,a.cx+a.roadHalf*1.10,a.y,b.cx+b.roadHalf*1.10,b.y,b.cx-b.roadHalf*1.10,b.y);
+    ctx.fillStyle=band?TH.asphalt[0]:TH.asphalt[1];
+    quad2(a.cx-a.roadHalf,a.y,a.cx+a.roadHalf,a.y,b.cx+b.roadHalf,b.y,b.cx-b.roadHalf,b.y);
+    if(band){
+      ctx.fillStyle=TH.lane;
+      for(const lx of [-.31,.31]){
+        const la=proj(lx,z1),lb=proj(lx,z2);
+        const wa=Math.max(1,a.roadHalf*.018),wb=Math.max(.5,b.roadHalf*.018);
+        quad2(la.x-wa,a.y,la.x+wa,a.y,lb.x+wb,b.y,lb.x-wb,b.y);
+      }
+    }
+  }
+  for(const coin of [...pl.coinsArr].sort((a,b)=>b.z-a.z)){
+    const p=proj(coin.x,coin.z),r=Math.max(1.5,22*p.s);
+    ctx.fillStyle="#ffd97a"; ctx.beginPath(); ctx.arc(p.x,p.y-r*1.1,r,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle="#b9821e"; ctx.lineWidth=Math.max(1,r*.14); ctx.stroke();
+  }
+  for(const c of [...pl.traffic].sort((a,b)=>b.z-a.z)){
+    const p=proj(c.x,c.z),w=Math.max(4,Math.min(W*.26,260)*p.s);
+    drawCar(p.x,p.y,w,c.color,false,0);
+  }
+  const blinkOff=G.mode!=="paused"&&pl.invincible>0&&Math.floor(G.t*12)%2===0; // 碰撞修復：半透明不消失
+  {
+    const pw=Math.min(W*.30,280,vh*.72);
+    ctx.save(); ctx.globalAlpha=blinkOff?0.35:1;
+    drawCar(W/2+pl.steer*pw*.05,y1-vh*.10,pw,pl.color,true,pl.steer*.055,G.carType,pl.boosting);
+    ctx.restore();
+  }
+  if(pl.boosting){
+    ctx.strokeStyle="rgba(160,230,255,.5)"; ctx.lineWidth=2;
+    for(let i=0;i<6;i++){
+      const x=Math.random()*W,y=y0+Math.random()*vh;
+      ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x,y+rand(30,80)); ctx.stroke();
+    }
+  }
+  // 分數牌（左上，避開右上暫停／音效；下半部標籤在分界下方）
+  const panelW=Math.min(430,W-118), panelH=54;
+  ctx.fillStyle="rgba(8,18,40,.86)";
+  const panelY=y0+(panelOffset||10);
+  roundRect(12,panelY,panelW,panelH,14); ctx.fill();
+  ctx.strokeStyle=pl.color; ctx.lineWidth=2; ctx.stroke();
+  ctx.fillStyle="#ffffff"; ctx.textAlign="left"; ctx.textBaseline="middle";
+  ctx.font="900 "+(W<640?16:19)+"px sans-serif";
+  ctx.fillText(label+"  "+Math.floor(pl.score).toLocaleString()+" 分 · "+Math.floor(pl.dist)+"m / 2500m",24,panelY+18);
+  ctx.fillStyle="#a9bce0"; ctx.font="700 "+(W<640?12.5:14)+"px sans-serif";
+  ctx.fillText(controls+" · ♥".repeat(1)+" "+"♥".repeat(Math.max(0,pl.hearts))+"♡".repeat(3-Math.max(0,pl.hearts))+
+    " · 氮氣 "+Math.round(pl.nitro)+"% · "+Math.round(pl.speed)+" km/h",24,panelY+40);
+  ctx.restore();
+}
+function drawDuo(){
+  const mid=Math.floor(H/2), bottom=H-Math.max(78,Math.min(96,H*.13)); // 底部留給左下兩顆導覽按鈕
+  drawDuoLane(G.duo.p1,0,mid,"👤 P1","方向鍵＋Enter 氮氣");
+  drawDuoLane(G.duo.p2,mid,bottom,"👤 P2","WASD＋空白鍵氮氣",24); // 分數牌避開中央計時牌
+  ctx.fillStyle="#050b1d"; ctx.fillRect(0,bottom,W,H-bottom);
+  ctx.fillStyle="#f2c14e"; ctx.fillRect(0,mid-2,W,4);
+  ctx.fillStyle="#ffffff"; ctx.font="900 "+(W<640?14:16)+"px sans-serif";
+  ctx.textAlign="center"; ctx.textBaseline="middle";
+  const remain=Math.max(0,Math.ceil(G.duo.limit-G.duo.t));
+  ctx.fillStyle="rgba(8,18,40,.88)";
+  roundRect(W/2-92,mid-18,184,36,18); ctx.fill();
+  ctx.strokeStyle="#f2c14e"; ctx.lineWidth=1.5; ctx.stroke();
+  ctx.fillStyle="#ffd97a";
+  ctx.fillText("⏱ "+remain+" 秒 · 先到 2500m 勝",W/2,mid+1);
+}
+
+let last=performance.now(), frameEMA=16, slowTime=0, frameErrorCount=0;
+/* 碰撞修復：任何一幀出錯都不能讓遊戲永久凍結；消毒數值並清掉可能壞掉的暫時物件後繼續開 */
+function sanitizeRaceState(){
+  const num=(v,fallback,min,max)=>clamp(Number.isFinite(v)?v:fallback,min,max);
+  G.t=num(G.t,0,0,1e9); G.raceT=num(G.raceT,0,0,1e9);
+  G.speed=num(G.speed,42,0,360); G.dist=num(G.dist,0,0,1e9); G.score=num(G.score,0,0,1e12);
+  G.playerX=num(G.playerX,0,-1.12,1.12); G.steer=num(G.steer,0,-1,1);
+  G.curve=num(G.curve,0,-1,1); G.curveTarget=num(G.curveTarget,0,-1,1);
+  G.hearts=clamp(Math.floor(Number.isFinite(G.hearts)?G.hearts:3),0,3);
+  G.invincible=num(G.invincible,0,0,3); G.shake=num(G.shake,0,0,1);
+  G.nitro=num(G.nitro,50,0,200); G.fuel=num(G.fuel,100,0,100);
+  G.combo=clamp(Math.floor(Number.isFinite(G.combo)?G.combo:0),0,999);
+  G.level=clamp(Math.floor(Number.isFinite(G.level)?G.level:1),1,999);
+  G.rank=clamp(Math.floor(Number.isFinite(G.rank)?G.rank:8),1,8);
+  G.roadOffset=((Number.isFinite(G.roadOffset)?G.roadOffset:0)%1+1)%1;
+  G.fogAlpha=num(G.fogAlpha,0,0,1); G.rainAlpha=num(G.rainAlpha,0,0,1);
+  G.tunnelDark=num(G.tunnelDark,0,0,1); G.slide=num(G.slide,0,-2,2);
+  for(const key of ["traffic","coinsArr","nitroCans","fuelCans","boostPads","checkpoints","roadworks","signs","boards","curveSigns","seasonProps"]){
+    if(!Array.isArray(G[key])) G[key]=[];
+    G[key]=G[key].filter(o=>o && Number.isFinite(o.z) && (o.x===undefined||Number.isFinite(o.x)) &&
+      (o.speed===undefined||Number.isFinite(o.speed)));
+  }
+  if(!Array.isArray(G.smoke)) G.smoke=[];
+  if(!Array.isArray(G.skids)) G.skids=[];
+  if(!Array.isArray(G.replayBuf)) G.replayBuf=[];
+}
 function frame(now){
-  const rawDt=(now-last)/1000;
-  const dt=Math.min(0.05,rawDt); last=now;
-  frameEMA=frameEMA*0.95+Math.min(100,rawDt*1000)*0.05;
-  if(G.mode==="playing" && !lowQ){
-    if(frameEMA>26){ slowTime+=rawDt; if(slowTime>1.6){ lowQ=true; resize(); } }
-    else slowTime=0;
+  requestAnimationFrame(frame); // 先排下一幀：本幀即使出錯，迴圈也不會死掉
+  try{
+    const rawDt=Number.isFinite(now)?(now-last)/1000:0;
+    const dt=clamp(rawDt,0,0.05); last=Number.isFinite(now)?now:last;
+    frameEMA=frameEMA*0.95+Math.min(100,Math.max(0,rawDt*1000))*0.05;
+    if((G.mode==="playing"||G.mode==="duo") && !lowQ){
+      if(frameEMA>26){ slowTime+=Math.max(0,rawDt); if(slowTime>1.6){ lowQ=true; resize(); } }
+      else slowTime=0;
+    }
+    sanitizeRaceState();
+    if(G.mode==="replay") updateReplay(dt); // 第36輪
+    else if(G.mode==="duo-countdown") updateDuoCountdown(dt); // 第40輪
+    else if(G.mode==="duo"){
+      updateDuo(dt);
+      if(G.duo && G.duo.goTimer>0){ G.duo.goTimer-=dt; if(G.duo.goTimer<=0) els.countdown.hidden=true; }
+    }
+    else if(G.mode==="countdown") updateCountdown(dt);
+    else if(G.mode==="playing"){
+      update(dt);
+      if(G.goTimer>0){ G.goTimer-=dt; if(G.goTimer<=0) els.countdown.hidden=true; }
+    }
+    else if(G.mode!=="paused") { G.t+=dt; G.roadOffset=(G.roadOffset+dt*0.05)%1;
+      G.curve+=(0-G.curve)*Math.min(1,dt*0.8); }
+    sanitizeRaceState();
+    if((G.mode==="duo"||G.mode==="duo-countdown"||G.mode==="duo-over"||
+        (G.mode==="paused"&&(G.pausedFrom==="duo"||G.pausedFrom==="duo-countdown"))) && G.duo) drawDuo();
+    else draw();
+    frameErrorCount=0;
+  }catch(err){
+    frameErrorCount++;
+    console.error("racing frame recovered",err);
+    sanitizeRaceState();
+    G.invincible=0; G.shake=0; G.boosting=false;
+    if(frameErrorCount>=2){ // 連續出錯就清掉最可能壞掉的暫時物件，保留比賽進度繼續開
+      G.traffic=[]; G.roadworks=[]; G.smoke=[]; G.skids=[]; G.replayBuf=[];
+      G.tunnel=null; G.tunnelDark=0; ghost=null;
+    }
+    if(G.mode==="playing" && G.hearts>0 && G.speed<42) G.speed=42;
+    try{ syncHUD(); draw(); }catch(e2){ console.error("racing redraw recovered",e2); }
   }
-  if(G.mode==="replay") updateReplay(dt); // 第36輪
-  else if(G.mode==="countdown") updateCountdown(dt);
-  else if(G.mode==="playing"){
-    update(dt);
-    if(G.goTimer>0){ G.goTimer-=dt; if(G.goTimer<=0) els.countdown.hidden=true; }
-  }
-  else if(G.mode!=="paused") { G.t+=dt; G.roadOffset=(G.roadOffset+dt*0.05)%1;
-    G.curve+=(0-G.curve)*Math.min(1,dt*0.8); }
-  draw();
-  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 </script>
