@@ -1978,7 +1978,215 @@ const KEY_CODES={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyP:'p',KeyM:'m',
   RosterToggle:'rostertoggle',
   AgendaToggle:'agendatoggle',
   NotesToggle:'notestoggle',
-  TranscriptToggle:'transcripttoggle'};
+  TranscriptToggle:'transcripttoggle',
+  /* 摘要/重點/待辦事項/追蹤/會議紀錄專用鍵
+     （第 731–735 輪）：SummaryToggle/HighlightsToggle/
+     ActionItemsToggle/FollowUpToggle/MinutesToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換摘要/重點/待辦事項/追蹤/會議紀錄改變畫面，
+     焦點被搶走，敵機照樣開火，同 TranscriptToggle。
+     對到 summarytoggle/highlightstoggle/
+     actionitemstoggle/followuptoggle/minutestoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  SummaryToggle:'summarytoggle',
+  HighlightsToggle:'highlightstoggle',
+  ActionItemsToggle:'actionitemstoggle',
+  FollowUpToggle:'followuptoggle',
+  MinutesToggle:'minutestoggle',
+  /* 決策/附件/檔案/連結/任務專用鍵
+     （第 736–740 輪）：DecisionsToggle/AttachmentsToggle/
+     FilesToggle/LinksToggle/TasksToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換決策/附件/檔案/連結/任務改變畫面，
+     焦點被搶走，敵機照樣開火，同 MinutesToggle。
+     對到 decisionstoggle/attachmentstoggle/
+     filestoggle/linkstoggle/taskstoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  DecisionsToggle:'decisionstoggle',
+  AttachmentsToggle:'attachmentstoggle',
+  FilesToggle:'filestoggle',
+  LinksToggle:'linkstoggle',
+  TasksToggle:'taskstoggle',
+  /* 行事曆/提醒/邀請/人員/設定專用鍵
+     （第 741–745 輪）：CalendarToggle/RemindersToggle/
+     InvitesToggle/PeopleToggle/SettingsToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換行事曆/提醒/邀請/人員/設定改變畫面，
+     焦點被搶走，敵機照樣開火，同 TasksToggle。
+     對到 calendartoggle/reminderstoggle/
+     invitestoggle/peopletoggle/settingstoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  CalendarToggle:'calendartoggle',
+  RemindersToggle:'reminderstoggle',
+  InvitesToggle:'invitestoggle',
+  PeopleToggle:'peopletoggle',
+  SettingsToggle:'settingstoggle',
+  /* 個人檔案/帳號/說明/支援/意見回饋專用鍵
+     （第 746–750 輪）：ProfileToggle/AccountToggle/
+     HelpToggle/SupportToggle/FeedbackToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換個人檔案/帳號/說明/支援/意見回饋改變畫面，
+     焦點被搶走，敵機照樣開火，同 SettingsToggle。
+     對到 profiletoggle/accounttoggle/
+     helptoggle/supporttoggle/feedbacktoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ProfileToggle:'profiletoggle',
+  AccountToggle:'accounttoggle',
+  HelpToggle:'helptoggle',
+  SupportToggle:'supporttoggle',
+  FeedbackToggle:'feedbacktoggle',
+  /* 通知/隱私/安全/語言/地區專用鍵
+     （第 751–755 輪）：NotificationsToggle/PrivacyToggle/
+     SecurityToggle/LanguageToggle/RegionToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換通知/隱私/安全/語言/地區改變畫面，
+     焦點被搶走，敵機照樣開火，同 FeedbackToggle。
+     對到 notificationstoggle/privacytoggle/
+     securitytoggle/languagetoggle/regiontoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  NotificationsToggle:'notificationstoggle',
+  PrivacyToggle:'privacytoggle',
+  SecurityToggle:'securitytoggle',
+  LanguageToggle:'languagetoggle',
+  RegionToggle:'regiontoggle',
+  /* 時區/主題/外觀/字型/文字大小專用鍵
+     （第 756–760 輪）：TimezoneToggle/ThemeToggle/
+     AppearanceToggle/FontToggle/TextSizeToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換時區/主題/外觀/字型/文字大小改變畫面，
+     焦點被搶走，敵機照樣開火，同 RegionToggle。
+     對到 timezonetoggle/themetoggle/
+     appearancetoggle/fonttoggle/textsizetoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  TimezoneToggle:'timezonetoggle',
+  ThemeToggle:'themetoggle',
+  AppearanceToggle:'appearancetoggle',
+  FontToggle:'fonttoggle',
+  TextSizeToggle:'textsizetoggle',
+  /* 動態/聲音/震動/觸覺/游標專用鍵
+     （第 761–765 輪）：MotionToggle/SoundToggle/
+     VibrationToggle/HapticsToggle/CursorToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換動態/聲音/震動/觸覺/游標改變畫面，
+     焦點被搶走，敵機照樣開火，同 TextSizeToggle。
+     對到 motiontoggle/soundtoggle/
+     vibrationtoggle/hapticstoggle/cursortoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  MotionToggle:'motiontoggle',
+  SoundToggle:'soundtoggle',
+  VibrationToggle:'vibrationtoggle',
+  HapticsToggle:'hapticstoggle',
+  CursorToggle:'cursortoggle',
+  /* 手勢/捲動/鍵盤/滑鼠/觸控專用鍵
+     （第 766–770 輪）：GestureToggle/ScrollToggle/
+     KeyboardToggle/MouseToggle/TouchToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換手勢/捲動/鍵盤/滑鼠/觸控改變畫面，
+     焦點被搶走，敵機照樣開火，同 CursorToggle。
+     對到 gesturetoggle/scrolltoggle/
+     keyboardtoggle/mousetoggle/touchtoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  GestureToggle:'gesturetoggle',
+  ScrollToggle:'scrolltoggle',
+  KeyboardToggle:'keyboardtoggle',
+  MouseToggle:'mousetoggle',
+  TouchToggle:'touchtoggle',
+  /* 筆/手把/耳機/視訊鏡頭/印表機專用鍵
+     （第 771–775 輪）：PenToggle/GamepadToggle/
+     HeadsetToggle/WebcamToggle/PrinterToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換筆/手把/耳機/視訊鏡頭/印表機改變畫面，
+     焦點被搶走，敵機照樣開火，同 TouchToggle。
+     對到 pentoggle/gamepadtoggle/
+     headsettoggle/webcamtoggle/printertoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  PenToggle:'pentoggle',
+  GamepadToggle:'gamepadtoggle',
+  HeadsetToggle:'headsettoggle',
+  WebcamToggle:'webcamtoggle',
+  PrinterToggle:'printertoggle',
+  /* 掃描器/螢幕/喇叭/儲存/網路專用鍵
+     （第 776–780 輪）：ScannerToggle/MonitorToggle/
+     SpeakerToggle/StorageToggle/NetworkToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換掃描器/螢幕/喇叭/儲存/網路改變畫面，
+     焦點被搶走，敵機照樣開火，同 PrinterToggle。
+     對到 scannertoggle/monitortoggle/
+     speakertoggle/storagetoggle/networktoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ScannerToggle:'scannertoggle',
+  MonitorToggle:'monitortoggle',
+  SpeakerToggle:'speakertoggle',
+  StorageToggle:'storagetoggle',
+  NetworkToggle:'networktoggle',
+  /* USB/電池/處理器/顯卡/記憶體專用鍵
+     （第 781–785 輪）：UsbToggle/BatteryToggle/
+     CpuToggle/GpuToggle/MemoryToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換 USB/電池/處理器/顯卡/記憶體改變畫面，
+     焦點被搶走，敵機照樣開火，同 NetworkToggle。
+     對到 usbtoggle/batterytoggle/
+     cputoggle/gputoggle/memorytoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  UsbToggle:'usbtoggle',
+  BatteryToggle:'batterytoggle',
+  CpuToggle:'cputoggle',
+  GpuToggle:'gputoggle',
+  MemoryToggle:'memorytoggle',
+  /* 硬碟/固態硬碟/主機板/電源供應器/機殼專用鍵
+     （第 786–790 輪）：DiskToggle/SsdToggle/
+     MotherboardToggle/PowerSupplyToggle/CaseToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換硬碟/固態硬碟/主機板/電源供應器/機殼改變畫面，
+     焦點被搶走，敵機照樣開火，同 MemoryToggle。
+     對到 disktoggle/ssdtoggle/
+     motherboardtoggle/powersupplytoggle/casetoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  DiskToggle:'disktoggle',
+  SsdToggle:'ssdtoggle',
+  MotherboardToggle:'motherboardtoggle',
+  PowerSupplyToggle:'powersupplytoggle',
+  CaseToggle:'casetoggle',
+  /* 風扇/散熱器/水冷排/水泵/水箱專用鍵
+     （第 791–795 輪）：FanToggle/CoolerToggle/
+     RadiatorToggle/PumpToggle/ReservoirToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換風扇/散熱器/水冷排/水泵/水箱改變畫面，
+     焦點被搶走，敵機照樣開火，同 CaseToggle。
+     對到 fantoggle/coolertoggle/
+     radiatortoggle/pumptoggle/reservoirtoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  FanToggle:'fantoggle',
+  CoolerToggle:'coolertoggle',
+  RadiatorToggle:'radiatortoggle',
+  PumpToggle:'pumptoggle',
+  ReservoirToggle:'reservoirtoggle'};
 const keyName=e=>KEY_CODES[e.code]||(e.key||'').toLowerCase();
 window.addEventListener('keydown',e=>{
   /* 輸入法組字中（注音/拼音選字）的按鍵是給輸入法的：按空白選字不要開火/開新局、
@@ -2575,6 +2783,136 @@ window.addEventListener('keydown',e=>{
     else if(state==='playing'&&(k==='participanttoggle'||
       k==='rostertoggle'||k==='agendatoggle'||
       k==='notestoggle'||k==='transcripttoggle'))
+      e.preventDefault();
+    /* SummaryToggle/HighlightsToggle/ActionItemsToggle/
+       FollowUpToggle/MinutesToggle 專用鍵
+       （第 731–735 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換摘要/重點/待辦事項/追蹤/
+       會議紀錄改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='summarytoggle'||
+      k==='highlightstoggle'||k==='actionitemstoggle'||
+      k==='followuptoggle'||k==='minutestoggle'))
+      e.preventDefault();
+    /* DecisionsToggle/AttachmentsToggle/FilesToggle/
+       LinksToggle/TasksToggle 專用鍵
+       （第 736–740 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換決策/附件/檔案/連結/
+       任務改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='decisionstoggle'||
+      k==='attachmentstoggle'||k==='filestoggle'||
+      k==='linkstoggle'||k==='taskstoggle'))
+      e.preventDefault();
+    /* CalendarToggle/RemindersToggle/InvitesToggle/
+       PeopleToggle/SettingsToggle 專用鍵
+       （第 741–745 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換行事曆/提醒/邀請/人員/
+       設定改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='calendartoggle'||
+      k==='reminderstoggle'||k==='invitestoggle'||
+      k==='peopletoggle'||k==='settingstoggle'))
+      e.preventDefault();
+    /* ProfileToggle/AccountToggle/HelpToggle/
+       SupportToggle/FeedbackToggle 專用鍵
+       （第 746–750 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換個人檔案/帳號/說明/支援/
+       意見回饋改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='profiletoggle'||
+      k==='accounttoggle'||k==='helptoggle'||
+      k==='supporttoggle'||k==='feedbacktoggle'))
+      e.preventDefault();
+    /* NotificationsToggle/PrivacyToggle/SecurityToggle/
+       LanguageToggle/RegionToggle 專用鍵
+       （第 751–755 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換通知/隱私/安全/語言/
+       地區改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='notificationstoggle'||
+      k==='privacytoggle'||k==='securitytoggle'||
+      k==='languagetoggle'||k==='regiontoggle'))
+      e.preventDefault();
+    /* TimezoneToggle/ThemeToggle/AppearanceToggle/
+       FontToggle/TextSizeToggle 專用鍵
+       （第 756–760 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換時區/主題/外觀/字型/
+       文字大小改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='timezonetoggle'||
+      k==='themetoggle'||k==='appearancetoggle'||
+      k==='fonttoggle'||k==='textsizetoggle'))
+      e.preventDefault();
+    /* MotionToggle/SoundToggle/VibrationToggle/
+       HapticsToggle/CursorToggle 專用鍵
+       （第 761–765 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換動態/聲音/震動/觸覺/
+       游標改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='motiontoggle'||
+      k==='soundtoggle'||k==='vibrationtoggle'||
+      k==='hapticstoggle'||k==='cursortoggle'))
+      e.preventDefault();
+    /* GestureToggle/ScrollToggle/KeyboardToggle/
+       MouseToggle/TouchToggle 專用鍵
+       （第 766–770 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換手勢/捲動/鍵盤/滑鼠/
+       觸控改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='gesturetoggle'||
+      k==='scrolltoggle'||k==='keyboardtoggle'||
+      k==='mousetoggle'||k==='touchtoggle'))
+      e.preventDefault();
+    /* PenToggle/GamepadToggle/HeadsetToggle/
+       WebcamToggle/PrinterToggle 專用鍵
+       （第 771–775 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換筆/手把/耳機/視訊鏡頭/
+       印表機改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='pentoggle'||
+      k==='gamepadtoggle'||k==='headsettoggle'||
+      k==='webcamtoggle'||k==='printertoggle'))
+      e.preventDefault();
+    /* ScannerToggle/MonitorToggle/SpeakerToggle/
+       StorageToggle/NetworkToggle 專用鍵
+       （第 776–780 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換掃描器/螢幕/喇叭/儲存/
+       網路改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='scannertoggle'||
+      k==='monitortoggle'||k==='speakertoggle'||
+      k==='storagetoggle'||k==='networktoggle'))
+      e.preventDefault();
+    /* UsbToggle/BatteryToggle/CpuToggle/
+       GpuToggle/MemoryToggle 專用鍵
+       （第 781–785 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換 USB/電池/處理器/顯卡/
+       記憶體改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='usbtoggle'||
+      k==='batterytoggle'||k==='cputoggle'||
+      k==='gputoggle'||k==='memorytoggle'))
+      e.preventDefault();
+    /* DiskToggle/SsdToggle/MotherboardToggle/
+       PowerSupplyToggle/CaseToggle 專用鍵
+       （第 786–790 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換硬碟/固態硬碟/主機板/
+       電源供應器/機殼改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='disktoggle'||
+      k==='ssdtoggle'||k==='motherboardtoggle'||
+      k==='powersupplytoggle'||k==='casetoggle'))
+      e.preventDefault();
+    /* FanToggle/CoolerToggle/RadiatorToggle/
+       PumpToggle/ReservoirToggle 專用鍵
+       （第 791–795 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換風扇/散熱器/水冷排/
+       水泵/水箱改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='fantoggle'||
+      k==='coolertoggle'||k==='radiatortoggle'||
+      k==='pumptoggle'||k==='reservoirtoggle'))
       e.preventDefault();
     /* Menu 鍵（ContextMenu，就在右 Ctrl 旁邊）遊玩中誤按會跳出
        右鍵選單蓋住戰場、焦點被搶走，敵機照樣開火（canvas 的
