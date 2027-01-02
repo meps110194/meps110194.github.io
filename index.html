@@ -94,12 +94,12 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   <script>/* homepage-round56：文字大小繪製前先套用（Alt+=/Alt+- 調整、Alt+0 還原，
      設定存本機；不要追蹤訊號時不讀不存）。先套用避免載入後文字跳一次大小。 */
   try{var hp56opt=navigator.globalPrivacyControl===true||navigator.doNotTrack==="1"||window.doNotTrack==="1";if(!hp56opt){var hp56v=parseInt(localStorage.getItem("homepage56-text-scale"),10);if([90,100,110,120,130].indexOf(hp56v)>-1&&hp56v!==100)document.documentElement.style.fontSize=hp56v+"%"}}catch(e){}</script>
-  <link rel="stylesheet" href="homepage-style.css?v=790">
+  <link rel="stylesheet" href="homepage-style.css?v=795">
   <script>/* homepage-round42：樣式表是全站唯一排版來源，網路抖一下載入失敗
      整頁就沒排版；失敗時自動重試一次（加參數避開壞快取），再失敗就
      標記 class，靠上方首繪底色維持可讀。離線單檔樣式已內嵌、無此連結，
      本 script 直接略過。 */
-  (function(){var l=document.getElementById("homepage-css");if(!l)return;var retried=false;l.addEventListener("error",function(){if(retried){document.documentElement.classList.add("homepage-css-failed");return}retried=true;l.setAttribute("href","assets/portfolio.css?v=20270101abz&r=1")})})();</script>
+  (function(){var l=document.getElementById("homepage-css");if(!l)return;var retried=false;l.addEventListener("error",function(){if(retried){document.documentElement.classList.add("homepage-css-failed");return}retried=true;l.setAttribute("href","assets/portfolio.css?v=20270101ace&r=1")})})();</script>
   <noscript><style>.home-live-stats,.live-band,.bento-filter,.project-view{display:none!important}</style></noscript>
   <title>Polik 專案展示｜教學、創作與系統工具總覽</title>
   <meta property="og:type" content="website">
@@ -311,7 +311,7 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   <!-- homepage-round46：defer 腳本依文件順序執行，原本統計腳本排在 fx.js 前面，
        統計腳本下載慢時會擋住已下載好的 fx.js（搜尋、主題、篩選、星系）執行；
        改 fx.js 先行、統計殿後，數字晚幾毫秒出現不影響閱讀，互動先可用。 -->
-  <script src="homepage-script-1.js?v=790"></script>
+  <script src="homepage-script-1.js?v=795"></script>
   <script>
 (() => {
   'use strict';
@@ -3413,7 +3413,7 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   addEventListener("orientationchange", onResize);
 })();
 </script>
-<script src="homepage-script-2.js?v=790"></script>
+<script src="homepage-script-2.js?v=795"></script>
 <script>/* homepage-round55：教室投影全螢幕
    首頁常被老師投影到教室大螢幕，但原本沒有全螢幕入口，只能靠
    瀏覽器選單（F11 在部分筆電要加 Fn、iPad Safari 沒有），投影中
@@ -262978,7 +262978,7 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
 
 
 </script>
-<script src="homepage-script-3.js?v=790"></script>
+<script src="homepage-script-3.js?v=795"></script>
 <script>/* homepage-round281：課堂九分位距比
    接續百分位距系列，這一輪換九分
    位距：每組殘差排好，九分之八
@@ -451609,8 +451609,8 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   patchFoot();
 })();
 </script>
-<script src="homepage-script-4.js?v=790"></script>
-<script src="homepage-script-5.js?v=790"></script>
+<script src="homepage-script-4.js?v=795"></script>
+<script src="homepage-script-5.js?v=795"></script>
 <script>/* homepage-round367：課堂九十六分位距比
    接續分位距系列，這一輪換九十六
    分位距：每組殘差排好，九十六
@@ -453856,7 +453856,7 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   patchFoot();
 })();
 </script>
-<script src="homepage-script-6.js?v=790"></script>
+<script src="homepage-script-6.js?v=795"></script>
 <script>/* homepage-round369：課堂九十八分位距比
    接續分位距系列，這一輪換九十八
    分位距：每組殘差排好，九十八
@@ -456102,7 +456102,7 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   patchFoot();
 })();
 </script>
-<script src="homepage-script-7.js?v=790"></script>
+<script src="homepage-script-7.js?v=795"></script>
 <script>/* homepage-round371：課堂一百零一分位距比
    接續分位距系列，這一輪換九十八
    分位距：每組殘差排好，九十八
@@ -462835,7 +462835,7 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   patchFoot();
 })();
 </script>
-<script src="homepage-script-8.js?v=790"></script>
+<script src="homepage-script-8.js?v=795"></script>
 <script>/* homepage-round375：課堂一百零五分位距比
    接續分位距系列，這一輪換一百零五
    分位距：每組殘差排好，一百零五
@@ -476300,7 +476300,7 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   patchFoot();
 })();
 </script>
-<script src="homepage-script-9.js?v=790"></script>
+<script src="homepage-script-9.js?v=795"></script>
 <script>/* homepage-round382：課堂一百一十二分位距比
    接續分位距系列，這一輪換一百一十二
    分位距：每組殘差排好，一百一十二
@@ -478545,9 +478545,9 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   patchFoot();
 })();
 </script>
-<script src="homepage-script-10.js?v=790"></script>
-<script src="homepage-script-11.js?v=790"></script>
-<script src="homepage-script-12.js?v=790"></script>
+<script src="homepage-script-10.js?v=795"></script>
+<script src="homepage-script-11.js?v=795"></script>
+<script src="homepage-script-12.js?v=795"></script>
 <script>/* homepage-round386：課堂一百一十六分位距比
    接續分位距系列，這一輪換一百一十六
    分位距：每組殘差排好，一百一十六
@@ -480792,48 +480792,48 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   patchFoot();
 })();
 </script>
-<script src="homepage-script-13.js?v=790"></script>
-<script src="homepage-script-14.js?v=790"></script>
-<script src="homepage-script-15.js?v=790"></script>
-<script src="homepage-script-16.js?v=790"></script>
-<script src="homepage-script-17.js?v=790"></script>
-<script src="homepage-script-18.js?v=790"></script>
-<script src="homepage-script-19.js?v=790"></script>
-<script src="homepage-script-20.js?v=790"></script>
-<script src="homepage-script-21.js?v=790"></script>
-<script src="homepage-script-22.js?v=790"></script>
-<script src="homepage-script-23.js?v=790"></script>
-<script src="homepage-script-24.js?v=790"></script>
+<script src="homepage-script-13.js?v=795"></script>
+<script src="homepage-script-14.js?v=795"></script>
+<script src="homepage-script-15.js?v=795"></script>
+<script src="homepage-script-16.js?v=795"></script>
+<script src="homepage-script-17.js?v=795"></script>
+<script src="homepage-script-18.js?v=795"></script>
+<script src="homepage-script-19.js?v=795"></script>
+<script src="homepage-script-20.js?v=795"></script>
+<script src="homepage-script-21.js?v=795"></script>
+<script src="homepage-script-22.js?v=795"></script>
+<script src="homepage-script-23.js?v=795"></script>
+<script src="homepage-script-24.js?v=795"></script>
 
-<script src="homepage-script-25.js?v=790"></script>
+<script src="homepage-script-25.js?v=795"></script>
 
-<script src="homepage-script-26.js?v=790"></script>
+<script src="homepage-script-26.js?v=795"></script>
 
 
-<script src="homepage-script-27.js?v=790"></script>
-<script src="homepage-script-28.js?v=790"></script>
+<script src="homepage-script-27.js?v=795"></script>
+<script src="homepage-script-28.js?v=795"></script>
 
-<script src="homepage-script-29.js?v=790"></script>
+<script src="homepage-script-29.js?v=795"></script>
 
-<script src="homepage-script-30.js?v=790"></script>
+<script src="homepage-script-30.js?v=795"></script>
 
-<script src="homepage-script-31.js?v=790"></script>
+<script src="homepage-script-31.js?v=795"></script>
 
 
-<script src="homepage-script-32.js?v=790"></script>
+<script src="homepage-script-32.js?v=795"></script>
 
 
-<script src="homepage-script-33.js?v=790"></script>
+<script src="homepage-script-33.js?v=795"></script>
 
 
 
 
-<script src="homepage-script-34.js?v=790"></script>
+<script src="homepage-script-34.js?v=795"></script>
 
 
 
 
-<script src="homepage-script-35.js?v=790"></script>
+<script src="homepage-script-35.js?v=795"></script>
 
 
 
@@ -480843,7 +480843,7 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
 
 
 
-<script src="homepage-script-36.js?v=790"></script>
+<script src="homepage-script-36.js?v=795"></script>
 
 
 
@@ -480853,7 +480853,7 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
 
 
 
-<script src="homepage-script-37.js?v=790"></script>
+<script src="homepage-script-37.js?v=795"></script>
 
 
 
@@ -480864,7 +480864,7 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
 
 
 
-<script src="homepage-script-38.js?v=790"></script>
+<script src="homepage-script-38.js?v=795"></script>
 
 
 
@@ -480874,103 +480874,103 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
 
 
 
-<script src="homepage-script-39.js?v=790"></script>
+<script src="homepage-script-39.js?v=795"></script>
 
 
 
 
 
-<script src="homepage-script-40.js?v=790"></script>
+<script src="homepage-script-40.js?v=795"></script>
 
 
 
 
-<script src="homepage-script-41.js?v=790"></script>
+<script src="homepage-script-41.js?v=795"></script>
 
 
 
 
-<script src="homepage-script-42.js?v=790"></script>
+<script src="homepage-script-42.js?v=795"></script>
 
 
 
-<script src="homepage-script-43.js?v=790"></script>
+<script src="homepage-script-43.js?v=795"></script>
 
 
 
 
-<script src="homepage-script-44.js?v=790"></script>
+<script src="homepage-script-44.js?v=795"></script>
 
 
 
-<script src="homepage-script-45.js?v=790"></script>
+<script src="homepage-script-45.js?v=795"></script>
 
-<script src="homepage-script-46.js?v=790"></script>
+<script src="homepage-script-46.js?v=795"></script>
 
 
-<script src="homepage-script-47.js?v=790"></script>
+<script src="homepage-script-47.js?v=795"></script>
 
 
 
-<script src="homepage-script-48.js?v=790"></script>
-<script src="homepage-script-49.js?v=790"></script>
+<script src="homepage-script-48.js?v=795"></script>
+<script src="homepage-script-49.js?v=795"></script>
 
-<script src="homepage-script-50.js?v=790"></script>
+<script src="homepage-script-50.js?v=795"></script>
 
-<script src="homepage-script-51.js?v=790"></script>
+<script src="homepage-script-51.js?v=795"></script>
 
-<script src="homepage-script-52.js?v=790"></script>
+<script src="homepage-script-52.js?v=795"></script>
 
-<script src="homepage-script-53.js?v=790"></script>
+<script src="homepage-script-53.js?v=795"></script>
 
-<script src="homepage-script-54.js?v=790"></script>
+<script src="homepage-script-54.js?v=795"></script>
 
-<script src="homepage-script-55.js?v=790"></script>
+<script src="homepage-script-55.js?v=795"></script>
 
-<script src="homepage-script-56.js?v=790"></script>
+<script src="homepage-script-56.js?v=795"></script>
 
 
-<script src="homepage-script-57.js?v=790"></script>
-<script src="homepage-script-58.js?v=790"></script>
-<script src="homepage-script-59.js?v=790"></script>
-<script src="homepage-script-60.js?v=790"></script>
+<script src="homepage-script-57.js?v=795"></script>
+<script src="homepage-script-58.js?v=795"></script>
+<script src="homepage-script-59.js?v=795"></script>
+<script src="homepage-script-60.js?v=795"></script>
 
-<script src="homepage-script-61.js?v=790"></script>
+<script src="homepage-script-61.js?v=795"></script>
 
-<script src="homepage-script-62.js?v=790"></script>
-<script src="homepage-script-63.js?v=790"></script>
-<script src="homepage-script-64.js?v=790"></script>
-<script src="homepage-script-65.js?v=790"></script>
-<script src="homepage-script-66.js?v=790"></script>
-<script src="homepage-script-67.js?v=790"></script>
-<script src="homepage-script-68.js?v=790"></script>
-<script src="homepage-script-69.js?v=790"></script>
-<script src="homepage-script-70.js?v=790"></script>
-<script src="homepage-script-71.js?v=790"></script>
-<script src="homepage-script-72.js?v=790"></script>
-<script src="homepage-script-73.js?v=790"></script>
-<script src="homepage-script-74.js?v=790"></script>
-<script src="homepage-script-75.js?v=790"></script>
-<script src="homepage-script-76.js?v=790"></script>
-<script src="homepage-script-77.js?v=790"></script>
-<script src="homepage-script-78.js?v=790"></script>
-<script src="homepage-script-79.js?v=790"></script>
-<script src="homepage-script-80.js?v=790"></script>
-<script src="homepage-script-81.js?v=790"></script>
-<script src="homepage-script-82.js?v=790"></script>
-<script src="homepage-script-83.js?v=790"></script>
-<script src="homepage-script-84.js?v=790"></script>
-<script src="homepage-script-85.js?v=790"></script>
-<script src="homepage-script-86.js?v=790"></script>
-<script src="homepage-script-87.js?v=790"></script>
-<script src="homepage-script-88.js?v=790"></script>
-<script src="homepage-script-89.js?v=790"></script>
-<script src="homepage-script-90.js?v=790"></script>
-<script src="homepage-script-91.js?v=790"></script>
-<script src="homepage-script-92.js?v=790"></script>
-<script src="homepage-script-93.js?v=790"></script>
-<script src="homepage-script-94.js?v=790"></script>
-<script src="homepage-script-95.js?v=790"></script>
+<script src="homepage-script-62.js?v=795"></script>
+<script src="homepage-script-63.js?v=795"></script>
+<script src="homepage-script-64.js?v=795"></script>
+<script src="homepage-script-65.js?v=795"></script>
+<script src="homepage-script-66.js?v=795"></script>
+<script src="homepage-script-67.js?v=795"></script>
+<script src="homepage-script-68.js?v=795"></script>
+<script src="homepage-script-69.js?v=795"></script>
+<script src="homepage-script-70.js?v=795"></script>
+<script src="homepage-script-71.js?v=795"></script>
+<script src="homepage-script-72.js?v=795"></script>
+<script src="homepage-script-73.js?v=795"></script>
+<script src="homepage-script-74.js?v=795"></script>
+<script src="homepage-script-75.js?v=795"></script>
+<script src="homepage-script-76.js?v=795"></script>
+<script src="homepage-script-77.js?v=795"></script>
+<script src="homepage-script-78.js?v=795"></script>
+<script src="homepage-script-79.js?v=795"></script>
+<script src="homepage-script-80.js?v=795"></script>
+<script src="homepage-script-81.js?v=795"></script>
+<script src="homepage-script-82.js?v=795"></script>
+<script src="homepage-script-83.js?v=795"></script>
+<script src="homepage-script-84.js?v=795"></script>
+<script src="homepage-script-85.js?v=795"></script>
+<script src="homepage-script-86.js?v=795"></script>
+<script src="homepage-script-87.js?v=795"></script>
+<script src="homepage-script-88.js?v=795"></script>
+<script src="homepage-script-89.js?v=795"></script>
+<script src="homepage-script-90.js?v=795"></script>
+<script src="homepage-script-91.js?v=795"></script>
+<script src="homepage-script-92.js?v=795"></script>
+<script src="homepage-script-93.js?v=795"></script>
+<script src="homepage-script-94.js?v=795"></script>
+<script src="homepage-script-95.js?v=795"></script>
 <script>/* homepage-round470：課堂二百分位距比
    接續分位距系列，這一輪換二百
    分位距：每組殘差排好，二百分之二百位置 P99.5 減二百分之一位置 P0.5，
@@ -489931,8 +489931,8 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   patchFoot();
 })();
 </script>
-<script src="homepage-script-96.js?v=790"></script>
-<script src="homepage-script-97.js?v=790"></script>
+<script src="homepage-script-96.js?v=795"></script>
+<script src="homepage-script-97.js?v=795"></script>
 <script>/* homepage-round476：課堂二百零六分位距比
    接續分位距系列，這一輪換二百零五
    分位距：每組殘差排好，二百零六分之二百零五位置 P99.515 減二百零六分之一位置 P0.485，
@@ -492173,7 +492173,7 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   patchFoot();
 })();
 </script>
-<script src="homepage-script-98.js?v=790"></script>
+<script src="homepage-script-98.js?v=795"></script>
 <script>/* homepage-round478：課堂二百零八分位距比
    接續分位距系列，這一輪換二百零八
    分位距：每組殘差排好，二百零八分之二百零八位置 P99.519 減二百零八分之一位置 P0.481，
@@ -494414,129 +494414,129 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   patchFoot();
 })();
 </script>
-<script src="homepage-script-99.js?v=790"></script>
-<script src="homepage-script-100.js?v=790"></script>
-<script src="homepage-script-101.js?v=790"></script>
-<script src="homepage-script-102.js?v=790"></script>
-<script src="homepage-script-103.js?v=790"></script>
-<script src="homepage-script-104.js?v=790"></script>
-<script src="homepage-script-105.js?v=790"></script>
-<script src="homepage-script-106.js?v=790"></script>
-<script src="homepage-script-107.js?v=790"></script>
-<script src="homepage-script-108.js?v=790"></script>
-<script src="homepage-script-109.js?v=790"></script>
-<script src="homepage-script-110.js?v=790"></script>
-<script src="homepage-script-111.js?v=790"></script>
-<script src="homepage-script-112.js?v=790"></script>
-<script src="homepage-script-113.js?v=790"></script>
-<script src="homepage-script-114.js?v=790"></script>
-<script src="homepage-script-115.js?v=790"></script>
-<script src="homepage-script-116.js?v=790"></script>
-<script src="homepage-script-117.js?v=790"></script>
-<script src="homepage-script-118.js?v=790"></script>
-<script src="homepage-script-119.js?v=790"></script>
-<script src="homepage-script-120.js?v=790"></script>
-<script src="homepage-script-121.js?v=790"></script>
-<script src="homepage-script-122.js?v=790"></script>
-<script src="homepage-script-123.js?v=790"></script>
-<script src="homepage-script-124.js?v=790"></script>
+<script src="homepage-script-99.js?v=795"></script>
+<script src="homepage-script-100.js?v=795"></script>
+<script src="homepage-script-101.js?v=795"></script>
+<script src="homepage-script-102.js?v=795"></script>
+<script src="homepage-script-103.js?v=795"></script>
+<script src="homepage-script-104.js?v=795"></script>
+<script src="homepage-script-105.js?v=795"></script>
+<script src="homepage-script-106.js?v=795"></script>
+<script src="homepage-script-107.js?v=795"></script>
+<script src="homepage-script-108.js?v=795"></script>
+<script src="homepage-script-109.js?v=795"></script>
+<script src="homepage-script-110.js?v=795"></script>
+<script src="homepage-script-111.js?v=795"></script>
+<script src="homepage-script-112.js?v=795"></script>
+<script src="homepage-script-113.js?v=795"></script>
+<script src="homepage-script-114.js?v=795"></script>
+<script src="homepage-script-115.js?v=795"></script>
+<script src="homepage-script-116.js?v=795"></script>
+<script src="homepage-script-117.js?v=795"></script>
+<script src="homepage-script-118.js?v=795"></script>
+<script src="homepage-script-119.js?v=795"></script>
+<script src="homepage-script-120.js?v=795"></script>
+<script src="homepage-script-121.js?v=795"></script>
+<script src="homepage-script-122.js?v=795"></script>
+<script src="homepage-script-123.js?v=795"></script>
+<script src="homepage-script-124.js?v=795"></script>
 
-<script src="homepage-script-125.js?v=790"></script>
+<script src="homepage-script-125.js?v=795"></script>
 
 
-<script src="homepage-script-126.js?v=790"></script>
+<script src="homepage-script-126.js?v=795"></script>
 
 
-<script src="homepage-script-127.js?v=790"></script>
+<script src="homepage-script-127.js?v=795"></script>
 
 
-<script src="homepage-script-128.js?v=790"></script>
+<script src="homepage-script-128.js?v=795"></script>
 
 
-<script src="homepage-script-129.js?v=790"></script>
-<script src="homepage-script-130.js?v=790"></script>
+<script src="homepage-script-129.js?v=795"></script>
+<script src="homepage-script-130.js?v=795"></script>
 
 
-<script src="homepage-script-131.js?v=790"></script>
+<script src="homepage-script-131.js?v=795"></script>
 
-<script src="homepage-script-132.js?v=790"></script>
+<script src="homepage-script-132.js?v=795"></script>
 
 
-<script src="homepage-script-133.js?v=790"></script>
+<script src="homepage-script-133.js?v=795"></script>
 
 
-<script src="homepage-script-134.js?v=790"></script>
+<script src="homepage-script-134.js?v=795"></script>
 
 
 
-<script src="homepage-script-135.js?v=790"></script>
+<script src="homepage-script-135.js?v=795"></script>
 
 
 
-<script src="homepage-script-136.js?v=790"></script>
+<script src="homepage-script-136.js?v=795"></script>
 
 
 
 
-<script src="homepage-script-137.js?v=790"></script>
+<script src="homepage-script-137.js?v=795"></script>
 
 
 
 
-<script src="homepage-script-138.js?v=790"></script>
-<script src="homepage-script-139.js?v=790"></script>
+<script src="homepage-script-138.js?v=795"></script>
+<script src="homepage-script-139.js?v=795"></script>
 
 
 
 
 
-<script src="homepage-script-140.js?v=790"></script>
+<script src="homepage-script-140.js?v=795"></script>
 
-<script src="homepage-script-141.js?v=790"></script>
+<script src="homepage-script-141.js?v=795"></script>
 
 
-<script src="homepage-script-142.js?v=790"></script>
+<script src="homepage-script-142.js?v=795"></script>
 
 
 
-<script src="homepage-script-143.js?v=790"></script>
+<script src="homepage-script-143.js?v=795"></script>
 
 
 
-<script src="homepage-script-144.js?v=790"></script>
+<script src="homepage-script-144.js?v=795"></script>
 
 
 
-<script src="homepage-script-145.js?v=790"></script>
+<script src="homepage-script-145.js?v=795"></script>
 
 
 
 
 
 
-<script src="homepage-script-146.js?v=790"></script>
+<script src="homepage-script-146.js?v=795"></script>
 
 
 
 
 
 
-<script src="homepage-script-147.js?v=790"></script>
+<script src="homepage-script-147.js?v=795"></script>
 
 
 
 
 
 
-<script src="homepage-script-148.js?v=790"></script>
-<script src="homepage-script-149.js?v=790"></script>
-<script src="homepage-script-150.js?v=790"></script>
-<script src="homepage-script-151.js?v=790"></script>
-<script src="homepage-script-152.js?v=790"></script>
-<script src="homepage-script-153.js?v=790"></script>
-<script src="homepage-script-154.js?v=790"></script>
-<script src="homepage-script-155.js?v=790"></script>
-<script src="homepage-script-156.js?v=790"></script>
+<script src="homepage-script-148.js?v=795"></script>
+<script src="homepage-script-149.js?v=795"></script>
+<script src="homepage-script-150.js?v=795"></script>
+<script src="homepage-script-151.js?v=795"></script>
+<script src="homepage-script-152.js?v=795"></script>
+<script src="homepage-script-153.js?v=795"></script>
+<script src="homepage-script-154.js?v=795"></script>
+<script src="homepage-script-155.js?v=795"></script>
+<script src="homepage-script-156.js?v=795"></script>
 
 
 
@@ -494546,39 +494546,39 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
 
 
 
-<script src="homepage-script-157.js?v=790"></script>
-<script src="homepage-script-158.js?v=790"></script>
-<script src="homepage-script-159.js?v=790"></script>
-<script src="homepage-script-160.js?v=790"></script>
-<script src="homepage-script-161.js?v=790"></script>
-<script src="homepage-script-162.js?v=790"></script>
-<script src="homepage-script-163.js?v=790"></script>
-<script src="homepage-script-164.js?v=790"></script>
-<script src="homepage-script-165.js?v=790"></script>
-<script src="homepage-script-166.js?v=790"></script>
-<script src="homepage-script-167.js?v=790"></script>
-<script src="homepage-script-168.js?v=790"></script>
-<script src="homepage-script-169.js?v=790"></script>
-<script src="homepage-script-170.js?v=790"></script>
-<script src="homepage-script-171.js?v=790"></script>
-<script src="homepage-script-172.js?v=790"></script>
-<script src="homepage-script-173.js?v=790"></script>
-<script src="homepage-script-174.js?v=790"></script>
-<script src="homepage-script-175.js?v=790"></script>
-<script src="homepage-script-176.js?v=790"></script>
-<script src="homepage-script-177.js?v=790"></script>
-<script src="homepage-script-178.js?v=790"></script>
-<script src="homepage-script-179.js?v=790"></script>
-<script src="homepage-script-180.js?v=790"></script>
-<script src="homepage-script-181.js?v=790"></script>
-<script src="homepage-script-182.js?v=790"></script>
-<script src="homepage-script-183.js?v=790"></script>
-<script src="homepage-script-184.js?v=790"></script>
-<script src="homepage-script-185.js?v=790"></script>
-<script src="homepage-script-186.js?v=790"></script>
-<script src="homepage-script-187.js?v=790"></script>
-<script src="homepage-script-188.js?v=790"></script>
-<script src="homepage-script-189.js?v=790"></script>
+<script src="homepage-script-157.js?v=795"></script>
+<script src="homepage-script-158.js?v=795"></script>
+<script src="homepage-script-159.js?v=795"></script>
+<script src="homepage-script-160.js?v=795"></script>
+<script src="homepage-script-161.js?v=795"></script>
+<script src="homepage-script-162.js?v=795"></script>
+<script src="homepage-script-163.js?v=795"></script>
+<script src="homepage-script-164.js?v=795"></script>
+<script src="homepage-script-165.js?v=795"></script>
+<script src="homepage-script-166.js?v=795"></script>
+<script src="homepage-script-167.js?v=795"></script>
+<script src="homepage-script-168.js?v=795"></script>
+<script src="homepage-script-169.js?v=795"></script>
+<script src="homepage-script-170.js?v=795"></script>
+<script src="homepage-script-171.js?v=795"></script>
+<script src="homepage-script-172.js?v=795"></script>
+<script src="homepage-script-173.js?v=795"></script>
+<script src="homepage-script-174.js?v=795"></script>
+<script src="homepage-script-175.js?v=795"></script>
+<script src="homepage-script-176.js?v=795"></script>
+<script src="homepage-script-177.js?v=795"></script>
+<script src="homepage-script-178.js?v=795"></script>
+<script src="homepage-script-179.js?v=795"></script>
+<script src="homepage-script-180.js?v=795"></script>
+<script src="homepage-script-181.js?v=795"></script>
+<script src="homepage-script-182.js?v=795"></script>
+<script src="homepage-script-183.js?v=795"></script>
+<script src="homepage-script-184.js?v=795"></script>
+<script src="homepage-script-185.js?v=795"></script>
+<script src="homepage-script-186.js?v=795"></script>
+<script src="homepage-script-187.js?v=795"></script>
+<script src="homepage-script-188.js?v=795"></script>
+<script src="homepage-script-189.js?v=795"></script>
 <script>/* homepage-round570：課堂三百分位距比
    接續分位距系列，這一輪換二百九十九
    分位距：每組殘差排好，三百分之二百九十九位置 P99.667 減三百分之一位置 P0.333，
@@ -503539,102 +503539,102 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   patchFoot();
 })();
 </script>
-<script src="homepage-script-190.js?v=790"></script>
-<script src="homepage-script-191.js?v=790"></script>
-<script src="homepage-script-192.js?v=790"></script>
-<script src="homepage-script-193.js?v=790"></script>
-<script src="homepage-script-194.js?v=790"></script>
-<script src="homepage-script-195.js?v=790"></script>
-<script src="homepage-script-196.js?v=790"></script>
-<script src="homepage-script-197.js?v=790"></script>
-<script src="homepage-script-198.js?v=790"></script>
-<script src="homepage-script-199.js?v=790"></script>
-<script src="homepage-script-200.js?v=790"></script>
-<script src="homepage-script-201.js?v=790"></script>
-<script src="homepage-script-202.js?v=790"></script>
-<script src="homepage-script-203.js?v=790"></script>
-<script src="homepage-script-204.js?v=790"></script>
-<script src="homepage-script-205.js?v=790"></script>
-<script src="homepage-script-206.js?v=790"></script>
-<script src="homepage-script-207.js?v=790"></script>
-<script src="homepage-script-208.js?v=790"></script>
-<script src="homepage-script-209.js?v=790"></script>
-<script src="homepage-script-210.js?v=790"></script>
-<script src="homepage-script-211.js?v=790"></script>
-<script src="homepage-script-212.js?v=790"></script>
-<script src="homepage-script-213.js?v=790"></script>
-<script src="homepage-script-214.js?v=790"></script>
-<script src="homepage-script-215.js?v=790"></script>
-<script src="homepage-script-216.js?v=790"></script>
-<script src="homepage-script-217.js?v=790"></script>
-<script src="homepage-script-218.js?v=790"></script>
-<script src="homepage-script-219.js?v=790"></script>
-<script src="homepage-script-220.js?v=790"></script>
-<script src="homepage-script-221.js?v=790"></script>
-<script src="homepage-script-222.js?v=790"></script>
-<script src="homepage-script-223.js?v=790"></script>
-<script src="homepage-script-224.js?v=790"></script>
-<script src="homepage-script-225.js?v=790"></script>
-<script src="homepage-script-226.js?v=790"></script>
-<script src="homepage-script-227.js?v=790"></script>
-<script src="homepage-script-228.js?v=790"></script>
-<script src="homepage-script-229.js?v=790"></script>
-<script src="homepage-script-230.js?v=790"></script>
-<script src="homepage-script-231.js?v=790"></script>
-<script src="homepage-script-232.js?v=790"></script>
-<script src="homepage-script-233.js?v=790"></script>
-<script src="homepage-script-234.js?v=790"></script>
-<script src="homepage-script-235.js?v=790"></script>
-<script src="homepage-script-236.js?v=790"></script>
-<script src="homepage-script-237.js?v=790"></script>
-<script src="homepage-script-238.js?v=790"></script>
-<script src="homepage-script-239.js?v=790"></script>
-<script src="homepage-script-240.js?v=790"></script>
-<script src="homepage-script-241.js?v=790"></script>
-<script src="homepage-script-242.js?v=790"></script>
-<script src="homepage-script-243.js?v=790"></script>
-<script src="homepage-script-244.js?v=790"></script>
-<script src="homepage-script-245.js?v=790"></script>
-<script src="homepage-script-246.js?v=790"></script>
-<script src="homepage-script-247.js?v=790"></script>
-<script src="homepage-script-248.js?v=790"></script>
-<script src="homepage-script-249.js?v=790"></script>
-<script src="homepage-script-250.js?v=790"></script>
-<script src="homepage-script-251.js?v=790"></script>
-<script src="homepage-script-252.js?v=790"></script>
-<script src="homepage-script-253.js?v=790"></script>
-<script src="homepage-script-254.js?v=790"></script>
-<script src="homepage-script-255.js?v=790"></script>
-<script src="homepage-script-256.js?v=790"></script>
-<script src="homepage-script-257.js?v=790"></script>
-<script src="homepage-script-258.js?v=790"></script>
-<script src="homepage-script-259.js?v=790"></script>
-<script src="homepage-script-260.js?v=790"></script>
-<script src="homepage-script-261.js?v=790"></script>
-<script src="homepage-script-262.js?v=790"></script>
-<script src="homepage-script-263.js?v=790"></script>
-<script src="homepage-script-264.js?v=790"></script>
-<script src="homepage-script-265.js?v=790"></script>
-<script src="homepage-script-266.js?v=790"></script>
-<script src="homepage-script-267.js?v=790"></script>
-<script src="homepage-script-268.js?v=790"></script>
-<script src="homepage-script-269.js?v=790"></script>
-<script src="homepage-script-270.js?v=790"></script>
-<script src="homepage-script-271.js?v=790"></script>
-<script src="homepage-script-272.js?v=790"></script>
-<script src="homepage-script-273.js?v=790"></script>
-<script src="homepage-script-274.js?v=790"></script>
-<script src="homepage-script-275.js?v=790"></script>
-<script src="homepage-script-276.js?v=790"></script>
-<script src="homepage-script-277.js?v=790"></script>
-<script src="homepage-script-278.js?v=790"></script>
-<script src="homepage-script-279.js?v=790"></script>
-<script src="homepage-script-280.js?v=790"></script>
-<script src="homepage-script-281.js?v=790"></script>
-<script src="homepage-script-282.js?v=790"></script>
-<script src="homepage-script-283.js?v=790"></script>
-<script src="homepage-script-284.js?v=790"></script>
-<script src="homepage-script-285.js?v=790"></script>
+<script src="homepage-script-190.js?v=795"></script>
+<script src="homepage-script-191.js?v=795"></script>
+<script src="homepage-script-192.js?v=795"></script>
+<script src="homepage-script-193.js?v=795"></script>
+<script src="homepage-script-194.js?v=795"></script>
+<script src="homepage-script-195.js?v=795"></script>
+<script src="homepage-script-196.js?v=795"></script>
+<script src="homepage-script-197.js?v=795"></script>
+<script src="homepage-script-198.js?v=795"></script>
+<script src="homepage-script-199.js?v=795"></script>
+<script src="homepage-script-200.js?v=795"></script>
+<script src="homepage-script-201.js?v=795"></script>
+<script src="homepage-script-202.js?v=795"></script>
+<script src="homepage-script-203.js?v=795"></script>
+<script src="homepage-script-204.js?v=795"></script>
+<script src="homepage-script-205.js?v=795"></script>
+<script src="homepage-script-206.js?v=795"></script>
+<script src="homepage-script-207.js?v=795"></script>
+<script src="homepage-script-208.js?v=795"></script>
+<script src="homepage-script-209.js?v=795"></script>
+<script src="homepage-script-210.js?v=795"></script>
+<script src="homepage-script-211.js?v=795"></script>
+<script src="homepage-script-212.js?v=795"></script>
+<script src="homepage-script-213.js?v=795"></script>
+<script src="homepage-script-214.js?v=795"></script>
+<script src="homepage-script-215.js?v=795"></script>
+<script src="homepage-script-216.js?v=795"></script>
+<script src="homepage-script-217.js?v=795"></script>
+<script src="homepage-script-218.js?v=795"></script>
+<script src="homepage-script-219.js?v=795"></script>
+<script src="homepage-script-220.js?v=795"></script>
+<script src="homepage-script-221.js?v=795"></script>
+<script src="homepage-script-222.js?v=795"></script>
+<script src="homepage-script-223.js?v=795"></script>
+<script src="homepage-script-224.js?v=795"></script>
+<script src="homepage-script-225.js?v=795"></script>
+<script src="homepage-script-226.js?v=795"></script>
+<script src="homepage-script-227.js?v=795"></script>
+<script src="homepage-script-228.js?v=795"></script>
+<script src="homepage-script-229.js?v=795"></script>
+<script src="homepage-script-230.js?v=795"></script>
+<script src="homepage-script-231.js?v=795"></script>
+<script src="homepage-script-232.js?v=795"></script>
+<script src="homepage-script-233.js?v=795"></script>
+<script src="homepage-script-234.js?v=795"></script>
+<script src="homepage-script-235.js?v=795"></script>
+<script src="homepage-script-236.js?v=795"></script>
+<script src="homepage-script-237.js?v=795"></script>
+<script src="homepage-script-238.js?v=795"></script>
+<script src="homepage-script-239.js?v=795"></script>
+<script src="homepage-script-240.js?v=795"></script>
+<script src="homepage-script-241.js?v=795"></script>
+<script src="homepage-script-242.js?v=795"></script>
+<script src="homepage-script-243.js?v=795"></script>
+<script src="homepage-script-244.js?v=795"></script>
+<script src="homepage-script-245.js?v=795"></script>
+<script src="homepage-script-246.js?v=795"></script>
+<script src="homepage-script-247.js?v=795"></script>
+<script src="homepage-script-248.js?v=795"></script>
+<script src="homepage-script-249.js?v=795"></script>
+<script src="homepage-script-250.js?v=795"></script>
+<script src="homepage-script-251.js?v=795"></script>
+<script src="homepage-script-252.js?v=795"></script>
+<script src="homepage-script-253.js?v=795"></script>
+<script src="homepage-script-254.js?v=795"></script>
+<script src="homepage-script-255.js?v=795"></script>
+<script src="homepage-script-256.js?v=795"></script>
+<script src="homepage-script-257.js?v=795"></script>
+<script src="homepage-script-258.js?v=795"></script>
+<script src="homepage-script-259.js?v=795"></script>
+<script src="homepage-script-260.js?v=795"></script>
+<script src="homepage-script-261.js?v=795"></script>
+<script src="homepage-script-262.js?v=795"></script>
+<script src="homepage-script-263.js?v=795"></script>
+<script src="homepage-script-264.js?v=795"></script>
+<script src="homepage-script-265.js?v=795"></script>
+<script src="homepage-script-266.js?v=795"></script>
+<script src="homepage-script-267.js?v=795"></script>
+<script src="homepage-script-268.js?v=795"></script>
+<script src="homepage-script-269.js?v=795"></script>
+<script src="homepage-script-270.js?v=795"></script>
+<script src="homepage-script-271.js?v=795"></script>
+<script src="homepage-script-272.js?v=795"></script>
+<script src="homepage-script-273.js?v=795"></script>
+<script src="homepage-script-274.js?v=795"></script>
+<script src="homepage-script-275.js?v=795"></script>
+<script src="homepage-script-276.js?v=795"></script>
+<script src="homepage-script-277.js?v=795"></script>
+<script src="homepage-script-278.js?v=795"></script>
+<script src="homepage-script-279.js?v=795"></script>
+<script src="homepage-script-280.js?v=795"></script>
+<script src="homepage-script-281.js?v=795"></script>
+<script src="homepage-script-282.js?v=795"></script>
+<script src="homepage-script-283.js?v=795"></script>
+<script src="homepage-script-284.js?v=795"></script>
+<script src="homepage-script-285.js?v=795"></script>
 <script>/* homepage-round670：課堂四百分位距比
    接續分位距系列，這一輪換三百九十九
    分位距：每組殘差排好，四百分之三百九十九位置 P99.750 減四百分之一位置 P0.250，
@@ -505875,127 +505875,132 @@ try{var t=localStorage.getItem("polik-theme");if(t==="light")document.documentEl
   patchFoot();
 })();
 </script>
-<script src="homepage-script-286.js?v=790"></script>
-<script src="homepage-script-287.js?v=790"></script>
-<script src="homepage-script-288.js?v=790"></script>
-<script src="homepage-script-289.js?v=790"></script>
-<script src="homepage-script-290.js?v=790"></script>
-<script src="homepage-script-291.js?v=790"></script>
-<script src="homepage-script-292.js?v=790"></script>
-<script src="homepage-script-293.js?v=790"></script>
-<script src="homepage-script-294.js?v=790"></script>
-<script src="homepage-script-295.js?v=790"></script>
-<script src="homepage-script-296.js?v=790"></script>
-<script src="homepage-script-297.js?v=790"></script>
-<script src="homepage-script-298.js?v=790"></script>
-<script src="homepage-script-299.js?v=790"></script>
-<script src="homepage-script-300.js?v=790"></script>
-<script src="homepage-script-301.js?v=790"></script>
-<script src="homepage-script-302.js?v=790"></script>
-<script src="homepage-script-303.js?v=790"></script>
-<script src="homepage-script-304.js?v=790"></script>
-<script src="homepage-script-305.js?v=790"></script>
-<script src="homepage-script-306.js?v=790"></script>
-<script src="homepage-script-307.js?v=790"></script>
-<script src="homepage-script-308.js?v=790"></script>
-<script src="homepage-script-309.js?v=790"></script>
-<script src="homepage-script-310.js?v=790"></script>
-<script src="homepage-script-311.js?v=790"></script>
-<script src="homepage-script-312.js?v=790"></script>
-<script src="homepage-script-313.js?v=790"></script>
-<script src="homepage-script-314.js?v=790"></script>
-<script src="homepage-script-315.js?v=790"></script>
-<script src="homepage-script-316.js?v=790"></script>
-<script src="homepage-script-317.js?v=790"></script>
-<script src="homepage-script-318.js?v=790"></script>
-<script src="homepage-script-319.js?v=790"></script>
-<script src="homepage-script-320.js?v=790"></script>
-<script src="homepage-script-321.js?v=790"></script>
-<script src="homepage-script-322.js?v=790"></script>
-<script src="homepage-script-323.js?v=790"></script>
-<script src="homepage-script-324.js?v=790"></script>
-<script src="homepage-script-325.js?v=790"></script>
-<script src="homepage-script-326.js?v=790"></script>
-<script src="homepage-script-327.js?v=790"></script>
-<script src="homepage-script-328.js?v=790"></script>
-<script src="homepage-script-329.js?v=790"></script> <script src="homepage-script-330.js?v=790"></script>
-<script src="homepage-script-331.js?v=790"></script>
-<script src="homepage-script-332.js?v=790"></script>
-<script src="homepage-script-333.js?v=790"></script>
-<script src="homepage-script-334.js?v=790"></script>
-<script src="homepage-script-335.js?v=790"></script>
-<script src="homepage-script-336.js?v=790"></script>
-<script src="homepage-script-337.js?v=790"></script>
-<script src="homepage-script-338.js?v=790"></script>
-<script src="homepage-script-339.js?v=790"></script>
-<script src="homepage-script-340.js?v=790"></script>
-<script src="homepage-script-341.js?v=790"></script>
-<script src="homepage-script-342.js?v=790"></script>
-<script src="homepage-script-343.js?v=790"></script>
-<script src="homepage-script-344.js?v=790"></script>
-<script src="homepage-script-345.js?v=790"></script>
-<script src="homepage-script-346.js?v=790"></script>
-<script src="homepage-script-347.js?v=790"></script>
-<script src="homepage-script-348.js?v=790"></script>
-<script src="homepage-script-349.js?v=790"></script>
-<script src="homepage-script-350.js?v=790"></script>
-<script src="homepage-script-351.js?v=790"></script>
-<script src="homepage-script-352.js?v=790"></script>
-<script src="homepage-script-353.js?v=790"></script>
-<script src="homepage-script-354.js?v=790"></script>
-<script src="homepage-script-355.js?v=790"></script>
+<script src="homepage-script-286.js?v=795"></script>
+<script src="homepage-script-287.js?v=795"></script>
+<script src="homepage-script-288.js?v=795"></script>
+<script src="homepage-script-289.js?v=795"></script>
+<script src="homepage-script-290.js?v=795"></script>
+<script src="homepage-script-291.js?v=795"></script>
+<script src="homepage-script-292.js?v=795"></script>
+<script src="homepage-script-293.js?v=795"></script>
+<script src="homepage-script-294.js?v=795"></script>
+<script src="homepage-script-295.js?v=795"></script>
+<script src="homepage-script-296.js?v=795"></script>
+<script src="homepage-script-297.js?v=795"></script>
+<script src="homepage-script-298.js?v=795"></script>
+<script src="homepage-script-299.js?v=795"></script>
+<script src="homepage-script-300.js?v=795"></script>
+<script src="homepage-script-301.js?v=795"></script>
+<script src="homepage-script-302.js?v=795"></script>
+<script src="homepage-script-303.js?v=795"></script>
+<script src="homepage-script-304.js?v=795"></script>
+<script src="homepage-script-305.js?v=795"></script>
+<script src="homepage-script-306.js?v=795"></script>
+<script src="homepage-script-307.js?v=795"></script>
+<script src="homepage-script-308.js?v=795"></script>
+<script src="homepage-script-309.js?v=795"></script>
+<script src="homepage-script-310.js?v=795"></script>
+<script src="homepage-script-311.js?v=795"></script>
+<script src="homepage-script-312.js?v=795"></script>
+<script src="homepage-script-313.js?v=795"></script>
+<script src="homepage-script-314.js?v=795"></script>
+<script src="homepage-script-315.js?v=795"></script>
+<script src="homepage-script-316.js?v=795"></script>
+<script src="homepage-script-317.js?v=795"></script>
+<script src="homepage-script-318.js?v=795"></script>
+<script src="homepage-script-319.js?v=795"></script>
+<script src="homepage-script-320.js?v=795"></script>
+<script src="homepage-script-321.js?v=795"></script>
+<script src="homepage-script-322.js?v=795"></script>
+<script src="homepage-script-323.js?v=795"></script>
+<script src="homepage-script-324.js?v=795"></script>
+<script src="homepage-script-325.js?v=795"></script>
+<script src="homepage-script-326.js?v=795"></script>
+<script src="homepage-script-327.js?v=795"></script>
+<script src="homepage-script-328.js?v=795"></script>
+<script src="homepage-script-329.js?v=795"></script> <script src="homepage-script-330.js?v=795"></script>
+<script src="homepage-script-331.js?v=795"></script>
+<script src="homepage-script-332.js?v=795"></script>
+<script src="homepage-script-333.js?v=795"></script>
+<script src="homepage-script-334.js?v=795"></script>
+<script src="homepage-script-335.js?v=795"></script>
+<script src="homepage-script-336.js?v=795"></script>
+<script src="homepage-script-337.js?v=795"></script>
+<script src="homepage-script-338.js?v=795"></script>
+<script src="homepage-script-339.js?v=795"></script>
+<script src="homepage-script-340.js?v=795"></script>
+<script src="homepage-script-341.js?v=795"></script>
+<script src="homepage-script-342.js?v=795"></script>
+<script src="homepage-script-343.js?v=795"></script>
+<script src="homepage-script-344.js?v=795"></script>
+<script src="homepage-script-345.js?v=795"></script>
+<script src="homepage-script-346.js?v=795"></script>
+<script src="homepage-script-347.js?v=795"></script>
+<script src="homepage-script-348.js?v=795"></script>
+<script src="homepage-script-349.js?v=795"></script>
+<script src="homepage-script-350.js?v=795"></script>
+<script src="homepage-script-351.js?v=795"></script>
+<script src="homepage-script-352.js?v=795"></script>
+<script src="homepage-script-353.js?v=795"></script>
+<script src="homepage-script-354.js?v=795"></script>
+<script src="homepage-script-355.js?v=795"></script>
+<script src="homepage-script-406.js?v=795"></script>
+<script src="homepage-script-407.js?v=795"></script>
+<script src="homepage-script-408.js?v=795"></script>
+<script src="homepage-script-409.js?v=795"></script>
+<script src="homepage-script-410.js?v=795"></script>
 <!-- counter-20270102: 在線/今日造訪/累積瀏覽（Abacus 免費計數，CORS *；原 polik 統計服務 CORS 只允許 polik18 網域） -->
-<script src="homepage-script-356.js?v=790"></script>
-<script src="homepage-script-357.js?v=790"></script>
-<script src="homepage-script-358.js?v=790"></script>
-<script src="homepage-script-359.js?v=790"></script>
-<script src="homepage-script-360.js?v=790"></script>
-<script src="homepage-script-361.js?v=790"></script>
-<script src="homepage-script-362.js?v=790"></script>
-<script src="homepage-script-363.js?v=790"></script>
-<script src="homepage-script-364.js?v=790"></script>
-<script src="homepage-script-365.js?v=790"></script>
-<script src="homepage-script-366.js?v=790"></script>
-<script src="homepage-script-367.js?v=790"></script>
-<script src="homepage-script-368.js?v=790"></script>
-<script src="homepage-script-369.js?v=790"></script>
-<script src="homepage-script-370.js?v=790"></script>
-<script src="homepage-script-371.js?v=790"></script>
-<script src="homepage-script-372.js?v=790"></script>
-<script src="homepage-script-373.js?v=790"></script>
-<script src="homepage-script-374.js?v=790"></script>
+<script src="homepage-script-356.js?v=795"></script>
+<script src="homepage-script-357.js?v=795"></script>
+<script src="homepage-script-358.js?v=795"></script>
+<script src="homepage-script-359.js?v=795"></script>
+<script src="homepage-script-360.js?v=795"></script>
+<script src="homepage-script-361.js?v=795"></script>
+<script src="homepage-script-362.js?v=795"></script>
+<script src="homepage-script-363.js?v=795"></script>
+<script src="homepage-script-364.js?v=795"></script>
+<script src="homepage-script-365.js?v=795"></script>
+<script src="homepage-script-366.js?v=795"></script>
+<script src="homepage-script-367.js?v=795"></script>
+<script src="homepage-script-368.js?v=795"></script>
+<script src="homepage-script-369.js?v=795"></script>
+<script src="homepage-script-370.js?v=795"></script>
+<script src="homepage-script-371.js?v=795"></script>
+<script src="homepage-script-372.js?v=795"></script>
+<script src="homepage-script-373.js?v=795"></script>
+<script src="homepage-script-374.js?v=795"></script>
 
-<script src="homepage-script-375.js?v=790"></script>
-<script src="homepage-script-376.js?v=790"></script>
-<script src="homepage-script-377.js?v=790"></script>
-<script src="homepage-script-378.js?v=790"></script>
-<script src="homepage-script-379.js?v=790"></script>
-<script src="homepage-script-380.js?v=790"></script>
-<script src="homepage-script-381.js?v=790"></script>
-<script src="homepage-script-382.js?v=790"></script>
-<script src="homepage-script-383.js?v=790"></script>
-<script src="homepage-script-384.js?v=790"></script>
-<script src="homepage-script-385.js?v=790"></script>
-<script src="homepage-script-386.js?v=790"></script>
-<script src="homepage-script-387.js?v=790"></script>
-<script src="homepage-script-388.js?v=790"></script>
-<script src="homepage-script-389.js?v=790"></script>
-<script src="homepage-script-390.js?v=790"></script>
-<script src="homepage-script-391.js?v=790"></script>
-<script src="homepage-script-392.js?v=790"></script>
-<script src="homepage-script-393.js?v=790"></script>
-<script src="homepage-script-394.js?v=790"></script>
-<script src="homepage-script-395.js?v=790"></script>
-<script src="homepage-script-396.js?v=790"></script>
-<script src="homepage-script-397.js?v=790"></script>
-<script src="homepage-script-398.js?v=790"></script>
-<script src="homepage-script-399.js?v=790"></script>
-<script src="homepage-script-400.js?v=790"></script>
-<script src="homepage-script-401.js?v=790"></script>
-<script src="homepage-script-402.js?v=790"></script>
-<script src="homepage-script-403.js?v=790"></script>
-<script src="homepage-script-404.js?v=790"></script>
-<script src="homepage-script-405.js?v=790"></script>
+<script src="homepage-script-375.js?v=795"></script>
+<script src="homepage-script-376.js?v=795"></script>
+<script src="homepage-script-377.js?v=795"></script>
+<script src="homepage-script-378.js?v=795"></script>
+<script src="homepage-script-379.js?v=795"></script>
+<script src="homepage-script-380.js?v=795"></script>
+<script src="homepage-script-381.js?v=795"></script>
+<script src="homepage-script-382.js?v=795"></script>
+<script src="homepage-script-383.js?v=795"></script>
+<script src="homepage-script-384.js?v=795"></script>
+<script src="homepage-script-385.js?v=795"></script>
+<script src="homepage-script-386.js?v=795"></script>
+<script src="homepage-script-387.js?v=795"></script>
+<script src="homepage-script-388.js?v=795"></script>
+<script src="homepage-script-389.js?v=795"></script>
+<script src="homepage-script-390.js?v=795"></script>
+<script src="homepage-script-391.js?v=795"></script>
+<script src="homepage-script-392.js?v=795"></script>
+<script src="homepage-script-393.js?v=795"></script>
+<script src="homepage-script-394.js?v=795"></script>
+<script src="homepage-script-395.js?v=795"></script>
+<script src="homepage-script-396.js?v=795"></script>
+<script src="homepage-script-397.js?v=795"></script>
+<script src="homepage-script-398.js?v=795"></script>
+<script src="homepage-script-399.js?v=795"></script>
+<script src="homepage-script-400.js?v=795"></script>
+<script src="homepage-script-401.js?v=795"></script>
+<script src="homepage-script-402.js?v=795"></script>
+<script src="homepage-script-403.js?v=795"></script>
+<script src="homepage-script-404.js?v=795"></script>
+<script src="homepage-script-405.js?v=795"></script>
 <script>
 (function () {
   "use strict";
