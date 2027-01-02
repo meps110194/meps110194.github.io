@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>互動實驗與 AI 專欄｜Polik Projects</title>
-<meta name="description" content="互動實驗室：Cyber Snake 3D、南海爭霸、霓虹疾風賽車，三款能直接在瀏覽器遊玩的遊戲，另有 AI 工具實作與方案判讀文章。">
+<meta name="description" content="互動實驗室：Cyber Snake 3D、南海爭霸、霓虹疾風賽車、蒼穹雷霆 3D 空戰，四款能直接在瀏覽器遊玩的遊戲，另有 AI 工具實作與方案判讀文章。">
 <style>
   :root{
     --bg:#060d21; --panel:#0b1836; --panel2:#0e2047; --ink:#eef4ff; --muted:#a9bce0;
@@ -74,6 +74,7 @@
   }
   .art-snake{background:radial-gradient(420px 260px at 50% 60%,rgba(56,225,255,.35),transparent 65%),linear-gradient(160deg,#071a2e,#0a2c22)}
   .art-nanhai{background:radial-gradient(420px 260px at 50% 60%,rgba(242,193,78,.30),transparent 65%),linear-gradient(160deg,#081c3d,#0a3050)}
+  .art-air{background:radial-gradient(420px 260px at 50% 62%,rgba(56,225,255,.34),transparent 65%),linear-gradient(180deg,#0a2a5e,#071633)}
   .art-racing{background:radial-gradient(420px 260px at 50% 62%,rgba(255,79,216,.30),transparent 65%),linear-gradient(160deg,#120a33,#081a38)}
   .art .glyph{font-size:118px;line-height:1;filter:drop-shadow(0 16px 26px rgba(0,0,0,.55))}
   .art .road{
@@ -160,7 +161,7 @@
     <div class="crumb"><a href="https://meps110194.github.io/">專案總覽</a> ／ 互動實驗</div>
     <div class="kicker">CATEGORY 04 · EXPERIMENTS</div>
     <h1>用可玩的作品驗證技術，<br>用文章留下方法。</h1>
-    <p class="lead">這裡收錄三款能直接在瀏覽器遊玩的遊戲，也整理 AI 工具實作與方案選擇。《南海爭霸》採 WebRTC DataChannel 玩家直連；房主的瀏覽器主持戰局，訊號服務只協助交換連線資訊，不運行遊戲。部分嚴格限制點對點連線的網路可能無法加入真人房。</p>
+    <p class="lead">這裡收錄四款能直接在瀏覽器遊玩的遊戲，也整理 AI 工具實作與方案選擇。《南海爭霸》採 WebRTC DataChannel 玩家直連；房主的瀏覽器主持戰局，訊號服務只協助交換連線資訊，不運行遊戲。部分嚴格限制點對點連線的網路可能無法加入真人房。</p>
     <a class="back" href="https://meps110194.github.io/">← 回專案總覽</a>
   </section>
 
@@ -199,8 +200,8 @@
       </div>
     </article>
 
-    <article class="game new">
-      <div class="art art-racing"><span class="num">03</span><span class="badge">NEW</span><span class="road" aria-hidden="true"></span><span class="glyph" aria-hidden="true">🏎️</span></div>
+    <article class="game">
+      <div class="art art-racing"><span class="num">03</span><span class="road" aria-hidden="true"></span><span class="glyph" aria-hidden="true">🏎️</span></div>
       <div class="info">
         <div class="tag">NEON RACING</div>
         <h2>霓虹疾風賽車</h2>
@@ -213,6 +214,23 @@
           <li>直接於現代瀏覽器開啟遊玩</li>
         </ul>
         <a class="play" href="racing.html">開始遊戲 ↗</a>
+      </div>
+    </article>
+
+    <article class="game new">
+      <div class="art art-air"><span class="num">04</span><span class="badge">NEW</span><span class="glyph" aria-hidden="true">✈️</span></div>
+      <div class="info">
+        <div class="tag">3D AIR COMBAT</div>
+        <h2>蒼穹雷霆</h2>
+        <p>駕駛戰機衝上雲端迎戰敵機群。用機炮掃射、發射追蹤飛彈鎖定目標，撐過一波比一波強的攻勢，還有高速、裝甲與王牌敵機等著你。</p>
+        <div class="chips"><span>3D 空戰</span><span>追蹤飛彈</span><span>鍵盤＋滑鼠＋觸控</span><span>最高分紀錄</span></div>
+        <ul>
+          <li>方向鍵或 WASD 移動，空白鍵射擊機炮</li>
+          <li>Shift 或 F 發射追蹤飛彈，自動鎖定敵機</li>
+          <li>滑鼠移動瞄準、按住點擊射擊；手機拖曳＋觸控按鈕</li>
+          <li>擊落敵機有機會掉補給：飛彈或維修</li>
+        </ul>
+        <a class="play" href="air-combat.html">開始遊戲 ↗</a>
       </div>
     </article>
   </section>
