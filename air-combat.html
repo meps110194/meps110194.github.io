@@ -143,7 +143,7 @@
 </style>
 </head>
 <body>
-<canvas id="game" aria-label="蒼穹雷霆 3D 空戰遊戲畫面"></canvas>
+<canvas id="game" role="img" aria-label="蒼穹雷霆 3D 空戰遊戲畫面：駕駛戰機迎戰敵機，方向鍵或 WASD 移動，空白鍵射擊，Shift 發射追蹤飛彈"></canvas>
 
 <div class="hud" aria-live="off">
   <div class="stats">
@@ -192,7 +192,7 @@
   <div class="card">
     <div class="kicker">PAUSED</div>
     <h1>暫停中</h1>
-    <p class="sub">戰機在雲端盤旋，隨時可以繼續戰鬥。</p>
+    <p class="sub">戰機在雲端盤旋，隨時可以繼續戰鬥。<br>按空白鍵或 P 也能繼續。</p>
     <button class="btn" id="resumebtn" type="button">繼續戰鬥</button>
   </div>
 </div>
@@ -231,12 +231,20 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 const rand=(a,b)=>a+Math.random()*(b-a);
 const TAU=Math.PI*2;
 
-let W=0,H=0,DPR=1;
+let W=0,H=0,DPR=1,skyGrad=null,seaGrad=null;
 function resize(){
   DPR=Math.min(window.devicePixelRatio||1,2);
   W=window.innerWidth; H=window.innerHeight;
   canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
   ctx.setTransform(DPR,0,0,DPR,0,0);
+  /* 天空/海面漸層只跟畫面高度有關，resize 時建一次就好，不要每幀重建 */
+  const hy=H*0.44;
+  skyGrad=ctx.createLinearGradient(0,0,0,hy);
+  skyGrad.addColorStop(0,'#06163d'); skyGrad.addColorStop(0.45,'#0d3a78');
+  skyGrad.addColorStop(0.8,'#2e7fc4'); skyGrad.addColorStop(1,'#a8dcf2');
+  seaGrad=ctx.createLinearGradient(0,hy,0,H);
+  seaGrad.addColorStop(0,'#7fc6e8'); seaGrad.addColorStop(0.12,'#2a7ab5');
+  seaGrad.addColorStop(1,'#0a3568');
 }
 window.addEventListener('resize',resize); resize();
 
@@ -281,6 +289,8 @@ const sPickup=()=>{tone(660,.12,'sine',.14);setTimeout(()=>tone(990,.16,'sine',.
 function setMuted(m){
   muted=m; store.set('aircombat-muted',m?'1':'0');
   els.mutebtn.textContent=m?'🔇':'🔊';
+  els.mutebtn.setAttribute('aria-pressed',m?'true':'false');
+  els.mutebtn.setAttribute('aria-label',m?'音效已關閉，點按開啟':'音效開啟中，點按關閉');
 }
 setMuted(muted);
 els.mutebtn.addEventListener('click',()=>{audio();setMuted(!muted);});
@@ -337,6 +347,7 @@ function updateHUD(){
   els.hpbar.classList.toggle('low',hp<=30);
   let m=''; for(let i=0;i<MAXMISSILE;i++) m+= i<player.missiles?'◆':'◇';
   els.missiles.textContent=m;
+  els.missiles.setAttribute('aria-label','飛彈 '+player.missiles+' 枚');
 }
 
 function resetGame(){
@@ -403,7 +414,11 @@ window.addEventListener('keydown',e=>{
   if(k==='p'||k==='escape'){ if(state==='playing')pauseGame(); else if(state==='paused')resumeGame(); }
   if(k==='m') setMuted(!muted);
   if((k==='shift'||k==='f')&&state==='playing') fireMissile();
-  if(k==='enter'){ if(state==='menu'||state==='over')startGame(); }
+  /* 空白鍵/Enter 在選單與結束畫面開始、暫停畫面繼續（按住射擊的重複觸發已在上面擋掉，不會誤開新局） */
+  if(k==='enter'||k===' '){
+    if(state==='menu'||state==='over')startGame();
+    else if(state==='paused')resumeGame();
+  }
 });
 window.addEventListener('keyup',e=>{ keys[e.key.toLowerCase()]=false; });
 canvas.addEventListener('mousemove',e=>{
@@ -575,8 +590,8 @@ function update(dt){
     if(player.dead<=0) gameOver();
   }
 
-  /* 波次生成 */
-  if(waveState==='fight'){
+  /* 波次生成（戰機已墜落就不再結算獎勵/回血/進下一波） */
+  if(waveState==='fight'&&!player.dead){
     if(spawnLeft>0){
       spawnTimer-=dt;
       if(spawnTimer<=0){ spawnEnemy(); spawnLeft--;
@@ -587,7 +602,7 @@ function update(dt){
       toast('第 '+wave+' 波清除！獎勵 +'+bonus);
       player.hp=Math.min(100,player.hp+12); updateHUD(); sPickup();
     }
-  }else{
+  }else if(!player.dead){
     waveTimer-=dt;
     if(waveTimer<=0) startWave(wave+1);
   }
@@ -617,7 +632,14 @@ function update(dt){
     if(e.z<14){ /* 擦身而過：可能撞上 */
       if(Math.hypot(e.x-player.x,e.y-player.y)<0.30&&!player.dead){
         damagePlayer(16); killEnemySilent(e);
-      }else e.dead=true; /* 飛過去就消失，不給分 */
+      }else{ /* 突破防線：不扣血，但連擊中斷並跳提示，讓玩家知道漏了一架 */
+        e.dead=true;
+        if(!player.dead){
+          combo=0; comboTimer=0;
+          floater(clamp(e.x,-1,1),e.y,60,'敵機突破！','#ff9d9d');
+          tone(330,.18,'square',.07,196);
+        }
+      }
     }
   }
   enemies=enemies.filter(e=>!e.dead);
@@ -722,10 +744,7 @@ function poly(pts,fill){
 }
 function drawSky(){
   const hy=horizonY();
-  const g=ctx.createLinearGradient(0,0,0,hy);
-  g.addColorStop(0,'#06163d'); g.addColorStop(0.45,'#0d3a78');
-  g.addColorStop(0.8,'#2e7fc4'); g.addColorStop(1,'#a8dcf2');
-  ctx.fillStyle=g; ctx.fillRect(0,0,W,hy+1);
+  ctx.fillStyle=skyGrad; ctx.fillRect(0,0,W,hy+1);
   /* 星星（高空） */
   ctx.fillStyle='rgba(255,255,255,.75)';
   for(let i=0;i<70;i++){
@@ -748,10 +767,7 @@ function drawSky(){
   drawMountains(hy,'rgba(38,84,140,.75)',H*0.085,player.x*26,7);
   drawMountains(hy,'rgba(20,52,96,.92)',H*0.055,player.x*52,13);
   /* 海面 */
-  const sea=ctx.createLinearGradient(0,hy,0,H);
-  sea.addColorStop(0,'#7fc6e8'); sea.addColorStop(0.12,'#2a7ab5');
-  sea.addColorStop(1,'#0a3568');
-  ctx.fillStyle=sea; ctx.fillRect(0,hy,W,H-hy);
+  ctx.fillStyle=seaGrad; ctx.fillRect(0,hy,W,H-hy);
   /* 海面透視波紋線：往玩家流動 */
   ctx.lineWidth=2;
   for(let i=0;i<16;i++){
