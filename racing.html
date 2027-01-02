@@ -2195,7 +2195,33 @@
   .start-trophy-preview .trophy-shelf .ticon{font-size:46px}
   @media (max-width:640px){.start-trophy-preview{padding:11px 10px 12px;border-width:3px}.start-trophy-preview h2{font-size:23px}.start-trophy-preview .trophy-shelf .ticon{font-size:36px}}
   
-/* 第225輪：結算連勝紀錄——火焰＋大數字，只在結算顯示 */
+  /* 第231輪：結算成就牆——大圖示一面牆，解鎖金色、未解鎖灰色 */
+  .achievement-wall{margin:18px auto 4px;max-width:760px;padding:16px 18px 18px;border:5px solid #173a6b;border-radius:28px;background:linear-gradient(180deg,#fffdf2,#ffefc2);color:#173a6b;box-shadow:0 8px 0 rgba(23,58,107,.22);text-align:center}
+  .achievement-wall small{display:block;font-size:16px;font-weight:1000;letter-spacing:.14em;color:#b7791f}
+  .achievement-wall h2{margin:2px 0 4px;font-size:30px;line-height:1.1;font-weight:1000}
+  .achievement-wall .aw-note{font-size:17px;font-weight:900;color:#33506f}
+  .aw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin-top:12px}
+  .aw-cell{padding:12px 4px 10px;border:4px solid #b9c4d6;border-radius:20px;background:#eef1f6;color:#7a879c}
+  .aw-cell.on{border-color:#e8a812;background:linear-gradient(180deg,#fff7d6,#ffd968);color:#173a6b;box-shadow:0 5px 0 rgba(183,121,31,.35)}
+  .aw-cell .aw-icon{display:block;font-size:52px;line-height:1.15}
+  .aw-cell b{display:block;font-size:16px;font-weight:1000;margin-top:2px}
+  .aw-cell span:last-child{font-size:14px;font-weight:900}
+  @media (max-width:640px){.achievement-wall{padding:13px 11px 14px;border-width:4px}.achievement-wall h2{font-size:25px}.aw-grid{grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px}.aw-cell .aw-icon{font-size:42px}.aw-cell b{font-size:14px}}
+  /* 第234輪：開始畫面成就牆預覽——開跑前先看解鎖進度與下一個成就 */
+  .start-aw{margin:16px auto 4px;max-width:760px;padding:14px 16px 16px;border:4px solid #173a6b;border-radius:26px;background:linear-gradient(180deg,#fffdf2,#ffefc2);color:#173a6b;box-shadow:0 7px 0 rgba(23,58,107,.22);text-align:center}
+  .start-aw small{display:block;font-size:16px;font-weight:1000;letter-spacing:.14em;color:#b7791f}
+  .start-aw h2{margin:2px 0 4px;font-size:28px;line-height:1.1;font-weight:1000}
+  .start-aw .saw-note{font-size:17px;font-weight:900;color:#33506f}
+  .start-aw .saw-bar{height:18px;margin:11px auto 4px;max-width:520px;border:3px solid #173a6b;border-radius:999px;background:#fff;overflow:hidden}
+  .start-aw .saw-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb400,#ffd968);border-radius:999px;transition:width .35s}
+  .saw-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:11px}
+  .saw-cell{width:74px;padding:8px 2px 7px;border:3px solid #b9c4d6;border-radius:18px;background:#eef1f6;color:#7a879c}
+  .saw-cell.on{border-color:#e8a812;background:linear-gradient(180deg,#fff7d6,#ffd968);color:#173a6b}
+  .saw-cell .saw-icon{display:block;font-size:38px;line-height:1.15}
+  .saw-cell b{display:block;font-size:12.5px;font-weight:1000;line-height:1.2;margin-top:2px}
+  @media (max-width:640px){.start-aw{padding:11px 10px 13px;border-width:3px}.start-aw h2{font-size:24px}.saw-cell{width:62px}.saw-cell .saw-icon{font-size:32px}}
+  .dex-card.shark{background:#d9f4ff}
+  /* 第225輪：結算連勝紀錄——火焰＋大數字，只在結算顯示 */
   .win-streak{margin:18px auto 4px;max-width:760px;padding:16px 18px 18px;border:5px solid #173a6b;border-radius:28px;background:linear-gradient(180deg,#fff1f2,#ffe4e6);color:#173a6b;box-shadow:0 8px 0 rgba(23,58,107,.22);text-align:center}
   .win-streak.hot{background:linear-gradient(180deg,#fff7d6,#ffd9a0);border-color:#b42335}
   .win-streak small{display:block;font-size:16px;font-weight:1000;letter-spacing:.14em;color:#b42335}
@@ -2374,7 +2400,9 @@
     .best-score-badge .bs-icon{font-size:46px}.best-score-badge .bs-num{font-size:38px}
     .best-score-badge small,.best-score-badge .bs-tier{font-size:14px}}
   .best-rank-badge.podium{background:linear-gradient(180deg,#ffe8c7,#ffc978)}
-  /* 第228輪：開始畫面連勝火焰徽章——火焰＋大數字，開跑前一眼看到連勝 */
+  
+
+/* 第228輪：開始畫面連勝火焰徽章——火焰＋大數字，開跑前一眼看到連勝 */
   .start-streak-badge{display:inline-flex;align-items:center;gap:16px;margin:10px auto 4px;padding:14px 30px 16px;
     border-radius:32px;background:linear-gradient(180deg,#fff7d6,#ffb26b);border:5px solid #b42335;color:#5b1a00;
     box-shadow:0 8px 0 rgba(180,35,53,.32);text-align:left}
@@ -2756,6 +2784,13 @@
       <div class="trophy-note" id="startTrophyNote">正式比賽跑進前 3 名，就能把獎盃放進來！</div>
       <div class="trophy-shelves" id="startTrophyShelves"></div>
     </section>
+    <section class="start-aw" id="startAchievementWall" aria-label="成就牆預覽">
+      <small>🏅 我的成就牆</small>
+      <h2 id="startAchievementTitle">成就慢慢累積中</h2>
+      <div class="saw-note" id="startAchievementNote">金色圖示是已解鎖，灰色鎖頭是還沒解鎖！</div>
+      <div class="saw-bar" aria-hidden="true"><i id="startAchievementFill"></i></div>
+      <div class="saw-grid" id="startAchievementGrid"></div>
+    </section>
     <div class="how">
       <span>⬅ ➡ 左右移動</span>
       <span>空白鍵 用道具 🎁</span>
@@ -2764,7 +2799,7 @@
     </div>
     <section class="item-dex" id="itemDex" aria-label="道具圖鑑">
       <small>🎁 道具圖鑑 · 吃「？道具箱」隨機拿到</small>
-      <h2>二十六個道具，一看就懂</h2>
+      <h2>二十八個道具，一看就懂</h2>
       <div class="item-dex-grid">
         <div class="dex-card"><span class="dex-icon" aria-hidden="true">🍄</span><b>蘑菇加速</b><span>按空白鍵，立刻加速衝刺！</span></div>
         <div class="dex-card"><span class="dex-icon" aria-hidden="true">⭐</span><b>星星無敵</b><span>6 秒無敵，撞車也不怕！</span></div>
@@ -2792,13 +2827,15 @@
         <div class="dex-card ufo"><span class="dex-icon" aria-hidden="true">🛸</span><b>UFO 飛碟</b><span>飛碟飛來，用光束把前面的對手吸上天！</span></div>
         <div class="dex-card robot"><span class="dex-icon" aria-hidden="true">🤖</span><b>機器人幫手</b><span>機器人跑在前面，把對手推到旁邊讓路！</span></div>
         <div class="dex-card rewind"><span class="dex-icon" aria-hidden="true">⏪</span><b>時光倒流</b><span>撞車後按空白鍵，回到撞車前，愛心也回來！</span></div>
+        <div class="dex-card wand"><span class="dex-icon" aria-hidden="true">🪄</span><b>魔法杖</b><span>把前面對手變成青蛙，慢慢跳！</span></div>
+        <div class="dex-card shark"><span class="dex-icon" aria-hidden="true">🦈</span><b>鯊魚追擊</b><span>鯊魚游出去追前面對手，咬到讓他打滑！</span></div>
         <div class="dex-card goldbox"><span class="dex-icon" aria-hidden="true">👑？</span><b>金色道具箱</b><span>很少出現！吃到一定是稀有好道具！</span></div>
       </div>
       <div class="item-odds" aria-label="道具機率說明">
         <b>🎲 什麼名次，拿到什麼道具？</b>
         <span>🥇 前面（第 1–2 名）：🍌🚀🛡️🧲💣❄️ 防守道具比較多</span>
         <span>🏎️ 中間（第 3–5 名）：🍄🚀⭐🌟💣❄️ 加速和攻擊都有機會</span>
-        <span>🎈 氣球和 🪂 滑翔翼可以飛過香蕉和路障；💦 水上賽道濺水花、🏂 雪地滑雪板段滑行加速、🌋 火山熔岩段熱力加速、🌪️ 龍捲風、🏴‍☠️ 海盜船大砲和 🛸 UFO 飛碟打前面的對手；🌕 太空月球段低重力，車子會慢慢跳起來；🍭 糖果賽道段粉紅白條紋，開上去甜甜加速；🤖 機器人幫手把前面的對手推開讓路；🦕 恐龍賽道段有大恐龍和大腳印，開上去加速；⏪ 時光倒流可以在撞車後回到撞車前，愛心也回來！</span>
+        <span>🎈 氣球和 🪂 滑翔翼可以飛過香蕉和路障；💦 水上賽道濺水花、🏂 雪地滑雪板段滑行加速、🌋 火山熔岩段熱力加速、🌪️ 龍捲風、🏴‍☠️ 海盜船大砲和 🛸 UFO 飛碟打前面的對手；🌕 太空月球段低重力，車子會慢慢跳起來；🍭 糖果賽道段粉紅白條紋，開上去甜甜加速；🤖 機器人幫手把前面的對手推開讓路；🦕 恐龍賽道段有大恐龍和大腳印，開上去加速；⏪ 時光倒流可以在撞車後回到撞車前，愛心也回來；🏰 城堡賽道段有高塔和旗子，開上去加速；🪄 魔法杖把前面對手變成青蛙慢慢跳；🫧 海底賽道段有泡泡和魚，開上去加速；🦈 鯊魚道具會追前面對手！</span>
         <span>🎁🎁 看到連在一起的雙道具箱，兩個都吃到有連吃獎勵！</span>
         <span>🍀 落後（第 6–8 名）：🚀🔵⚡🍄⭐🌟 火箭、藍殼、閃電、金色蘑菇、星星機會大，追得回來！</span>
       </div>
@@ -3324,6 +3361,12 @@
         <div class="ws-cell"><b id="winStreakWins">0</b><span>總冠軍次數</span></div>
       </div>
     </section>
+    <section class="achievement-wall" id="achievementWall" aria-label="成就牆">
+      <small>🏅 我的成就牆</small>
+      <h2 id="achievementWallTitle">成就慢慢累積中</h2>
+      <div class="aw-note" id="achievementWallNote">金色圖示是已解鎖，灰色鎖頭是還沒解鎖！</div>
+      <div class="aw-grid" id="achievementWallGrid"></div>
+    </section>
     <div class="endstats" aria-label="本場結算">
       <div class="endstat hero"><small>分數 SCORE</small><b id="endScore">0</b></div>
       <div class="endstat"><small>距離 DIST</small><b><span id="endDist">0</span> <em>m</em></b></div>
@@ -3575,7 +3618,7 @@ const G = {
   lightningT:0,lightningFxT:0,megaT:0,megaKnocks:0, // 第175／176輪：閃電／巨大化
   kartReserve:null,kartReserveCount:0,ghostT:0,blueShellFxT:0,blueShellHits:0,ghostPasses:0, // 第178–180輪
   goldenT:0,goldenCd:0,goldenBoosts:0,bombs:[],bombFx:[],bombHits:0,iceT:0,icePatches:[],iceHits:0, // 第181–183輪
-  rocketT:0,rocketFlights:0,banana3Throws:0,itemRouletteT:0,itemRouletteSlot:null,itemRouletteStep:0,greenShellBounces:0,greenShellHits:0,redShellHits:0,itemUsePopT:0,itemUsePopId:null,itemUsePopSeq:0,greenGuard:0,greenGuardAngle:0,greenGuardBlocks:0,greenGuardHits:0,goldBoxesGot:0,itemUseStats:{},redGuard:0,redGuardAngle:0,redGuardShots:0,doubleBoxPending:0,doubleBoxBonuses:0,rivalItemT:14,rivalItemPopT:0,rivalItemPopId:null,rivalItemPopRank:0,rivalItemUses:0,shieldBlockPopT:0,shieldBlockKind:null,shieldBlockPts:0,grassPaths:[],grassPathT:15,grassPathCount:0,grassPathCoins:0,grassPathSide:1,rainbowSeg:null,rainbowSegT:18,rainbowSegCount:0,rainbowSegBoosts:0,coinRainCoins:0,coinRainAwarded:false,rainbowGates:[],rainbowGateT:22,rainbowGateChain:0,rainbowGateBest:0,rainbowGateHits:0,rainbowGateSets:0,rainbowFestivalCount:0,balloonT:0,balloonFlights:0,balloonDodges:0,bouncePads:[],bouncePadT:7,bounceT:0,bounceCount:0,bounceBananaJumps:0,gliderT:0,gliderFlights:0,gliderDodges:0,waterSeg:null,waterSegT:20,waterSegCount:0,waterSplashes:0,trophyAwarded:false,trophyNew:null,bestMoments:[],snowSeg:null,snowSegT:26,snowSegCount:0,snowSprays:0,tornadoes:[],tornadoSeq:0,tornadoUses:0,tornadoHits:0,lavaSeg:null,lavaSegT:32,lavaSegCount:0,lavaSparks:0,cannonballs:[],cannonSeq:0,pirateUses:0,pirateHits:0,pirateShipT:0,newRecordInfo:null,moonSeg:null,moonSegT:38,moonSegCount:0,moonJumps:0,moonJumpT:0,moonDust:0,ufos:[],ufoSeq:0,ufoUses:0,ufoHits:0,candySeg:null,candySegT:44,candySegCount:0,candySparkles:0,robots:[],robotSeq:0,robotUses:0,robotPushes:0,winStreakRecorded:false,winStreakInfo:null,dinoSeg:null,dinoSegT:50,dinoSegCount:0,dinoStomps:0,rewindHist:[],rewindRecT:0,rewindUses:0,rewindSaves:0,rewindFxT:0, // 第184–228輪
+  rocketT:0,rocketFlights:0,banana3Throws:0,itemRouletteT:0,itemRouletteSlot:null,itemRouletteStep:0,greenShellBounces:0,greenShellHits:0,redShellHits:0,itemUsePopT:0,itemUsePopId:null,itemUsePopSeq:0,greenGuard:0,greenGuardAngle:0,greenGuardBlocks:0,greenGuardHits:0,goldBoxesGot:0,itemUseStats:{},redGuard:0,redGuardAngle:0,redGuardShots:0,doubleBoxPending:0,doubleBoxBonuses:0,rivalItemT:14,rivalItemPopT:0,rivalItemPopId:null,rivalItemPopRank:0,rivalItemUses:0,shieldBlockPopT:0,shieldBlockKind:null,shieldBlockPts:0,grassPaths:[],grassPathT:15,grassPathCount:0,grassPathCoins:0,grassPathSide:1,rainbowSeg:null,rainbowSegT:18,rainbowSegCount:0,rainbowSegBoosts:0,coinRainCoins:0,coinRainAwarded:false,rainbowGates:[],rainbowGateT:22,rainbowGateChain:0,rainbowGateBest:0,rainbowGateHits:0,rainbowGateSets:0,rainbowFestivalCount:0,balloonT:0,balloonFlights:0,balloonDodges:0,bouncePads:[],bouncePadT:7,bounceT:0,bounceCount:0,bounceBananaJumps:0,gliderT:0,gliderFlights:0,gliderDodges:0,waterSeg:null,waterSegT:20,waterSegCount:0,waterSplashes:0,trophyAwarded:false,trophyNew:null,bestMoments:[],snowSeg:null,snowSegT:26,snowSegCount:0,snowSprays:0,tornadoes:[],tornadoSeq:0,tornadoUses:0,tornadoHits:0,lavaSeg:null,lavaSegT:32,lavaSegCount:0,lavaSparks:0,cannonballs:[],cannonSeq:0,pirateUses:0,pirateHits:0,pirateShipT:0,newRecordInfo:null,moonSeg:null,moonSegT:38,moonSegCount:0,moonJumps:0,moonJumpT:0,moonDust:0,ufos:[],ufoSeq:0,ufoUses:0,ufoHits:0,candySeg:null,candySegT:44,candySegCount:0,candySparkles:0,robots:[],robotSeq:0,robotUses:0,robotPushes:0,winStreakRecorded:false,winStreakInfo:null,dinoSeg:null,dinoSegT:50,dinoSegCount:0,dinoStomps:0,rewindHist:[],rewindRecT:0,rewindUses:0,rewindSaves:0,rewindFxT:0,castleSeg:null,castleSegT:56,castleSegCount:0,castleFlags:0,wandUses:0,wandFrogs:0,seaSeg:null,seaSegT:62,seaSegCount:0,seaBubbles:0,sharks:[],sharkSeq:0,sharkUses:0,sharkHits:0, // 第184–233輪
 };
 try{ G.bestRank=clamp(Math.floor(Number(localStorage.getItem("neon-racer-best-rank")||0))||0,0,8); }catch(e){}
 $("bestStart").textContent = G.best.toLocaleString();
@@ -4771,7 +4814,7 @@ $("downloadBtn").addEventListener("click",downloadScoreCard); // 第24輪：下�
 $("endMenuBtn").addEventListener("click",()=>{ // 第43輪：離開結算回選單；未跑完錦標賽視為放棄並重置
   if(G.tournament.active){ G.tournament.active=false; G.tournament.leg=0; G.tournament.scores=[]; G.tournament.total=0; G.tournament.rewarded=false; }
   setAgainLabel("再來一場"); $("tournamentInfo").hidden=true; $("timeAttackInfo").hidden=true; $("lapInfo").hidden=true; $("driveInfo").hidden=true; $("qualiInfo").hidden=true; $("careerInfo").hidden=true; $("pressInfo").hidden=true; $("sponsorInfo").hidden=true; $("hallInfo").hidden=true; $("weeklyInfo").hidden=true; $("centennialInfo").hidden=true; $("mindInfo").hidden=true; $("teamPointsInfo").hidden=true; closePhotoMode(); renderPhotoBar();
-  els.end.hidden=true; els.start.hidden=false; G.mode="menu"; hideCoinRain(); renderStartTrophyPreview(); renderStartStreakBadge(); // 第201／216／228輪回選單收起金幣雨＋刷新獎盃預覽
+  els.end.hidden=true; els.start.hidden=false; G.mode="menu"; hideCoinRain(); renderStartTrophyPreview(); renderStartStreakBadge(); renderStartAchievementWall(); // 第201／216／228／234輪回選單收起金幣雨＋刷新獎盃預覽
   $("practiceEndBtn").hidden=true; // 第47輪
   document.body.classList.remove("playing","duo"); applyDetailHudClass(); renderTournamentStatus(); renderGarage(); renderChallenge();
 });
@@ -5665,6 +5708,7 @@ function renderBadges(){
     '<span class="bic">'+a.icon+'</span><span class="bname">'+a.name+'</span></div>').join("");
   renderTitle(); // 第33輪：徽章與稱號同步
   try{ renderCentennialLivery(); }catch(e){} // 第99輪：徽章變動同步百輪塗裝鎖
+  try{ renderStartAchievementWall(); }catch(e){} // 第234輪：開始畫面成就牆預覽同步
 }
 renderBadges();
 function checkAchievements(){
@@ -7838,7 +7882,7 @@ function startRace(){
     startLightState:"off",finalLapPopT:0,finishHudCache:"",
     rankPopT:0,rankPopRank:8,rankPopDir:0,lastRankSeen:8,champFireT:0,champFireCount:0,falseStartShowT:0,falseStartSmokeT:0,coinPopT:0,coinHudCache:-1,
     enemyShellT:16,enemyShell:null,enemyShellDodges:0,enemyShellHits:0,grassActive:false,grassParticleT:0,
-    perfectStartT:0,perfectStartShowT:0,perfectStarts:0,passCombo:0,passComboAt:-99,comboPopT:0,comboPopN:0,maxPassCombo:0,itemChain:0,itemChainAt:-99,itemChainPopT:0,itemChainBonusPts:0,maxItemChain:0,crowdCheerT:0,crowdCheers:0,finishSlowT:0,finishSlowPending:false,finishSlowLabel:"",bestRankNew:false,slipPromptCache:"",starMusicT:0,starMusicStep:0,magnetT:0,magnetCoins:0,shieldOn:false,shieldBlocks:0,shieldPopT:0,lightningT:0,lightningFxT:0,megaT:0,megaKnocks:0,kartReserve:null,kartReserveCount:0,ghostT:0,blueShellFxT:0,blueShellHits:0,ghostPasses:0,goldenT:0,goldenCd:0,goldenBoosts:0,bombs:[],bombFx:[],bombHits:0,iceT:0,icePatches:[],iceHits:0,rocketT:0,rocketFlights:0,banana3Throws:0,itemRouletteT:0,itemRouletteSlot:null,itemRouletteStep:0,greenShellBounces:0,greenShellHits:0,redShellHits:0,itemUsePopT:0,itemUsePopId:null,itemUsePopSeq:0,greenGuard:0,greenGuardAngle:0,greenGuardBlocks:0,greenGuardHits:0,goldBoxesGot:0,itemUseStats:{},redGuard:0,redGuardAngle:0,redGuardShots:0,doubleBoxPending:0,doubleBoxBonuses:0,rivalItemT:rand(13,19),rivalItemPopT:0,rivalItemPopId:null,rivalItemPopRank:0,rivalItemUses:0,shieldBlockPopT:0,shieldBlockKind:null,shieldBlockPts:0,grassPaths:[],grassPathT:rand(13,18),grassPathCount:0,grassPathCoins:0,grassPathSide:Math.random()<0.5?-1:1,rainbowSeg:null,rainbowSegT:rand(16,24),rainbowSegCount:0,rainbowSegBoosts:0,coinRainCoins:0,coinRainAwarded:false,rainbowGates:[],rainbowGateT:rand(20,28),rainbowGateChain:0,rainbowGateBest:0,rainbowGateHits:0,rainbowGateSets:0,rainbowFestivalCount:0,balloonT:0,balloonFlights:0,balloonDodges:0,bouncePads:[],bouncePadT:rand(6,9),bounceT:0,bounceCount:0,bounceBananaJumps:0,gliderT:0,gliderFlights:0,gliderDodges:0,waterSeg:null,waterSegT:rand(18,26),waterSegCount:0,waterSplashes:0,trophyAwarded:false,trophyNew:null,bestMoments:[],snowSeg:null,snowSegT:rand(24,34),snowSegCount:0,snowSprays:0,tornadoes:[],tornadoSeq:0,tornadoUses:0,tornadoHits:0,lavaSeg:null,lavaSegT:rand(28,40),lavaSegCount:0,lavaSparks:0,cannonballs:[],cannonSeq:0,pirateUses:0,pirateHits:0,pirateShipT:0,newRecordInfo:null,moonSeg:null,moonSegT:rand(34,46),moonSegCount:0,moonJumps:0,moonJumpT:0,moonDust:0,ufos:[],ufoSeq:0,ufoUses:0,ufoHits:0,candySeg:null,candySegT:rand(38,52),candySegCount:0,candySparkles:0,robots:[],robotSeq:0,robotUses:0,robotPushes:0,winStreakRecorded:false,winStreakInfo:null,dinoSeg:null,dinoSegT:rand(44,58),dinoSegCount:0,dinoStomps:0,rewindHist:[],rewindRecT:0,rewindUses:0,rewindSaves:0,rewindFxT:0}); // 卡丁道具／第124–228輪重置
+    perfectStartT:0,perfectStartShowT:0,perfectStarts:0,passCombo:0,passComboAt:-99,comboPopT:0,comboPopN:0,maxPassCombo:0,itemChain:0,itemChainAt:-99,itemChainPopT:0,itemChainBonusPts:0,maxItemChain:0,crowdCheerT:0,crowdCheers:0,finishSlowT:0,finishSlowPending:false,finishSlowLabel:"",bestRankNew:false,slipPromptCache:"",starMusicT:0,starMusicStep:0,magnetT:0,magnetCoins:0,shieldOn:false,shieldBlocks:0,shieldPopT:0,lightningT:0,lightningFxT:0,megaT:0,megaKnocks:0,kartReserve:null,kartReserveCount:0,ghostT:0,blueShellFxT:0,blueShellHits:0,ghostPasses:0,goldenT:0,goldenCd:0,goldenBoosts:0,bombs:[],bombFx:[],bombHits:0,iceT:0,icePatches:[],iceHits:0,rocketT:0,rocketFlights:0,banana3Throws:0,itemRouletteT:0,itemRouletteSlot:null,itemRouletteStep:0,greenShellBounces:0,greenShellHits:0,redShellHits:0,itemUsePopT:0,itemUsePopId:null,itemUsePopSeq:0,greenGuard:0,greenGuardAngle:0,greenGuardBlocks:0,greenGuardHits:0,goldBoxesGot:0,itemUseStats:{},redGuard:0,redGuardAngle:0,redGuardShots:0,doubleBoxPending:0,doubleBoxBonuses:0,rivalItemT:rand(13,19),rivalItemPopT:0,rivalItemPopId:null,rivalItemPopRank:0,rivalItemUses:0,shieldBlockPopT:0,shieldBlockKind:null,shieldBlockPts:0,grassPaths:[],grassPathT:rand(13,18),grassPathCount:0,grassPathCoins:0,grassPathSide:Math.random()<0.5?-1:1,rainbowSeg:null,rainbowSegT:rand(16,24),rainbowSegCount:0,rainbowSegBoosts:0,coinRainCoins:0,coinRainAwarded:false,rainbowGates:[],rainbowGateT:rand(20,28),rainbowGateChain:0,rainbowGateBest:0,rainbowGateHits:0,rainbowGateSets:0,rainbowFestivalCount:0,balloonT:0,balloonFlights:0,balloonDodges:0,bouncePads:[],bouncePadT:rand(6,9),bounceT:0,bounceCount:0,bounceBananaJumps:0,gliderT:0,gliderFlights:0,gliderDodges:0,waterSeg:null,waterSegT:rand(18,26),waterSegCount:0,waterSplashes:0,trophyAwarded:false,trophyNew:null,bestMoments:[],snowSeg:null,snowSegT:rand(24,34),snowSegCount:0,snowSprays:0,tornadoes:[],tornadoSeq:0,tornadoUses:0,tornadoHits:0,lavaSeg:null,lavaSegT:rand(28,40),lavaSegCount:0,lavaSparks:0,cannonballs:[],cannonSeq:0,pirateUses:0,pirateHits:0,pirateShipT:0,newRecordInfo:null,moonSeg:null,moonSegT:rand(34,46),moonSegCount:0,moonJumps:0,moonJumpT:0,moonDust:0,ufos:[],ufoSeq:0,ufoUses:0,ufoHits:0,candySeg:null,candySegT:rand(38,52),candySegCount:0,candySparkles:0,robots:[],robotSeq:0,robotUses:0,robotPushes:0,winStreakRecorded:false,winStreakInfo:null,dinoSeg:null,dinoSegT:rand(44,58),dinoSegCount:0,dinoStomps:0,rewindHist:[],rewindRecT:0,rewindUses:0,rewindSaves:0,rewindFxT:0,castleSeg:null,castleSegT:rand(50,64),castleSegCount:0,castleFlags:0,wandUses:0,wandFrogs:0,seaSeg:null,seaSegT:rand(56,70),seaSegCount:0,seaBubbles:0,sharks:[],sharkSeq:0,sharkUses:0,sharkHits:0}); // 卡丁道具／第124–233輪重置
   if(G.weatherRadar&&G.weatherRadar.sequence&&G.weatherRadar.sequence.length){
     G.weatherTimer=G.weatherRadar.sequence[0].eta; G.weatherPending=G.weatherRadar.sequence[0].weather;
   }
@@ -9230,7 +9274,7 @@ function gameOver(){
     checkAchievements(); // 第12輪：結束前補查成就
   }
   closePhotoMode(); renderPhotoBar(); // 第102輪：結算關攝影
-  G.mode="over"; G.drsOpen=false; G.drsCharge=0; G.radioT=0; els.countdown.hidden=true; hideStartLights(); G.rankPopT=0; G.finalLapPopT=0; G.playerSpinT=0; G.magnetT=0; G.shieldOn=false; G.shieldPopT=0; G.lightningT=0; G.lightningFxT=0; G.megaT=0; G.ghostT=0; G.blueShellFxT=0; G.goldenT=0; G.rocketT=0; G.itemRouletteT=0; G.itemRouletteSlot=null; G.bombs=[]; G.bombFx=[]; G.iceT=0; G.icePatches=[]; G.itemChainPopT=0; G.crowdCheerT=0; G.greenGuard=0; G.redGuard=0; G.rivalItemPopT=0; G.rivalItemPopId=null; G.doubleBoxPending=0; G.shieldBlockPopT=0; G.shieldBlockKind=null; G.grassPaths=[]; G.rainbowSeg=null; G.rainbowGates=[]; G.rainbowGateChain=0; G.balloonT=0; G.gliderT=0; G.waterSeg=null; G.snowSeg=null; G.lavaSeg=null; G.tornadoes=[]; G.cannonballs=[]; G.pirateShipT=0; G.moonSeg=null; G.moonJumpT=0; G.ufos=[]; G.candySeg=null; G.robots=[]; G.dinoSeg=null; G.rewindFxT=0; G.bounceT=0; G.bouncePads=[]; // 第76／78／158／159／178／179／199／202／211／212／214／215輪結算收起 els.warn.hidden=true; G.warnText="";
+  G.mode="over"; G.drsOpen=false; G.drsCharge=0; G.radioT=0; els.countdown.hidden=true; hideStartLights(); G.rankPopT=0; G.finalLapPopT=0; G.playerSpinT=0; G.magnetT=0; G.shieldOn=false; G.shieldPopT=0; G.lightningT=0; G.lightningFxT=0; G.megaT=0; G.ghostT=0; G.blueShellFxT=0; G.goldenT=0; G.rocketT=0; G.itemRouletteT=0; G.itemRouletteSlot=null; G.bombs=[]; G.bombFx=[]; G.iceT=0; G.icePatches=[]; G.itemChainPopT=0; G.crowdCheerT=0; G.greenGuard=0; G.redGuard=0; G.rivalItemPopT=0; G.rivalItemPopId=null; G.doubleBoxPending=0; G.shieldBlockPopT=0; G.shieldBlockKind=null; G.grassPaths=[]; G.rainbowSeg=null; G.rainbowGates=[]; G.rainbowGateChain=0; G.balloonT=0; G.gliderT=0; G.waterSeg=null; G.snowSeg=null; G.lavaSeg=null; G.tornadoes=[]; G.cannonballs=[]; G.pirateShipT=0; G.moonSeg=null; G.moonJumpT=0; G.ufos=[]; G.candySeg=null; G.robots=[]; G.dinoSeg=null; G.castleSeg=null; G.seaSeg=null; G.sharks=[]; G.rewindFxT=0; G.bounceT=0; G.bouncePads=[]; // 第76／78／158／159／178／179／199／202／211／212／214／215輪結算收起 els.warn.hidden=true; G.warnText="";
   G.tutorial.active=false; renderTutorial(); // 第55輪：結算收起教學
   /* 第36輪：把最後 10 秒記錄凍結給結算回放用 */
   G.replayData=G.replayBuf.filter(f=>f.t>=G.raceT-10.05);
@@ -9599,7 +9643,7 @@ function gameOver(){
     kart:{itemsGot:G.kartBoxesGot,itemUses:G.kartItemUses,itemUseStats:{...(G.itemUseStats||{})},goldBoxesGot:G.goldBoxesGot||0,greenGuardBlocks:G.greenGuardBlocks||0,greenGuardHits:G.greenGuardHits||0,
       catchupCount:G.catchupCount,shortcutCount:G.shortcutCount,shortcutMissed:G.shortcutMissed,
       balloonFlights:G.balloonFlights||0,balloonDodges:G.balloonDodges||0,bounceCount:G.bounceCount||0,
-      bounceBananaJumps:G.bounceBananaJumps||0,gliderFlights:G.gliderFlights||0,gliderDodges:G.gliderDodges||0,waterSegCount:G.waterSegCount||0,waterSplashes:G.waterSplashes||0,snowSegCount:G.snowSegCount||0,snowSprays:G.snowSprays||0,tornadoUses:G.tornadoUses||0,tornadoHits:G.tornadoHits||0,lavaSegCount:G.lavaSegCount||0,lavaSparks:G.lavaSparks||0,pirateUses:G.pirateUses||0,pirateHits:G.pirateHits||0,moonSegCount:G.moonSegCount||0,moonJumps:G.moonJumps||0,ufoUses:G.ufoUses||0,ufoHits:G.ufoHits||0,candySegCount:G.candySegCount||0,candySparkles:G.candySparkles||0,robotUses:G.robotUses||0,robotPushes:G.robotPushes||0,dinoSegCount:G.dinoSegCount||0,dinoStomps:G.dinoStomps||0,rewindUses:G.rewindUses||0,rewindSaves:G.rewindSaves||0,winStreak:G.winStreakInfo?{...G.winStreakInfo}:null,newRecord:G.newRecordInfo?{...G.newRecordInfo}:null,trophyNew:G.trophyNew||null,trophyCabinet:trophyCabinetData(),bestMoment:bestMomentData()}}; // 第208–213輪 // 第47–48／52–53／62–66／70–93／100／101／109–111／124–126輪
+      bounceBananaJumps:G.bounceBananaJumps||0,gliderFlights:G.gliderFlights||0,gliderDodges:G.gliderDodges||0,waterSegCount:G.waterSegCount||0,waterSplashes:G.waterSplashes||0,snowSegCount:G.snowSegCount||0,snowSprays:G.snowSprays||0,tornadoUses:G.tornadoUses||0,tornadoHits:G.tornadoHits||0,lavaSegCount:G.lavaSegCount||0,lavaSparks:G.lavaSparks||0,pirateUses:G.pirateUses||0,pirateHits:G.pirateHits||0,moonSegCount:G.moonSegCount||0,moonJumps:G.moonJumps||0,ufoUses:G.ufoUses||0,ufoHits:G.ufoHits||0,candySegCount:G.candySegCount||0,candySparkles:G.candySparkles||0,robotUses:G.robotUses||0,robotPushes:G.robotPushes||0,dinoSegCount:G.dinoSegCount||0,dinoStomps:G.dinoStomps||0,rewindUses:G.rewindUses||0,rewindSaves:G.rewindSaves||0,castleSegCount:G.castleSegCount||0,castleFlags:G.castleFlags||0,wandUses:G.wandUses||0,wandFrogs:G.wandFrogs||0,seaSegCount:G.seaSegCount||0,seaBubbles:G.seaBubbles||0,sharkUses:G.sharkUses||0,sharkHits:G.sharkHits||0,achievementWall:achievementWallData(),startAchievementWall:startAchievementPreviewData(),winStreak:G.winStreakInfo?{...G.winStreakInfo}:null,newRecord:G.newRecordInfo?{...G.newRecordInfo}:null,trophyNew:G.trophyNew||null,trophyCabinet:trophyCabinetData(),bestMoment:bestMomentData()}}; // 第208–213輪 // 第47–48／52–53／62–66／70–93／100／101／109–111／124–126輪
   recordTacticalEvent("比賽結束 · 第 "+G.rank+" 名 · "+finalScore.toLocaleString()+" 分",true); // 第108輪
   const tactical=tacticalReviewData();
   if(G.lastResult) G.lastResult.tactical={events:tactical.events,good:tactical.good,bad:tactical.bad,
@@ -9607,6 +9651,7 @@ function gameOver(){
   renderTacticalReview(); // 第108輪：結算戰術復盤時間軸
   awardTrophy(G.rank,practice); renderTrophyCabinet(); renderStartTrophyPreview(); // 第213／216輪：獎盃櫃累積＋開始畫面預覽同步
   recordWinStreak(practice); renderWinStreak(); renderStartStreakBadge(); // 第225／228輪：結算連勝紀錄（一場只記一次）
+  renderAchievementWall(); renderStartAchievementWall(); // 第231／234輪：結算＋開始成就牆
   awardCoinRain(practice); // 第201輪：結算金幣雨＋紀念金幣（一場一次）
   showNewRecordCelebration(); // 第219輪：破紀錄才跳大慶祝＋獎勵金幣
   renderBestMomentCard(); // 第210輪：結算最佳時刻大圖卡
@@ -9692,12 +9737,14 @@ const KART_ITEMS={
   ufo:{icon:"🛸",name:"UFO 飛碟",help:"按空白鍵，飛碟用光束把前面的對手吸上天！"}, // 第221輪
   robot:{icon:"🤖",name:"機器人幫手",help:"按空白鍵，機器人跑在前面把對手推開讓路！"}, // 第224輪
   rewind:{icon:"⏪",name:"時光倒流",help:"撞車後按空白鍵，回到撞車前，愛心也回來！"}, // 第227輪
+  wand:{icon:"🪄",name:"魔法杖",help:"按空白鍵，把前面對手變成青蛙，慢慢跳！"}, // 第230輪
+  shark:{icon:"🦈",name:"鯊魚追擊",help:"按空白鍵，鯊魚游出去追前面對手，咬到讓他打滑！"}, // 第233輪
 };
 /* 第177輪：道具機率表——抽道具與開始畫面說明共用同一份，落後好道具機會大 */
 const ITEM_ODDS={
-  front:[["banana",.14],["glider",.03],["banana3",.06],["shell",.08],["greenshell",.07],["redshell",.04],["triplered",.03],["triplegreen",.04],["shield",.12],["magnet",.11],["balloon",.05],["tornado",.03],["pirate",.03],["ufo",.02],["robot",.03],["rewind",.04],["mushroom",.09],["bomb",.06],["ice",.05],["mega",.04],["star",.02]], // 第182／183／190輪
-  mid:[["mushroom",.09],["glider",.03],["shell",.05],["greenshell",.04],["redshell",.03],["triplered",.03],["triplegreen",.03],["banana",.07],["banana3",.04],["magnet",.09],["shield",.09],["balloon",.06],["tornado",.04],["pirate",.04],["ufo",.04],["robot",.04],["rewind",.05],["star",.07],["mega",.06],["lightning",.05],["blueshell",.05],["ghost",.04],["golden",.04],["bomb",.04],["ice",.03],["rocket",.02]], // 第181–183輪
-  back:[["rocket",.10],["mushroom",.07],["glider",.03],["star",.11],["triplegreen",.03],["lightning",.10],["mega",.10],["blueshell",.10],["magnet",.08],["shield",.06],["golden",.06],["shell",.02],["redshell",.02],["triplered",.03],["ghost",.04],["balloon",.05],["tornado",.05],["pirate",.05],["ufo",.05],["robot",.05],["rewind",.06],["ice",.03],["banana",.02],["bomb",.02]], // 第181–183輪
+  front:[["banana",.14],["glider",.03],["banana3",.06],["shell",.08],["greenshell",.07],["redshell",.04],["triplered",.03],["triplegreen",.04],["shield",.12],["magnet",.11],["balloon",.05],["tornado",.03],["pirate",.03],["ufo",.02],["robot",.03],["rewind",.04],["wand",.03],["shark",.03],["mushroom",.09],["bomb",.06],["ice",.05],["mega",.04],["star",.02]], // 第182／183／190輪
+  mid:[["mushroom",.09],["glider",.03],["shell",.05],["greenshell",.04],["redshell",.03],["triplered",.03],["triplegreen",.03],["banana",.07],["banana3",.04],["magnet",.09],["shield",.09],["balloon",.06],["tornado",.04],["pirate",.04],["ufo",.04],["robot",.04],["rewind",.05],["wand",.04],["shark",.04],["star",.07],["mega",.06],["lightning",.05],["blueshell",.05],["ghost",.04],["golden",.04],["bomb",.04],["ice",.03],["rocket",.02]], // 第181–183輪
+  back:[["rocket",.10],["mushroom",.07],["glider",.03],["star",.11],["triplegreen",.03],["lightning",.10],["mega",.10],["blueshell",.10],["magnet",.08],["shield",.06],["golden",.06],["shell",.02],["redshell",.02],["triplered",.03],["ghost",.04],["balloon",.05],["tornado",.05],["pirate",.05],["ufo",.05],["robot",.05],["rewind",.06],["wand",.05],["shark",.05],["ice",.03],["banana",.02],["bomb",.02]], // 第181–183輪
 };
 function itemOddsState(rank){
   const r=clamp(Math.floor(Number(rank)||8),1,8);
@@ -9716,13 +9763,13 @@ function pickKartItem(rank,roll){
   for(const [id,p] of odds){ if(r<p) return id; r-=p; }
   return odds[odds.length-1][0];
 }
-const KART_SINGLE_ITEMS=["star","magnet","shield","lightning","mega","blueshell","ghost","golden","bomb","ice","rocket","banana3","triplegreen","triplered","balloon","glider","tornado","pirate","ufo","robot","rewind"]; // 第181–183／215輪強力道具 1 次
+const KART_SINGLE_ITEMS=["star","magnet","shield","lightning","mega","blueshell","ghost","golden","bomb","ice","rocket","banana3","triplegreen","triplered","balloon","glider","tornado","pirate","ufo","robot","rewind","wand","shark"]; // 第181–183／215／230／233輪強力道具 1 次
 function rollKartItemCount(id,forceCount){ // 第132／178／179輪：強力道具固定 1 次
   return KART_SINGLE_ITEMS.includes(id)?1:clamp(Math.floor(Number(forceCount)||0)||
     (Math.random()<0.30?3:1),1,3);
 }
 /* 第186輪：道具輪盤——吃箱先快速轉 0.9 秒，定格才顯示／才能用 */
-const ROULETTE_ICONS=["🍄","⭐","🍌","🚀","🟢","🔴","🧲","🛡️","⚡","🔵","👻","🌟","💣","❄️","🎈","🪂","🌪️","🏴‍☠️","🛸","🤖","⏪","🟢🟢🟢","🔴🔴🔴","👑"];
+const ROULETTE_ICONS=["🍄","⭐","🍌","🚀","🟢","🔴","🧲","🛡️","⚡","🔵","👻","🌟","💣","❄️","🎈","🪂","🌪️","🏴‍☠️","🛸","🤖","⏪","🪄","🦈","🐸","🟢🟢🟢","🔴🔴🔴","👑"];
 function rouletteIcon(step){ return ROULETTE_ICONS[Math.abs(Math.floor(Number(step)||0))%ROULETTE_ICONS.length]; }
 /* 第191輪：金色道具箱——很少出現，吃到一定是稀有好道具（落後給追趕型、領先給防守型） */
 const GOLD_ITEM_ODDS={
@@ -10003,7 +10050,7 @@ const ITEM_USE_SUB={mushroom:"🎵 衝啊！",star:"🎵 無敵音樂開始！",
   shell:"🎵 飛彈發射！",greenshell:"🎵 直射！撞牆反彈！",redshell:"🎵 追最近的前車！",
   magnet:"🎵 金幣吸過來！",shield:"🎵 泡泡保護！",lightning:"🎵 大閃電！",mega:"🎵 變巨大！",
   blueshell:"🎵 飛向第 1 名！",ghost:"🎵 穿過去！",golden:"🎵 一直按一直加速！",
-  bomb:"🎵 炸彈丟出去！",ice:"🎵 路面結冰！",rocket:"🎵 騎火箭飛！",banana3:"🎵 三個一起丟！",triplegreen:"🎵 三殼繞車護身！",triplered:"🎵 三紅殼繞車！再按空白鍵發射！",balloon:"🎵 氣球飛上天！",glider:"🎵 張開翅膀滑翔！",tornado:"🎵 龍捲風捲過去！",pirate:"🎵 海盜船開砲！轟轟轟！",ufo:"🎵 飛碟來了！吸上天！"};
+  bomb:"🎵 炸彈丟出去！",ice:"🎵 路面結冰！",rocket:"🎵 騎火箭飛！",banana3:"🎵 三個一起丟！",triplegreen:"🎵 三殼繞車護身！",triplered:"🎵 三紅殼繞車！再按空白鍵發射！",balloon:"🎵 氣球飛上天！",glider:"🎵 張開翅膀滑翔！",tornado:"🎵 龍捲風捲過去！",pirate:"🎵 海盜船開砲！轟轟轟！",ufo:"🎵 飛碟來了！吸上天！",robot:"🎵 機器人推開對手！",rewind:"🎵 回到撞車前！",wand:"🎵 變青蛙啦！呱呱！",shark:"🎵 鯊魚追過去！"}; // 第224／227／230／233輪
 function showItemUsePop(id){
   if(!KART_ITEMS[id]) return false;
   G.itemUsePopId=id; G.itemUsePopT=1.1; G.itemUsePopSeq=(G.itemUsePopSeq||0)+1;
@@ -10617,6 +10664,178 @@ function useRewind(){
   recordBestMoment("⏪","時光倒流救撞車！","按下時光倒流，整台車回到撞車前，愛心也回來了！",620);
   return snap;
 }
+/* 第229輪：城堡賽道段——石頭路＋兩邊高塔旗子，開上去加速，不扣愛心 */
+function spawnCastleSegment(){
+  if(G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg) return null;
+  G.castleSeg={z:1.0,len:0.58,entered:false,done:false,flagT:0};
+  toast("🏰 前方是城堡賽道段！高塔旗子在兩邊，開過去加速！",2300);
+  beep(523,.18,"triangle",.12,784); setTimeout(()=>beep(659,.18,"triangle",.11,1046),130);
+  return G.castleSeg;
+}
+function onCastleSegment(){
+  const seg=G.castleSeg;
+  return !!(seg&&!seg.done&&seg.z<0.10&&seg.z+seg.len>-0.02);
+}
+function updateCastleSegment(dt){
+  G.castleSegT=Math.max(0,(G.castleSegT??56)-dt);
+  if(G.castleSegT<=0){
+    if(G.mode==="playing"&&G.raceMode!=="duo"&&G.dist>1900&&G.pitT<=0&&G.safetyCarT<=0&&!G.rainbowSeg&&!G.waterSeg&&!G.snowSeg&&!G.lavaSeg&&!G.moonSeg&&!G.candySeg&&!G.dinoSeg&&spawnCastleSegment())
+      G.castleSegT=rand(52,66);
+    else G.castleSegT=4;
+  }
+  const seg=G.castleSeg; if(!seg) return;
+  seg.z-=(G.speed/3.6)*dt/95;
+  if(onCastleSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0){
+    if(!seg.entered){
+      seg.entered=true; G.castleSegCount=(G.castleSegCount||0)+1;
+      const pts=award(150);
+      toast("🏰 開進城堡賽道了！石頭路加速 +"+pts,1900);
+      beep(659,.16,"triangle",.12,1318); setTimeout(()=>beep(880,.18,"triangle",.11,1760),120);
+      if(settings.shake&&navigator.vibrate) navigator.vibrate([50,40,70]);
+      recordBestMoment("🏰","城堡賽道衝刺！","高塔和旗子在兩邊，卡丁車在石頭路上加速衝過去！",580);
+    }
+    seg.flagT=Math.max(0,(seg.flagT||0)-dt);
+    if(seg.flagT<=0){ seg.flagT=0.4; G.castleFlags=(G.castleFlags||0)+1; }
+    G.speed=Math.min(258,G.speed+36*dt); // 城堡段輕推加速，方向仍穩
+    G.nitro=Math.min(nitroMax(),(G.nitro||0)+8*dt);
+  }
+  if(seg.z+seg.len<-0.08){ seg.done=true; G.castleSeg=null; }
+}
+/* 第230輪：魔法杖道具——前面最多 3 台對手變青蛙 5 秒，慢慢跳，快超車 */
+function useWand(){
+  G.wandUses=(G.wandUses||0)+1;
+  const targets=(G.traffic||[]).filter(c=>c&&!c.passed&&!(c.frogT>0)&&c.z>0.06&&c.z<1.0)
+    .sort((a,b)=>a.z-b.z).slice(0,3);
+  for(const c of targets){
+    c.frogT=5; c.speed=Math.min(Number(c.speed)||60,55);
+    G.wandFrogs=(G.wandFrogs||0)+1;
+  }
+  const pts=award(targets.length?60*targets.length:40);
+  if(!targets.length) G.nitro=Math.min(nitroMax(),(G.nitro||0)+20);
+  toast(targets.length?("🪄🐸 魔法杖！前面 "+targets.length+" 台變青蛙，慢慢跳，快超車！+"+pts)
+    :"🪄 魔法星星閃閃！前面沒車，氮氣補一點！+"+pts,2300);
+  beep(1568,.16,"sine",.12,2093); setTimeout(()=>beep(1174,.16,"sine",.11,1568),120);
+  setTimeout(()=>beep(880,.20,"sine",.11,1174),240);
+  if(settings.shake&&navigator.vibrate) navigator.vibrate([40,30,60]);
+  if(targets.length) recordBestMoment("🐸","魔法杖變青蛙！","魔法杖一揮，前面的對手全變成青蛙慢慢跳！",600);
+  return targets.length;
+}
+/* 第231輪：結算成就牆——全部成就大圖示排成一面牆，解鎖金色、未解鎖灰色鎖頭 */
+function achievementWallData(list){
+  const unlocked=Array.isArray(list)?list:badges;
+  const rows=ACHIEVEMENTS.map(a=>({id:a.id,icon:a.icon,name:a.name,on:unlocked.includes(a.id)}));
+  return {rows,on:rows.filter(r=>r.on).length,total:rows.length};
+}
+function renderAchievementWall(){
+  const data=achievementWallData();
+  const wall=document.getElementById("achievementWallGrid"); if(!wall) return data;
+  wall.innerHTML=data.rows.map(r=>
+    '<div class="aw-cell'+(r.on?" on":"")+'"><span class="aw-icon" aria-hidden="true">'+(r.on?r.icon:"🔒")+'</span>'+
+    '<b>'+r.name+'</b><span>'+(r.on?"✅ 已解鎖":"還沒解鎖")+'</span></div>').join("");
+  document.getElementById("achievementWallTitle").textContent=
+    data.on>=data.total?"🏆 成就牆全滿！全部解鎖了！"
+    :("成就牆 "+data.on+" / "+data.total+" 個解鎖！");
+  document.getElementById("achievementWallNote").textContent=
+    data.on>=data.total?"太厲害了，你是全成就傳奇！"
+    :("還差 "+(data.total-data.on)+" 個，下一場繼續挑戰，金色圖示會越來越多！");
+  return data;
+}
+/* 第232輪：海底賽道段——藍色海水路＋泡泡往上冒＋魚和海草，開上去加速，不扣愛心 */
+function spawnSeaSegment(){
+  if(G.seaSeg||G.castleSeg||G.dinoSeg||G.waterSeg||G.snowSeg||G.lavaSeg||G.moonSeg||G.candySeg||G.rainbowSeg) return null;
+  G.seaSeg={z:1.0,len:0.58,entered:false,done:false,bubbleT:0};
+  toast("🫧 前方是海底賽道段！泡泡和魚在旁邊，開過去加速！",2300);
+  beep(659,.18,"sine",.12,988); setTimeout(()=>beep(880,.18,"sine",.11,1318),130);
+  return G.seaSeg;
+}
+function onSeaSegment(){
+  const seg=G.seaSeg;
+  return !!(seg&&!seg.done&&seg.z<0.10&&seg.z+seg.len>-0.02);
+}
+function updateSeaSegment(dt){
+  G.seaSegT=Math.max(0,(G.seaSegT??62)-dt);
+  if(G.seaSegT<=0){
+    if(G.mode==="playing"&&G.raceMode!=="duo"&&G.dist>2100&&G.pitT<=0&&G.safetyCarT<=0&&!G.rainbowSeg&&!G.waterSeg&&!G.snowSeg&&!G.lavaSeg&&!G.moonSeg&&!G.candySeg&&!G.dinoSeg&&!G.castleSeg&&spawnSeaSegment())
+      G.seaSegT=rand(58,72);
+    else G.seaSegT=4;
+  }
+  const seg=G.seaSeg; if(!seg) return;
+  seg.z-=(G.speed/3.6)*dt/95;
+  if(onSeaSegment()&&G.gliderT<=0&&G.balloonT<=0&&G.bounceT<=0&&G.rocketT<=0){
+    if(!seg.entered){
+      seg.entered=true; G.seaSegCount=(G.seaSegCount||0)+1;
+      const pts=award(150);
+      toast("🫧 開進海底賽道了！泡泡往上冒，海水路加速 +"+pts,1900);
+      beep(784,.16,"sine",.12,1568); setTimeout(()=>beep(1046,.18,"sine",.11,2093),120);
+      if(settings.shake&&navigator.vibrate) navigator.vibrate([50,40,70]);
+      recordBestMoment("🫧","海底賽道衝刺！","泡泡和魚在旁邊，卡丁車在藍色海底路上加速衝過去！",580);
+    }
+    seg.bubbleT=Math.max(0,(seg.bubbleT||0)-dt);
+    if(seg.bubbleT<=0){ seg.bubbleT=0.35; G.seaBubbles=(G.seaBubbles||0)+1; }
+    G.speed=Math.min(258,G.speed+34*dt); // 海底段輕推加速，方向仍穩
+    G.nitro=Math.min(nitroMax(),(G.nitro||0)+8*dt);
+  }
+  if(seg.z+seg.len<-0.08){ seg.done=true; G.seaSeg=null; }
+}
+/* 第233輪：鯊魚道具——鯊魚游出去自動追最近的前車，咬到打滑減速 */
+function useShark(){
+  G.sharkUses=(G.sharkUses||0)+1;
+  if(!Array.isArray(G.sharks)) G.sharks=[];
+  const target=(G.traffic||[]).filter(c=>c&&!c.passed&&c.z>0.06&&c.z<1.0)
+    .sort((a,b)=>a.z-b.z)[0]||null;
+  const shark={id:++G.sharkSeq,x:G.playerX,z:0.08,age:0,target,hit:false};
+  G.sharks.push(shark);
+  toast(target?"🦈 鯊魚游出去追前面的對手了！":"🦈 鯊魚游出去了！前面有車就追！",2000);
+  beep(392,.20,"sawtooth",.12,784); setTimeout(()=>beep(587,.18,"sawtooth",.11,1174),140);
+  if(settings.shake&&navigator.vibrate) navigator.vibrate([45,35,65]);
+  return shark;
+}
+function updateSharks(dt){
+  if(!Array.isArray(G.sharks)) G.sharks=[];
+  for(const sh of G.sharks){
+    sh.age+=dt;
+    const t=sh.target;
+    if(t&&!t.passed&&Number.isFinite(t.z)){
+      sh.x+=clamp(t.x-sh.x,-1,1)*Math.min(1,dt*3.2); // 往目標車道游
+      sh.z+=dt*0.85; // 比賽道快，追得上前車
+      if(!sh.hit&&sh.z>=t.z-0.03&&Math.abs(sh.x-t.x)<0.42){
+        sh.hit=true; G.sharkHits=(G.sharkHits||0)+1;
+        t.spinT=Math.max(t.spinT||0,1.6); t.spinTotal=Math.max(t.spinTotal||0,1.6);
+        t.speed=Math.min(Number(t.speed)||60,45);
+        const pts=award(90);
+        toast("🦈 鯊魚咬到對手了！他打滑變慢，快超車！+"+pts,1900);
+        beep(880,.16,"square",.12,440);
+        recordBestMoment("🦈","鯊魚追擊命中！","鯊魚游過去咬到前面的對手，他打滑變慢了！",590);
+      }
+    }else{
+      sh.z+=dt*0.85;
+    }
+  }
+  G.sharks=G.sharks.filter(sh=>!sh.hit&&sh.age<3.2&&sh.z<1.18);
+  return G.sharks;
+}
+/* 第234輪：開始畫面成就牆預覽——和結算同一份成就，開跑前先看進度與下一個 */
+function startAchievementPreviewData(list){
+  const data=achievementWallData(list);
+  const next=data.rows.find(r=>!r.on)||null;
+  return {...data,next:next?next.name:null,
+    pct:data.total?Math.round(data.on/data.total*100):0};
+}
+function renderStartAchievementWall(){
+  const data=startAchievementPreviewData();
+  const grid=document.getElementById("startAchievementGrid"); if(!grid) return data;
+  grid.innerHTML=data.rows.map(r=>
+    '<div class="saw-cell'+(r.on?" on":"")+'" title="'+r.name+(r.on?"（已解鎖）":"（未解鎖）")+'">'+
+    '<span class="saw-icon" aria-hidden="true">'+(r.on?r.icon:"🔒")+'</span><b>'+r.name+'</b></div>').join("");
+  document.getElementById("startAchievementTitle").textContent=
+    data.on>=data.total?"🏆 成就牆全滿！全部解鎖了！"
+    :("成就牆 "+data.on+" / "+data.total+" 個解鎖！");
+  document.getElementById("startAchievementNote").textContent=
+    data.on>=data.total?"太厲害了，你是全成就傳奇！"
+    :("下一個挑戰：「"+data.next+"」，金色圖示會越來越多！");
+  document.getElementById("startAchievementFill").style.width=data.pct+"%";
+  return data;
+}
 /* 第228輪：開始畫面連勝火焰徽章——和結算同一份連勝存檔，開跑前先看到火焰 */
 function startStreakBadgeInfo(data){
   const d=data&&typeof data==="object"?data:winStreakData();
@@ -10962,6 +11181,10 @@ function useKartItem(){
     if(settings.shake && navigator.vibrate) navigator.vibrate([40,30,60]);
   }else if(id==="rewind"){ // 第227輪：時光倒流救撞車
     useRewind();
+  }else if(id==="wand"){ // 第230輪：魔法杖變對手青蛙
+    useWand();
+  }else if(id==="shark"){ // 第233輪：鯊魚追前車
+    useShark();
   }else if(id==="ice"){ // 第183輪：前方路面結冰，對手打滑變慢（自己不受影響）
     G.iceT=6; G.iceHits=0; G.icePatches=[];
     for(let i=0;i<6;i++) G.icePatches.push({x:LANES[i%3]+rand(-0.14,0.14),z:0.22+i*0.14});
@@ -11142,6 +11365,9 @@ function updateKartItems(dt){
   updateRobots(dt); // 第224輪機器人幫手
   updateDinoSegment(dt); // 第226輪恐龍賽道段
   recordRewindSnapshot(dt); // 第227輪時光倒流快照
+  updateCastleSegment(dt); // 第229輪城堡賽道段
+  updateSeaSegment(dt); // 第232輪海底賽道段
+  updateSharks(dt); // 第233輪鯊魚道具
   G.blueShellFxT=Math.max(0,(G.blueShellFxT||0)-dt); // 第178輪
   G.goldenT=Math.max(0,(G.goldenT||0)-dt); G.goldenCd=Math.max(0,(G.goldenCd||0)-dt); // 第181輪
   G.iceT=Math.max(0,(G.iceT||0)-dt); // 第183輪
@@ -12476,6 +12702,8 @@ function update(dt){
     if(G.lightningT>0){ c.lightningT=G.lightningT; // 第175輪：變小期間速度被壓住，含新出現的車
       c.speed=Math.min(c.speed,c.rival?66:58); }
     if(G.iceT>0){ c.iceT=G.iceT; c.speed=Math.min(c.speed,c.rival?80:72); } // 第183輪：冰面壓速（含新出現的車）
+    if(c.frogT>0){ c.frogT=Math.max(0,c.frogT-dt); c.speed=Math.min(c.speed,55); // 第230輪：青蛙慢慢跳
+      c.x=clamp(c.x+Math.sin(G.t*6+c.z*24)*dt*0.22,-1.12,1.12); }
     c.z -= rel(c)*dt/95;
     if(c.rival && c.z>1.45){ c.z=-9; G.rivalT=2.2; }   // 對手跑太遠，稍後重新出現（同一名次）
     if(!c.passed && c.z<0.055 && !(c.rival && Math.abs(c.x-G.playerX)<0.34)){
@@ -14214,6 +14442,110 @@ function draw(){
       ctx.restore();
     }
   }
+
+  /* 第229輪：城堡賽道段——石頭路＋高塔旗子＋入口招牌，遠遠看得懂 */
+  if(G.castleSeg && !G.castleSeg.done){
+    const seg=G.castleSeg, z0=clamp(seg.z,0,1), z1=clamp(seg.z+seg.len,0,1);
+    if(z1>z0){
+      ctx.save(); ctx.globalAlpha=0.98;
+      const a=project(-1,z0), b=project(1,z0), c=project(1,z1), d=project(-1,z1);
+      const cg=ctx.createLinearGradient(0,c.y,0,a.y);
+      cg.addColorStop(0,"#cfd6e4"); cg.addColorStop(1,"#8d99b5");
+      ctx.fillStyle=cg; quad(a.x,a.y,b.x,b.y,c.x,c.y,d.x,d.y);
+      // 石頭格子（確定性，效能輕）
+      const rows=lowQ?4:7;
+      ctx.strokeStyle="rgba(70,84,112,.5)"; ctx.lineWidth=2;
+      for(let i=1;i<rows;i++){
+        const zz=z0+(z1-z0)*(i/rows), l=project(-1,zz), r=project(1,zz);
+        ctx.beginPath(); ctx.moveTo(l.x,l.y); ctx.lineTo(r.x,r.y); ctx.stroke();
+      }
+      for(const ex of [-1,1]){
+        const p0=project(ex,z0), p1=project(ex,z1);
+        ctx.strokeStyle="#5b6b8c"; ctx.lineWidth=Math.max(2,7*p0.s);
+        ctx.beginPath(); ctx.moveTo(p0.x,p0.y); ctx.lineTo(p1.x,p1.y); ctx.stroke();
+      }
+      // 兩邊高塔＋旗子
+      const towers=lowQ?3:5;
+      ctx.textAlign="center"; ctx.textBaseline="bottom";
+      for(let i=0;i<towers;i++){
+        const zz=z0+(z1-z0)*((i*0.27+0.08)%1), side=i%2?1:-1;
+        const pt=project(side*1.30,zz);
+        ctx.font=Math.max(22,160*pt.s)+"px sans-serif";
+        ctx.fillText("🏰",pt.x,pt.y);
+        const flag=project(-side*1.24,clamp(zz+0.05,0,1));
+        ctx.font=Math.max(16,92*flag.s)+"px sans-serif";
+        ctx.fillText(i%2?"🚩":"🏳️",flag.x,flag.y);
+      }
+      if(!seg.entered && seg.z>0.03 && seg.z<0.92){
+        const pt=project(0,clamp(seg.z+0.02,0,1)), sc=pt.s;
+        const label="🏰 城堡賽道 · 石頭路加速";
+        ctx.font="1000 "+Math.max(17,56*sc)+"px sans-serif";
+        const tw=ctx.measureText(label).width+Math.max(24,52*sc), th=Math.max(36,84*sc);
+        const sy=pt.y-H*0.20*sc-th;
+        ctx.fillStyle="rgba(255,255,255,.97)"; roundRect(pt.x-tw/2,sy,tw,th,th/2); ctx.fill();
+        ctx.strokeStyle="#5b6b8c"; ctx.lineWidth=Math.max(3,8*sc); ctx.stroke();
+        ctx.fillStyle="#33456b"; ctx.textAlign="center"; ctx.textBaseline="middle";
+        ctx.fillText(label,pt.x,sy+th/2+1);
+      }
+      ctx.restore();
+    }
+  }
+
+  /* 第232輪：海底賽道段——藍色海水路＋往上冒的泡泡＋魚海草珊瑚＋入口招牌 */
+  if(G.seaSeg && !G.seaSeg.done){
+    const seg=G.seaSeg, z0=clamp(seg.z,0,1), z1=clamp(seg.z+seg.len,0,1);
+    if(z1>z0){
+      ctx.save(); ctx.globalAlpha=0.97;
+      const a=project(-1,z0), b=project(1,z0), c=project(1,z1), d=project(-1,z1);
+      const sg=ctx.createLinearGradient(0,c.y,0,a.y);
+      sg.addColorStop(0,"#7fe3ff"); sg.addColorStop(1,"#1597d6");
+      ctx.fillStyle=sg; quad(a.x,a.y,b.x,b.y,c.x,c.y,d.x,d.y);
+      for(const ex of [-1,1]){
+        const p0=project(ex,z0), p1=project(ex,z1);
+        ctx.strokeStyle="#0b6fa8"; ctx.lineWidth=Math.max(2,7*p0.s);
+        ctx.beginPath(); ctx.moveTo(p0.x,p0.y); ctx.lineTo(p1.x,p1.y); ctx.stroke();
+      }
+      // 泡泡往上冒（確定性位置＋時間上升，lowQ 減量）
+      const bubbles=lowQ?10:22;
+      for(let i=0;i<bubbles;i++){
+        const zz=z0+(z1-z0)*(((i*0.173)%1));
+        const side=(i%3-1)*0.72+Math.sin(i*2.3)*0.12;
+        const pt=project(side,zz);
+        const rise=((G.t*0.55+i*0.37)%1);
+        const r=Math.max(2.5,(10+(i%4)*6)*pt.s);
+        const by=pt.y-rise*Math.max(26,190*pt.s);
+        ctx.fillStyle="rgba(255,255,255,.38)";
+        ctx.strokeStyle="rgba(255,255,255,.95)"; ctx.lineWidth=Math.max(1.2,3*pt.s);
+        ctx.beginPath(); ctx.arc(pt.x+Math.sin(G.t*2+i)*r*0.5,by,r,0,Math.PI*2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle="rgba(255,255,255,.9)";
+        ctx.beginPath(); ctx.arc(pt.x-r*0.32,by-r*0.32,r*0.22,0,Math.PI*2); ctx.fill();
+      }
+      // 兩邊魚、海草、珊瑚
+      const deco=lowQ?3:5;
+      ctx.textAlign="center"; ctx.textBaseline="bottom";
+      for(let i=0;i<deco;i++){
+        const zz=z0+(z1-z0)*((i*0.27+0.08)%1), side=i%2?1:-1;
+        const pt=project(side*1.28,zz);
+        ctx.font=Math.max(20,140*pt.s)+"px sans-serif";
+        ctx.fillText(i%3===0?"🐠":i%3===1?"🌿":"🪸",pt.x,pt.y);
+        const fish=project(-side*1.22,clamp(zz+0.05,0,1));
+        ctx.font=Math.max(16,92*fish.s)+"px sans-serif";
+        ctx.fillText(i%2?"🐡":"🐙",fish.x,fish.y);
+      }
+      if(!seg.entered && seg.z>0.03 && seg.z<0.92){
+        const pt=project(0,clamp(seg.z+0.02,0,1)), sc=pt.s;
+        const label="🫧 海底賽道 · 泡泡加速";
+        ctx.font="1000 "+Math.max(17,56*sc)+"px sans-serif";
+        const tw=ctx.measureText(label).width+Math.max(24,52*sc), th=Math.max(36,84*sc);
+        const sy=pt.y-H*0.20*sc-th;
+        ctx.fillStyle="rgba(255,255,255,.97)"; roundRect(pt.x-tw/2,sy,tw,th,th/2); ctx.fill();
+        ctx.strokeStyle="#0b6fa8"; ctx.lineWidth=Math.max(3,8*sc); ctx.stroke();
+        ctx.fillStyle="#075a86"; ctx.textAlign="center"; ctx.textBaseline="middle";
+        ctx.fillText(label,pt.x,sy+th/2+1);
+      }
+      ctx.restore();
+    }
+  }
   /* 第164輪：外側緩衝區文字牌（只在太快進彎時） */
   {
     const cw=curveEntryWarning();
@@ -15162,6 +15494,29 @@ function draw(){
     }
     ctx.restore();
   }
+
+  /* 第233輪：鯊魚追擊——大鯊魚游向目標＋水花泡泡＋標籤，看得懂在追誰 */
+  for(const sh of G.sharks||[]){
+    const p=project(sh.x,clamp(sh.z,0,1)), s2=Math.max(36,320*p.s);
+    const swim=Math.sin(G.t*8+sh.id)*s2*0.05;
+    ctx.save(); ctx.translate(p.x,p.y-s2*0.28+swim);
+    ctx.fillStyle="rgba(127,227,255,.55)";
+    ctx.beginPath(); ctx.ellipse(0,s2*0.30,s2*0.62,s2*0.20,0,0,Math.PI*2); ctx.fill();
+    ctx.font=s2+"px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText("🦈",0,0);
+    ctx.font=Math.max(16,s2*0.34)+"px sans-serif";
+    ctx.fillText("🫧",-s2*0.55,-s2*0.28);
+    ctx.fillText("🫧",s2*0.52,-s2*0.42);
+    if(p.s>0.08){
+      const label="🦈 鯊魚追擊！", fs=Math.max(14,Math.min(28,s2*0.20));
+      ctx.font="1000 "+fs+"px sans-serif";
+      const lw=ctx.measureText(label).width+22,lh=fs*1.45;
+      ctx.fillStyle="rgba(255,255,255,.97)"; roundRect(-lw/2,-s2*0.95-lh/2,lw,lh,lh/2); ctx.fill();
+      ctx.strokeStyle="#0b6fa8"; ctx.lineWidth=3; ctx.stroke();
+      ctx.fillStyle="#075a86"; ctx.fillText(label,0,-s2*0.95+1);
+    }
+    ctx.restore();
+  }
   /* 第183輪：冰面——淺藍大橢圓＋雪花，遠遠看得出路面結冰 */
   for(const pt of G.icePatches||[]){
     const p=project(pt.x,clamp(pt.z,0,1)), s=Math.max(10,150*p.s);
@@ -15435,6 +15790,14 @@ function draw(){
       ctx.font=clamp(w*0.42,16,44)+"px sans-serif";
       ctx.fillText("⚡",p.x,p.y-w*0.78); ctx.restore();
     }
+    if(c.frogT>0 && w>18){ // 第230輪：變青蛙大圖示＋跳動，一看就知道他變慢了
+      const hop=Math.abs(Math.sin(G.t*7+c.z*20))*w*0.16;
+      ctx.save(); ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.font=clamp(w*0.62,22,84)+"px sans-serif";
+      ctx.fillText("🐸",p.x,p.y-w*0.72-hop);
+      if(w>64){ ctx.font="1000 "+clamp(w*0.13,15,26)+"px sans-serif";
+        ctx.fillStyle="#1d7a2e"; ctx.fillText("呱呱！變青蛙了",p.x,p.y-w*1.18-hop); }
+      ctx.restore(); }
     if(G.iceT>0 && !(c.spinT>0) && w>26){ // 第183輪：對手頭上雪花，看得出他在冰上打滑
       ctx.save(); ctx.font=Math.max(16,w*0.34)+"px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
       ctx.fillText("❄️",p.x+w*0.42,p.y-w*0.66); ctx.restore(); }
@@ -16665,6 +17028,29 @@ function sanitizeRaceState(){
   G.rewindRecT=num(G.rewindRecT,0,0,2); G.rewindFxT=num(G.rewindFxT,0,0,3);
   G.rewindUses=clamp(Math.floor(Number(G.rewindUses)||0),0,9999);
   G.rewindSaves=clamp(Math.floor(Number(G.rewindSaves)||0),0,9999); // 第227輪
+  if(G.castleSeg&&typeof G.castleSeg==="object"&&Number.isFinite(G.castleSeg.z))
+    G.castleSeg={z:clamp(G.castleSeg.z,-0.2,1.2),len:num(G.castleSeg.len,0.58,0.1,1.2),
+      entered:!!G.castleSeg.entered,done:!!G.castleSeg.done,flagT:num(G.castleSeg.flagT,0,0,2)};
+  else G.castleSeg=null;
+  G.castleSegT=num(G.castleSegT,56,0,90);
+  G.castleSegCount=clamp(Math.floor(Number(G.castleSegCount)||0),0,9999);
+  G.castleFlags=clamp(Math.floor(Number(G.castleFlags)||0),0,99999);
+  G.wandUses=clamp(Math.floor(Number(G.wandUses)||0),0,9999);
+  G.wandFrogs=clamp(Math.floor(Number(G.wandFrogs)||0),0,99999); // 第229／230輪
+  if(G.seaSeg&&typeof G.seaSeg==="object"&&Number.isFinite(G.seaSeg.z))
+    G.seaSeg={z:clamp(G.seaSeg.z,-0.2,1.2),len:num(G.seaSeg.len,0.58,0.1,1.2),
+      entered:!!G.seaSeg.entered,done:!!G.seaSeg.done,bubbleT:num(G.seaSeg.bubbleT,0,0,2)};
+  else G.seaSeg=null;
+  G.seaSegT=num(G.seaSegT,62,0,90);
+  G.seaSegCount=clamp(Math.floor(Number(G.seaSegCount)||0),0,9999);
+  G.seaBubbles=clamp(Math.floor(Number(G.seaBubbles)||0),0,99999);
+  if(!Array.isArray(G.sharks)) G.sharks=[];
+  G.sharks=G.sharks.filter(sh=>sh&&Number.isFinite(sh.x)&&Number.isFinite(sh.z)).slice(0,3)
+    .map(sh=>({id:clamp(Math.floor(Number(sh.id)||0),0,99999),x:clamp(sh.x,-1.12,1.12),
+      z:clamp(sh.z,-0.1,1.3),age:num(sh.age,0,0,6),target:null,hit:!!sh.hit}));
+  G.sharkSeq=clamp(Math.floor(Number(G.sharkSeq)||0),0,99999);
+  G.sharkUses=clamp(Math.floor(Number(G.sharkUses)||0),0,9999);
+  G.sharkHits=clamp(Math.floor(Number(G.sharkHits)||0),0,99999); // 第232／233輪
   G.trophyAwarded=!!G.trophyAwarded;
   if(!["gold","silver","bronze"].includes(G.trophyNew)) G.trophyNew=null;
   G.balloonT=num(G.balloonT,0,0,8); G.balloonFlights=clamp(Math.floor(Number(G.balloonFlights)||0),0,9999);
@@ -16754,7 +17140,7 @@ function frame(now){
     G.invincible=0; G.shake=0; G.boosting=false; G.slipActive=false; G.slipStrength=0; G.drsOpen=false; G.drsCharge=0; G.gearShiftT=0; // 第74／76／82輪
     if(frameErrorCount>=2){ // 連續出錯就清掉最可能壞掉的暫時物件，保留比賽進度繼續開
       G.traffic=[]; G.roadworks=[]; G.smoke=[]; G.skids=[]; G.replayBuf=[]; G.landmarks=[]; G.markets=[];
-      G.shortcutGates=[]; G.kartBoxes=[]; G.bananas=[]; G.bouncePads=[]; G.balloonT=0; G.gliderT=0; G.waterSeg=null; G.snowSeg=null; G.lavaSeg=null; G.tornadoes=[]; G.cannonballs=[]; G.pirateShipT=0; G.moonSeg=null; G.moonJumpT=0; G.ufos=[]; G.candySeg=null; G.robots=[]; G.bounceT=0; G.shells=[]; G.bombs=[]; G.bombFx=[]; G.icePatches=[]; G.enemyShell=null; G.greenGuard=0; G.redGuard=0; G.rivalItemPopT=0; G.rivalItemPopId=null; G.doubleBoxPending=0; G.kartItemCardId=null; G.kartItemCardT=0;
+      G.shortcutGates=[]; G.kartBoxes=[]; G.bananas=[]; G.bouncePads=[]; G.balloonT=0; G.gliderT=0; G.waterSeg=null; G.snowSeg=null; G.lavaSeg=null; G.tornadoes=[]; G.cannonballs=[]; G.pirateShipT=0; G.moonSeg=null; G.moonJumpT=0; G.ufos=[]; G.candySeg=null; G.robots=[]; G.seaSeg=null; G.sharks=[]; G.bounceT=0; G.shells=[]; G.bombs=[]; G.bombFx=[]; G.icePatches=[]; G.enemyShell=null; G.greenGuard=0; G.redGuard=0; G.rivalItemPopT=0; G.rivalItemPopId=null; G.doubleBoxPending=0; G.kartItemCardId=null; G.kartItemCardT=0;
       G.rankPopT=0; G.finalLapPopT=0;
       G.tunnel=null; G.tunnelDark=0; ghost=null;
     }
@@ -16765,6 +17151,7 @@ function frame(now){
 try{ renderStartTrophyPreview(); }catch(e){} // 第216輪
 try{ renderBestScoreBadge(); }catch(e){} // 第222輪：開始畫面最高分大徽章：開始畫面獎盃櫃預覽（存檔常數已就緒）
 try{ renderStartStreakBadge(); }catch(e){} // 第228輪：開始畫面連勝火焰徽章
+try{ renderStartAchievementWall(); }catch(e){} // 第234輪：開始畫面成就牆預覽
 requestAnimationFrame(frame);
 </script>
 </body>
