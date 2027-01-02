@@ -292,8 +292,11 @@ const TAU=Math.PI*2;
 let W=0,H=0,DPR=1,skyGrad=null,seaGrad=null,wingGrad=null,bodyGrad=null,canopyGrad=null,sunGrad=null,reflectGrad=null,vignetteGrad=null,flareGrad=null,flameGrad=null,flameCoreGrad=null,missileFlameGrad=null,hurtGrad=null,flashGrad=null;
 let quality=1; /* 自動畫質：幀率低時減少雲瓣/粒子/速度線，守住流暢（封面感升級） */
 function resize(){
-  DPR=Math.min(window.devicePixelRatio||1,2);
-  W=window.innerWidth; H=window.innerHeight;
+  const nw=window.innerWidth,nh=window.innerHeight,ndpr=Math.min(window.devicePixelRatio||1,2);
+  /* 尺寸根本沒變的 resize（手機捲動、瀏覽器工具列伸縮常亂送）不要重建
+     canvas 與十幾組漸層，畫面會閃一下、還白吃效能 */
+  if(nw===W&&nh===H&&ndpr===DPR&&skyGrad) return;
+  DPR=ndpr; W=nw; H=nh;
   canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
   ctx.setTransform(DPR,0,0,DPR,0,0);
   /* 天空/海面漸層只跟畫面高度有關，resize 時建一次就好，不要每幀重建 */
@@ -416,8 +419,10 @@ const sShoot=()=>{tone(rand(880,1040),.07,'square',.05,240);};
 const sBoom =()=>{noise(.55,.32,700);tone(120,.5,'sine',.25,38);};
 const sHit  =()=>{noise(.22,.25,1400);tone(220,.2,'sawtooth',.14,70);};
 const sMissile=()=>{noise(.7,.16,2400);tone(420,.6,'sawtooth',.06,1250);};
-const sLock =()=>{tone(1560,.09,'square',.07);setTimeout(()=>tone(1560,.09,'square',.07),110);};
-const sPickup=()=>{tone(660,.12,'sine',.14);setTimeout(()=>tone(990,.16,'sine',.14),100);};
+/* 延遲的第二聲要確認還在戰鬥中才響：剛鎖定/吃補給就按暫停或墜落，
+   第二聲在暫停/結束畫面突然響出來會嚇一跳、也跟畫面對不上 */
+const sLock =()=>{tone(1560,.09,'square',.07);setTimeout(()=>{if(state==='playing')tone(1560,.09,'square',.07);},110);};
+const sPickup=()=>{tone(660,.12,'sine',.14);setTimeout(()=>{if(state==='playing')tone(990,.16,'sine',.14);},100);};
 function setMuted(m){
   muted=m; store.set('aircombat-muted',m?'1':'0');
   els.mutebtn.textContent=m?'✕':'♪';
@@ -470,11 +475,13 @@ function unproject(sx,sy,z){
 }
 
 let toastPri=0; /* 目前提示的優先級：重要警告顯示期間不要被一般提示蓋掉 */
+let pendingToast=null; /* 被警告擋下的一般提示先排隊，警告播完再顯示，不要直接消失 */
 function toast(msg,pri){
   pri=pri||1;
   /* 低 HP 警告（pri=2）才跳出來，下一秒波次提示就把它蓋掉的話，
-     玩家根本沒看到機體嚴重受損；重要警告播完之前一般提示先讓路 */
-  if(toastTimer>0&&pri<toastPri) return;
+     玩家根本沒看到機體嚴重受損；重要警告播完之前一般提示先讓路，
+     但讓路不等於丟掉——波次清除的獎勵/回血資訊玩家還是要看到 */
+  if(toastTimer>0&&pri<toastPri){ pendingToast={msg,pri}; return; }
   els.toast.textContent=msg; els.toast.classList.add('show');
   toastTimer=1.8; toastPri=pri;
 }
@@ -504,7 +511,7 @@ function resetGame(){
     fireCd:0,missileCd:0,missiles:MAXMISSILE,regen:0,dead:0,denyCd:0});
   enemies=[];bullets=[];ebullets=[];missiles=[];parts=[];pickups=[];floaters=[];
   cannonSide=1; missileSide=1; lockedEnemy=null;
-  toastTimer=0; toastPri=0; /* 上一局的警告不要擋住新局的第 1 波提示 */
+  toastTimer=0; toastPri=0; pendingToast=null; /* 上一局的警告/排隊提示不要擋住新局的第 1 波提示 */
   startWave(1);
   updateHUD();
 }
@@ -710,6 +717,15 @@ function clearInputs(){
 }
 /* 失焦（點到其他視窗/Alt+Tab）也要自動暫停，不然回來時戰機已被打爆 */
 window.addEventListener('blur',()=>{ clearInputs(); if(state==='playing') pauseGame(); });
+/* 真的換尺寸（轉向/拉視窗）後，舊的觸控拖曳點與滑鼠位置是舊畫面的座標，
+   戰機與準星會跳去奇怪的位置；清掉等下一次輸入，同尺寸的假 resize 不清 */
+let lastRW=window.innerWidth,lastRH=window.innerHeight;
+window.addEventListener('resize',()=>{
+  if(window.innerWidth===lastRW&&window.innerHeight===lastRH) return;
+  lastRW=window.innerWidth; lastRH=window.innerHeight;
+  touchMove=null; canvasTouches.clear();
+  mouse.active=false; mouse.lastMove=-9;
+});
 
 /* ---------- 戰鬥 ---------- */
 function aimPoint(){
@@ -793,7 +809,7 @@ function fireMissile(){
   missiles.push({x:player.x+missileSide*0.2,y:player.y-0.08,z:8,
     vx:0,vy:-0.4,vz:260,target,life:6,trail:0});
   missileSide*=-1;
-  sLock(); setTimeout(sMissile,90);
+  sLock(); setTimeout(()=>{if(state==='playing')sMissile();},90); /* 同第 117 輪：暫停中不要響飛彈聲 */
   updateHUD();
 }
 function damagePlayer(dmg){
@@ -805,7 +821,7 @@ function damagePlayer(dmg){
   if(prevHp>30&&player.hp<=30&&player.hp>0){
     toast('⚠ 機體嚴重受損！',2);
     tone(220,.16,'square',.10,165);
-    setTimeout(()=>tone(220,.16,'square',.10,165),180);
+    setTimeout(()=>{if(state==='playing')tone(220,.16,'square',.10,165);},180); /* 同第 117 輪 */
   }
   if(player.hp<=0){
     player.hp=0; player.dead=1.6;
@@ -831,7 +847,14 @@ function killEnemy(e){
 /* ---------- 更新 ---------- */
 function update(dt){
   time+=dt;
-  if(toastTimer>0){ toastTimer-=dt; if(toastTimer<=0){ els.toast.classList.remove('show'); toastPri=0; } }
+  if(toastTimer>0){ toastTimer-=dt;
+    if(toastTimer<=0){ toastPri=0;
+      /* 警告播完了，把排隊的一般提示接著顯示（只在戰鬥中，結束畫面不跳舊提示） */
+      if(pendingToast&&state==='playing'){
+        els.toast.textContent=pendingToast.msg; els.toast.classList.add('show');
+        toastTimer=1.8; toastPri=pendingToast.pri; pendingToast=null;
+      }else{ els.toast.classList.remove('show'); pendingToast=null; }
+    } }
   shake=Math.max(0,shake-dt*26);
   hurtFlash=Math.max(0,hurtFlash-dt*2.2);
   hitMark=Math.max(0,hitMark-dt*5);
@@ -969,11 +992,14 @@ function update(dt){
         vx:(player.x-(e.x+0.07))/t+rand(-0.16,0.16),vy:(player.y-e.y)/t+rand(-0.12,0.12),vz:-460});
     }
     if(e.z<14){ /* 擦身而過：可能撞上（無敵中不算撞機，敵機直接突破，不要免費清掉一架） */
-      if(Math.hypot(e.x-player.x,e.y-player.y)<0.30&&!player.dead&&player.invuln<=0){
+      const hitDist=Math.hypot(e.x-player.x,e.y-player.y);
+      if(hitDist<0.30&&!player.dead&&player.invuln<=0){
         damagePlayer(16); killEnemySilent(e);
       }else{ /* 突破防線：不扣血，但連擊中斷並跳提示，讓玩家知道漏了一架 */
         e.dead=true;
-        if(!player.dead){
+        /* 無敵中本來會撞上的那架穿身而過，不算漏掉：剛受擊的 0.55 秒躲不掉，
+           還斷連擊加跳「敵機突破」等於罰兩次 */
+        if(!player.dead&&!(player.invuln>0&&hitDist<0.30)){
           combo=0; comboTimer=0;
           floater(clamp(e.x,-1,1),e.y,60,'敵機突破！','#d08a7a');
           tone(330,.18,'square',.07,196);
@@ -1636,8 +1662,9 @@ function drawWorld(){
       ctx.fillRect(cx-24,cy+12,48*clamp(comboTimer/3,0,1),4);
     }
   }
-  /* 受擊紅色暈影 */
-  if(hurtFlash>0){
+  /* 受擊紅色暈影（暫停時 update 不跑、hurtFlash 不會衰減，
+     照畫的話紅邊會凍結在暫停卡片後面；繼續戰鬥後再淡出） */
+  if(hurtFlash>0&&state!=='paused'){
     ctx.save(); ctx.globalAlpha=hurtFlash; /* 漸層 resize 快取，濃度用 alpha 調 */
     ctx.fillStyle=hurtGrad; ctx.fillRect(0,0,W,H);
     ctx.restore();
