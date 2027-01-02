@@ -1898,7 +1898,87 @@ const KEY_CODES={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyP:'p',KeyM:'m',
   RecordingToggle:'recordingtoggle',
   StreamModeToggle:'streammodetoggle',
   ScreenShareToggle:'screensharetoggle',
-  AirPlayToggle:'airplaytoggle'};
+  AirPlayToggle:'airplaytoggle',
+  /* Miracast/Chromecast/螢幕投放/視訊通話/會議專用鍵
+     （第 706–710 輪）：MiracastToggle/ChromecastToggle/
+     ScreenCastToggle/VideoCallToggle/MeetingToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換投放/視訊/會議改變畫面，焦點被搶走，
+     敵機照樣開火，同 AirPlayToggle。
+     對到 miracasttoggle/chromecasttoggle/
+     screencasttoggle/videocalltoggle/meetingtoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  MiracastToggle:'miracasttoggle',
+  ChromecastToggle:'chromecasttoggle',
+  ScreenCastToggle:'screencasttoggle',
+  VideoCallToggle:'videocalltoggle',
+  MeetingToggle:'meetingtoggle',
+  /* 網路研討會/會議室/協作/白板/標註專用鍵
+     （第 711–715 輪）：WebinarToggle/ConferenceToggle/
+     CollaborationToggle/WhiteboardToggle/AnnotationToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換研討會/會議室/協作/白板/標註改變畫面，
+     焦點被搶走，敵機照樣開火，同 MeetingToggle。
+     對到 webinartoggle/conferencetoggle/
+     collaborationtoggle/whiteboardtoggle/annotationtoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  WebinarToggle:'webinartoggle',
+  ConferenceToggle:'conferencetoggle',
+  CollaborationToggle:'collaborationtoggle',
+  WhiteboardToggle:'whiteboardtoggle',
+  AnnotationToggle:'annotationtoggle',
+  /* 雷射筆/聚光燈/計時器/投票/聊天專用鍵
+     （第 716–720 輪）：LaserPointerToggle/SpotlightToggle/
+     TimerToggle/PollToggle/ChatToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換雷射筆/聚光燈/計時器/投票/聊天改變畫面，
+     焦點被搶走，敵機照樣開火，同 AnnotationToggle。
+     對到 laserpointertoggle/spotlighttoggle/
+     timertoggle/polltoggle/chattoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  LaserPointerToggle:'laserpointertoggle',
+  SpotlightToggle:'spotlighttoggle',
+  TimerToggle:'timertoggle',
+  PollToggle:'polltoggle',
+  ChatToggle:'chattoggle',
+  /* 問答/舉手/反應/分組討論/等候室專用鍵
+     （第 721–725 輪）：QaToggle/HandRaiseToggle/
+     ReactionToggle/BreakoutRoomToggle/WaitingRoomToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換問答/舉手/反應/分組討論/等候室改變畫面，
+     焦點被搶走，敵機照樣開火，同 ChatToggle。
+     對到 qatoggle/handraisetoggle/
+     reactiontoggle/breakoutroomtoggle/waitingroomtoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  QaToggle:'qatoggle',
+  HandRaiseToggle:'handraisetoggle',
+  ReactionToggle:'reactiontoggle',
+  BreakoutRoomToggle:'breakoutroomtoggle',
+  WaitingRoomToggle:'waitingroomtoggle',
+  /* 參與者/名單/議程/筆記/逐字稿專用鍵
+     （第 726–730 輪）：ParticipantToggle/RosterToggle/
+     AgendaToggle/NotesToggle/TranscriptToggle
+     實體鍵遊玩中誤按會跳系統面板蓋住戰場、
+     甚至切換參與者/名單/議程/筆記/逐字稿改變畫面，
+     焦點被搶走，敵機照樣開火，同 WaitingRoomToggle。
+     對到 participanttoggle/rostertoggle/
+     agendatoggle/notestoggle/transcripttoggle，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、
+     轉小寫一樣對得上） */
+  ParticipantToggle:'participanttoggle',
+  RosterToggle:'rostertoggle',
+  AgendaToggle:'agendatoggle',
+  NotesToggle:'notestoggle',
+  TranscriptToggle:'transcripttoggle'};
 const keyName=e=>KEY_CODES[e.code]||(e.key||'').toLowerCase();
 window.addEventListener('keydown',e=>{
   /* 輸入法組字中（注音/拼音選字）的按鍵是給輸入法的：按空白選字不要開火/開新局、
@@ -2445,6 +2525,56 @@ window.addEventListener('keydown',e=>{
     else if(state==='playing'&&(k==='presentationmodetoggle'||
       k==='recordingtoggle'||k==='streammodetoggle'||
       k==='screensharetoggle'||k==='airplaytoggle'))
+      e.preventDefault();
+    /* MiracastToggle/ChromecastToggle/ScreenCastToggle/
+       VideoCallToggle/MeetingToggle 專用鍵
+       （第 706–710 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換 Miracast/Chromecast/螢幕投放/
+       視訊通話/會議改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='miracasttoggle'||
+      k==='chromecasttoggle'||k==='screencasttoggle'||
+      k==='videocalltoggle'||k==='meetingtoggle'))
+      e.preventDefault();
+    /* WebinarToggle/ConferenceToggle/CollaborationToggle/
+       WhiteboardToggle/AnnotationToggle 專用鍵
+       （第 711–715 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換網路研討會/會議室/協作/白板/
+       標註改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='webinartoggle'||
+      k==='conferencetoggle'||k==='collaborationtoggle'||
+      k==='whiteboardtoggle'||k==='annotationtoggle'))
+      e.preventDefault();
+    /* LaserPointerToggle/SpotlightToggle/TimerToggle/
+       PollToggle/ChatToggle 專用鍵
+       （第 716–720 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換雷射筆/聚光燈/計時器/投票/
+       聊天改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='laserpointertoggle'||
+      k==='spotlighttoggle'||k==='timertoggle'||
+      k==='polltoggle'||k==='chattoggle'))
+      e.preventDefault();
+    /* QaToggle/HandRaiseToggle/ReactionToggle/
+       BreakoutRoomToggle/WaitingRoomToggle 專用鍵
+       （第 721–725 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換問答/舉手/反應/分組討論/
+       等候室改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='qatoggle'||
+      k==='handraisetoggle'||k==='reactiontoggle'||
+      k==='breakoutroomtoggle'||k==='waitingroomtoggle'))
+      e.preventDefault();
+    /* ParticipantToggle/RosterToggle/AgendaToggle/
+       NotesToggle/TranscriptToggle 專用鍵
+       （第 726–730 輪）：遊玩中誤按跳系統面板
+       蓋住戰場、或切換參與者/名單/議程/筆記/
+       逐字稿改變畫面、焦點被搶走。遊玩中擋下；
+       選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='participanttoggle'||
+      k==='rostertoggle'||k==='agendatoggle'||
+      k==='notestoggle'||k==='transcripttoggle'))
       e.preventDefault();
     /* Menu 鍵（ContextMenu，就在右 Ctrl 旁邊）遊玩中誤按會跳出
        右鍵選單蓋住戰場、焦點被搶走，敵機照樣開火（canvas 的
