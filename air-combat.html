@@ -1523,7 +1523,58 @@ const KEY_CODES={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyP:'p',KeyM:'m',
      畫面照常可用（無 code 時 e.key 本來就是這些名字、轉小寫
      一樣對得上） */
   WakeUp:'wakeup',TVPower:'tvpower',MediaLast:'medialast',
-  Subtitle:'subtitle',Teletext:'teletext'};
+  Subtitle:'subtitle',Teletext:'teletext',
+  /* 電視/機上盒電源/擴大機電源/媒體應用程式/媒體主選單專用鍵
+     （第 581–585 輪）：TV/STBPower/AVRPower/MediaApps/
+     MediaTopMenu 遙控器實體鍵遊玩中誤按會切到電視畫面、
+     切換機上盒或擴大機電源讓整局不見、跳應用程式或主選單
+     面板蓋住戰場、焦點被搶走，敵機照樣開火，同
+     TVPower/Guide。對到 tv/stbpower/avrpower/mediaapps/
+     mediatopmenu，遊玩中在 preventKeyDefault 擋下；選單/
+     暫停/結束畫面照常可用（無 code 時 e.key 本來就是這些
+     名字、轉小寫一樣對得上） */
+  TV:'tv',STBPower:'stbpower',AVRPower:'avrpower',
+  MediaApps:'mediaapps',MediaTopMenu:'mediatopmenu',
+  /* 音軌切換/天線有線切換/字幕開關/錄影機/隨選視訊專用鍵
+     （第 586–590 輪）：MediaAudioTrack/TVAntennaCable/
+     ClosedCaptionToggle/DVR/OnDemand 遙控器實體鍵遊玩中誤按
+     會跳音軌或字幕面板、切換訊號來源、跳錄影或隨選視訊
+     面板蓋住戰場、焦點被搶走，敵機照樣開火，同
+     Subtitle/MediaApps。對到 mediaaudiotrack/tvantennacable/
+     closedcaptiontoggle/dvr/ondemand，遊玩中在
+     preventKeyDefault 擋下；選單/暫停/結束畫面照常可用
+     （無 code 時 e.key 本來就是這些名字、轉小寫一樣對得上） */
+  MediaAudioTrack:'mediaaudiotrack',
+  TVAntennaCable:'tvantennacable',
+  ClosedCaptionToggle:'closedcaptiontoggle',DVR:'dvr',
+  OnDemand:'ondemand',
+  /* 播放速度/錄影速度/隨機播放專用鍵（第 591–595 輪）：
+     PlaySpeedUp/PlaySpeedDown/PlaySpeedReset/RecordSpeedNext/
+     RandomToggle 遙控器實體鍵遊玩中誤按會切換到媒體程式、
+     跳播放或錄影設定面板蓋住戰場、焦點被搶走，敵機照樣
+     開火，同 MediaApps/DVR。對到 playspeedup/playspeeddown/
+     playspeedreset/recordspeednext/randomtoggle，遊玩中在
+     preventKeyDefault 擋下；選單/暫停/結束畫面照常可用
+     （無 code 時 e.key 本來就是這些名字、轉小寫一樣對得上） */
+  PlaySpeedUp:'playspeedup',PlaySpeedDown:'playspeeddown',
+  PlaySpeedReset:'playspeedreset',
+  RecordSpeedNext:'recordspeednext',
+  RandomToggle:'randomtoggle',
+  /* 重複播放/低音加強/環繞音效/麥克風開關/亮度調高專用鍵
+     （第 596–600 輪）：RepeatToggle/AudioBassBoostToggle/
+     AudioSurroundModeNext/MicrophoneToggle/BrightnessUp
+     實體鍵遊玩中誤按會切換到媒體程式、跳音效或麥克風
+     設定面板蓋住戰場、焦點被搶走，敵機照樣開火，同
+     RandomToggle。對到 repeattoggle/audiobassboosttoggle/
+     audiosurroundmodenext/microphonetoggle/brightnessup，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束畫面
+     照常可用（無 code 時 e.key 本來就是這些名字、轉小寫
+     一樣對得上） */
+  RepeatToggle:'repeattoggle',
+  AudioBassBoostToggle:'audiobassboosttoggle',
+  AudioSurroundModeNext:'audiosurroundmodenext',
+  MicrophoneToggle:'microphonetoggle',
+  BrightnessUp:'brightnessup'};
 const keyName=e=>KEY_CODES[e.code]||(e.key||'').toLowerCase();
 window.addEventListener('keydown',e=>{
   /* 輸入法組字中（注音/拼音選字）的按鍵是給輸入法的：按空白選字不要開火/開新局、
@@ -1840,6 +1891,40 @@ window.addEventListener('keydown',e=>{
        焦點被搶走。遊玩中擋下；選單/暫停/結束畫面照常可用 */
     else if(state==='playing'&&(k==='wakeup'||k==='tvpower'||
       k==='medialast'||k==='subtitle'||k==='teletext'))
+      e.preventDefault();
+    /* TV/STBPower/AVRPower/MediaApps/MediaTopMenu 專用鍵
+       （第 581–585 輪）：遊玩中誤按切到電視畫面、切換機上盒
+       或擴大機電源整局不見、跳應用程式或主選單面板蓋住
+       戰場、焦點被搶走。遊玩中擋下；選單/暫停/結束畫面
+       照常可用 */
+    else if(state==='playing'&&(k==='tv'||k==='stbpower'||
+      k==='avrpower'||k==='mediaapps'||k==='mediatopmenu'))
+      e.preventDefault();
+    /* MediaAudioTrack/TVAntennaCable/ClosedCaptionToggle/DVR/
+       OnDemand 專用鍵（第 586–590 輪）：遊玩中誤按跳音軌或
+       字幕面板、切換訊號來源、跳錄影或隨選視訊面板蓋住
+       戰場、焦點被搶走。遊玩中擋下；選單/暫停/結束畫面
+       照常可用 */
+    else if(state==='playing'&&(k==='mediaaudiotrack'||
+      k==='tvantennacable'||k==='closedcaptiontoggle'||
+      k==='dvr'||k==='ondemand'))
+      e.preventDefault();
+    /* PlaySpeedUp/PlaySpeedDown/PlaySpeedReset/RecordSpeedNext/
+       RandomToggle 專用鍵（第 591–595 輪）：遊玩中誤按切換到
+       媒體程式或跳播放/錄影設定面板蓋住戰場、焦點被搶走。
+       遊玩中擋下；選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='playspeedup'||
+      k==='playspeeddown'||k==='playspeedreset'||
+      k==='recordspeednext'||k==='randomtoggle'))
+      e.preventDefault();
+    /* RepeatToggle/AudioBassBoostToggle/AudioSurroundModeNext/
+       MicrophoneToggle/BrightnessUp 專用鍵（第 596–600 輪）：
+       遊玩中誤按切換到媒體程式或跳音效/麥克風設定面板
+       蓋住戰場、焦點被搶走。遊玩中擋下；選單/暫停/結束
+       畫面照常可用 */
+    else if(state==='playing'&&(k==='repeattoggle'||
+      k==='audiobassboosttoggle'||k==='audiosurroundmodenext'||
+      k==='microphonetoggle'||k==='brightnessup'))
       e.preventDefault();
     /* Menu 鍵（ContextMenu，就在右 Ctrl 旁邊）遊玩中誤按會跳出
        右鍵選單蓋住戰場、焦點被搶走，敵機照樣開火（canvas 的
