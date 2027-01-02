@@ -1370,7 +1370,68 @@ const KEY_CODES={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyP:'p',KeyM:'m',
      焦點被搶走，敵機照樣開火。對到 browsersearch/
      browserfavorites/launchmail，遊玩中在 preventKeyDefault
      擋下；選單/暫停/結束畫面照常可用 */
-  BrowserSearch:'browsersearch',BrowserFavorites:'browserfavorites',LaunchMail:'launchmail'};
+  BrowserSearch:'browsersearch',BrowserFavorites:'browserfavorites',LaunchMail:'launchmail',
+  /* 應用程式啟動鍵（第 516/517 輪）：部分鍵盤有 LaunchApp1/
+     LaunchApp2 實體鍵（我的電腦/計算機等），遊玩中誤按直接
+     開啟別的程式蓋住戰場、焦點被搶走，敵機照樣開火。
+     對到 launchapp1/launchapp2，遊玩中在 preventKeyDefault
+     擋下；選單/暫停/結束畫面照常可用 */
+  LaunchApp1:'launchapp1',LaunchApp2:'launchapp2',
+  /* 媒體上一首/下一首鍵（第 518/519 輪）：▶/❚❚ 與 ■ 都認了，
+     唯獨 ⏭/⏮ 原本完全沒擋，遊玩中誤按會切換到音樂程式
+     蓋住戰場、焦點被搶走。對到 mediatracknext/
+     mediatrackprevious，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用 */
+  MediaTrackNext:'mediatracknext',MediaTrackPrevious:'mediatrackprevious',
+  /* 媒體播放程式啟動鍵（第 520 輪）：LaunchMediaPlayer 實體鍵
+     遊玩中誤按直接開啟媒體播放程式蓋住戰場、焦點被搶走，
+     同 LaunchMail。對到 launchmediaplayer，遊玩中在
+     preventKeyDefault 擋下；選單/暫停/結束畫面照常可用 */
+  LaunchMediaPlayer:'launchmediaplayer',
+  /* 瀏覽器重新整理/停止專用鍵（第 521/522 輪）：部分鍵盤有
+     BrowserRefresh/BrowserStop 實體鍵，遊玩中誤按重新整理
+     整局直接不見、停止鍵也會打斷載入。對到 browserrefresh/
+     browserstop，遊玩中在 preventKeyDefault 擋下；選單/暫停/
+     結束畫面照常可用（F5 重新整理照常不擋） */
+  BrowserRefresh:'browserrefresh',BrowserStop:'browserstop',
+  /* 媒體選曲/快轉/倒帶鍵（第 523–525 輪）：MediaSelect/
+     MediaFastForward/MediaRewind 同上一首/下一首，遊玩中誤按
+     切換到音樂程式蓋住戰場、焦點被搶走。對到 mediaselect/
+     mediafastforward/mediarewind，遊玩中在 preventKeyDefault
+     擋下；選單/暫停/結束畫面照常可用 */
+  MediaSelect:'mediaselect',MediaFastForward:'mediafastforward',MediaRewind:'mediarewind',
+  /* 說明/尋找/放大/縮小/退片專用鍵（第 526–530 輪）：部分鍵盤有
+     Help/Find/ZoomIn/ZoomOut/Eject 實體鍵，遊玩中誤按跳出說明或
+     尋找面板蓋住戰場、縮放讓準星與按鈕位置全對不上、退片跳
+     對話框搶焦點，敵機照樣開火。對到 help/find/zoomin/zoomout/
+     eject，遊玩中在 preventKeyDefault 擋下；選單/暫停/結束
+     畫面照常可用（無 code 時 e.key 本來就是這些名字、轉小寫
+     一樣對得上） */
+  Help:'help',Find:'find',ZoomIn:'zoomin',ZoomOut:'zoomout',Eject:'eject',
+  /* 計算機/行事曆/聯絡人/瀏覽器/音樂播放器啟動鍵（第 531–535 輪）：
+     部分鍵盤有 LaunchCalculator/LaunchCalendar/LaunchContacts/
+     LaunchWebBrowser/LaunchMusicPlayer 實體鍵，遊玩中誤按直接
+     開啟別的程式蓋住戰場、焦點被搶走，敵機照樣開火，同
+     LaunchMail/LaunchMediaPlayer。對到 launchcalculator/
+     launchcalendar/launchcontacts/launchwebbrowser/
+     launchmusicplayer，遊玩中在 preventKeyDefault 擋下；
+     選單/暫停/結束畫面照常可用（無 code 時 e.key 本來就是
+     這些名字、轉小寫一樣對得上） */
+  LaunchCalculator:'launchcalculator',LaunchCalendar:'launchcalendar',
+  LaunchContacts:'launchcontacts',LaunchWebBrowser:'launchwebbrowser',
+  LaunchMusicPlayer:'launchmusicplayer',
+  /* 文書/試算表啟動鍵與開啟/列印/存檔專用鍵（第 536–540 輪）：
+     部分鍵盤有 LaunchWordProcessor/LaunchSpreadsheet/Open/Print/
+     Save 實體鍵，遊玩中誤按直接開啟文書或試算表程式、跳出
+     開啟檔案/列印預覽/存檔對話框蓋住戰場、焦點被搶走，敵機
+     照樣開火，同 LaunchMail 與 Ctrl+O/P/S。對到
+     launchwordprocessor/launchspreadsheet/open/print/save，
+     遊玩中在 preventKeyDefault 擋下；選單/暫停/結束畫面
+     照常可用（無 code 時 e.key 本來就是這些名字、轉小寫
+     一樣對得上） */
+  LaunchWordProcessor:'launchwordprocessor',
+  LaunchSpreadsheet:'launchspreadsheet',
+  Open:'open',Print:'print',Save:'save'};
 const keyName=e=>KEY_CODES[e.code]||(e.key||'').toLowerCase();
 window.addEventListener('keydown',e=>{
   /* 輸入法組字中（注音/拼音選字）的按鍵是給輸入法的：按空白選字不要開火/開新局、
@@ -1590,6 +1651,42 @@ window.addEventListener('keydown',e=>{
        遊玩中誤按跳出搜尋/書籤面板或開啟郵件程式蓋住戰場、
        焦點被搶走。遊玩中擋下；選單/暫停/結束畫面照常可用 */
     else if(state==='playing'&&(k==='browsersearch'||k==='browserfavorites'||k==='launchmail'))
+      e.preventDefault();
+    /* LaunchApp1/LaunchApp2/MediaTrackNext/MediaTrackPrevious/
+       LaunchMediaPlayer 專用鍵（第 516–520 輪）：遊玩中誤按
+       開啟別的程式或切換到音樂程式蓋住戰場、焦點被搶走。
+       遊玩中擋下；選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='launchapp1'||k==='launchapp2'||
+      k==='mediatracknext'||k==='mediatrackprevious'||k==='launchmediaplayer'))
+      e.preventDefault();
+    /* BrowserRefresh/BrowserStop/MediaSelect/MediaFastForward/
+       MediaRewind 專用鍵（第 521–525 輪）：遊玩中誤按重新整理
+       整局不見、或切換到音樂程式蓋住戰場、焦點被搶走。
+       遊玩中擋下；選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='browserrefresh'||k==='browserstop'||
+      k==='mediaselect'||k==='mediafastforward'||k==='mediarewind'))
+      e.preventDefault();
+    /* Help/Find/ZoomIn/ZoomOut/Eject 專用鍵（第 526–530 輪）：
+       遊玩中誤按跳出說明/尋找面板、縮放畫面或跳退片對話框
+       蓋住戰場、焦點被搶走。遊玩中擋下；選單/暫停/結束
+       畫面照常可用 */
+    else if(state==='playing'&&(k==='help'||k==='find'||
+      k==='zoomin'||k==='zoomout'||k==='eject'))
+      e.preventDefault();
+    /* LaunchCalculator/LaunchCalendar/LaunchContacts/
+       LaunchWebBrowser/LaunchMusicPlayer 啟動鍵（第 531–535 輪）：
+       遊玩中誤按開啟計算機/行事曆/聯絡人/瀏覽器/音樂播放器
+       蓋住戰場、焦點被搶走。遊玩中擋下；選單/暫停/結束
+       畫面照常可用 */
+    else if(state==='playing'&&(k==='launchcalculator'||k==='launchcalendar'||
+      k==='launchcontacts'||k==='launchwebbrowser'||k==='launchmusicplayer'))
+      e.preventDefault();
+    /* LaunchWordProcessor/LaunchSpreadsheet/Open/Print/Save 專用鍵
+       （第 536–540 輪）：遊玩中誤按開啟文書/試算表程式或跳出
+       開啟檔案/列印/存檔對話框蓋住戰場、焦點被搶走。
+       遊玩中擋下；選單/暫停/結束畫面照常可用 */
+    else if(state==='playing'&&(k==='launchwordprocessor'||
+      k==='launchspreadsheet'||k==='open'||k==='print'||k==='save'))
       e.preventDefault();
     /* Menu 鍵（ContextMenu，就在右 Ctrl 旁邊）遊玩中誤按會跳出
        右鍵選單蓋住戰場、焦點被搶走，敵機照樣開火（canvas 的
