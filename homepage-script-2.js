@@ -10801,6 +10801,101 @@
         hay: "septuagintiquingentvdc septuagintiquingentile range 五百七十分位距 P0.175 P99.825 組內 清除 成績 練習 clear shift+ctrl+alt+f633"
       });
     }
+    /* homepage-round841：課堂五百七十一分位距比也搜得到（動作由本輪 script 提供） */
+    if (window.__homepage841QunseptuagintiquingentvdcState) {
+      var e841 = window.__homepage841QunseptuagintiquingentvdcState();
+      items.push({
+        title: e841.open
+          ? "關閉課堂五百七十一分位距比（目前 " + e841.numberText + "）"
+          : "開啟課堂五百七十一分位距比（大圖依 x 分低半與高半，各算五百七十一分位距散布（組內殘差排好後 P99.825 減 P0.175，只看中間五百七十一分之五百六十九），比值 R＝高半／低半，p 小於 0.05 才說散布明顯不同，目前 " +
+            e841.numberText + "，" + e841.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "unseptuagintiquingentvdc-toggle",
+        hay: "unseptuagintiquingentvdc unseptuagintiquingentile range 五百七十一分位距 P0.175 P99.825 中間五百七十一分之五百六十九 組內 散布 寬窄 比值 顯著 p值 迴歸 統計 數學 ctrl+alt+f634"
+      });
+      items.push({
+        title: "清除五百七十一分位距比練習成績（" + e841.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "unseptuagintiquingentvdc-clear",
+        hay: "unseptuagintiquingentvdc unseptuagintiquingentile range 五百七十一分位距 P0.175 P99.825 組內 清除 成績 練習 clear shift+ctrl+alt+f634"
+      });
+    }
+    /* homepage-round842：課堂五百七十二分位距比也搜得到（動作由本輪 script 提供） */
+    if (window.__homepage842QduoseptuagintiquingentvdcState) {
+      var e842 = window.__homepage842QduoseptuagintiquingentvdcState();
+      items.push({
+        title: e842.open
+          ? "關閉課堂五百七十二分位距比（目前 " + e842.numberText + "）"
+          : "開啟課堂五百七十二分位距比（大圖依 x 分低半與高半，各算五百七十二分位距散布（組內殘差排好後 P99.825 減 P0.175，只看中間五百七十二分之五百七十），比值 R＝高半／低半，p 小於 0.05 才說散布明顯不同，目前 " +
+            e842.numberText + "，" + e842.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "duoseptuagintiquingentvdc-toggle",
+        hay: "duoseptuagintiquingentvdc duoseptuagintiquingentile range 五百七十二分位距 P0.175 P99.825 中間五百七十二分之五百七十 組內 散布 寬窄 比值 顯著 p值 迴歸 統計 數學 ctrl+alt+f635"
+      });
+      items.push({
+        title: "清除五百七十二分位距比練習成績（" + e842.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "duoseptuagintiquingentvdc-clear",
+        hay: "duoseptuagintiquingentvdc duoseptuagintiquingentile range 五百七十二分位距 P0.175 P99.825 組內 清除 成績 練習 clear shift+ctrl+alt+f635"
+      });
+    }
+    /* homepage-round843：課堂五百七十三分位距比也搜得到（動作由本輪 script 提供） */
+    if (window.__homepage843QtreseptuagintiquingentvdcState) {
+      var e843 = window.__homepage843QtreseptuagintiquingentvdcState();
+      items.push({
+        title: e843.open
+          ? "關閉課堂五百七十三分位距比（目前 " + e843.numberText + "）"
+          : "開啟課堂五百七十三分位距比（大圖依 x 分低半與高半，各算五百七十三分位距散布（組內殘差排好後 P99.825 減 P0.175，只看中間五百七十三分之五百七十一），比值 R＝高半／低半，p 小於 0.05 才說散布明顯不同，目前 " +
+            e843.numberText + "，" + e843.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "treseptuagintiquingentvdc-toggle",
+        hay: "treseptuagintiquingentvdc treseptuagintiquingentile range 五百七十三分位距 P0.175 P99.825 中間五百七十三分之五百七十一 組內 散布 寬窄 比值 顯著 p值 迴歸 統計 數學 ctrl+alt+f636"
+      });
+      items.push({
+        title: "清除五百七十三分位距比練習成績（" + e843.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "treseptuagintiquingentvdc-clear",
+        hay: "treseptuagintiquingentvdc treseptuagintiquingentile range 五百七十三分位距 P0.175 P99.825 組內 清除 成績 練習 clear shift+ctrl+alt+f636"
+      });
+    }
+    /* homepage-round844：課堂五百七十四分位距比也搜得到（動作由本輪 script 提供） */
+    if (window.__homepage844QquattuorseptuagintiquingentvdcState) {
+      var e844 = window.__homepage844QquattuorseptuagintiquingentvdcState();
+      items.push({
+        title: e844.open
+          ? "關閉課堂五百七十四分位距比（目前 " + e844.numberText + "）"
+          : "開啟課堂五百七十四分位距比（大圖依 x 分低半與高半，各算五百七十四分位距散布（組內殘差排好後 P99.826 減 P0.174，只看中間五百七十四分之五百七十二），比值 R＝高半／低半，p 小於 0.05 才說散布明顯不同，目前 " +
+            e844.numberText + "，" + e844.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "quattuorseptuagintiquingentvdc-toggle",
+        hay: "quattuorseptuagintiquingentvdc quattuorseptuagintiquingentile range 五百七十四分位距 P0.174 P99.826 中間五百七十四分之五百七十二 組內 散布 寬窄 比值 顯著 p值 迴歸 統計 數學 ctrl+alt+f637"
+      });
+      items.push({
+        title: "清除五百七十四分位距比練習成績（" + e844.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "quattuorseptuagintiquingentvdc-clear",
+        hay: "quattuorseptuagintiquingentvdc quattuorseptuagintiquingentile range 五百七十四分位距 P0.174 P99.826 組內 清除 成績 練習 clear shift+ctrl+alt+f637"
+      });
+    }
+    /* homepage-round845：課堂五百七十五分位距比也搜得到（動作由本輪 script 提供） */
+    if (window.__homepage845QquinqueseptuagintiquingentvdcState) {
+      var e845 = window.__homepage845QquinqueseptuagintiquingentvdcState();
+      items.push({
+        title: e845.open
+          ? "關閉課堂五百七十五分位距比（目前 " + e845.numberText + "）"
+          : "開啟課堂五百七十五分位距比（大圖依 x 分低半與高半，各算五百七十五分位距散布（組內殘差排好後 P99.826 減 P0.174，只看中間五百七十五分之五百七十三），比值 R＝高半／低半，p 小於 0.05 才說散布明顯不同，目前 " +
+            e845.numberText + "，" + e845.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "quinqueseptuagintiquingentvdc-toggle",
+        hay: "quinqueseptuagintiquingentvdc quinqueseptuagintiquingentile range 五百七十五分位距 P0.174 P99.826 中間五百七十五分之五百七十三 組內 散布 寬窄 比值 顯著 p值 迴歸 統計 數學 ctrl+alt+f638"
+      });
+      items.push({
+        title: "清除五百七十五分位距比練習成績（" + e845.scoreText + "）",
+        sub: "教室投影", tag: "ACTION", href: "#main",
+        action: "quinqueseptuagintiquingentvdc-clear",
+        hay: "quinqueseptuagintiquingentvdc quinqueseptuagintiquingentile range 五百七十五分位距 P0.174 P99.826 組內 清除 成績 練習 clear shift+ctrl+alt+f638"
+      });
+    }
     /* homepage-round795：課堂五百二十五分位距比也搜得到（動作由本輪 script 提供） */
     if (window.__homepage795QquinquevigintiquingentvdcState) {
       var e795 = window.__homepage795QquinquevigintiquingentvdcState();
@@ -21963,6 +22058,56 @@
       if (window.__homepage840Qseptuagintiquingentvdc) {
         window.__homepage840Qseptuagintiquingentvdc(true);
       }
+    } else if (action === "unseptuagintiquingentvdc-toggle") {
+      /* homepage-round841：面板已關閉，開關課堂五百七十一分位距比 */
+      if (window.__homepage841Qunseptuagintiquingentvdc) {
+        window.__homepage841Qunseptuagintiquingentvdc(false);
+      }
+    } else if (action === "unseptuagintiquingentvdc-clear") {
+      /* homepage-round841：面板已關閉，清除五百七十一分位距比練習成績 */
+      if (window.__homepage841Qunseptuagintiquingentvdc) {
+        window.__homepage841Qunseptuagintiquingentvdc(true);
+      }
+    } else if (action === "duoseptuagintiquingentvdc-toggle") {
+      /* homepage-round842：面板已關閉，開關課堂五百七十二分位距比 */
+      if (window.__homepage842Qduoseptuagintiquingentvdc) {
+        window.__homepage842Qduoseptuagintiquingentvdc(false);
+      }
+    } else if (action === "duoseptuagintiquingentvdc-clear") {
+      /* homepage-round842：面板已關閉，清除五百七十二分位距比練習成績 */
+      if (window.__homepage842Qduoseptuagintiquingentvdc) {
+        window.__homepage842Qduoseptuagintiquingentvdc(true);
+      }
+    } else if (action === "treseptuagintiquingentvdc-toggle") {
+      /* homepage-round843：面板已關閉，開關課堂五百七十三分位距比 */
+      if (window.__homepage843Qtreseptuagintiquingentvdc) {
+        window.__homepage843Qtreseptuagintiquingentvdc(false);
+      }
+    } else if (action === "treseptuagintiquingentvdc-clear") {
+      /* homepage-round843：面板已關閉，清除五百七十三分位距比練習成績 */
+      if (window.__homepage843Qtreseptuagintiquingentvdc) {
+        window.__homepage843Qtreseptuagintiquingentvdc(true);
+      }
+    } else if (action === "quattuorseptuagintiquingentvdc-toggle") {
+      /* homepage-round844：面板已關閉，開關課堂五百七十四分位距比 */
+      if (window.__homepage844Qquattuorseptuagintiquingentvdc) {
+        window.__homepage844Qquattuorseptuagintiquingentvdc(false);
+      }
+    } else if (action === "quattuorseptuagintiquingentvdc-clear") {
+      /* homepage-round844：面板已關閉，清除五百七十四分位距比練習成績 */
+      if (window.__homepage844Qquattuorseptuagintiquingentvdc) {
+        window.__homepage844Qquattuorseptuagintiquingentvdc(true);
+      }
+    } else if (action === "quinqueseptuagintiquingentvdc-toggle") {
+      /* homepage-round845：面板已關閉，開關課堂五百七十五分位距比 */
+      if (window.__homepage845Qquinqueseptuagintiquingentvdc) {
+        window.__homepage845Qquinqueseptuagintiquingentvdc(false);
+      }
+    } else if (action === "quinqueseptuagintiquingentvdc-clear") {
+      /* homepage-round845：面板已關閉，清除五百七十五分位距比練習成績 */
+      if (window.__homepage845Qquinqueseptuagintiquingentvdc) {
+        window.__homepage845Qquinqueseptuagintiquingentvdc(true);
+      }
     } else if (action === "quindecemquingentvdc-toggle") {
       /* homepage-round785：面板已關閉，開關課堂五百一十五分位距比 */
       if (window.__homepage785Qquindecemquingentvdc) {
@@ -22136,6 +22281,21 @@
       /* homepage-round840：五百七十分位距比快捷鍵列入總覽 */
       ["Ctrl+Alt+F633", "開關課堂五百七十分位距比（大圖依 x 分低半與高半，各算五百七十分位距散布（組內殘差排好後 P99.825 減 P0.175，只看中間五百七十分之五百六十八），比值 R＝高半／低半，p 小於 0.05 才說散布明顯不同，可改數字、出題練習；也可從指令面板搜「五百七十分位距」）"],
       ["Shift+Ctrl+Alt+F633", "清除五百七十分位距比練習成績（按兩次確認，Esc 關閉）"],
+      /* homepage-round841：五百七十一分位距比快捷鍵列入總覽 */
+      ["Ctrl+Alt+F634", "開關課堂五百七十一分位距比（大圖依 x 分低半與高半，各算五百七十一分位距散布（組內殘差排好後 P99.825 減 P0.175，只看中間五百七十一分之五百六十九），比值 R＝高半／低半，p 小於 0.05 才說散布明顯不同，可改數字、出題練習；也可從指令面板搜「五百七十一分位距」）"],
+      ["Shift+Ctrl+Alt+F634", "清除五百七十一分位距比練習成績（按兩次確認，Esc 關閉）"],
+      /* homepage-round842：五百七十二分位距比快捷鍵列入總覽 */
+      ["Ctrl+Alt+F635", "開關課堂五百七十二分位距比（大圖依 x 分低半與高半，各算五百七十二分位距散布（組內殘差排好後 P99.825 減 P0.175，只看中間五百七十二分之五百七十），比值 R＝高半／低半，p 小於 0.05 才說散布明顯不同，可改數字、出題練習；也可從指令面板搜「五百七十二分位距」）"],
+      ["Shift+Ctrl+Alt+F635", "清除五百七十二分位距比練習成績（按兩次確認，Esc 關閉）"],
+      /* homepage-round843：五百七十三分位距比快捷鍵列入總覽 */
+      ["Ctrl+Alt+F636", "開關課堂五百七十三分位距比（大圖依 x 分低半與高半，各算五百七十三分位距散布（組內殘差排好後 P99.825 減 P0.175，只看中間五百七十三分之五百七十一），比值 R＝高半／低半，p 小於 0.05 才說散布明顯不同，可改數字、出題練習；也可從指令面板搜「五百七十三分位距」）"],
+      ["Shift+Ctrl+Alt+F636", "清除五百七十三分位距比練習成績（按兩次確認，Esc 關閉）"],
+      /* homepage-round844：五百七十四分位距比快捷鍵列入總覽 */
+      ["Ctrl+Alt+F637", "開關課堂五百七十四分位距比（大圖依 x 分低半與高半，各算五百七十四分位距散布（組內殘差排好後 P99.826 減 P0.174，只看中間五百七十四分之五百七十二），比值 R＝高半／低半，p 小於 0.05 才說散布明顯不同，可改數字、出題練習；也可從指令面板搜「五百七十四分位距」）"],
+      ["Shift+Ctrl+Alt+F637", "清除五百七十四分位距比練習成績（按兩次確認，Esc 關閉）"],
+      /* homepage-round845：五百七十五分位距比快捷鍵列入總覽 */
+      ["Ctrl+Alt+F638", "開關課堂五百七十五分位距比（大圖依 x 分低半與高半，各算五百七十五分位距散布（組內殘差排好後 P99.826 減 P0.174，只看中間五百七十五分之五百七十三），比值 R＝高半／低半，p 小於 0.05 才說散布明顯不同，可改數字、出題練習；也可從指令面板搜「五百七十五分位距」）"],
+      ["Shift+Ctrl+Alt+F638", "清除五百七十五分位距比練習成績（按兩次確認，Esc 關閉）"],
       ["Ctrl+Alt+F578", "開關課堂五百一十五分位距比（大圖依 x 分低半與高半，各算五百一十五分位距散布（組內殘差排好後 P99.806 減 P0.194，只看中間五百一十五分之五百一十三），比值 R＝高半／低半，p 小於 0.05 才說散布明顯不同，可改數字、出題練習；也可從指令面板搜「五百一十五分位距」）"],
       ["Shift+Ctrl+Alt+F578", "清除五百一十五分位距比練習成績（按兩次確認，Esc 關閉）"],
     } else if (action === "quattuordecemquingentvdc-toggle") {
